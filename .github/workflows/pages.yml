@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: for t in tests/smoke.js tests/chase.js tests/wake.js tests/audio.js tests/mobile.js; do node "$t" || exit 1; done
+      - run: for t in tests/smoke.js tests/chase.js tests/wake.js tests/audio.js tests/mobile.js tests/banter.js; do node "$t" || exit 1; done
   deploy:
     needs: test
     runs-on: ubuntu-latest

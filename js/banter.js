@@ -1,0 +1,396 @@
+'use strict';
+
+// Reactive and varied dialogue, layered on top of the per-character quest
+// dialogue in dialogue.js:
+//
+//   reactions  one-liners that depend on the player's state (naked, drunk, wet,
+//              broke, wanted, vehicle parked next to the NPC ...)
+//   gossip     facts about what the player has done; Håykkä knows everything
+//   idle       4-8 repeat lines per character, served from a shuffled bag so
+//              the same line never comes twice in a row
+//   barks      speech bubbles from passers-by when you walk past
+//
+// Everything is data; `wrap` (called from talk() in game.js) and `update`
+// (barks, per frame) are the only logic.
+GTK.banter = (function () {
+  const U = GTK.util;
+
+  // ---- Reactions ---------------------------------------------------------
+  // when(g, npc) -> bool. `once: true` shows the line at most once per NPC.
+  // `to`: npc ids it applies to ('*' = everyone). Specific beats generic.
+  const clothesCount = (g) => ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
+  const nearVehicle = (g, n) => g.vehicles.some(v => v.type && U.dist(v.x, v.y, n.x, n.y) < 55);
+
+  const reactions = [
+    // --- state of dress
+    { key: 'naked', w: 5, when: (g) => clothesCount(g) === 0, lines: [
+      'Missä sun vaatteet ovat? Ei, älä kerro. En halua tietää.',
+      'Sä olet alasti. Tiesitkö? Joku sanoi sulle kai jo.',
+      'Mä katson nyt toisaalle. Kovasti.',
+      'Muurahaisia sun takapuolessa. Se on tänään trendi.',
+    ] },
+    { key: 'half', w: 3, when: (g) => { const c = clothesCount(g); return c > 0 && c < 3; }, lines: [
+      'Sulta puuttuu vielä jotain päältä. Tai alta. Mä en laske.',
+      'Puoliksi puettu. Se on vähän kuin puoliksi tyhjä lasi, mutta nolompi.',
+    ] },
+    // --- drunkenness
+    { key: 'drunk', w: 3, when: (g) => g.promille > 1.5, lines: [
+      'Sä heilut. Tai kylä heiluu. Ei sillä ole väliä, istu.',
+      'Sä haiset koko kyläkaupalta, mutta syvällä sisällä.',
+      'Mä en tunne sua, mutta sä haluat halata mua. Ei.',
+      'Ota vettä. Tai istu. Tai molemmat. Mieluiten ei lähelle mua.',
+    ] },
+    { key: 'tipsy', w: 1, when: (g) => g.promille > 0.6 && g.promille <= 1.5, lines: [
+      'Onko sulla jo se hymy? Se, joka tulee kolmannesta tuopista.',
+      'Päivää. Sä näytät reippaalta. Epäilyttävän reippaalta.',
+    ] },
+    { key: 'hang', w: 3, when: (g) => g.hangover > 70 && g.promille < 0.4, lines: [
+      'Sä näytät siltä, että sut on pesty ja jätetty roikkumaan.',
+      'Kahvia. Heti. Sun silmät ovat kaksi pientä punaista sanaa: "auta".',
+      'Krapula, vai? Mä tunnistan sen. Kaikki tunnistavat.',
+    ] },
+    // --- other states
+    { key: 'wet', w: 4, when: (g) => g.wetT > 0, lines: [
+      'Sä loiskut. Missä sä olet uinut? Älä vastaa.',
+      'Märät housut. Selitys ei tarvita, mutta mä haluan sen.',
+    ] },
+    { key: 'broke', w: 1, when: (g) => g.money === 0, lines: [
+      'Sulla ei ole rahaa, eihän? Mä näen sen. Taskut roikkuvat.',
+    ] },
+    { key: 'rich', w: 1, when: (g) => g.money >= 30, lines: [
+      'Sulla on rahaa. Mistä? Ei, älä kerro. Mä en halua olla todistaja.',
+      'Sun taskut kilisevät. Älä käy Kossu-Aaron lähellä.',
+    ] },
+    { key: 'wanted', w: 5, when: (g) => g.heat >= 30 || g.chasers.some(c => c.kind === 'poliisi'), lines: [
+      'Poliisi etsii sua. Mä en ole nähnyt sua. Ketään. Mitään.',
+      'Jari kysyi musta sua. Sanoin, ettet ole täällä. Seisot silti siinä.',
+    ] },
+    { key: 'parked', w: 4, when: nearVehicle, lines: [
+      'Onko tuo sun ajoneuvo tuolla? Älä aja sillä mun yli.',
+      'Tuo kulkuneuvo seisoo ihan väärässä paikassa. Mutta kuka mä olen sanomaan.',
+    ] },
+    // --- Per-character reactions
+    { key: 'p-gate', to: ['pokkari'], w: 6, when: (g) => g.flags.knowsSecret, lines: [
+      '...Muista, mitä lupasit. Ei sanaakaan Nallesta.',
+      'Mä katson sua ja mietin, kuka muu tietää. Älä vastaa.',
+    ] },
+    { key: 'pe-drunk', to: ['pesonen'], w: 8, when: (g) => g.promille > 2.0, lines: [
+      'Mä en anna enempää. Voin tarjota vettä, joka on kuin olut, mutta rehellinen.',
+      'Sä seisot tuolla kuin tuuliviiri. Pidä kiinni tiskistä.',
+    ] },
+    { key: 'i-puke', to: ['ilpo'], w: 8, when: (g) => g.flags.mopped, lines: [
+      'Sä. Mä muistan sut. Sun lattia oli viimeksi se kaikkein vihreinpi.',
+      'Älä astu sisään. Mä näen sun kengät. Ne on hyviä kenkiä, ne kyllä menee seinän läpi.',
+    ] },
+    { key: 'ij-naked', to: ['ijas'], w: 8, when: (g) => clothesCount(g) < 3, lines: [
+      'Koulun pihalla ei ole pukeutumispakkoa. Mutta rehtori suosittelee.',
+    ] },
+    { key: 'k-cat', to: ['raili'], w: 5, when: (g) => g.q.kissa === 2, lines: [
+      'MAURI! Onko tuo MAURI? Anna se heti tänne, hän on ollut huolissaan.',
+    ] },
+  ];
+
+  // ---- Gossip ------------------------------------------------------------
+  // The village talks. `test(g)` is true once the thing has happened.
+  // `by` lists who spreads it ('*' = anyone, with `chance`); `say` has lines
+  // per speaker with a `_` fallback.
+  const gossip = [
+    { fact: 'hit', test: (g) => g.stats.hits > 0, chance: 0.6, say: {
+      hayka: 'Hoh! Kuulin, että ajoit jonkun päälle. Kylällä kerrotaan, että hän lensi aika kauas. Hyvä. Hoh.',
+      pesonen: 'Joku kertoi, että ajelet ihmisten päälle. Sepi sanoi, että se oli mopo. Sepi sanoo ties mitä.',
+      pokkari: 'Mä kuulin, että oot kolhinut kyläläisiä. Hyvä. Joku muu tekee sen sun puolesta.',
+      _: 'Kuulin, että ajelit jonkun päälle. Kylä puhuu. Älä tee sitä enää.' } },
+    { fact: 'jail', test: (g) => g.flags.jailed > 0, chance: 0.6, say: {
+      hayka: 'Hoh hoh! Mun veljenpoika kertoi, että sä olit putkassa. Hän ei kertonut sitä mulle. Hän kertoi sen kaikille.',
+      mauno: 'Selli on sun nimellä varattu. Tai se oli jonkun muun. Mä en tarkista.',
+      _: 'Putkassa kuulemma? Pekka oli siellä myös. Kaikki on joskus.' } },
+    { fact: 'mopped', test: (g) => g.flags.mopped > 0, chance: 0.5, say: {
+      hayka: 'Hoh! Sä oksensit koululle ja Ilpo pesetti sen sulla. Kylä nauroi. Mä nauroin eniten.',
+      ijas: 'Koulun lattialla on ollut jotain vihreää. Kukaan ei tunnusta. Mä katson sua.',
+      _: 'Joku oksensi koulun lattiaan. Ilpo oli aivan sekaisin. Hän huusi. Se oli oikein kuulumisen arvoista.' } },
+    { fact: 'puke', test: (g) => Object.keys(g.stats.wakeSpots || {}).length > 0, chance: 0.4, say: {
+      hayka: 'Sä olet sammunut jossain! Hoh. Ei haittaa. Kaikki ovat joskus.',
+      _: 'Joku sammui ja heräsi väärästä paikasta. Se olit varmaan sä. Tuntuu siltä.' } },
+    { fact: 'fined', test: (g) => (g.stats.fines || 0) > 0, chance: 0.5, say: {
+      hayka: 'Hoh! Poliisi puhalluttaa taas. Mun veljenpoika kehuu aina, kuinka monta hän saa kiinni. Sulla oli numero kaksi.',
+      _: 'Kuulin, että Jari sakotti sut. Se tulee kalliiksi. Hän ottaa sen vakavasti. Hän ottaa kaiken vakavasti.' } },
+    { fact: 'secret', test: (g) => g.flags.knowsSecret, chance: 1, only: ['hayka'], say: {
+      hayka: 'Hoh! Mä tiedän, että tiedät Nalle-Pekasta. Mä tiedän sen kauan ennen sua. Mä en ole koskaan sanonut mitään. Muuta kuin nyt.' } },
+    { fact: 'kello', test: (g) => g.q.kello === 3, chance: 0.5, say: {
+      pappi: 'Kellot soivat taas. Kiitos, lapsi. Kauko heräsi. Se ei ollut hänen tarkoituksensa.',
+      kauko: 'Joku soitti kelloja. Heräsin. Se oli kamalaa. Hyvää työtä.',
+      _: 'Kirkonkellot soivat taas! Ensimmäistä kertaa viikkoon. Joku vihdoin teki jotain hyödyllistä.' } },
+  ];
+
+  // ---- Idle lines (repeat conversations) -------------------------------------
+  const idle = {
+    reijo: [
+      'Harjumajan hiihtomaja on 1952. Se on yhtä vanha kuin mun polvet, ja huonompi kunnossa.',
+      'Mä en kysy, miksi heräsit alasti. Mä kysyn vain, onko sulla sauna-aikaa.',
+      'Mä siivoan latuja kesälläkin. Se on terapiaa. Vähän sitä, että sille ei ole nimeä.',
+      'Pokkarin nalle... ei. Älä kysy. Mä en tiedä mistään.',
+      'Kahvi on loppu. Se on aina loppu. Se on sellainen talo.',
+      'Hiihtäjät ovat oma kansansa. Ne eivät kerro koskaan, kuinka kauas ne ovat menneet.',
+    ],
+    ilpo: [
+      'Mä olen pessyt tämän lattian 11 000 kertaa. Se ei ole siisti. Se on vain märkä.',
+      'Koulun aula haisee kahvilta ja vanhoilta kengiltä. Mä rakastan sitä.',
+      'Lapset jättävät purkkaa pulpetin alle. Mä olen pyytänyt rehtoria laittamaan niille kameran. Hän ei kuuntele.',
+      'Avaimia on 127. Mä tunnen jokaisen. Yhtäkään ei ole oikeaa.',
+      'Ijäs sanoi, että mä saan lomaa. Mä sanoin, että mulla ei ole mitään lomalla tehtävää. Hän ei vastannut.',
+      'Se kuvittelee, että mä en tiedä. Mä tiedän kaiken. Mä olen siivooja.',
+    ],
+    pappi: [
+      'Jumala näkee kaiken. Myös sen, että sä olet taas kirkon edessä pelaamassa jotain peliä.',
+      'Kerimäen kirkko on maailman suurin puukirkko. Se on aika hyvä. Kaikki muu on pienempää.',
+      'Mä julistan evankeliumia 400 hengelle. Tulee yleensä kuusi. Ja Kauko, joka ei kuuntele.',
+      'Ehtoollisviiniä on kuulemma vähemmän kuin eilen. Tutkin asiaa. Tutkin sitä huolellisesti. Joka ilta.',
+      'Anteeksi. Mä olin ajatuksissa. Se on se ripsiaivo.',
+      'Sunnuntaina on messu. Tule. Tuo vaatteet.',
+    ],
+    raili: [
+      'Mauri on ollut kateissa jo kolme viikkoa. Mä en nuku. Mä en syö. Mä teen vain karjalanpiirakkaa.',
+      'Nuorena mä tanssin joka lauantai. Sitten nuori mies meni naimisiin mun siskon kanssa. Se on toinen tarina.',
+      'Kunnon kissa palaa aina kotiin. Mauri ei ole kunnon kissa. Mutta mä rakastan sitä.',
+      'Mä katson ikkunasta joka päivä. Joskus siellä on joku. Yleensä Ilpo.',
+      'Piirakoita on kaksi tusinaa. Ei, älä ota. Ne ovat pastorille. Hän ei ole syönyt koskaan yhtäkään.',
+      'Nuoret eivät osaa enää leipoa. Ne ostavat. K-marketista. Ihmisten muistot ovat pakastimessa.',
+    ],
+    matti: [
+      'Mä olen tehnyt tätä työtä 30 vuotta. Ihmiset tulevat, kysyvät reittiä, ja mä en tiedä. Mutta mä näytän hyvältä kysyessä.',
+      'Kerimäen karttaa ei ole. Se on kaikkien päässä. Siksi kukaan ei löydä mitään.',
+      'Pirkko on mun naapuri. Ei muuta. Ihan naapuri. Hän tuo mulle piirakkaa. Joka päivä. Naapurina.',
+      'Mä olen miettinyt, että perustaisin kalastuskerhon. Sitten muistin, että mä en kalasta.',
+      'Postilaatikko kolahti. Se oli tuuli. Ei, se oli sivupostia. Tuuli on postia.',
+      'Älä kysy mun paketista. Mä en ole vastuussa siitä, mitä toinen laittaa pakettiin.',
+    ],
+    hayka: [
+      'Mä olen ajanut tämän reitin 52 vuotta. Pyörä on vaihdettu kolme kertaa. Mä en.',
+      'Hoh! Mä olin nuorena ihan kuin sä. Paitsi etten ollut. Mä olin kauniimpi.',
+      'Marjaviini on mun salaisuus. Seitsemän marjaa ja yksi ainesosa, jota en kerro.',
+      'Jari kävi kerran sanomassa, että mun polkupyörällä ei saa ajaa humalassa. Mä sanoin, että mä en ole koskaan ajanut muuten.',
+      'Hoh. Mun polvet kirjoittavat kirjeitä. Kukaan ei vastaa.',
+      'Mä pysähdyn vain, jos kyseessä on huhu. Tai viini.',
+    ],
+    ijas: [
+      'Rehtori ei ole koskaan väärässä. Rehtori on joskus erimielinen ajan kanssa.',
+      'Koulun menestys on mitattavissa. Mittari on rikki, mutta menestys on mitattavissa.',
+      'Ilpo on tärkein työntekijämme. Älä kerro hänelle. Hän vaatii palkankorotusta.',
+      'Mä olen vetänyt tätä koulua 18 vuotta. Mulla on vain yksi hius. Se on nimeltään Pertti.',
+      'Pokkari oli ennen oppilaani. Nyt hän on... no. Hän on iso.',
+      'Opetussuunnitelma on selvä. Matematiikka, suomi, ja kaikki muu on Ilpon asia.',
+    ],
+    pirkko: [
+      'Matti? Ei kun... naapuri. Mä tuon sille vain piirakoita. Ei se ole mitään. Ihan naapuri-asiaa.',
+      'Kerimäellä kaikki tietää kaiken. Sitä paitsi, älä sano sitä kenellekään.',
+      'Mä luen paljon. Kirjastosta. Mä en palauta niitä. Kukaan ei kysy.',
+      'Musta lähti hampaat tässä viikolla. Ihan oikeasti. Vessan peilistä.',
+      'Raili on tehnyt taas kissapostereita. Hän laittaa niitä lyhtypylväisiin. Pylväät eivät välitä.',
+      'Oletko nähnyt miehiä, jotka osaavat ostaa kukkia? Mä en ole.',
+    ],
+    kauko: [
+      'Mä en nuku. Mä lepään. Silmät kiinni. Kuuntelen.',
+      'Kirkossa on hyvä akustiikka. Kuorsaus kuuluu takarivillekin.',
+      'Mä soitin kelloja 40 vuotta. Nyt joku muu soittaa. En ymmärrä. Mutta hyvä.',
+      'Pappi sanoo, että Jumala kuulee kaiken. Silloin Hän kuulee myös mun nimen. En halua sitä.',
+      'Penkki on kova. Sitä ei voi ymmärtää muuten kuin istumalla.',
+    ],
+    mauno: [
+      'Täällä ei ole tapahtunut mitään sitten vuoden 1997. Se oli hyvä vuosi.',
+      'Pokkarin nalle... Se oli suurin tutkimus, jonka olen koskaan johtanut. Se ei edennyt.',
+      'Jari on innokas. Mä olin myös, ennen. Sitten tuli keskiviikko.',
+      'Kahvinkeitin on rikki. Se on ollut rikki 8 vuotta. Kukaan ei ole tilannut uutta, koska se on tapa.',
+      'Putka on meidän ylpeys. Siellä on televisio, mutta sitä ei saa käyttää.',
+    ],
+    taisto: [
+      'Hauki on 1,4 metriä. Se on suurin koskaan pyydetty. Se oli myös ainoa. Ja se on täytetty.',
+      'Mä olen kalastaja. Mä olen kuvaillut sitä kaikille. Kukaan ei ole kysynyt.',
+      'Järvi on elämän lähde. Se on myös paikka, jonne mä pudotan kaiken.',
+      'Matalalla vesi, korkealla vesi. Tämä on mun filosofia.',
+      'Syöksykala on mun uusin keksintö. Se ei toimi. Mutta se näyttää hyvältä.',
+    ],
+    kalle: [
+      'Museon oppaana mä näen kaiken. Pääasiassa sen, että ei tule ketään.',
+      'Ahven on parempi kuin hauki. Mutta sitä ei kysytä.',
+      'Mä kirjoitan kirjaa. Se kertoo kalasta. Ja ihmisistä. Ja kalasta.',
+      'Viime viikolla oli kolme kävijää. Ne olivat Pappi, Kauko ja yksi harhautunut pyöräilijä.',
+      'Mulla on akvaario. Siellä on yksi kala. Se on nimeltään Pertti. Ei, toinen Pertti.',
+    ],
+    pokkari: [
+      'Mä en ole kiusaaja. Mä olen... asiantuntija pienten ihmisten kanssa.',
+      'Jos joku kysyy, mä en itkenyt. Mä hikoilin silmistä.',
+      'Pubi on mun työpaikka. Pesonen on mun pomo. Pesonen pelkää mua. Se on hyvä sopimus.',
+      'Mä olin ennen kuuluisa. Sitten kuvat vuodettiin. Ei, älä kysy.',
+      'Nalle-Pekka oli mun paras ystävä. Hän ei koskaan kiusannut mua.',
+      'Pitkä päivä. Seison, katson, ja jos joku nauraa, mä muistan sen.',
+    ],
+    pesonen: [
+      'Pesonen. Anna tulla. Ei, älä anna. Mä oon tässä tiskin takana, mä en liiku.',
+      'Pitsa on hyvää. Hinta on kovaa. Elämä on sellaista.',
+      'Jos joku kysyy, mä en tarjoile Sepille. Mä vain en ota maksua.',
+      'Mulla on sääntö: ei laulua klo 22 jälkeen. Se on ainoa sääntö. Kukaan ei noudata sitä.',
+      'Biljardipöytä on vinossa. Mä en ole korjannut sitä. Se tuo persoonaa.',
+      'Mulla on oluen hanassa kolme eri laatua. Ne maistuvat samalta. Mutta mä kerron, että ne ovat eri.',
+    ],
+    sepi: [
+      'Mä olen ollut täällä aina. Kysy keneltä tahansa. Älä kysy Pesoselta.',
+      'Mulla on vaimo. Se asuu Joensuussa. Ei, ex-vaimo. Se asuu Joensuussa.',
+      'Jakkara on mun. Se on mun perintö. Isä jätti sen mulle. Ja velan.',
+      'Hic. Mä en ole humalassa. Mä olen vain... hyvin rentoutunut.',
+      'Mä tunnen kaikki. Ja kaikki tuntee mut. Siksi kukaan ei istu mun viereen.',
+      'Kerran mä voitin kilpailun. En muista mitä. Mutta voitin.',
+    ],
+    erkko: [
+      'Biljardi on matematiikkaa. Mä olen matemaatikko. Mulla on vain huono osaaminen.',
+      'Mä olen iso, koska mä olen syönyt kaikki ne pitsat. Jokainen palkitsee.',
+      'Pokkari ja mä ollaan kavereita. Vähän niin kuin kaksi isoa koiraa, jotka ei voi haukkua toisiaan.',
+      'Sepi on mun paras kaveri. Hän ei muista sitä. Mä muistan kaiken.',
+      'Mä olen miettinyt maailman kokoa. Se on pienempi kuin mä luulin.',
+    ],
+    tuula: [
+      'Nakki on nakki. Ja sinappi on sinappi. Se on filosofia, jota ei tarvitse selittää.',
+      'Mä olen myynyt nakkeja 22 vuotta. Mä en ole koskaan syönyt yhtäkään. Katsot ihmisiä, joilla on nälkä.',
+      'Humalaiset ostavat aina kaksi. Toinen on heille, toinen on... ei kenellekään. Ne vain ostavat kaksi.',
+      'Kioski aukeaa aamulla kuudelta. Ensimmäinen asiakas on aina Sepi. Hän ei osta. Hän vain katsoo.',
+      'Mulla on salainen sinappi. Ei, se ei ole salainen. Se on vain halpaa.',
+    ],
+    lasse: [
+      'Hiihtoseuralla on 14 jäsentä. Heistä 11 on kuollut. Mutta jäsenmaksut maksetaan silti.',
+      'Latuja on 40 kilometriä. Niistä 38 on mutaa. Mutta hiihtäjä näkee lumen, jota ei ole.',
+      'Mä olen puheenjohtaja koska kukaan muu ei halunnut. Se on kunniatehtävä.',
+      'Harjumajan hiekkakenttä on parasta hiihtostadionia. Siinä ei ole lunta, mutta ei myöskään ongelmia.',
+      'Kerran mä voitin SM-hopeaa. Veteraanisarjassa. Kolmen hengen kisassa. Kolmas oli kuollut.',
+      'Hiihtäjä ei pysähdy. Hiihtäjä vain hidastaa, kun se on ylämäki. Ja kun se on alamäki.',
+    ],
+    aaro: [
+      'Mä tiedän kaiken Wanhasta Koirasta. Kysy mitä vain. Ei, ei se ole sulle. Se on mulle.',
+      'Wanha Koira rakennettiin vuonna 1923. Tai 1932. Tai joku muu. Mä olin silloin paikalla.',
+      'Kermakannu tuli vuoden 1971 remontissa. Sen suunnitteli arkkitehti, joka ei koskaan käynyt täällä.',
+      'Koira on elävä. Tai täytetty. Mä en ole varma, mutta se on ollut samassa paikassa kolmekymmentä vuotta.',
+      'Täällä on huhu, että kellarissa on aarre. Siellä on perunoita. Mutta ne ovat tosi vanhoja.',
+      'Mä olen ollut täällä joka päivä viimeiset 15 vuotta. Mulle ei ole maksettu mitään. Silti mä tulen.',
+      'Pesonen on kilpailija. Mä en sano siitä enempää. Se on kilpailija.',
+    ],
+    ambient: [
+      'Päivää. Sä vaikutat tuntemattomalta. Se on hyvä.',
+      'Mä menen kauppaan. Ei, ei ole kauppaa. Mä vain kävelen.',
+      'Kerimäki on kaunis kylä. Jos ei katso liikaa.',
+      'Siellä oli kala. Iso. Sitten se oli pieni. Sitten se oli mun appi.',
+    ],
+  };
+
+  // ---- Barks: what passers-by shout as you walk past ------------------------
+  const barks = {
+    normal: [
+      'Päivää!', 'Moi.', 'Kauniin päivän.', 'Taas se sama kylä.', 'Mitäs kuuluu?', 'Ei kai taas sataa.',
+      'Kuuluuko sulle jotain?', 'Jaa, onko se se?', 'Sä siinä.', 'Huomenta. Tai iltapäivää. Ihan sama.',
+    ],
+    naked: [
+      'Voi hyvänen aika!', 'Hei! Pukeudu!', 'Mä en näe mitään. Mä en näe!', 'Onko tämä taidetta?', 'Lapset, katsokaa toisaalle!',
+      'Sulla on muurahaisia siellä.', 'Kerimäellä on ilmaa. Mutta ei näin paljon.',
+    ],
+    drunk: [
+      'Menee jo hyvin.', 'Hoh, kaksi kertaa! Ei, yksi.', 'Älä kaadu. Tai kaadu, mutta toisaalle.', 'Hei, humalainen! Moi!',
+      'Hän sanoo, että hän on selvä. Kaikki sanovat niin.', 'Pitäisi soittaa jollekin.',
+    ],
+    vehicle: [
+      'Hei! Hidasta!', 'Oletko ajokortillinen? Ei, älä vastaa.', 'Mun polvi!', 'Mopolla ei ajeta kävelytiellä!', 'Soitan Jarille!',
+    ],
+    wanted: [
+      'Poliisi on perässä!', 'Juokse!', 'Mä en nähnyt mitään. En!', 'Siellä tulee se Jari!',
+    ],
+  };
+
+  // ---- Logic ---------------------------------------------------------------
+
+  // Shuffled bag: every line once before any repeats; never the same line twice in a row.
+  function bagPick(n, key, arr) {
+    n.flags.bags = n.flags.bags || {};
+    let bag = n.flags.bags[key];
+    if (!bag || !bag.length) {
+      bag = arr.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+      if (n.flags.lastIdle !== undefined && bag.length > 1 && arr[bag[bag.length - 1]] === n.flags.lastIdle) { bag.unshift(bag.pop()); }
+    }
+    const line = arr[bag.pop()];
+    n.flags.bags[key] = bag; n.flags.lastIdle = line;
+    return line;
+  }
+
+  function pickReaction(g, n) {
+    const cands = reactions.filter((r) => {
+      if (r.to && r.to.indexOf(n.id) < 0) return false;
+      if (n.flags.said && n.flags.said[r.key] && r.once) return false;
+      return r.when(g, n);
+    });
+    if (!cands.length) return null;
+    // Per-character reactions (with `to`) beat the generic ones.
+    const specific = cands.filter(r => r.to);
+    const pool = specific.length ? specific : cands;
+    let total = pool.reduce((s, r) => s + r.w, 0), roll = Math.random() * total;
+    for (const r of pool) { roll -= r.w; if (roll <= 0) return r; }
+    return pool[0];
+  }
+
+  function pickGossip(g, n) {
+    n.flags.told = n.flags.told || {};
+    const cands = gossip.filter((gs) => {
+      if (n.flags.told[gs.fact] || !gs.test(g)) return false;
+      if (gs.only && gs.only.indexOf(n.id) < 0) return false;
+      const line = gs.say[n.id] || gs.say._;
+      if (!line) return false;
+      return n.id === 'hayka' || Math.random() < (gs.chance || 0.4);
+    });
+    if (!cands.length) return null;
+    const gs = U.pick(cands);
+    n.flags.told[gs.fact] = true;
+    return gs.say[n.id] || gs.say._;
+  }
+
+  // Called by talk(): `lines` is prelude + the character's own lines.
+  function wrap(g, n, lines, first, res) {
+    const out = lines.slice();
+    const own = (res && res.lines ? res.lines.length : lines.length);
+    // 1. Reaction to your state, in front (rarely on a first meeting)
+    if (Math.random() < (first ? 0.3 : 0.7)) {
+      const r = pickReaction(g, n);
+      if (r) {
+        n.flags.said = n.flags.said || {}; n.flags.said[r.key] = true;
+        out.unshift({ who: n.name, text: U.pick(r.lines) });
+      }
+    }
+    // 2. Short repeat conversation: add a varied idle line
+    if (!first && own <= 2) {
+      const pool = idle[n.talk || n.id] || idle.ambient;
+      out.push({ who: n.name, text: bagPick(n, 'idle', pool) });
+    }
+    // 3. Gossip about what you did, at the end
+    if (!first) {
+      const gl = pickGossip(g, n);
+      if (gl) out.push({ who: n.name, text: gl });
+    }
+    return out;
+  }
+
+  // Passers-by bark when you come near. Only NPCs flagged `ambient: true` (and
+  // the cycling granny) do this, so quest characters stay calm.
+  function update(g, dt) {
+    if (g.state !== 'play') return;
+    const pl = g.player;
+    for (const n of g.npcs) {
+      if (n.scene !== g.scene || !(n.ambient || n.bike)) continue;
+      n.barkCd = (n.barkCd || 0) - dt;
+      if (n.barkCd > 0 || n.bubble) continue;
+      if (U.dist(pl.x, pl.y, n.x, n.y) > 60) continue;
+      const wanted = g.heat >= 30;
+      const pool = wanted ? barks.wanted
+        : (!g.flags.dressed && ['kengat', 'housut', 'paita'].every(k => !g.clothes[k])) ? barks.naked
+        : pl.vehicle ? barks.vehicle
+        : g.promille > 1.3 ? barks.drunk : barks.normal;
+      n.bubble = { text: U.pick(pool), t: 2.2 };
+      n.barkCd = 10 + Math.random() * 8;
+    }
+  }
+
+  return { wrap, update, reactions, gossip, idle, barks, bagPick };
+})();

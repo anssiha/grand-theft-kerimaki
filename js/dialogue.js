@@ -407,6 +407,63 @@ GTK.dialogue = {
       ])] };
     },
 
+    tuula(g, npc) {
+      const price = GTK.config.nakkiPrice;
+      const sell = () => { g.money -= price; g.give('nakki'); };
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Tuula. Nakkikioski. Nakki ja sinappi, ' + price + ' euroa. Ei ketsuppia. Ketsuppi on lapsille.',
+            g.promille > 0.8 ? 'Sä näytät siltä, että tarvitset nakin. Tai kolme. Aloitetaan yhdestä.' : 'Ensimmäinen on aina parasta. Toinen on kokemus. Kolmas on elämäntapa.',
+          ],
+          after() { if (g.money >= price) sell(); else g.toast('Nakki maksaa ' + price + ' €.', 2.5); },
+        };
+      }
+      if (g.money < price) return { lines: ['Nakki ' + price + ' euroa. Sulla ei ole. En anna velaksi. Sepille annoin kerran.'] };
+      npc.flags.sold = (npc.flags.sold || 0) + 1;
+      const lines = npc.flags.sold >= 5
+        ? ['Viides nakki. Sä olet mun parhaita asiakkaita. Ja mun huolestuttavin.']
+        : [GTK.util.pick(['Nakki ja sinappi. Kuten aina.', 'Tuoreena kuumaan. Ei, ei se ole tuore. Se on kuuma.', 'Ota. Syö. Älä kysy lihan alkuperästä.'])];
+      return { lines, after: sell };
+    },
+
+    lasse(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Lasse. Kerimäen Hiihtoseuran puheenjohtaja. Seuralla on yksi lahja kyläläisille: Harjumajan hiekkakenttä.',
+            'Hiihtoa ei ole ollut sitten 2007. Silloin satoi lunta. Kolme tuntia. Mä pidin puheen.',
+            'Jos haluat liittyä seuraan, jäsenmaksu on 20 euroa. Ei, kaikki on ilmaista. Mutta mä en kerro muille.',
+          ],
+        };
+      }
+      return { lines: [GTK.util.pick(['Hiihtäjä!', 'Taas sä. Hiihtoseura kiittää.'])] };
+    },
+
+    aaro(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Aaro. Viina-Aaro. Kysy mitä vain Wanhasta Koirasta. Mä tiedän kaiken.',
+            'Esimerkiksi: koira on nimeltään Rymy. Se on täytetty. Se oli täytetty ennen kuolemaa. Pitkä tarina.',
+            'Mä en maksa koskaan mitään. Mä olen paikka, ei asiakas.',
+          ],
+        };
+      }
+      return { lines: [GTK.util.pick(['Mitä tiedät Koirasta? Ei mitään. Mä kerron.', 'Istu. Mä kerron sulle kaiken uudestaan.'])] };
+    },
+
+    ambient(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return { lines: npc.intro || ['Päivää.'] };
+      }
+      return { lines: [GTK.util.pick(['Niin?', 'No?', 'Mitä nyt?', 'Hm.'])] };
+    },
+
     taisto(g, npc) {
       if (!npc.flags.met) {
         npc.flags.met = true;
@@ -501,16 +558,26 @@ GTK.dialogue = {
       if (f.orderedAt != null) {
         const left = Math.max(1, Math.ceil(GTK.config.pizzaWaitSec - (g.clock - f.orderedAt)));
         const beer = GTK.config.extraBeerPrice;
-        if (g.money >= beer) {
+        const n = f.extraBeers || 0;
+        const wait = 'Uunissa. Vielä noin ' + left + ' sekuntia. Istu alas. Älä koske jukeboksiin.';
+        if (n >= 3) {
           return {
-            lines: [
-              'Uunissa. Vielä noin ' + left + ' sekuntia. Istu alas. Älä koske jukeboksiin.',
-              'Odottaessa? Iso olut, ' + beer + ' euroa. En kysy, otat sen joka tapauksessa.',
-            ],
-            after() { g.money -= beer; g.give('olut'); },
+            lines: [wait, 'Ei enempää. Mä kirjoitin sun nimen seinälle, ja siinä on jo kolme viivaa. Tässä, vettä. Ilmaista.'],
+            after() { if (!f.waterGiven) { f.waterGiven = true; g.give('vesi'); } },
           };
         }
-        return { lines: ['Uunissa. Vielä noin ' + left + ' sekuntia. Istu alas. Älä koske jukeboksiin.', 'Olutta ei ole ilmaiseksi. Sulla ei ole ' + beer + ' euroakaan. Surullista.'] };
+        if (g.money >= beer) {
+          const extra = [
+            'Odottaessa? Iso olut, ' + beer + ' euroa. En kysy, otat sen joka tapauksessa.',
+            'Toinen. Mä pidän kirjaa. Sepi on kirjassa 4000, joten sä olet vielä kaukana.',
+            'Kolmas. Hyvä. Mä kirjoitin sun nimen seinälle. Pienellä, ei viitsi pelotella.',
+          ][n];
+          return {
+            lines: [wait, extra],
+            after() { g.money -= beer; f.extraBeers = n + 1; g.give('olut'); },
+          };
+        }
+        return { lines: [wait, 'Olutta ei ole ilmaiseksi. Sulla ei ole ' + beer + ' euroakaan. Surullista.'] };
       }
       if (g.money < price) {
         return {

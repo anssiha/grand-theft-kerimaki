@@ -450,8 +450,11 @@ GTK.game = (function () {
   function talk(n) {
     const pl = g.player;
     n.face = pl.x < n.x ? -1 : 1;
-    const res = D.npc[n.id](g, n);
-    openDialog(n.name, D.prelude(g, n).concat(res.lines), res.after);
+    const first = !n.flags.met;
+    const res = D.npc[n.talk || n.id](g, n);
+    let lines = D.prelude(g, n).concat(res.lines);
+    if (GTK.banter) lines = GTK.banter.wrap(g, n, lines, first, res);
+    openDialog(n.name, lines, res.after);
   }
 
   function changeScene(scene, x, y) {
@@ -547,6 +550,7 @@ GTK.game = (function () {
     npcUpdate(dt);
     pickupUpdate();
     GTK.chase.update(g, dt);
+    if (GTK.banter) GTK.banter.update(g, dt);
     if (g.state !== 'play') return;
 
     g.promille = Math.max(0, g.promille - C.promilleDecayPerSec * dt);

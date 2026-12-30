@@ -83,13 +83,13 @@ Ei äänitiedostoja. Kaikki WebAudiolla syntetisoituna (pieni, ei lataamista, to
 
 ## Vaihe 5: Lisää dialogia
 
-- [ ] Reaktiojärjestelmä: NPC:t reagoivat pelaajan tilaan. Humalaan, vaatteisiin, ajoneuvoon (ajat mopolla heidän viereensä), rahamäärään, tehtävien tilaan, siihen onko Pokkarin salaisuus tiedossa.
-- [ ] Jokaiselle hahmolle 4–8 vaihtuvaa toistolinjaa (ei sama lause joka kerta) sekä oma tyyli.
-- [ ] Hahmojen väliset viittaukset (juoru kiertää: Håykkä tietää kaiken).
-- [ ] **Ambient-hahmot:** ohikulkijat ja kylänmiehet, jotka heittävät yhden repliikin ohi mennessä (puhekuplana).
-- [ ] Uusia hahmoja: kaupan kassa, nakkikioskin pitäjä, hiihtoseuran pj, viina-Aaro (vitsi: aina sama kaveri joka tietää kaiken Wanhasta Koirasta).
-- [ ] Pesosen tarjoilijadialogi laajennetaan: lisätilauksia ja kommentteja, jos juot tiskillä.
-- [ ] Roisi huumori säilyy (K-18), mutta ei kohdistu todellisiin ihmisiin muuten kuin lempeän naapurisovun hengessä.
+- [x] Reaktiojärjestelmä: NPC:t reagoivat pelaajan tilaan. Humalaan, vaatteisiin, ajoneuvoon (ajat mopolla heidän viereensä), rahamäärään, tehtävien tilaan, siihen onko Pokkarin salaisuus tiedossa.
+- [x] Jokaiselle hahmolle 4–8 vaihtuvaa toistolinjaa (ei sama lause joka kerta) sekä oma tyyli.
+- [x] Hahmojen väliset viittaukset (juoru kiertää: Håykkä tietää kaiken).
+- [x] **Ambient-hahmot:** ohikulkijat ja kylänmiehet, jotka heittävät yhden repliikin ohi mennessä (puhekuplana).
+- [x] Uusia hahmoja: kaupan kassa (siirretty vaiheeseen 6, tulee K-marketin mukana), nakkikioskin pitäjä, hiihtoseuran pj, viina-Aaro (vitsi: aina sama kaveri joka tietää kaiken Wanhasta Koirasta).
+- [x] Pesosen tarjoilijadialogi laajennetaan: lisätilauksia ja kommentteja, jos juot tiskillä.
+- [x] Roisi huumori säilyy (K-18), mutta ei kohdistu todellisiin ihmisiin muuten kuin lempeän naapurisovun hengessä.
 
 ## Vaihe 6: Syvyys ja silmänruoka
 

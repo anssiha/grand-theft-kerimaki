@@ -51,7 +51,7 @@ You wake up naked in an anthill at Harjumaja. The forest is sealed until you fin
 ## Tests
 
 ```
-for t in smoke chase wake audio mobile; do node tests/$t.js | tail -1; done
+for t in smoke chase wake audio mobile banter; do node tests/$t.js | tail -1; done
 ```
 
 Tests run headless in Node against a stubbed DOM and canvas (`tests/harness.js`).

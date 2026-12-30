@@ -30,7 +30,8 @@ GTK.config = {
   maxPromille: 3.5,
   refuseAbovePromille: 2.5, // the bouncer will not let you in above this
   passoutLoss: 5,           // max money lost when you pass out
-  extraBeerPrice: 4,        // extra beer from Pesonen while waiting for the pizza
+  extraBeerPrice: 4,
+  nakkiPrice: 3,        // extra beer from Pesonen while waiting for the pizza
   pizzaWaitSec: 12,         // time the kitchen needs after ordering
 
   promilleDecayPerSec: 0.007,

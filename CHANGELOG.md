@@ -37,3 +37,13 @@
 - PWA: manifest, generated icons, network-first service worker.
 - GitHub Pages: `.nojekyll`, relative paths, Actions workflow (tests then deploy), deploy guide in README.
 - Tests: `tests/mobile.js`.
+
+## Phase 5: more dialogue
+- `js/banter.js`: reactions to the player's state (naked, half-dressed, drunk, hungover, wet, broke, rich, wanted, vehicle parked next to the NPC) with per-character overrides.
+- Gossip: the village learns what you did (running people over, jail, mopping, passing out, fines, church bells). Håykkä knows everything and always tells; each fact is told once per character.
+- 4-8 repeat lines per character from a shuffled bag (never the same line twice in a row).
+- Ambient passers-by (Seppo, Aune, Tapio) walk routes and bark when you pass; barks change when you are naked, drunk, driving or wanted.
+- New characters: Tuula (sausage kiosk, new building, sells nakki), Lasse (ski club chair), Viina-Aaro (Wanha Koira).
+- Pesonen escalates as you buy extra beers and finally hands out free water.
+- New items: nakki, vesi.
+- Tests: `tests/banter.js`.

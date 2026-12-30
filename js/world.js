@@ -46,6 +46,7 @@ GTK.world = (function () {
     { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 } },
     { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
     { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
+    { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 850, y: 800, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 885 }, labelColor: '#ffd84a' },
     { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 1700, y: 740, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1775 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
     { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
   ];
@@ -64,6 +65,14 @@ GTK.world = (function () {
     { id: 'hayka',    name: 'Håykkä',  x: 520,  y: 895,  shirt: '#7a4a8a', pants: '#4a3a5a', hair: '#e0e0e0', bike: true, speed: 50,
       route: [{ x: 520, y: 895 }, { x: 1415, y: 895 }, { x: 1915, y: 895 }, { x: 1915, y: 350 }, { x: 1915, y: 895 }, { x: 1415, y: 895 }, { x: 1415, y: 1300 }, { x: 1415, y: 895 }] },
     { id: 'kalle',    name: 'Kalle',   x: 2100, y: 702,  shirt: '#2a7a8a', pants: '#2a2a3a', hair: '#7a4a1a' },
+    { id: 'tuula',    name: 'Tuula',   x: 885,  y: 866,  reach: 40, shirt: '#c0562a', pants: '#3a3a3a', hair: '#8a5a2a' },
+    { id: 'lasse',    name: 'Lasse',   x: 1385, y: 1062, shirt: '#2a5a9a', pants: '#2a2a3a', hair: '#cccccc', cap: '#b03a2e', stache: true },
+    { id: 'seppo',    name: 'Seppo',   x: 700,  y: 900,  ambient: true, talk: 'ambient', speed: 28, shirt: '#6a7a3a', pants: '#3a3a2a', hair: '#7a5a2a', intro: ['Seppo. Kävelen tätä tietä päivittäin. Ei syytä. Se on vain tie.'],
+      route: [{ x: 700, y: 900 }, { x: 1380, y: 900 }] },
+    { id: 'aune',     name: 'Aune',    x: 1415, y: 320,  ambient: true, talk: 'ambient', speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Aune. Mä käyn kaupassa. Kauppa on kiinni. Mä käyn silti.'],
+      route: [{ x: 1415, y: 320 }, { x: 1415, y: 860 }] },
+    { id: 'tapio',    name: 'Tapio',   x: 1600, y: 900,  ambient: true, talk: 'ambient', speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mä etsin kalaa. Se on kyllä museossa. Mutta mä etsin silti.'],
+      route: [{ x: 1600, y: 900 }, { x: 2200, y: 900 }] },
     { id: 'pokkari',  name: 'Pokkari', x: 1532, y: 1126, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
   ];
 
@@ -191,6 +200,7 @@ GTK.world = (function () {
       ],
       npcs: [
         { id: 'pirkko', name: 'Pirkko', x: 110, y: 72, reach: 42, shirt: '#b04a6a', pants: '#2a2a3a', hair: '#c8742a' },
+        { id: 'aaro', name: 'Viina-Aaro', x: 338, y: 176, seated: true, shirt: '#5a4a2a', pants: '#2a2a2a', hair: '#3a2a1a', stache: true },
       ],
       pickups: [
         { type: 'olut',  x: 305, y: 172 },
