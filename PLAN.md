@@ -71,15 +71,15 @@ Ei äänitiedostoja. Kaikki WebAudiolla syntetisoituna (pieni, ei lataamista, to
 
 ## Vaihe 4: Mobiili ja GitHub Pages
 
-- [ ] **Kosketusohjaus:** virtuaalinen ohjaussauva (vasen peukalo), toimintopainikkeet E (puhu/nouse) ja juoksu (oikea peukalo), Tab-nappi tehtävänuolelle. Näkyvät vain kosketuslaitteella.
-- [ ] Dialogin etenemisen napautus. Valikot ja nappulat tarpeeksi isoja.
-- [ ] Responsiivinen asettelu: pysty- ja vaakatila, `viewport`-meta, ei tuplanapautuszoomia, `touch-action: none`, ei sivun vierittymistä.
-- [ ] Koko näytön tila ja pysty-/vaakakehotus.
-- [ ] Suorituskyky: törmäysruudukko (spatial grid) staattisille esteille, `filter`-tehosteiden vara-ratkaisu (Safari/mobiili), tarvittaessa matalamman resoluution tila.
-- [ ] Tallennus (`localStorage`): automaattinen tallennus, "Jatka"-painike, nollaus. Välttämätön mobiilissa, koska välilehti voi kuolla.
-- [ ] PWA: `manifest.webmanifest`, ikonit (generoidaan canvasilla), service worker offline-käyttöön, "Lisää kotinäytölle".
-- [ ] GitHub Pages -valmius: kaikki polut relatiivisia, `.nojekyll`, README:ssä julkaisuohje, valinnainen GitHub Actions -workflow.
-- [ ] Testaus mobiilikoossa headless-Chromella (laiteemulaatio, kosketustapahtumat).
+- [x] **Kosketusohjaus:** virtuaalinen ohjaussauva (vasen peukalo), toimintopainikkeet E (puhu/nouse) ja juoksu (oikea peukalo), Tab-nappi tehtävänuolelle. Näkyvät vain kosketuslaitteella.
+- [x] Dialogin etenemisen napautus. Valikot ja nappulat tarpeeksi isoja.
+- [x] Responsiivinen asettelu: pysty- ja vaakatila, `viewport`-meta, ei tuplanapautuszoomia, `touch-action: none`, ei sivun vierittymistä.
+- [x] Koko näytön tila ja pysty-/vaakakehotus.
+- [x] Suorituskyky: törmäysruudukko (spatial grid) staattisille esteille, `filter`-tehosteiden vara-ratkaisu (Safari/mobiili), tarvittaessa matalamman resoluution tila.
+- [x] Tallennus (`localStorage`): automaattinen tallennus, "Jatka"-painike, nollaus. Välttämätön mobiilissa, koska välilehti voi kuolla.
+- [x] PWA: `manifest.webmanifest`, ikonit (generoidaan canvasilla), service worker offline-käyttöön, "Lisää kotinäytölle".
+- [x] GitHub Pages -valmius: kaikki polut relatiivisia, `.nojekyll`, README:ssä julkaisuohje, valinnainen GitHub Actions -workflow.
+- [x] Testaus mobiilikoossa headless-Chromella (laiteemulaatio, kosketustapahtumat).
 
 ## Vaihe 5: Lisää dialogia
 

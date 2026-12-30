@@ -72,6 +72,7 @@ GTK.game = (function () {
     updateCamera(1, true);
     el.title.hidden = false;
     el.ending.hidden = true;
+    if (GTK.save) GTK.save.refreshTitle();
     el.dialog.hidden = true;
     el.toast.classList.remove('on');
   }
@@ -145,7 +146,12 @@ GTK.game = (function () {
   g.openDialog = (name, lines, after) => openDialog(name, lines, after);
   g.changeScene = (scene, x, y) => changeScene(scene, x, y);
 
+  g.reinit = () => init();
+  g.hideTitle = () => { el.title.hidden = true; };
+  g.snapCamera = () => updateCamera(1, true);
+
   function start() {
+    if (GTK.save) GTK.save.clear();
     el.title.hidden = true;
     g.wake = 3;
     openDialog('Sinä', D.intro);
@@ -157,12 +163,37 @@ GTK.game = (function () {
   // Both expose w, h and solids.
   function scn() { return g.scene === 'out' ? W : W.interiors[g.scene]; }
 
+  // Spatial grid over the static solids: the outdoor map has hundreds of them,
+  // and every walking entity tests collisions several times per frame.
+  const CELL = 64;
+  const grids = new Map();
+  function gridFor(S) {
+    let gr = grids.get(S);
+    if (gr && gr.n === S.solids.length) return gr;
+    const cols = Math.ceil(S.w / CELL), rows = Math.ceil(S.h / CELL);
+    const cells = [];
+    for (let i = 0; i < cols * rows; i++) cells.push([]);
+    S.solids.forEach((s, i) => {
+      const x0 = Math.max(0, Math.floor((s.x - 16) / CELL)), x1 = Math.min(cols - 1, Math.floor((s.x + s.w + 16) / CELL));
+      const y0 = Math.max(0, Math.floor((s.y - 16) / CELL)), y1 = Math.min(rows - 1, Math.floor((s.y + s.h + 16) / CELL));
+      for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) cells[cy * cols + cx].push(i);
+    });
+    gr = { n: S.solids.length, cols, rows, cells };
+    grids.set(S, gr);
+    return gr;
+  }
+
   function collides(x, y, r) {
     const S = scn();
     if (x < r || y < r || x > S.w - r || y > S.h - r) return true;
-    const solids = S.solids;
-    for (let i = 0; i < solids.length; i++) {
-      if (U.hitRect(x, y, r, solids[i])) return true;
+    const gr = gridFor(S), solids = S.solids;
+    const cx0 = Math.max(0, ((x - r) / CELL) | 0), cx1 = Math.min(gr.cols - 1, ((x + r) / CELL) | 0);
+    const cy0 = Math.max(0, ((y - r) / CELL) | 0), cy1 = Math.min(gr.rows - 1, ((y + r) / CELL) | 0);
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        const cell = gr.cells[cy * gr.cols + cx];
+        for (let i = 0; i < cell.length; i++) if (U.hitRect(x, y, r, solids[cell[i]])) return true;
+      }
     }
     if (S === W && !g.flags.dressed && U.hitRect(x, y, r, W.gate)) return true;
     return false;
@@ -702,6 +733,7 @@ GTK.game = (function () {
     last = ts;
     update(dt);
     if (GTK.audio) GTK.audio.update(g, dt);
+    if (GTK.save) GTK.save.update(dt);
     draw();
     input.endFrame();
     requestAnimationFrame(frame);

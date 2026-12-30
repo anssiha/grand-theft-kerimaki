@@ -1,0 +1,74 @@
+'use strict';
+
+// Save and continue. The game state is mostly plain data, so a snapshot is a
+// handful of fields. Saved only while playing (not mid-dialogue), because
+// dialogue callbacks cannot be serialised. The tab may die at any time on a
+// phone, so we autosave every few seconds and when the page is hidden.
+GTK.save = (function () {
+  const KEY = 'gtk.save.v1';
+  const g = GTK.game.state;
+  let timer = 0;
+
+  const has = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
+  const clear = () => { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } };
+
+  function snapshot() {
+    const veh = g.player.vehicle ? g.vehicles.indexOf(g.player.vehicle) : -1;
+    return {
+      v: 1, savedAt: Date.now(),
+      scene: g.scene, player: { x: g.player.x, y: g.player.y, face: g.player.face, vehicle: veh },
+      money: g.money, promille: g.promille, hangover: g.hangover, clock: g.clock,
+      stats: g.stats, flags: g.flags, q: g.q, clothes: g.clothes, lastOut: g.lastOut, lastWake: g.lastWake || null,
+      vomits: g.vomits, wetT: g.wetT, heat: g.heat,
+      pickups: g.pickups.map((p) => (p.alive ? 1 : 0)).join(''),
+      npcs: g.npcs.map((n) => ({ x: n.x, y: n.y, face: n.face, flags: n.flags })),
+      vehicles: g.vehicles.map((v) => ({ x: v.x, y: v.y, h: v.h })),
+    };
+  }
+
+  function save() {
+    if (g.state !== 'play') return false;
+    try { localStorage.setItem(KEY, JSON.stringify(snapshot())); return true; } catch (e) { return false; }
+  }
+
+  function load() {
+    let d;
+    try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) { return false; }
+    if (!d || d.v !== 1) return false;
+    g.reinit();
+    g.scene = d.scene;
+    Object.assign(g.player, { x: d.player.x, y: d.player.y, face: d.player.face });
+    g.money = d.money; g.promille = d.promille; g.hangover = d.hangover; g.clock = d.clock;
+    Object.assign(g.stats, d.stats); g.flags = d.flags; Object.assign(g.q, d.q); g.clothes = d.clothes;
+    g.lastOut = d.lastOut; g.lastWake = d.lastWake; g.vomits = d.vomits || []; g.wetT = d.wetT || 0; g.heat = d.heat || 0;
+    g.pickups.forEach((p, i) => { p.alive = d.pickups[i] !== '0'; });
+    g.npcs.forEach((n, i) => { const s = d.npcs[i]; if (s) { n.x = s.x; n.y = s.y; n.face = s.face; n.flags = s.flags || {}; } });
+    g.vehicles.forEach((v, i) => { const s = d.vehicles[i]; if (s) { v.x = s.x; v.y = s.y; v.h = s.h; v.speed = 0; } });
+    if (d.player.vehicle >= 0) g.player.vehicle = g.vehicles[d.player.vehicle];
+    g.hideTitle();
+    g.state = 'play';
+    g.snapCamera();
+    g.toast('Peli jatkuu.', 2);
+    return true;
+  }
+
+  function update(dt) {
+    if (g.state === 'ending') { clear(); return; }
+    timer += dt;
+    if (timer > 4) { timer = 0; save(); }
+  }
+
+  // Title screen: show "continue" when a save exists.
+  function refreshTitle() {
+    const c = document.getElementById('titleContinue');
+    if (c) c.hidden = !has();
+  }
+  const c = document.getElementById('titleContinue');
+  if (c) c.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (g.state === 'title') load(); });
+  window.addEventListener('keydown', (e) => { if (e.code === 'KeyC' && g.state === 'title') load(); });
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+  refreshTitle();
+
+  return { save, load, clear, has, update, refreshTitle, snapshot };
+})();

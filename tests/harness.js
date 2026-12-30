@@ -10,7 +10,9 @@ const path = require('path');
 const JS = path.join(__dirname, '..', 'js');
 const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'input', 'render', 'effects', 'game'];
 // Optional files, loaded in this order when present (added in later phases).
-const OPTIONAL = ['chase', 'wake', 'audio', 'touch', 'save', 'extras'];
+const OPTIONAL = ['chase', 'wake', 'audio'];
+// Optional files that need GTK.game, so they load after it.
+const AFTER_GAME = ['touch', 'save', 'extras'];
 
 function ctxStub() {
   const h = {
@@ -28,7 +30,10 @@ function ctxStub() {
 function elStub() {
   return {
     style: {}, classList: { add() {}, remove() {}, toggle() {} }, hidden: false, textContent: '', innerHTML: '',
-    getContext: () => ctxStub(), width: 480, height: 270, addEventListener() {}, setAttribute() {},
+    getContext: () => ctxStub(), width: 480, height: 270, setAttribute() {}, dataset: {}, listeners: {},
+    addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); },
+    fire(t, ev) { (this.listeners[t] || []).forEach((f) => f(Object.assign({ preventDefault() {}, target: { closest: () => null, blur() {} } }, ev))); },
+    querySelectorAll: () => [], closest: () => null, blur() {}, setPointerCapture() {},
     appendChild() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 480, height: 270 }),
   };
 }
@@ -39,7 +44,7 @@ module.exports = function load() {
   let raf = null;
   const sandbox = {
     console, Math, Set, Object, String, Number, Array, JSON, Date, Map, Promise, setTimeout, clearTimeout,
-    document: { getElementById: (id) => els[id] || (els[id] = elStub()), createElement: () => elStub(), body: elStub(), addEventListener() {} },
+    document: { getElementById: (id) => els[id] || (els[id] = elStub()), createElement: () => elStub(), body: elStub(), documentElement: elStub(), addEventListener() {}, visibilityState: 'visible' },
     requestAnimationFrame: (f) => { raf = f; },
     localStorage: (() => { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; })(),
     navigator: { maxTouchPoints: 0, userAgent: 'node' },
@@ -51,7 +56,8 @@ module.exports = function load() {
   vm.createContext(sandbox);
   const files = FILES.slice(0, FILES.length - 1)
     .concat(OPTIONAL.filter((f) => fs.existsSync(path.join(JS, f + '.js'))))
-    .concat(['game']);
+    .concat(['game'])
+    .concat(AFTER_GAME.filter((f) => fs.existsSync(path.join(JS, f + '.js'))));
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(JS, f + '.js'), 'utf8'), sandbox, { filename: f + '.js' });
 
   const GTK = sandbox.GTK;
@@ -59,7 +65,7 @@ module.exports = function load() {
   const W = GTK.world;
   let t = 0;
   const api = {
-    GTK, g, W, els,
+    GTK, g, W, els, sandbox,
     key(code, down) { (listeners[down ? 'keydown' : 'keyup'] || []).forEach((f) => f({ code, preventDefault() {} })); },
     step(n) { for (let i = 0; i < n; i++) { t += 16; raf(t); } },
     press(c) { api.key(c, true); api.key(c, false); },

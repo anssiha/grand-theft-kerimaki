@@ -166,3 +166,46 @@ body { display: flex; align-items: center; justify-content: center; }
 .warn { font-size: 1.3cqw; color: #9aa; margin: 0; }
 #endStats { font-size: 1.8cqw; line-height: 1.8; margin-bottom: 3cqw; }
 @keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---- Touch and mobile ---- */
+html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+@supports (height: 100dvh) {
+  #app { width: min(100vw, calc(100dvh * 16 / 9)); }
+}
+#fsBtn { background: none; border: 0; color: inherit; font-size: 2cqw; cursor: pointer; padding: 0; }
+.cont { font-size: 2cqw; margin: 0 0 2cqw; color: #ffd84a; cursor: pointer; }
+
+#touch { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+#stickZone { position: absolute; left: 0; bottom: 0; width: 55%; height: 70%; pointer-events: auto; touch-action: none; }
+#stick {
+  position: fixed; width: 92px; height: 92px; margin: -46px 0 0 -46px; left: -200px; top: -200px;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08);
+  opacity: 0; transition: opacity 0.15s;
+}
+#stick.active { opacity: 1; }
+#knob { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(255, 216, 74, 0.55); }
+#tbtns {
+  position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex; align-items: flex-end; gap: 12px; pointer-events: auto; touch-action: none;
+}
+#tbtns button {
+  font: bold 15px "Courier New", monospace; color: #fff; min-width: 64px; height: 64px; border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.55); background: rgba(20, 24, 50, 0.55); touch-action: none;
+}
+#tbtns button.big { width: 84px; height: 84px; border-radius: 42px; font-size: 28px; background: rgba(176, 58, 46, 0.6); }
+#tbtns button.small { min-width: 48px; height: 48px; border-radius: 24px; }
+#tbtns button.down { background: rgba(255, 216, 74, 0.55); color: #000; }
+
+/* On touch the dialogue hint is a tap hint. */
+.touch #dlgHint { font-size: 0; }
+.touch #dlgHint::after { content: "[napauta] jatka"; font-size: 1.3cqw; }
+.touch .controls b { min-width: 16cqw; }
+
+/* Portrait phones: the game is small, nudge the player to rotate. */
+#rotateHint { display: none; }
+@media (orientation: portrait) {
+  .touch #rotateHint {
+    display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 8px; text-align: center; box-sizing: border-box; white-space: normal;
+    background: #b03a2e; font-size: 13px; pointer-events: none;
+  }
+}

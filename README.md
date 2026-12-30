@@ -18,6 +18,12 @@ python3 -m http.server 8000
 | Shift | Run |
 | E / Space / Enter | Talk, enter or exit a vehicle, advance dialogue |
 | Tab | Switch the HUD arrow between the current quest and Europub |
+| M | Mute / unmute (there is also a volume slider in the HUD) |
+| C (title screen) | Continue from the autosave |
+
+On touch devices a floating stick (left thumb) and buttons (E, run, arrow) appear automatically. Tap the dialogue box to advance it. Add `?touch=1` to the URL to force them on a desktop for testing.
+
+The game autosaves every few seconds (and when the tab is hidden) to `localStorage`. It does not save during dialogue or a passout.
 
 ## Goal
 
@@ -33,8 +39,33 @@ You wake up naked in an anthill at Harjumaja. The forest is sealed until you fin
 | `js/dialogue.js` | NPC dialogue (functions of game state) |
 | `js/render.js` | Procedural art, world baking, y-sorted entity drawing |
 | `js/effects.js` | Drunk and hangover screen effects |
-| `js/game.js` | State, update loop, collision, interaction, HUD |
-| `js/input.js`, `js/util.js` | Keyboard input, helpers |
+| `js/game.js` | State, update loop, collision (spatial grid), interaction, HUD |
+| `js/chase.js` | Chase engine: `GTK.chaserTypes` (police, janitor), heat meter, arrest and jail |
+| `js/wake.js` | Passout wake-up spots (`GTK.wakeSpots`, data-driven) |
+| `js/audio.js` | WebAudio synthesis: SFX, engines, dialogue blips, music, drunk filter |
+| `js/touch.js`, `js/save.js` | Touch controls and fullscreen; autosave and continue |
+| `js/input.js`, `js/util.js` | Keyboard and virtual input, helpers |
+| `sw.js`, `manifest.webmanifest`, `icons/` | PWA: offline play and "add to home screen" |
+| `tests/` | `node tests/smoke.js` (and `chase`, `wake`, `audio`, `mobile`); `tests/screens.sh` takes headless Chrome screenshots |
+
+## Tests
+
+```
+for t in smoke chase wake audio mobile; do node tests/$t.js | tail -1; done
+```
+
+Tests run headless in Node against a stubbed DOM and canvas (`tests/harness.js`).
+
+## Publish on GitHub Pages
+
+All paths are relative and there is no build step, so the repository root can be served as is.
+
+1. Create a repository and push this folder to the `main` branch.
+2. Repository Settings -> Pages -> Source: **GitHub Actions**. The workflow in `.github/workflows/pages.yml` runs the tests and then deploys.
+3. Without Actions: Settings -> Pages -> Deploy from a branch -> `main` / root. `.nojekyll` is already included.
+4. The game is then at `https://<user>.github.io/<repo>/`. On a phone, open it and use "Add to Home Screen" for a fullscreen app that works offline.
+
+Bump `CACHE` in `sw.js` if you ever want to force clients to drop their offline copy (the worker is network first, so normally this is not needed).
 
 ## Extending
 
@@ -46,6 +77,8 @@ You wake up naked in an anthill at Harjumaja. The forest is sealed until you fin
 - **Moving NPC:** give an NPC `route: [{x, y}, ...]`, `speed` and optionally `bike: true` (see Håykkä in `js/world.js`).
 - **Quests:** state lives in `g.q` (see `init()` in `js/game.js`); NPC dialogue functions in `js/dialogue.js` advance it and pay with `g.pay(amount)`. Add the next-stop hint to `questTarget()` in `js/game.js`. Pickups with `needs: { q, v }` stay hidden until `g.q[q] === v`.
 - **New pickup:** add a type to `js/items.js` (`apply(g)` changes game state), then place it in `pickups`.
+- **New pursuer:** add a type to `GTK.chaserTypes` in `js/chase.js` (speed, sight, `onCatch`) and spawn it with `GTK.chase.spawn(g, kind)`.
+- **New wake-up spot:** add an entry to `GTK.wakeSpots` in `js/wake.js`.
 - **New vehicle:** add a type to `GTK.vehicleTypes` in `js/config.js`, place it in `vehicles`, and add its sprite branch in `drawVehicle` in `js/render.js`.
 - **Drunk effects:** all in `js/effects.js` (screen) and `walk()` / `drive()` in `js/game.js` (controls).
 

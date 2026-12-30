@@ -40,6 +40,11 @@ GTK.input = (function () {
         y: (down.has('down') ? 1 : 0) - (down.has('up') ? 1 : 0),
       };
     },
+    // Virtual input for touch controls: hold or release an action, or tap it once.
+    set(a, on) {
+      if (on) { if (!down.has(a)) pressed.add(a); down.add(a); } else down.delete(a);
+    },
+    tap(a) { pressed.add(a); },
     endFrame() { pressed.clear(); },
   };
 })();

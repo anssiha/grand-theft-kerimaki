@@ -29,3 +29,11 @@
 - Drunkenness muffles the sound (low-pass), adds echo and slows the music.
 - Mute with M, volume slider in the HUD (stored in localStorage). Audio unlocks on first key press or tap.
 - Tests: `tests/audio.js` (fake AudioContext).
+
+## Phase 4: mobile and GitHub Pages
+- Touch controls (floating stick, E / run / arrow buttons), tap to advance dialogue and title screens, fullscreen button, portrait hint, no page zoom or scroll.
+- Autosave to `localStorage` plus "Continue" on the title screen.
+- Collision spatial grid (verified against brute force), blur fallback for browsers without `ctx.filter` (Safari).
+- PWA: manifest, generated icons, network-first service worker.
+- GitHub Pages: `.nojekyll`, relative paths, Actions workflow (tests then deploy), deploy guide in README.
+- Tests: `tests/mobile.js`.

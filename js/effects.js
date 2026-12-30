@@ -15,6 +15,19 @@ GTK.effects = (function () {
     catch (e) { return false; }
   })();
 
+  // Fallback blur for browsers without ctx.filter: shrink then stretch with smoothing.
+  let small = null;
+  function softened(scene, amount) {
+    if (!small) { small = document.createElement('canvas'); }
+    const k = amount > 1.2 ? 4 : 2;
+    const w = Math.round(scene.width / k), h = Math.round(scene.height / k);
+    if (small.width !== w) { small.width = w; small.height = h; }
+    const sc = small.getContext('2d');
+    sc.imageSmoothingEnabled = true;
+    sc.drawImage(scene, 0, 0, w, h);
+    return small;
+  }
+
   function apply(sctx, scene, g) {
     const W = C.viewW, H = C.viewH, t = g.time;
     const p = Math.min(g.promille, C.maxPromille);
@@ -35,9 +48,14 @@ GTK.effects = (function () {
       sctx.translate(-W / 2, -H / 2);
     }
 
+    const blur = p * 0.5 + hang * 0.7 + wake * 2.5;
+    let src = scene;
+    if (!canFilter && blur > 0.35) {
+      src = softened(scene, blur);
+      sctx.imageSmoothingEnabled = true;
+    }
     if (canFilter) {
       const f = [];
-      const blur = p * 0.5 + hang * 0.7 + wake * 2.5;
       if (blur > 0.05) f.push('blur(' + blur.toFixed(2) + 'px)');
       if (p > 0.9) f.push('hue-rotate(' + (Math.sin(t * 0.4) * p * 14).toFixed(1) + 'deg) saturate(' + (1 + p * 0.12).toFixed(2) + ')');
       if (f.length) sctx.filter = f.join(' ');
@@ -48,16 +66,16 @@ GTK.effects = (function () {
       const amp = Math.min(p, 3) * 3.2;
       for (let y = 0; y < H; y += 2) {
         const dx = Math.sin(y * 0.06 + t * 2.2) * amp;
-        sctx.drawImage(scene, 0, y, W, 2, dx - amp, y, W + amp * 2, 2);
+        sctx.drawImage(src, 0, y * src.height / H, src.width, 2 * src.height / H, dx - amp, y, W + amp * 2, 2);
       }
     } else {
-      sctx.drawImage(scene, 0, 0);
+      sctx.drawImage(src, 0, 0, W, H);
     }
 
     // Double vision
     if (p > 0.15) {
       sctx.globalAlpha = Math.min(0.5, p * 0.28);
-      sctx.drawImage(scene, Math.sin(t * 1.1) * p * 3.5, Math.cos(t * 0.8) * p * 2);
+      sctx.drawImage(src, 0, 0, src.width, src.height, Math.sin(t * 1.1) * p * 3.5, Math.cos(t * 0.8) * p * 2, W, H);
       sctx.globalAlpha = 1;
     }
     sctx.restore();

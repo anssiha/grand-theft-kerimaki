@@ -2,11 +2,20 @@
 <html lang="fi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GT Kerimäki">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Grand Theft Kerimäki</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="rotateHint">Käännä puhelin vaakaan, niin näet enemmän.</div>
   <div id="app">
     <canvas id="screen" width="480" height="270"></canvas>
 
@@ -25,6 +34,7 @@
     </div>
 
     <div id="audioCtl">
+      <button id="fsBtn" type="button" title="Koko näyttö">⛶</button>
       <button id="muteBtn" type="button" title="Mykistä (M)">🔊</button>
       <input id="volRange" type="range" min="0" max="100" value="70" title="Äänenvoimakkuus">
     </div>
@@ -41,12 +51,13 @@
     <div id="title" class="overlay">
       <h1>GRAND THEFT<br>KERIMÄKI</h1>
       <p class="tagline">Pitsaa. Olutta. Huonoja päätöksiä.</p>
-      <ul class="controls">
+      <ul class="controls" id="titleControls">
         <li><b>WASD / nuolet</b> liiku</li>
         <li><b>Shift</b> juokse</li>
         <li><b>E / väli</b> puhu, nouse ajoneuvoon, poistu ajoneuvosta</li>
       </ul>
-      <p class="start">[E] Aloita</p>
+      <p class="start" id="titleStart">[E] Aloita</p>
+      <p class="cont" id="titleContinue" hidden>[C] Jatka tallennuksesta</p>
       <p class="warn">K-18: alkoholia, kirosanoja ja huonoa käytöstä. Prototyyppi.</p>
     </div>
 
@@ -54,7 +65,7 @@
       <h1>PITSA JA OLUT</h1>
       <p class="tagline">Perille päästiin. Jotenkin.</p>
       <div id="endStats"></div>
-      <p class="start">[E] Uudestaan</p>
+      <p class="start" id="endStart">[E] Uudestaan</p>
       <p class="warn">Prototyyppi. Jatkuu...</p>
     </div>
   </div>
@@ -71,5 +82,8 @@
   <script src="js/wake.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/touch.js"></script>
+  <script src="js/save.js"></script>
+  <script>if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
 </body>
 </html>
