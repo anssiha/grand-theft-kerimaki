@@ -31,13 +31,13 @@ Rahaa on nyt liikaa (noin 40 € tarjolla, pitsa 12 €).
 
 Yleinen jahtaus-AI, jota käyttävät sekä poliisi että myöhemmin Ilpo.
 
-- [ ] Jahtaaja-NPC: tilat `idle → alert → chase → catch → cooldown`. Nopeus, näkökenttä ja kantama ovat dataa.
-- [ ] Törmäyskäyttäytyminen: jahtaaja väistelee seiniä (yksinkertainen ohjautuminen, ei reitinhakua).
-- [ ] Karkaaminen: pääset pakoon, kun olet riittävän kaukana tarpeeksi kauan, menet sisätilaan tai hyppäät ajoneuvoon, jota jahtaaja ei saa kiinni.
-- [ ] **Kyläpoliisi:** ilmestyy, kun ajat humalassa (> 0,5 ‰) tai ajat jonkun päälle. Aluksi jalan, kovemmassa tilanteessa poliisimopolla.
-- [ ] Kiinniotto: sakko (esim. 8 €, vähemmän jos rahaa on vähän), promillemittaus, hauska dialogi, puhallus. Jos rahat eivät riitä, otetaan esine tai yö putkassa (herää poliisiasemalta, katso vaihe 2).
-- [ ] Poliisi-NPC:t ja dialogi (esim. poliisi on Håykän veljenpoika: "En ole nähnyt mitään, mutta puhalla").
-- [ ] HUD: pieni varoitus kun poliisi huomaa.
+- [x] Jahtaaja-NPC: tilat `idle → alert → chase → catch → cooldown`. Nopeus, näkökenttä ja kantama ovat dataa.
+- [x] Törmäyskäyttäytyminen: jahtaaja väistelee seiniä (yksinkertainen ohjautuminen, ei reitinhakua).
+- [x] Karkaaminen: pääset pakoon, kun olet riittävän kaukana tarpeeksi kauan, menet sisätilaan tai hyppäät ajoneuvoon, jota jahtaaja ei saa kiinni.
+- [x] **Kyläpoliisi:** ilmestyy, kun ajat humalassa (> 0,5 ‰) tai ajat jonkun päälle. Aluksi jalan, kovemmassa tilanteessa poliisimopolla.
+- [x] Kiinniotto: sakko (esim. 8 €, vähemmän jos rahaa on vähän), promillemittaus, hauska dialogi, puhallus. Jos rahat eivät riitä, otetaan esine tai yö putkassa (herää poliisiasemalta, katso vaihe 2).
+- [x] Poliisi-NPC:t ja dialogi (esim. poliisi on Håykän veljenpoika: "En ole nähnyt mitään, mutta puhalla").
+- [x] HUD: pieni varoitus kun poliisi huomaa.
 
 ## Vaihe 2: Sammuminen ja herääminen eri paikoista
 

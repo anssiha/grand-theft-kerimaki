@@ -434,6 +434,15 @@ GTK.render = (function () {
         g.fillStyle = '#6a6a72'; for (let i = 0; i < 4; i++) g.fillRect(f.x + 5 + i * 8, f.y + 3, 6, 5);
         g.fillStyle = '#e8601a'; g.fillRect(f.x + 12, f.y + f.h - 10, f.w - 24, 4);
         break;
+      case 'cell':
+        g.fillStyle = '#4a4f58'; g.fillRect(f.x, f.y, f.w, f.h);
+        g.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = f.y; y < f.y + f.h; y += 8) g.fillRect(f.x, y, f.w, 1);
+        break;
+      case 'bars':
+        g.fillStyle = '#8a8f98';
+        if (f.w > f.h) { for (let x = f.x; x < f.x + f.w; x += 6) g.fillRect(x, f.y - 6, 2, f.h + 10); g.fillRect(f.x, f.y - 6, f.w, 2); }
+        else { for (let y = f.y; y < f.y + f.h; y += 6) g.fillRect(f.x - 2, y, f.w + 4, 2); g.fillRect(f.x, f.y, 2, f.h); }
+        break;
       case 'skis':
         g.fillStyle = '#3a2414'; g.fillRect(f.x, f.y + 6, f.w, 3); g.fillRect(f.x, f.y + 16, f.w, 3);
         ['#c0392b', '#2f6db0', '#e0b02a', '#2e7d32'].forEach((c, i) => {
@@ -562,6 +571,20 @@ GTK.render = (function () {
       g.fillText('JARVIKALAMUSEO', 240, 19);
       [[16], [455]].forEach(([x]) => { g.fillStyle = '#e8e8d0'; g.beginPath(); g.ellipse(x + 4, 20, 10, 5, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(x + 12, 20); g.lineTo(x + 18, 14); g.lineTo(x + 18, 26); g.fill(); });
     },
+    poliisiasema(g, I, rng) {
+      wallBase(g, I, '#aab4be', false);
+      g.fillStyle = '#2f4f9a'; g.fillRect(0, 0, I.w, 6);
+      g.fillStyle = '#e8e0c0'; g.fillRect(190, 6, 100, 26);                         // notice board
+      g.strokeStyle = '#6a4a2a'; g.strokeRect(190.5, 6.5, 99, 25);
+      g.fillStyle = '#2a2a2a'; g.font = 'bold 7px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('ETSINTAKUULUTETTU', 240, 12);
+      g.fillStyle = '#9a6a3a'; g.fillRect(228, 16, 10, 10); g.fillRect(226, 14, 4, 4); g.fillRect(236, 14, 4, 4);  // teddy
+      g.fillStyle = '#111'; g.fillRect(231, 19, 1, 1); g.fillRect(235, 19, 1, 1);
+      g.fillStyle = '#2a2a2a'; g.fillText('NALLE-PEKKA', 262, 22);
+      g.fillStyle = '#e8e0a0'; g.beginPath(); g.arc(120, 18, 10, 0, Math.PI * 2); g.fill();   // clock
+      g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
+      g.fillStyle = '#2f6db0'; g.fillRect(360, 6, 40, 24); g.fillStyle = '#fff'; g.fillRect(374, 6, 6, 24); g.fillRect(360, 15, 40, 6);
+    },
     harjumaja(g, I, rng) {
       wallBase(g, I, '#8a5a32', true);
       windowPane(g, 330, 6, 40, 24, '#e8f0f8');
@@ -587,7 +610,7 @@ GTK.render = (function () {
     (decor[I.id] || decor.europub)(g, I, rng);
 
     // Side walls and bottom wall with door gap
-    g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : '#4a2f1c'));
+    g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : (I.id === 'poliisiasema' ? '#8a96a2' : '#4a2f1c')));
     I.walls.forEach(w => { if (w.y > 0 || w.w < I.w) g.fillRect(w.x, w.y, w.w, w.h); });
     g.fillStyle = 'rgba(0,0,0,0.3)';
     g.fillRect(10, 40, 4, I.h - 82); g.fillRect(I.w - 14, 40, 4, I.h - 82);
@@ -906,6 +929,7 @@ GTK.render = (function () {
       for (const v of g.vehicles) if (vis(v.x, v.y, 40)) list.push({ y: v.y, k: 'v', o: v });
     }
     for (const n of npcs) if (vis(n.x, n.y, 30)) list.push({ y: n.y, k: 'n', o: n });
+    for (const c of g.chasers) if (c.scene === g.scene && vis(c.x, c.y, 30)) list.push({ y: c.y, k: 'c', o: c });
     if (!g.player.vehicle) list.push({ y: g.player.y, k: 'p', o: g.player });
     list.sort((a, b) => a.y - b.y);
 
@@ -926,10 +950,26 @@ GTK.render = (function () {
           drawPerson(ctx, e.o.x, e.o.y, Object.assign({ face: e.o.face, phase: g.time * 6, moving: Math.hypot(e.o.vx, e.o.vy) > 10 }, e.o), !!e.o.seated);
         }
       }
+      else if (e.k === 'c') {
+        const c = e.o, def = GTK.chaserTypes[c.kind];
+        const look = Object.assign({ face: c.face, phase: g.time * 10, moving: c.state === 'chase' && !(c.stun > 0) }, def.look);
+        if (c.ride) {
+          drawVehicle(ctx, { x: c.x, y: c.y, h: c.h || 0, type: { r: 6, color: '#2f6db0' } }, Object.assign({}, look, { moving: false }));
+        } else if (c.stun > 0) {
+          drawPerson(ctx, c.x, c.y, Object.assign({}, look, { moving: false }), true);
+        } else drawPerson(ctx, c.x, c.y, look);
+        if (c.kind === 'poliisi') {            // flashing light on the cap
+          ctx.fillStyle = Math.floor(g.time * 6) % 2 ? '#ff3030' : '#3060ff';
+          ctx.fillRect(Math.round(c.x) - 1, Math.round(c.y) - (c.ride ? 20 : 19), 3, 2);
+        }
+      }
       else if (e.k === 'v') drawVehicle(ctx, e.o, pl.vehicle === e.o ? playerLook : null);
       else drawPerson(ctx, e.o.x, e.o.y, playerLook);
     }
 
+    for (const c of g.chasers) {
+      if (c.scene === g.scene && c.bubble && vis(c.x, c.y, 30)) drawBubble(ctx, c.x, c.y, c.bubble.text);
+    }
     // Hallucinations: translucent things that are not really there.
     for (const v of g.visions) drawVision(ctx, v, g.time);
     for (const n of npcs) {

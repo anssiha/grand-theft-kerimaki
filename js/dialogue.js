@@ -40,6 +40,31 @@ GTK.dialogue = {
     'Joo joo. Sä tarkoitit jotain. Tiedän, mitä. Ehkä.',
   ],
 
+  // Police arrest scene. info: { fine, paid, canPay, promille, drunkDriving, hits }
+  arrest(g, info) {
+    const L = [
+      'Jari. Konstaapeli. Håykän veljenpoika. Älä kerro äidille, että minä tein tämän.',
+      'Pysähdy. Puhalla.',
+    ];
+    const p = info.promille;
+    L.push('Puhallus: ' + p.toFixed(2) + ' ‰. ' + (p > 1.5 ? 'Voi veljet. Voi veljet.' : (p > 0.5 ? 'Ei hyvä.' : 'Aika selvä. Epäilyttävää.')));
+    if (info.drunkDriving) L.push('Ajoit ajoneuvolla humalassa. Se on laitonta ja tyhmää. Ajoneuvo takavarikoon.');
+    if (info.hits > 0) L.push('Lisäksi ajoit ' + (info.hits > 1 ? info.hits + ' kyläläisen' : 'kyläläisen') + ' päälle. Ihmiset valittavat. Erityisesti ne ihmiset.');
+    L.push('Sakko: ' + info.fine + ' €.');
+    if (info.canPay) L.push('Maksettu. Kiitos. Mene. Ja älä aja. Ja ole hyvä, älä sano äidille.');
+    else L.push('Sulla on vain ' + info.paid + ' €. Se ei riitä. Yö putkaan. Ota se rauhallisesti. Se on kuin hotelli, mutta ilman hotellia.');
+    return L;
+  },
+
+  jailWake(g) {
+    return [
+      'Heräät putkasta. Selkä on kuin pannukakku.',
+      'Seinässä lukee "Pekka oli täällä". Alla: "Mä myös." Alla: "Mä ensin."',
+      'Selli on auki. Mauno unohti lukita. Hän nukkuu pöydällä.',
+      'Päässä jyskyttää. Promillet ovat poissa, ja kaikki rahat myös. Ainakin sakon verran.',
+    ];
+  },
+
   // Lines shown before an NPC's own lines when the player is drunk enough.
   prelude(g, npc) {
     const p = g.promille;
@@ -353,6 +378,25 @@ GTK.dialogue = {
       return { lines: ['Zzz... aamen... zzz...'] };
     },
 
+    mauno(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Mauno. Poliisimestari. Tai ainoa poliisi, joka on tällä asemalla. Jari on kentällä.',
+            'Täällä ei tapahdu mitään. Viimeksi tapahtui, kun Pokkarin nalle katosi. Siitä on 1997.',
+            'Jos ajat humalassa, Jari ottaa sut kiinni. Jos ajat tosi humalassa, Jari ei ota, mutta mä otan.',
+          ],
+        };
+      }
+      return { lines: [GTK.util.pick([
+        'Täällä on rauhallista. Se on mun työ. Pitää rauhallista.',
+        'Kahvia? Ei, ei ole kahvia. Jari joi sen.',
+        'Jos Håykkä kysyy, en ole nähnyt mitään.',
+        'Putka on tyhjä. Haluatko vuokrata?',
+      ])] };
+    },
+
     taisto(g, npc) {
       if (!npc.flags.met) {
         npc.flags.met = true;
@@ -584,6 +628,13 @@ GTK.dialogue = {
 
     hauki() {
       return { lines: ['Täytetty hauki. 1,3 metriä. Silmät seuraavat sinua. Pidät kiinni lompakostasi.'] };
+    },
+
+    ilmoitustaulu() {
+      return { lines: [
+        'Etsintäkuulutettu: Nalle-Pekka. Epäillään: pyytämättä ja yllättäen vähän lemmikiksi.',
+        'Viimeksi nähty: Pokkarin sängyssä, 1997. Palkkio: ei mitään. Yhteystiedot: älä.',
+      ] };
     },
 
     sukset() {

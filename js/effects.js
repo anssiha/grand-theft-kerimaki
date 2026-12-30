@@ -74,6 +74,17 @@ GTK.effects = (function () {
     sctx.fillStyle = grad;
     sctx.fillRect(0, 0, W, H);
 
+    // Police siren: red/blue flashing screen edges
+    if (g.siren) {
+      const ph = Math.floor(t * 5) % 2;
+      const lg = sctx.createLinearGradient(0, 0, W, 0);
+      lg.addColorStop(0, ph ? 'rgba(255,40,40,0.35)' : 'rgba(50,90,255,0.35)');
+      lg.addColorStop(0.25, 'rgba(0,0,0,0)');
+      lg.addColorStop(0.75, 'rgba(0,0,0,0)');
+      lg.addColorStop(1, ph ? 'rgba(50,90,255,0.35)' : 'rgba(255,40,40,0.35)');
+      sctx.fillStyle = lg; sctx.fillRect(0, 0, W, H);
+    }
+
     // Eyelid: heavy blinks when very drunk
     if (p > 1.5) {
       const lid = Math.pow(Math.max(0, Math.sin(t * 0.6)), 20) * Math.min(1, (p - 1.5) * 1.2);

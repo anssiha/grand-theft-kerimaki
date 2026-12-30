@@ -20,6 +20,7 @@ GTK.world = (function () {
     { x: 1430, y: 782,  w: 150,  h: 20 },   // Wanha Koira
     { x: 1430, y: 1112, w: 150,  h: 20 },   // Europub
     { x: 1930, y: 672,  w: 240,  h: 20 },   // museum
+    { x: 1760, y: 830,  w: 30,   h: 50 },   // police station
   ];
 
   // kind: sand | asphalt | track | field  (walkable, drawn under buildings)
@@ -45,6 +46,7 @@ GTK.world = (function () {
     { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 } },
     { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
     { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
+    { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 1700, y: 740, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1775 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
     { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
   ];
 
@@ -286,6 +288,32 @@ GTK.world = (function () {
       pickups: [
         { type: 'paita', x: 60,  y: 100 },
         { type: 'kahvi', x: 312, y: 176 },
+      ],
+    }),
+
+    poliisiasema: Object.assign(std(), {
+      id: 'poliisiasema', name: 'Poliisiasema', floor: 'tile',
+      goal: { x: 190, y: 76 },
+      jail: { x: 400, y: 100 },
+      furniture: [
+        { kind: 'cell',  x: 340, y: 40, w: 130, h: 108, solid: false },
+        { kind: 'bars',  x: 338, y: 40, w: 4,   h: 108 },
+        { kind: 'bars',  x: 338, y: 144, w: 50, h: 4 },
+        { kind: 'bars',  x: 424, y: 144, w: 46, h: 4 },
+        { kind: 'pew',   x: 360, y: 56, w: 90, h: 12 },
+        { kind: 'desk',  x: 120, y: 92, w: 120, h: 18 },
+        { kind: 'lockers', x: 12, y: 44, w: 72, h: 32 },
+        { kind: 'plant', x: 270, y: 56, w: 18, h: 18 },
+        { kind: 'desk',  x: 150, y: 190, w: 40, h: 16 },
+      ],
+      props: [
+        { id: 'ilmoitustaulu', label: 'Ilmoitustaulu', x: 240, y: 56 },
+      ],
+      npcs: [
+        { id: 'mauno', name: 'Mauno', x: 180, y: 78, reach: 40, shirt: '#2f4f9a', pants: '#1f2a4a', hair: '#8a8a8a', cap: '#1b2a6a', stache: true },
+      ],
+      pickups: [
+        { type: 'kahvi', x: 60, y: 110 },
       ],
     }),
   };

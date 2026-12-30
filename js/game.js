@@ -19,6 +19,7 @@ GTK.game = (function () {
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
     title: $('title'), ending: $('ending'), endStats: $('endStats'),
+    wanted: $('wanted'), stars: $('stars'),
   };
 
   const g = {};
@@ -46,6 +47,7 @@ GTK.game = (function () {
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
+    GTK.chase.init(g);
     g.visions = [];
     g.visionCd = 6;
     g.passT = 0;
@@ -133,6 +135,12 @@ GTK.game = (function () {
       (g.flags.knowsSecret ? '<br>Tiedät Pokkarin salaisuuden. Nalle-Pekka kiittää.' : '');
     el.ending.hidden = false;
   };
+
+  // Expose internals the chase engine (and later modules) need.
+  g.collides = (x, y, r) => collides(x, y, r);
+  g.moveCollide = (e, dx, dy, r) => moveCollide(e, dx, dy, r);
+  g.openDialog = (name, lines, after) => openDialog(name, lines, after);
+  g.changeScene = (scene, x, y) => changeScene(scene, x, y);
 
   function start() {
     el.title.hidden = true;
@@ -290,6 +298,7 @@ GTK.game = (function () {
         g.shake = 5;
         g.stats.bumps++;
         g.hangover = Math.min(100, g.hangover + 3);
+        if (g.promille > 0.4) GTK.chase.addHeat(g, 6, 'bump');
         g.toast(U.pick(D.bumpLines), 1.2);
       }
       v.speed *= 0.4;
@@ -359,6 +368,7 @@ GTK.game = (function () {
           n.bubble = { text: U.pick(n.route ? D.grannyHitLines : D.hitLines), t: 1.8 };
           g.stats.hits++;
           g.shake = 4;
+          GTK.chase.addHeat(g, 40, 'hit');
         }
       }
     }
@@ -486,6 +496,7 @@ GTK.game = (function () {
       g.promille = 1.4;
       g.hangover = Math.min(100, g.hangover + 25);
       g.visions = [];
+      g.chasers = []; g.heat = 0; g.heatHits = 0; g.heatDrunkDriving = false;
       const lost = Math.min(C.passoutLoss, g.money);
       g.money -= lost;
       // Wake up somewhere nearby that is not inside a wall.
@@ -509,6 +520,8 @@ GTK.game = (function () {
     if (g.player.vehicle) drive(dt); else walk(dt);
     npcUpdate(dt);
     pickupUpdate();
+    GTK.chase.update(g, dt);
+    if (g.state !== 'play') return;
 
     g.promille = Math.max(0, g.promille - C.promilleDecayPerSec * dt);
     g.hangover = Math.max(0, g.hangover - C.hangoverDecayPerSec * dt);
@@ -633,6 +646,9 @@ GTK.game = (function () {
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
     el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
     el.valMoney.textContent = g.money + ' €';
+    const stars = g.heat >= 60 ? '★★' : ((g.heat >= 30 || g.chasers.length) ? '★' : '');
+    el.wanted.hidden = !stars;
+    el.stars.textContent = stars;
 
     const obj = objective();
     el.arrow.hidden = !obj.target;
