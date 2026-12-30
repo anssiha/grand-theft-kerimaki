@@ -247,6 +247,14 @@ GTK.banter = (function () {
       'Sepi on mun paras kaveri. Hän ei muista sitä. Mä muistan kaiken.',
       'Mä olen miettinyt maailman kokoa. Se on pienempi kuin mä luulin.',
     ],
+    sirkka: [
+      'K-marketissa on kaikkea. Paitsi sitä mitä sä haet.',
+      'Vesi on tänään kaksi prosenttia kalliimpaa. Hanasta vesi on ilmaista, mutta hana on oven takana.',
+      'Mä olen ollut tässä kassalla 19 vuotta. Mä tunnen jokaisen kylän ostoskorin.',
+      'Pesonen tulee joka aamu ostamaan tupakkaa. Ei, hän ei polta. Hän vain ostaa.',
+      'Ihmiset ostavat olutta kuin se olisi leipää. Ja leipää kuin se olisi olutta.',
+      'Älä juo sitä tässä. Tai juo, mutta älä katso mua.',
+    ],
     tuula: [
       'Nakki on nakki. Ja sinappi on sinappi. Se on filosofia, jota ei tarvitse selittää.',
       'Mä olen myynyt nakkeja 22 vuotta. Mä en ole koskaan syönyt yhtäkään. Katsot ihmisiä, joilla on nälkä.',
@@ -270,6 +278,24 @@ GTK.banter = (function () {
       'Täällä on huhu, että kellarissa on aarre. Siellä on perunoita. Mutta ne ovat tosi vanhoja.',
       'Mä olen ollut täällä joka päivä viimeiset 15 vuotta. Mulle ei ole maksettu mitään. Silti mä tulen.',
       'Pesonen on kilpailija. Mä en sano siitä enempää. Se on kilpailija.',
+    ],
+    hirvi: [
+      '*Hirvi mulkaisee. Se ei näytä peloissaan.*',
+      '*Hirvi pureskelee jotain. Se on todennäköisesti Matin postilaatikko.*',
+      '*Hirvi puhaltaa nenästään. Se haisee metsältä ja kunnianhimolta.*',
+      '*Hirvi vilkaisee tietä ja sitten sinua. Se on vähän pettynyt molempiin.*',
+    ],
+    kalamies: [
+      'Ahven ei ota, hauki ei ota. Eikä ota Taistokaan, mutta se ei ole kalasta kiinni.',
+      'Mä olen kalastanut täällä 40 vuotta. Saalis: yksi saapas.',
+      'Vene vuotaa. Mä en. Tai no, vähän.',
+      'Älä kerro Taistolle, että mä myyn kalaa. Se on hänen bisneksensä. Ja hän ei sitä tiedä.',
+    ],
+    haat: [
+      'Onnea ja iloa! Ota kuohuviiniä. Ei, ei ole. Mutta onnea ja iloa!',
+      'Morsian on mun serkun tytär. Tai joku sellainen. Mä tulin vain ruokaan.',
+      'Häät ovat kuin hautajaiset, mutta ruoka on parempaa.',
+      'Missä se bändi on? Tuolla. Soittaa humppaa. Aina.',
     ],
     ambient: [
       'Päivää. Sä vaikutat tuntemattomalta. Se on hyvä.',
@@ -365,7 +391,7 @@ GTK.banter = (function () {
       out.push({ who: n.name, text: bagPick(n, 'idle', pool) });
     }
     // 3. Gossip about what you did, at the end
-    if (!first) {
+    if (!first && !n.animal) {
       const gl = pickGossip(g, n);
       if (gl) out.push({ who: n.name, text: gl });
     }
@@ -383,7 +409,7 @@ GTK.banter = (function () {
       if (n.barkCd > 0 || n.bubble) continue;
       if (U.dist(pl.x, pl.y, n.x, n.y) > 60) continue;
       const wanted = g.heat >= 30;
-      const pool = wanted ? barks.wanted
+      const pool = n.barks ? n.barks : wanted ? barks.wanted
         : (!g.flags.dressed && ['kengat', 'housut', 'paita'].every(k => !g.clothes[k])) ? barks.naked
         : pl.vehicle ? barks.vehicle
         : g.promille > 1.3 ? barks.drunk : barks.normal;

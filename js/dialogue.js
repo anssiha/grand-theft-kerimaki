@@ -56,6 +56,15 @@ GTK.dialogue = {
     return L;
   },
 
+  // A shelf in the K-market: pay and get the item.
+  shelf(g, type, price, blurb) {
+    if (g.money < price) return { lines: [blurb, 'Hinta ' + price + ' €. Sulla on ' + g.money + ' €. Sirkka katsoo sua kassalta. Hän ei sano mitään. Se on pahinta.'] };
+    return {
+      lines: [blurb, 'Maksat ' + price + ' € kassalle ja otat sen mukaan.'],
+      after() { g.money -= price; g.give(type); },
+    };
+  },
+
   ilpoCatch(g) {
     return [
       'SINÄ! Kuka oksensi luokkahuoneeseen?! Ei, älä vastaa. Näen sinusta.',
@@ -407,6 +416,22 @@ GTK.dialogue = {
       ])] };
     },
 
+    sirkka(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return { lines: [
+          'Sirkka. K-market. Kaikki mitä tarvitset, ja kaikki mitä et.',
+          'Hyllyt ovat tuolla. Ota mitä haluat, maksa kassalle. Ei, ei kassalle. Tämä on itsepalvelua. Maksa suoraan hyllylle. Se on uusi järjestelmä.',
+        ] };
+      }
+      const price = GTK.config.pizzaPrice;
+      return { lines: [GTK.util.pick([
+        'Hyvää päivää. Tai iltaa. Oletko tulossa ostamaan vai vain katsomaan, miten kallista kaikki on?',
+        'Pantti on palautettu. Rahat ovat mulla. Mene.',
+        'Älä kosketa jäätelöaltaaseen. Siellä on Pokkarin salainen varasto.',
+      ])] };
+    },
+
     tuula(g, npc) {
       const price = GTK.config.nakkiPrice;
       const sell = () => { g.money -= price; g.give('nakki'); };
@@ -454,6 +479,40 @@ GTK.dialogue = {
         };
       }
       return { lines: [GTK.util.pick(['Mitä tiedät Koirasta? Ei mitään. Mä kerron.', 'Istu. Mä kerron sulle kaiken uudestaan.'])] };
+    },
+
+    hirvi(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return { lines: ['Hirvi seisoo keskellä tietä. Se katsoo sinua. Sinä katsot sitä.', 'Kumpikaan ei ole varma, kumpi on tulossa mihin.', 'Se haisee märältä villalta ja pelkäämättömyydeltä.'] };
+      }
+      return { lines: ['Hirvi ei vastaa. Se ei ole sellainen eläin.'] };
+    },
+
+    kalamies(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Hei sä! Ostatko kalaa? Ei, mä annan sen. Mä en saa myydä.',
+            'Se on tuore. Tuoreempi kuin muut. Mä pyydystin sen... ihan äsken. Ehkä eilen.',
+          ],
+          after() { g.give('kala'); },
+        };
+      }
+      return { lines: ['Mä en antanut sulle sitä kalaa. Mä en nähnyt sua. Poliisi ei kysy.'] };
+    },
+
+    haat(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        const lines = {
+          morsian: ['Onnea... ei, kiitos. Tänään on mun päivä. Ole kiltisti.', 'Älä oksenna mun mekkoon. Se on vuokrattu.'],
+          sulhanen: ['Mä olen sulhanen. Tai olin. Hetken. Mä en muista, minkä kanssa.', 'Hyvä juttu, että tulit. Meiltä loppui juotavat.'],
+        };
+        return { lines: lines[npc.id] || ['Hääjuhla! Mukaan vaan. Mä en tunne ketään.', 'Ota kakkua. Tai älä, se on jo maistanut kaikkia.'] };
+      }
+      return { lines: [GTK.util.pick(['Eläköön!', 'Onnea ja iloa!', 'Missä se kuohuviini on?'])] };
     },
 
     ambient(g, npc) {
@@ -707,11 +766,42 @@ GTK.dialogue = {
       return { lines: ['Täytetty hauki. 1,3 metriä. Silmät seuraavat sinua. Pidät kiinni lompakostasi.'] };
     },
 
+    hylly_olut(g) { return GTK.dialogue.shelf(g, 'olut', 4, 'Olut. Hylly on puoliksi tyhjä. Joku kävi aiemmin. Se olit sinä, ehkä.'); },
+    hylly_vesi(g) { return GTK.dialogue.shelf(g, 'vesi', 1, 'Vesi. Kerimäellä sitä tulee myös hanasta, mutta tämä on pullossa. Se on hienompaa.'); },
+    hylly_kahvi(g) { return GTK.dialogue.shelf(g, 'kahvi', 2, 'Kahvi. Pannukahvia termoksessa. Sirkka keitti sen viime viikolla.'); },
+    hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 5, 'Lonkero. Maistuu limsalta, vaikuttaa lekalta. Tiedät sen jo.'); },
+    hylly_kossu(g) { return GTK.dialogue.shelf(g, 'kossu', 8, 'Kossu. Pullo on pienempi kuin se tuntuu. Sen vaikutus on isompi.'); },
+    pullokone() {
+      return { lines: [
+        'Pullonpalautusautomaatti. Näyttö: "Syötä pullo."',
+        'Sulla ei ole yhtään tyhjää pulloa. Kone kuuluttaa: "Kiitos kerimäkeläisestä ympäristötyöstä." Se on vähän pilkallista.',
+      ] };
+    },
     ilmoitustaulu() {
       return { lines: [
         'Etsintäkuulutettu: Nalle-Pekka. Epäillään: pyytämättä ja yllättäen vähän lemmikiksi.',
         'Viimeksi nähty: Pokkarin sängyssä, 1997. Palkkio: ei mitään. Yhteystiedot: älä.',
       ] };
+    },
+
+    sauna(g) {
+      const lines = [
+        'Harjumajan sauna. Kiuas on valmiiksi lämmin. Se on aina lämmin. Reijo lämmittää sitä myös kesällä, periaatteesta.',
+        { who: 'Reijo', text: 'Käy vaan. Mä istun jo täällä. Ei, älä katso. Löylyä!' },
+        'Istutte hiljaa. Reijo heittää vettä kiukaalle ja sanoo "tää on se oikea". Aikaa kuluu. Paljon aikaa.',
+        { who: 'Reijo', text: 'Paras selvittäjä on sauna. Toiseksi paras on toinen sauna.' },
+      ];
+      return {
+        lines,
+        after() {
+          g.hangover = Math.max(0, g.hangover - 40);
+          g.promille = Math.max(0, g.promille - 0.5);
+          g.min += 45;
+          g.fade = 0.8;
+          g.flags.sauna = (g.flags.sauna || 0) + 1;
+          g.toast('Sauna: krapula -40, promillet laskevat. Kello kului 45 min.', 4);
+        },
+      };
     },
 
     sukset() {

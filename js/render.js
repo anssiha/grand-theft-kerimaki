@@ -434,6 +434,22 @@ GTK.render = (function () {
         g.fillStyle = '#6a6a72'; for (let i = 0; i < 4; i++) g.fillRect(f.x + 5 + i * 8, f.y + 3, 6, 5);
         g.fillStyle = '#e8601a'; g.fillRect(f.x + 12, f.y + f.h - 10, f.w - 24, 4);
         break;
+      case 'shelf':
+        g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(f.x + 2, f.y + f.h, f.w, 4);
+        g.fillStyle = '#b8b8c0'; g.fillRect(f.x, f.y, f.w, f.h);
+        g.fillStyle = '#8a8a94'; g.fillRect(f.x, f.y + f.h - 4, f.w, 4);
+        for (let x = f.x + 4, i = 0; x < f.x + f.w - 8; x += 9, i++) {
+          g.fillStyle = f.goods[i % f.goods.length]; g.fillRect(x, f.y + 3, 6, f.h - 9);
+          g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(x + 1, f.y + 3, 1, f.h - 9);
+        }
+        break;
+      case 'machine':
+        g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(f.x + 2, f.y + f.h, f.w, 4);
+        g.fillStyle = '#3a6a4a'; g.fillRect(f.x, f.y, f.w, f.h);
+        g.fillStyle = '#1a1a1a'; g.fillRect(f.x + 8, f.y + 8, 22, 18);
+        g.fillStyle = '#6aff8a'; g.fillRect(f.x + 36, f.y + 8, 10, 6);
+        g.fillStyle = '#d0d0d0'; g.fillRect(f.x + 36, f.y + 20, 10, 12);
+        break;
       case 'cell':
         g.fillStyle = '#4a4f58'; g.fillRect(f.x, f.y, f.w, f.h);
         g.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = f.y; y < f.y + f.h; y += 8) g.fillRect(f.x, y, f.w, 1);
@@ -570,6 +586,13 @@ GTK.render = (function () {
       g.fillStyle = '#e8e8d0'; g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('JARVIKALAMUSEO', 240, 19);
       [[16], [455]].forEach(([x]) => { g.fillStyle = '#e8e8d0'; g.beginPath(); g.ellipse(x + 4, 20, 10, 5, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(x + 12, 20); g.lineTo(x + 18, 14); g.lineTo(x + 18, 26); g.fill(); });
+    },
+    kmarket(g, I, rng) {
+      wallBase(g, I, '#d8d4c8', false);
+      g.fillStyle = '#c8262a'; g.fillRect(0, 0, I.w, 7);
+      g.fillStyle = '#fff'; g.font = 'bold 10px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('K-MARKET', 240, 22);
+      g.font = '7px monospace'; g.fillStyle = '#c8262a'; g.fillText('Päivän tarjous: olut. Aina.', 300, 33);
     },
     poliisiasema(g, I, rng) {
       wallBase(g, I, '#aab4be', false);
@@ -841,6 +864,11 @@ GTK.render = (function () {
       ctx.fillStyle = '#9fd0e8'; ctx.fillRect(-8, -5, 7, 10);
       ctx.fillStyle = '#222'; ctx.fillRect(11, -3, 2, 2);
       ctx.fillStyle = '#ffec8a'; ctx.fillRect(15, -4, 1, 2); ctx.fillRect(15, 2, 1, 2);
+    } else if (T.silent) {
+      ctx.fillStyle = '#111';
+      ctx.fillRect(-8, -1, 4, 3); ctx.fillRect(5, -1, 4, 3);                         // wheels
+      ctx.fillStyle = T.color; ctx.fillRect(-5, -1, 10, 2);                          // frame
+      ctx.fillStyle = '#999'; ctx.fillRect(5, -4, 1, 8);                             // handlebar
     } else {
       ctx.fillStyle = '#111';
       ctx.fillRect(-9, -1, 5, 3); ctx.fillRect(5, -1, 5, 3);
@@ -853,6 +881,21 @@ GTK.render = (function () {
     if (driver) {
       drawPerson(ctx, x, y + 3, Object.assign({}, driver, { moving: false }), true);
     }
+  }
+
+  function drawMoose(ctx, n) {
+    const x = Math.round(n.x), y = Math.round(n.y), f = n.face || 1;
+    shadow(ctx, x, y + 2, 12, 4);
+    ctx.fillStyle = '#4a3a22'; ctx.fillRect(x - 10, y - 10, 20, 11);               // body
+    ctx.fillStyle = '#5a4a2e'; ctx.fillRect(x - 10, y - 10, 20, 3);
+    ctx.fillStyle = '#3a2a16';
+    [-8, -4, 3, 7].forEach(dx => ctx.fillRect(x + dx, y + 1, 2, 7));              // legs
+    ctx.fillStyle = '#4a3a22'; ctx.fillRect(x + f * 9 - (f < 0 ? 5 : 0), y - 15, 6, 8);   // neck/head
+    ctx.fillStyle = '#6a5a3a'; ctx.fillRect(x + f * 13 - (f < 0 ? 6 : 0), y - 11, 4, 4);   // snout
+    ctx.fillStyle = '#d8c8a0';                                                              // antlers
+    const ax = x + f * 10 - (f < 0 ? 3 : 0);
+    ctx.fillRect(ax - 3, y - 20, 8, 2); ctx.fillRect(ax - 4, y - 23, 2, 4); ctx.fillRect(ax + 4, y - 23, 2, 4); ctx.fillRect(ax - 1, y - 24, 2, 4);
+    ctx.fillStyle = '#000'; ctx.fillRect(x + f * 11 - (f < 0 ? 1 : 0), y - 13, 1, 1);
   }
 
   function drawBike(ctx, x, y, face) {
@@ -949,7 +992,8 @@ GTK.render = (function () {
     for (const e of list) {
       if (e.k === 't') drawTree(ctx, e.o);
       else if (e.k === 'n') {
-        if (e.o.bike) {
+        if (e.o.animal === 'hirvi') drawMoose(ctx, e.o);
+        else if (e.o.bike) {
           drawBike(ctx, e.o.x, e.o.y, e.o.face);
           drawPerson(ctx, e.o.x, e.o.y - 3, Object.assign({ face: e.o.face, moving: false }, e.o), true);
         } else {

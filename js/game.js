@@ -65,6 +65,8 @@ GTK.game = (function () {
     const addNpcs = (list, scene) => list.forEach(n => g.npcs.push(Object.assign({ vx: 0, vy: 0, hitCd: 0, bubble: null, flags: {}, face: 1, scene }, n)));
     addNpcs(W.npcs, 'out');
     Object.keys(W.interiors).forEach(id => addNpcs(W.interiors[id].npcs, id));
+    g.baseNpcs = g.npcs.length;
+    if (GTK.events) GTK.events.reset();
     g.vehicles = W.vehicles.map(v => Object.assign({ speed: 0 }, v, { type: GTK.vehicleTypes[v.type] }));
     g.pickups = W.pickups.map(p => Object.assign({ alive: true, scene: 'out' }, p));
     Object.keys(W.interiors).forEach(id => W.interiors[id].pickups.forEach(p => g.pickups.push(Object.assign({ alive: true, scene: id }, p))));
@@ -386,7 +388,7 @@ GTK.game = (function () {
       if (n.route && !(n.stun > 0) && g.state === 'play') {
         const wp = n.route[n.wp || 0];
         const dx = wp.x - n.x, dy = wp.y - n.y, d = Math.hypot(dx, dy);
-        if (d < 4) n.wp = ((n.wp || 0) + 1) % n.route.length;
+        if (d < 4) { if (n.once && (n.wp || 0) >= n.route.length - 1) n.ttl = 0; else n.wp = ((n.wp || 0) + 1) % n.route.length; }
         else {
           const pd = U.dist(g.player.x, g.player.y, n.x, n.y);
           const slow = U.clamp((pd - 18) / 40, 0, 1);
@@ -571,6 +573,7 @@ GTK.game = (function () {
     pickupUpdate();
     GTK.chase.update(g, dt);
     if (GTK.banter) GTK.banter.update(g, dt);
+    if (GTK.events) GTK.events.update(g, dt);
     GTK.clock.update(g, dt);
     if (g.state !== 'play') return;
     if (g.state !== 'play') return;

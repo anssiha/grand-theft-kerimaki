@@ -21,7 +21,7 @@ GTK.save = (function () {
       stats: g.stats, flags: g.flags, q: g.q, clothes: g.clothes, lastOut: g.lastOut, lastWake: g.lastWake || null,
       vomits: g.vomits, wetT: g.wetT, heat: g.heat, min: g.min, day: g.day,
       pickups: g.pickups.map((p) => (p.alive ? 1 : 0)).join(''),
-      npcs: g.npcs.map((n) => ({ x: n.x, y: n.y, face: n.face, flags: n.flags })),
+      npcs: g.npcs.slice(0, g.baseNpcs).map((n) => ({ x: n.x, y: n.y, face: n.face, flags: n.flags })),
       vehicles: g.vehicles.map((v) => ({ x: v.x, y: v.y, h: v.h })),
     };
   }

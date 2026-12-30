@@ -41,6 +41,13 @@ GTK.items = {
     msg: 'Nakki ja sinappia. Krapula -20, promillet laskevat vähän.',
     apply(g) { g.hangover = Math.max(0, g.hangover - 20); g.promille = Math.max(0, g.promille - 0.1); },
   },
+  kala: {
+    name: 'Kala',
+    shape: 'can',
+    color: '#8aa0b0',
+    msg: 'Raaka kala. Syöt sen. Miksi? Krapula +5, mutta olo on aika ylpeä.',
+    apply(g) { g.hangover = Math.min(100, g.hangover + 5); g.promille = Math.max(0, g.promille - 0.05); },
+  },
   vesi: {
     name: 'Vesi',
     shape: 'can',

@@ -46,6 +46,7 @@ GTK.world = (function () {
     { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 } },
     { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
     { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
+    { id: 'kmarket',    name: 'K-market',    style: 'house', x: 610, y: 940, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 695 }, enter: 'kmarket', labelColor: '#ffffff' },
     { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 850, y: 800, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 885 }, labelColor: '#ffd84a' },
     { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 1700, y: 740, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1775 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
     { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
@@ -96,6 +97,7 @@ GTK.world = (function () {
   const vehicles = [
     { type: 'mopo',     x: 545, y: 1080, h: Math.PI / 2 },
     { type: 'traktori', x: 880, y: 960,  h: 0 },
+    { type: 'pyora',    x: 440, y: 935,  h: 0 },
   ];
 
 
@@ -293,12 +295,41 @@ GTK.world = (function () {
       ],
       props: [
         { id: 'sukset', label: 'Sukset', x: 265, y: 72 },
+        { id: 'sauna', label: 'Sauna', x: 420, y: 92 },
       ],
       npcs: [],
       pickups: [
         { type: 'paita', x: 60,  y: 100 },
         { type: 'kahvi', x: 312, y: 176 },
       ],
+    }),
+
+
+    kmarket: Object.assign(std(), {
+      id: 'kmarket', name: 'K-market', floor: 'tile',
+      goal: { x: 360, y: 88 },
+      furniture: [
+        { kind: 'counter', x: 290, y: 66, w: 150, h: 16 },
+        { kind: 'shelf', x: 30,  y: 100, w: 110, h: 22, goods: ['#e0b02a', '#e0b02a', '#3a8f3a'] },
+        { kind: 'shelf', x: 30,  y: 160, w: 110, h: 22, goods: ['#7ab8e8', '#7ab8e8', '#aad8f8'] },
+        { kind: 'shelf', x: 180, y: 100, w: 110, h: 22, goods: ['#c0392b', '#6a3a22', '#c0392b'] },
+        { kind: 'shelf', x: 180, y: 160, w: 110, h: 22, goods: ['#d86a8a', '#d86a8a', '#e8e8e0'] },
+        { kind: 'shelf', x: 330, y: 120, w: 110, h: 22, goods: ['#e8e8f0', '#3a6ac8', '#e8e8f0'] },
+        { kind: 'machine', x: 392, y: 190, w: 54, h: 40 },
+        { kind: 'fridge', x: 20, y: 44, w: 30, h: 50 },
+      ],
+      props: [
+        { id: 'hylly_olut',    label: 'Olut (4 €)',       x: 85,  y: 134 },
+        { id: 'hylly_vesi',    label: 'Vesi (1 €)',       x: 85,  y: 194 },
+        { id: 'hylly_kahvi',   label: 'Kahvi (2 €)',      x: 235, y: 134 },
+        { id: 'hylly_lonkero', label: 'Lonkero (5 €)',    x: 235, y: 194 },
+        { id: 'hylly_kossu',   label: 'Kossu (8 €)',      x: 385, y: 154 },
+        { id: 'pullokone',     label: 'Pullonpalautus',   x: 419, y: 244 },
+      ],
+      npcs: [
+        { id: 'sirkka', name: 'Sirkka', x: 365, y: 50, reach: 46, shirt: '#c8262a', pants: '#2a2a3a', hair: '#8a5a2a' },
+      ],
+      pickups: [],
     }),
 
     poliisiasema: Object.assign(std(), {

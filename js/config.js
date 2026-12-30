@@ -49,6 +49,13 @@ GTK.vehicleTypes = {
     r: 6,
     color: '#c0392b',
   },
+  pyora: {
+    name: 'Håykän vuokrapyörä',
+    max: 120, accel: 90, brake: 200, friction: 70, turn: 2.4,
+    r: 5,
+    color: '#3a6ac8',
+    silent: true,
+  },
   traktori: {
     name: 'Traktori',
     max: 105, accel: 70, brake: 160, friction: 60, turn: 1.5,

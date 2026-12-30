@@ -157,7 +157,7 @@ GTK.audio = (function () {
 
   function updateEngine(g) {
     const veh = g.player && g.player.vehicle;
-    if (veh && ctx && !muted) {
+    if (veh && !veh.type.silent && ctx && !muted) {
       if (!engine || engine.name !== veh.type.name) {
         stopEngine();
         const tractor = /traktori/i.test(veh.type.name);
