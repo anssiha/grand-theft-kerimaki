@@ -486,7 +486,7 @@ GTK.game = (function () {
       g.promille = 1.4;
       g.hangover = Math.min(100, g.hangover + 25);
       g.visions = [];
-      const lost = Math.min(3, g.money);
+      const lost = Math.min(C.passoutLoss, g.money);
       g.money -= lost;
       // Wake up somewhere nearby that is not inside a wall.
       for (let i = 0; i < 30; i++) {

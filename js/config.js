@@ -4,6 +4,16 @@
 // works from file:// without a bundler (no ES modules needed).
 window.GTK = window.GTK || {};
 
+// All money paid out for favours, in one place so balancing is easy.
+// Roughly 31 EUR on offer in total; pizza costs 20 and the start purse is 4,
+// so about half of the favours are needed. Fines and drinks drain money too.
+GTK.rewards = {
+  ilpo: 2, pappi: 3, raili: 2, matti: 2, pokkari: 5,   // the circling package
+  kissa: 4, kalja: 3, rehtori: 4, kello: 3, velka: 3,   // side favours
+  pullo: 1,                                              // bottle deposit
+};
+GTK.R = GTK.rewards;
+
 GTK.config = {
   viewW: 480,
   viewH: 270,
@@ -13,12 +23,14 @@ GTK.config = {
   playerRadius: 4,
   interactRange: 26,
 
-  pizzaPrice: 12,
+  pizzaPrice: 20,
   startMoney: 4,
   startHangover: 90, // 0..100
   startPromille: 0,
   maxPromille: 3.5,
   refuseAbovePromille: 2.5, // the bouncer will not let you in above this
+  passoutLoss: 5,           // max money lost when you pass out
+  extraBeerPrice: 4,        // extra beer from Pesonen while waiting for the pizza
   pizzaWaitSec: 12,         // time the kitchen needs after ordering
 
   promilleDecayPerSec: 0.007,

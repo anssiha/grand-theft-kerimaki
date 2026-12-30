@@ -7,8 +7,8 @@ GTK.items = {
     name: 'Pullo',
     shape: 'bottle',
     color: '#3a8f3a',
-    msg: 'Pullo! +2 €',
-    apply(g) { g.money += 2; g.stats.bottles++; },
+    msg: 'Pullo! +' + GTK.R.pullo + ' €',
+    apply(g) { g.money += GTK.R.pullo; g.stats.bottles++; },
   },
   olut: {
     name: 'Olut',

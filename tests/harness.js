@@ -1,0 +1,75 @@
+'use strict';
+// Headless test harness: loads the game scripts into a vm with a stubbed DOM
+// and canvas, so game logic can be driven frame by frame from Node.
+//
+//   const h = require('./harness')(); h.step(60); h.press('KeyE');
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+
+const JS = path.join(__dirname, '..', 'js');
+const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'input', 'render', 'effects', 'game'];
+// Optional files, loaded in this order when present (added in later phases).
+const OPTIONAL = ['chase', 'wake', 'audio', 'touch', 'save', 'extras'];
+
+function ctxStub() {
+  const h = {
+    get(t, k) {
+      if (k === 'measureText') return () => ({ width: 20 });
+      if (k === 'createRadialGradient' || k === 'createLinearGradient') return () => ({ addColorStop() {} });
+      if (k in t) return t[k];
+      return () => {};
+    },
+    set(t, k, v) { t[k] = v; return true; },
+  };
+  return new Proxy({}, h);
+}
+
+function elStub() {
+  return {
+    style: {}, classList: { add() {}, remove() {}, toggle() {} }, hidden: false, textContent: '', innerHTML: '',
+    getContext: () => ctxStub(), width: 480, height: 270, addEventListener() {}, setAttribute() {},
+    appendChild() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 480, height: 270 }),
+  };
+}
+
+module.exports = function load() {
+  const els = {};
+  const listeners = {};
+  let raf = null;
+  const sandbox = {
+    console, Math, Set, Object, String, Number, Array, JSON, Date, Map, Promise, setTimeout, clearTimeout,
+    document: { getElementById: (id) => els[id] || (els[id] = elStub()), createElement: () => elStub(), body: elStub(), addEventListener() {} },
+    requestAnimationFrame: (f) => { raf = f; },
+    localStorage: (() => { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; })(),
+    navigator: { maxTouchPoints: 0, userAgent: 'node' },
+    performance: { now: () => Date.now() },
+    AudioContext: undefined,
+  };
+  sandbox.window = sandbox;
+  sandbox.addEventListener = (t, f) => { (listeners[t] = listeners[t] || []).push(f); };
+  vm.createContext(sandbox);
+  const files = FILES.slice(0, FILES.length - 1)
+    .concat(OPTIONAL.filter((f) => fs.existsSync(path.join(JS, f + '.js'))))
+    .concat(['game']);
+  for (const f of files) vm.runInContext(fs.readFileSync(path.join(JS, f + '.js'), 'utf8'), sandbox, { filename: f + '.js' });
+
+  const GTK = sandbox.GTK;
+  const g = GTK.game.state;
+  const W = GTK.world;
+  let t = 0;
+  const api = {
+    GTK, g, W, els,
+    key(code, down) { (listeners[down ? 'keydown' : 'keyup'] || []).forEach((f) => f({ code, preventDefault() {} })); },
+    step(n) { for (let i = 0; i < n; i++) { t += 16; raf(t); } },
+    press(c) { api.key(c, true); api.key(c, false); },
+    talkAll() { let n = 0; while (g.state === 'dialog' && n++ < 80) { api.step(90); api.press('KeyE'); api.step(2); } },
+    npc(id, scene) { return g.npcs.find((n) => n.id === id && n.scene === (scene || 'out')); },
+    visit(id, scene) { const n = api.npc(id, scene); g.player.x = n.x; g.player.y = n.y + 8; api.step(2); api.press('KeyE'); api.step(2); api.talkAll(); },
+    // Test bookkeeping
+    results: [],
+    check(name, cond, extra) { api.results.push({ name, ok: !!cond }); console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra !== undefined ? '  [' + extra + ']' : '')); },
+    done() { const bad = api.results.filter((r) => !r.ok); console.log('\n' + (api.results.length - bad.length) + '/' + api.results.length + ' passed'); process.exit(bad.length ? 1 : 0); },
+  };
+  return api;
+};

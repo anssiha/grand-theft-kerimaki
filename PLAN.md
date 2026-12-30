@@ -19,13 +19,13 @@ Tämä on työjärjestys. Jokainen vaihe jättää pelin pelattavaan tilaan. Ruk
 
 Rahaa on nyt liikaa (noin 40 € tarjolla, pitsa 12 €).
 
-- [ ] Pitsan hinta 12 € → **20 €**. Aloitusraha 4 € pysyy.
-- [ ] Palkkiot noin puoleen: paketin pysähdykset 2–3 €, Pokkarin vaitiolo 6 €, muut 3–4 €. Tarjolla yhteensä noin 30 €, eli tarvitaan noin 5–6 palvelusta.
-- [ ] Pullot 1 € ja vain kaksi kappaletta.
-- [ ] Rahanmenoa: sakot (poliisi), tiskiltä lisäolut 4 €, sammumisessa menetetään osa rahoista.
-- [ ] Palkkiot ja hinnat keskitetään yhteen paikkaan (`js/config.js`), jotta säätö on helppoa.
-- [ ] Siirrä savutestit projektiin (`tests/smoke.js`, `tests/screens.sh`). Testit eivät saa riippua väliaikaiskansiosta.
-- [ ] `CHANGELOG.md` aloitetaan.
+- [x] Pitsan hinta 12 € → **20 €**. Aloitusraha 4 € pysyy.
+- [x] Palkkiot noin puoleen: paketin pysähdykset 2–3 €, Pokkarin vaitiolo 6 €, muut 3–4 €. Tarjolla yhteensä noin 30 €, eli tarvitaan noin 5–6 palvelusta.
+- [x] Pullot 1 € ja vain kaksi kappaletta.
+- [x] Rahanmenoa: sakot (poliisi), tiskiltä lisäolut 4 €, sammumisessa menetetään osa rahoista.
+- [x] Palkkiot ja hinnat keskitetään yhteen paikkaan (`js/config.js`), jotta säätö on helppoa.
+- [x] Siirrä savutestit projektiin (`tests/smoke.js`, `tests/screens.sh`). Testit eivät saa riippua väliaikaiskansiosta.
+- [x] `CHANGELOG.md` aloitetaan.
 
 ## Vaihe 1: Jahtimoottori ja poliisi
 

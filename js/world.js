@@ -66,10 +66,8 @@ GTK.world = (function () {
   ];
 
   const pickups = [
-    // A few bottles: +2 € each. Real money comes from favours (see quests).
-    { type: 'pullo',   x: 430,  y: 1170 },
+    // Only two bottles in the whole game. Real money comes from favours (see quests).
     { type: 'pullo',   x: 900,  y: 925  },
-    { type: 'pullo',   x: 1415, y: 1190 },
     // Booze: gets you drunk early, which is half the game
     { type: 'olut',    x: 360,  y: 1160 }, { type: 'lonkero', x: 500,  y: 1000 },
     { type: 'olut',    x: 560,  y: 895  }, { type: 'olut',    x: 1250, y: 780  },
@@ -194,7 +192,6 @@ GTK.world = (function () {
       ],
       pickups: [
         { type: 'olut',  x: 305, y: 172 },
-        { type: 'pullo', x: 60,  y: 236 },
       ],
     }),
 
@@ -246,7 +243,6 @@ GTK.world = (function () {
       ],
       pickups: [
         { type: 'lonkero', x: 58,  y: 92 },
-        { type: 'pullo',   x: 110, y: 236 },
       ],
     }),
 
@@ -268,7 +264,6 @@ GTK.world = (function () {
         { id: 'taisto', name: 'Taisto', x: 300, y: 196, shirt: '#2a6a8a', pants: '#3a3a3a', hair: '#6a4a2a', stache: true },
       ],
       pickups: [
-        { type: 'pullo', x: 240, y: 222 },
       ],
     }),
 
