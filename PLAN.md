@@ -61,13 +61,13 @@ Nykyinen sammuminen siirtää vain vähän sivuun. Tehdään siitä oma, monipuo
 
 Ei äänitiedostoja. Kaikki WebAudiolla syntetisoituna (pieni, ei lataamista, toimii offline ja GitHub Pagesissa).
 
-- [ ] `js/audio.js`: master-ääni, mykistys (M), aloitus käyttäjän ensimmäisestä napautuksesta (selainten vaatimus).
-- [ ] Tehosteet: askeleet, esineen nosto, raha, ovi, jukeboksi, törmäys, tööttäys, kello (kirkonkello oikeasti soi), poliisisireeni, oksennus.
-- [ ] Moottorit: mopo (korkea), traktori (matala jyske), nopeuden mukaan.
-- [ ] Dialogiäänet: jokaiselle hahmolle oma "puhetonaliteetti" (hupaisa blip-ääni, kuten vanhoissa peleissä).
-- [ ] Musiikki: pieni proseduraalinen humppa/iskelmä-silmukka ulkona, jukeboksilla soi oikeasti, kirkossa urut, pubissa taustakohinaa.
-- [ ] Humala vaikuttaa ääneen: matalapäästösuodin, äänenkorkeuden huojunta, kaiku kovassa humalassa.
-- [ ] Äänenvoimakkuuden säätö HUD:ssa.
+- [x] `js/audio.js`: master-ääni, mykistys (M), aloitus käyttäjän ensimmäisestä napautuksesta (selainten vaatimus).
+- [x] Tehosteet: askeleet, esineen nosto, raha, ovi, jukeboksi, törmäys, tööttäys, kello (kirkonkello oikeasti soi), poliisisireeni, oksennus.
+- [x] Moottorit: mopo (korkea), traktori (matala jyske), nopeuden mukaan.
+- [x] Dialogiäänet: jokaiselle hahmolle oma "puhetonaliteetti" (hupaisa blip-ääni, kuten vanhoissa peleissä).
+- [x] Musiikki: pieni proseduraalinen humppa/iskelmä-silmukka ulkona, jukeboksilla soi oikeasti, kirkossa urut, pubissa taustakohinaa.
+- [x] Humala vaikuttaa ääneen: matalapäästösuodin, äänenkorkeuden huojunta, kaiku kovassa humalassa.
+- [x] Äänenvoimakkuuden säätö HUD:ssa.
 
 ## Vaihe 4: Mobiili ja GitHub Pages
 

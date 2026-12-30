@@ -60,6 +60,28 @@ body { display: flex; align-items: center; justify-content: center; }
 }
 #arrow { display: inline-block; font-size: 2.4cqw; color: #ffd84a; transform-origin: center; }
 
+#audioCtl {
+  position: absolute;
+  top: 1.2cqw;
+  right: 1.2cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.4cqw 0.8cqw;
+  background: rgba(10, 10, 14, 0.6);
+  border: 1px solid #555;
+  z-index: 5;
+}
+#audioCtl button {
+  background: none;
+  border: 0;
+  font-size: 2cqw;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+#audioCtl input { width: 8cqw; accent-color: #ffd84a; }
+
 #wanted {
   margin-top: 1cqw;
   padding: 0.5cqw 1cqw;

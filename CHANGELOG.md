@@ -20,3 +20,12 @@
 - Other spots have their own text and side effects (lost coins in the collection plate, wet clothes slow you down, a chicken on the tractor).
 - Vomit decals, HUD shows who is chasing.
 - Tests: `tests/wake.js`.
+
+## Phase 3: sounds
+- `js/audio.js`: all audio synthesised with WebAudio (no files). Sounds are derived from game state changes, so game code needs no audio calls.
+- SFX: footsteps, pickups, coins, doors, gulps, hits, vomit, passing out, church bells, police alert and siren, fines, win jingle.
+- Engines for moped and tractor follow speed. Per-character dialogue blips.
+- Procedural music: humppa outdoors, schlager waltz in the pubs, organ in the church.
+- Drunkenness muffles the sound (low-pass), adds echo and slows the music.
+- Mute with M, volume slider in the HUD (stored in localStorage). Audio unlocks on first key press or tap.
+- Tests: `tests/audio.js` (fake AudioContext).

@@ -701,6 +701,7 @@ GTK.game = (function () {
     const dt = Math.min(0.05, (ts - last) / 1000 || 0);
     last = ts;
     update(dt);
+    if (GTK.audio) GTK.audio.update(g, dt);
     draw();
     input.endFrame();
     requestAnimationFrame(frame);
