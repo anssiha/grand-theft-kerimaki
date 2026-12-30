@@ -18,7 +18,7 @@ GTK.game = (function () {
     barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'),
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
-    title: $('title'), ending: $('ending'), endStats: $('endStats'),
+    title: $('title'), ending: $('ending'), endStats: $('endStats'), endTitle: $('endTitle'), endTag: $('endTag'),
     wanted: $('wanted'), wantedLabel: $('wantedLabel'), stars: $('stars'),
   };
 
@@ -50,6 +50,7 @@ GTK.game = (function () {
     GTK.chase.init(g);
     GTK.clock.init(g);
     g.dayEnd = false;
+    g.run = [];
     g.visions = [];
     g.vomits = [];
     g.wetT = 0;
@@ -126,19 +127,26 @@ GTK.game = (function () {
     g.toast(it.msg);
   };
 
-  g.win = function () {
+  g.win = function (kind) {
+    const X = GTK.extras;
+    kind = X ? X.pickEnding(kind) : 'pizza';
     g.state = 'ending';
+    g.endKind = kind;
+    if (X) X.onWin(kind);
+    const E = X ? X.endings[kind] : { title: 'PITSA JA OLUT', tag: 'Perille päästiin. Jotenkin.' };
+    el.endTitle.textContent = E.title;
+    el.endTag.textContent = E.tag;
     const s = g.stats, secs = Math.round(g.clock);
     const mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
     el.endStats.innerHTML =
-      'Aika: ' + mm + ':' + ss + '<br>' +
+      'Aika: ' + mm + ':' + ss + ' (kello ' + GTK.clock.hhmm(g) + ', päivä ' + g.day + ')<br>' +
       'Pulloja kerätty: ' + s.bottles + '<br>' +
       'Juotuja juomia: ' + s.drinks + '<br>' +
       'Suurin promille: ' + s.maxPromille.toFixed(2) + ' ‰<br>' +
       'Kolhittuja kyläläisiä: ' + s.hits + '<br>' +
       'Kolhittuja seiniä: ' + s.bumps + '<br>' +
       'Palveluksilla ansaittu: ' + s.earned + ' €' +
-      (g.flags.knowsSecret ? '<br>Tiedät Pokkarin salaisuuden. Nalle-Pekka kiittää.' : '');
+      (X ? '<br>' + X.summaryHtml() : '');
     el.ending.hidden = false;
   };
 
@@ -527,6 +535,10 @@ GTK.game = (function () {
   function startPassout() {
     const pl = g.player;
     if (pl.vehicle) { pl.vehicle.speed = 0; pl.vehicle = null; }
+    if (GTK.extras && !g.dayEnd) {
+      if (g.min < 11 * 60) g.flags.earlyPassout = true;
+      if (GTK.extras.nearWater() && Math.random() < 0.5) { g.win('jarvi'); return; }
+    }
     g.state = 'passout';
     g.passT = 4.5;
     g.toast('Sammut.', 4);
@@ -749,6 +761,7 @@ GTK.game = (function () {
     update(dt);
     if (GTK.audio) GTK.audio.update(g, dt);
     if (GTK.save) GTK.save.update(dt);
+    if (GTK.extras) GTK.extras.update(dt);
     draw();
     input.endFrame();
     requestAnimationFrame(frame);

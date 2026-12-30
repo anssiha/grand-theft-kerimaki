@@ -201,6 +201,7 @@ GTK.chase = (function () {
     g.promille = Math.min(g.promille, 0.3);
     g.hangover = Math.min(100, g.hangover + 10);
     g.flags.jailed = (g.flags.jailed || 0) + 1;
+    if (g.flags.jailed >= 3) { g.state = 'play'; g.win('putka'); return; }
     g.openDialog('Sinä', GTK.dialogue.jailWake(g), () => { g.give('kahvi'); });
   }
 
