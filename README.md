@@ -27,7 +27,9 @@ The game autosaves every few seconds (and when the tab is hidden) to `localStora
 
 ## Goal
 
-You wake up naked in an anthill at Harjumaja. The forest is sealed until you find shoes, trousers and a shirt (the shirt is inside the lodge); then the east thicket opens. After that, earn at least 12 € by doing favours for villagers (a few bottles help too), then reach Europub. Pokkari guards the door and turns you away if you are broke or too drunk (above 2.5 ‰). Inside, order pizza and a beer from Pesonen, wait for the kitchen (12 s), and collect it.
+You wake up naked in an anthill at Harjumaja at 10:00. The forest is sealed until you find shoes, trousers and a shirt (the shirt is inside the lodge); then the east thicket opens. After that, earn at least 20 EUR by doing favours for villagers (a few bottles help too), then reach Europub before it closes at 02:00. Pokkari guards the door and turns you away if you are broke or too drunk (above 2.5 per mille). Inside, order pizza and a beer from Pesonen, wait for the kitchen (12 s), and collect it.
+
+Along the way: the police chase you if you drive drunk or run people over, passing out wakes you up in strange places (the school is the worst: Ilpo is not amused), the night is dark and the pub closes. There are four endings and 18 achievements. See `DESIGN.md` for the full feature list (in Finnish).
 
 ## Project layout
 

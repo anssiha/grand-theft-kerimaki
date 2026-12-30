@@ -108,11 +108,11 @@ Ideoita, tehdään tässä järjestyksessä niin pitkälle kuin ehditään.
 
 ## Vaihe 7: Viimeistely ja QA
 
-- [ ] Tasapainotus: raha, humalan vaikeus, poliisin hankaluus, tehtävien määrä.
-- [ ] Kaikkien sisätilojen ja hahmojen läpikäynti ruutukaappauksin.
-- [ ] Suorituskyvyn tarkistus.
-- [ ] Mobiili- ja pöytäkonetestaus.
-- [ ] README ja DESIGN ajan tasalle, `CHANGELOG.md` viimeistellään.
+- [x] Tasapainotus (`tests/balance.js`): raha, humalan vaikeus, poliisin hankaluus, tehtävien määrä.
+- [x] Kaikkien sisätilojen ja hahmojen läpikäynti ruutukaappauksin (`tests/screens.sh`).
+- [x] Suorituskyvyn tarkistus (logiikka ~0,05 ms/ruutu, `tests/fuzz.js`).
+- [x] Mobiili- ja pöytäkonetestaus (emuloidut koot, kosketustestit `tests/mobile.js`; oikeaa laitetta ei ollut käytettävissä).
+- [x] README ja DESIGN ajan tasalle, `CHANGELOG.md` viimeistellään.
 
 ## Oletukset (kirjattu, jotta ei tarvitse kysyä)
 

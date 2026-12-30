@@ -57,3 +57,10 @@
 - Håykkä's rental bike, sauna at Harjumaja (sobers up, takes 45 minutes), darts in Europub (aim swings with drunkenness, payout capped at two per game).
 - Tests: `tests/clock.js`, `extras.js`, `shop.js`, `events.js`, `darts.js`, runner `tests/all.sh`.
 - Not done: inventory screen, rowboat, kicksled, billiards, fishing, a working bottle return, naked ending.
+
+## Phase 7: polish and QA
+- `tests/fuzz.js`: random-input fuzz test with invariant checks (no exceptions, no NaN, no wall-stuck player, money and promille in range). Run on 11 seeds, up to 3000 s of game time each, no failures.
+- `tests/balance.js`: pacing and economy checks (route length vs day length, money 1.85x the pizza price, fines, sobering time).
+- Logic cost measured at about 0.05 ms per frame.
+- Audio controls moved to the bottom right on desktop so they no longer cover the dartboard.
+- README, DESIGN (Finnish) and PLAN updated.

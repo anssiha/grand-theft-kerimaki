@@ -63,7 +63,7 @@ body { display: flex; align-items: center; justify-content: center; }
 
 #audioCtl {
   position: absolute;
-  top: 1.2cqw;
+  bottom: 1.2cqw;
   right: 1.2cqw;
   display: flex;
   align-items: center;
@@ -73,6 +73,7 @@ body { display: flex; align-items: center; justify-content: center; }
   border: 1px solid #555;
   z-index: 5;
 }
+.touch #audioCtl { top: 1.2cqw; bottom: auto; }
 #audioCtl button {
   background: none;
   border: 0;
