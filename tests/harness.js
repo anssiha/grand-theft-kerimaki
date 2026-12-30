@@ -10,7 +10,7 @@ const path = require('path');
 const JS = path.join(__dirname, '..', 'js');
 const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'input', 'render', 'effects', 'game'];
 // Optional files, loaded in this order when present (added in later phases).
-const OPTIONAL = ['chase', 'banter', 'wake', 'audio'];
+const OPTIONAL = ['clock', 'chase', 'banter', 'wake', 'audio'];
 // Optional files that need GTK.game, so they load after it.
 const AFTER_GAME = ['touch', 'save', 'extras'];
 

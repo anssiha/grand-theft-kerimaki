@@ -31,7 +31,10 @@ GTK.config = {
   refuseAbovePromille: 2.5, // the bouncer will not let you in above this
   passoutLoss: 5,           // max money lost when you pass out
   extraBeerPrice: 4,
-  nakkiPrice: 3,        // extra beer from Pesonen while waiting for the pizza
+  nakkiPrice: 3,
+  startHour: 10,            // the game starts at 10:00
+  minutesPerSec: 0.8,       // game minutes per real second (1 game hour = 75 s)
+  pubCloseHour: 2,          // closing time, hours after midnight        // extra beer from Pesonen while waiting for the pizza
   pizzaWaitSec: 12,         // time the kitchen needs after ordering
 
   promilleDecayPerSec: 0.007,

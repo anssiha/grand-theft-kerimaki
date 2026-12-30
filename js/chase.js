@@ -127,7 +127,8 @@ GTK.chase = (function () {
     }
 
     // Police dispatch
-    if (g.heat >= 30 && g.policeCd <= 0 && g.scene === 'out' && !policeOn && g.state === 'play') {
+    const night = GTK.clock && GTK.clock.isNight(g);
+    if (g.heat >= (night ? 15 : 30) && g.policeCd <= 0 && g.scene === 'out' && !policeOn && g.state === 'play') {
       if (spawn(g, 'poliisi')) g.toast('Poliisi huomasi sinut! Karkaa tai selvitä asia.', 3.5);
     }
 

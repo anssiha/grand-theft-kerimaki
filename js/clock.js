@@ -1,0 +1,74 @@
+'use strict';
+
+// In-game time of day. The game starts at 10:00. One game hour takes
+// `secondsPerHour` real seconds. Evening darkens the outdoors, the pub closes
+// at 02:00 (and throws you out into the next morning), and the police are more
+// eager at night.
+GTK.clock = (function () {
+  const C = GTK.config;
+
+  function init(g) {
+    g.min = C.startHour * 60;     // minutes since midnight of day 1 (can exceed 1440)
+    g.day = 1;
+  }
+
+  const hour = (g) => (g.min / 60) % 24;
+
+  function hhmm(g) {
+    const m = Math.floor(g.min) % 1440;
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  // 0 = full daylight, 1 = deepest night. Smooth ramps at dusk and dawn.
+  function darkness(g) {
+    const h = hour(g);
+    const ramp = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    if (h >= 18 && h < 23) return ramp(h, 18, 23);
+    if (h >= 23 || h < 4) return 1;
+    if (h >= 4 && h < 7) return 1 - ramp(h, 4, 7);
+    return 0;
+  }
+
+  const isNight = (g) => darkness(g) > 0.6;
+
+  // The pub closes at pubCloseHour (after midnight) of the current "day"
+  // (a day runs from startHour to the next morning).
+  function pubOpen(g) {
+    const dayStart = (g.day - 1) * 1440 + C.startHour * 60;
+    const closeAt = (g.day - 1) * 1440 + 1440 + C.pubCloseHour * 60;
+    return g.min >= dayStart && g.min < closeAt;
+  }
+
+  function update(g, dt) {
+    const before = g.min;
+    g.min += dt * C.minutesPerSec;
+    const closeAt = (g.day - 1) * 1440 + 1440 + C.pubCloseHour * 60;
+    if (before < closeAt - 30 && g.min >= closeAt - 30 && g.scene === 'europub') {
+      g.toast('Pesonen huutaa: "Viimeinen tilaus! Kiinni 30 minuutin päästä!"', 4);
+    }
+    if (g.min >= closeAt) endOfDay(g);   // also catches time skipped while passed out
+  }
+
+  // Night is over for you: pass out wherever you are and wake up next morning.
+  function endOfDay(g) {
+    if (g.state !== 'play') { g.pendingDayEnd = true; return; }
+    g.pendingDayEnd = false;
+    g.dayEnd = true;
+    g.toast(g.scene === 'europub' ? 'Pesonen: "KIINNI! Ulos!"' : 'Yö on pitkä, ja sinä olet väsynyt.', 4);
+    g.passout();
+  }
+
+  // Called after the wake-up scene has been placed.
+  function afterWake(g) {
+    if (!g.dayEnd) { g.min += 120; return; }   // an ordinary blackout costs two hours
+    g.dayEnd = false;
+    g.day++;
+    g.min = (g.day - 1) * 1440 + C.startHour * 60;
+    g.flags.orderedAt = null;
+    g.flags.pizzaReady = false;
+    g.hangover = Math.min(100, g.hangover + 20);
+    g.toast('Uusi päivä. Kello on ' + hhmm(g) + '. Pitsa meni Erkolle.', 5);
+  }
+
+  return { init, update, hhmm, darkness, isNight, pubOpen, endOfDay, afterWake };
+})();

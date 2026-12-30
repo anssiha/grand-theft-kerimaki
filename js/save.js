@@ -19,7 +19,7 @@ GTK.save = (function () {
       scene: g.scene, player: { x: g.player.x, y: g.player.y, face: g.player.face, vehicle: veh },
       money: g.money, promille: g.promille, hangover: g.hangover, clock: g.clock,
       stats: g.stats, flags: g.flags, q: g.q, clothes: g.clothes, lastOut: g.lastOut, lastWake: g.lastWake || null,
-      vomits: g.vomits, wetT: g.wetT, heat: g.heat,
+      vomits: g.vomits, wetT: g.wetT, heat: g.heat, min: g.min, day: g.day,
       pickups: g.pickups.map((p) => (p.alive ? 1 : 0)).join(''),
       npcs: g.npcs.map((n) => ({ x: n.x, y: n.y, face: n.face, flags: n.flags })),
       vehicles: g.vehicles.map((v) => ({ x: v.x, y: v.y, h: v.h })),
@@ -41,6 +41,7 @@ GTK.save = (function () {
     g.money = d.money; g.promille = d.promille; g.hangover = d.hangover; g.clock = d.clock;
     Object.assign(g.stats, d.stats); g.flags = d.flags; Object.assign(g.q, d.q); g.clothes = d.clothes;
     g.lastOut = d.lastOut; g.lastWake = d.lastWake; g.vomits = d.vomits || []; g.wetT = d.wetT || 0; g.heat = d.heat || 0;
+    if (d.min) { g.min = d.min; g.day = d.day || 1; }
     g.pickups.forEach((p, i) => { p.alive = d.pickups[i] !== '0'; });
     g.npcs.forEach((n, i) => { const s = d.npcs[i]; if (s) { n.x = s.x; n.y = s.y; n.face = s.face; n.flags = s.flags || {}; } });
     g.vehicles.forEach((v, i) => { const s = d.vehicles[i]; if (s) { v.x = s.x; v.y = s.y; v.h = s.h; v.speed = 0; } });

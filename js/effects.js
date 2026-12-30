@@ -92,6 +92,15 @@ GTK.effects = (function () {
     sctx.fillStyle = grad;
     sctx.fillRect(0, 0, W, H);
 
+    // Night: dark blue wash outdoors
+    if (g.scene === 'out' && GTK.clock) {
+      const d = GTK.clock.darkness(g);
+      if (d > 0.01) {
+        sctx.fillStyle = 'rgba(6,12,46,' + (d * 0.62).toFixed(3) + ')';
+        sctx.fillRect(0, 0, W, H);
+      }
+    }
+
     // Police siren: red/blue flashing screen edges
     if (g.siren) {
       const ph = Math.floor(t * 5) % 2;

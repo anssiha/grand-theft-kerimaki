@@ -15,7 +15,7 @@ GTK.game = (function () {
   const ctx = scene.getContext('2d');
 
   const el = {
-    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'),
+    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'),
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
     title: $('title'), ending: $('ending'), endStats: $('endStats'),
@@ -48,6 +48,8 @@ GTK.game = (function () {
     g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
+    GTK.clock.init(g);
+    g.dayEnd = false;
     g.visions = [];
     g.vomits = [];
     g.wetT = 0;
@@ -146,6 +148,7 @@ GTK.game = (function () {
   g.openDialog = (name, lines, after) => openDialog(name, lines, after);
   g.changeScene = (scene, x, y) => changeScene(scene, x, y);
 
+  g.passout = () => startPassout();
   g.reinit = () => init();
   g.hideTitle = () => { el.title.hidden = true; };
   g.snapCamera = () => updateCamera(1, true);
@@ -473,6 +476,10 @@ GTK.game = (function () {
       talk(g.npcs.find(n => n.id === 'pokkari'));
       return;
     }
+    if (b.enter === 'europub' && !GTK.clock.pubOpen(g)) {
+      openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mä olen isompi kuin sun väitteet.']);
+      return;
+    }
     changeScene(b.enter, I.spawn.x, I.spawn.y);
   }
 
@@ -539,6 +546,7 @@ GTK.game = (function () {
       g.money -= lost;
       g.state = 'play';
       GTK.wake.run(g, lost);
+      GTK.clock.afterWake(g);
     }
   }
 
@@ -551,6 +559,8 @@ GTK.game = (function () {
     pickupUpdate();
     GTK.chase.update(g, dt);
     if (GTK.banter) GTK.banter.update(g, dt);
+    GTK.clock.update(g, dt);
+    if (g.state !== 'play') return;
     if (g.state !== 'play') return;
 
     g.promille = Math.max(0, g.promille - C.promilleDecayPerSec * dt);
@@ -676,6 +686,7 @@ GTK.game = (function () {
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
     el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
     el.valMoney.textContent = g.money + ' €';
+    el.valClock.textContent = GTK.clock.hhmm(g);
     const police = g.chasers.some(c => c.kind === 'poliisi');
     const janitor = g.chasers.some(c => c.kind === 'ilpo');
     const stars = police ? (g.heat >= 60 ? '★★' : '★') : (g.heat >= 30 ? '★' : '');
