@@ -921,6 +921,12 @@ GTK.render = (function () {
     const vis = (x, y, m) => x > cam.x - m && x < cam.x + vw + m && y > cam.y - m && y < cam.y + vh + m + 40;
     const npcs = g.npcs.filter(n => n.scene === g.scene);
 
+    for (const v of g.vomits) {
+      if (v.scene !== g.scene || !vis(v.x, v.y, 20)) continue;
+      ctx.fillStyle = '#9fae3a'; ctx.beginPath(); ctx.ellipse(Math.round(v.x), Math.round(v.y), 8, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c8d460'; ctx.fillRect(Math.round(v.x) - 3, Math.round(v.y) - 2, 3, 2); ctx.fillRect(Math.round(v.x) + 2, Math.round(v.y), 2, 2);
+      ctx.fillStyle = '#7a8a2a'; ctx.fillRect(Math.round(v.x) - 6, Math.round(v.y) + 1, 2, 1);
+    }
     for (const p of g.pickups) if (p.alive && p.scene === g.scene && g.pickupVisible(p) && vis(p.x, p.y, 20)) drawPickup(ctx, p, g.time);
 
     const list = [];

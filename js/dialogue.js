@@ -56,6 +56,16 @@ GTK.dialogue = {
     return L;
   },
 
+  ilpoCatch(g) {
+    return [
+      'SINÄ! Kuka oksensi luokkahuoneeseen?! Ei, älä vastaa. Näen sinusta.',
+      'Tämä lattia on pesty tänä aamuna. Ja eilen. Ja se on pesty jokainen aamu 1994 asti.',
+      'Tässä ämpäri. Tässä mopp. Ota se ja tee se. Tämä ei ole ehdotus.',
+      '...Hyvä. Ei, vielä nurkka. Ja se toinen nurkka. Ja se, joka on sinun takanasi.',
+      'Valmis. Mene. Ja älä koskaan palaa. Tai palaa, mutta selvänä. Se on pahempaa.',
+    ];
+  },
+
   jailWake(g) {
     return [
       'Heräät putkasta. Selkä on kuin pannukakku.',

@@ -19,7 +19,7 @@ GTK.game = (function () {
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
     title: $('title'), ending: $('ending'), endStats: $('endStats'),
-    wanted: $('wanted'), stars: $('stars'),
+    wanted: $('wanted'), wantedLabel: $('wantedLabel'), stars: $('stars'),
   };
 
   const g = {};
@@ -49,6 +49,9 @@ GTK.game = (function () {
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
     g.visions = [];
+    g.vomits = [];
+    g.wetT = 0;
+    g.lastOut = { x: W.start.x, y: W.start.y };
     g.visionCd = 6;
     g.passT = 0;
     g.blackout = 0;
@@ -267,6 +270,7 @@ GTK.game = (function () {
     let speed = input.held('run') ? C.runSpeed : C.walkSpeed;
     speed *= 1 - (g.hangover / 100) * 0.3;
     if (!g.clothes.kengat) speed *= 0.85;                      // barefoot
+    if (g.wetT > 0) speed *= 0.88;                             // soaked clothes
     const blocked = moveCollide(pl, ax * speed * dt, ay * speed * dt, C.playerRadius);
     if (blocked && !g.flags.dressed && g.scene === 'out' && pl.moving && g.time - (g.nakedMsgT || -9) > 4 &&
         U.pointInRect(pl.x, pl.y, { x: W.harju.x - 14, y: W.harju.y - 14, w: W.harju.w + 28, h: W.harju.h + 28 })) {
@@ -499,24 +503,15 @@ GTK.game = (function () {
       g.chasers = []; g.heat = 0; g.heatHits = 0; g.heatDrunkDriving = false;
       const lost = Math.min(C.passoutLoss, g.money);
       g.money -= lost;
-      // Wake up somewhere nearby that is not inside a wall.
-      for (let i = 0; i < 30; i++) {
-        const x = pl.x + (Math.random() - 0.5) * 240, y = pl.y + (Math.random() - 0.5) * 160;
-        if (!collides(x, y, C.playerRadius + 2)) { pl.x = x; pl.y = y; break; }
-      }
-      g.fade = 0.4;
-      updateCamera(1, true);
       g.state = 'play';
-      openDialog('Sinä', [
-        'Heräät. Ei muistikuvaa. Poskessa on jälki jostain, mikä oli todennäköisesti kenkä.',
-        lost > 0 ? 'Taskut on käyty läpi. ' + lost + ' € puuttuu. Ei hätää, joku tarvitsi sitä selvästi enemmän.' : 'Taskut on käyty läpi. Löytyi tyhjää. Joku on pettynyt.',
-        'Krapula on takaisin. Promillet putosivat. Päässä soi jukeboksi.',
-      ]);
+      GTK.wake.run(g, lost);
     }
   }
 
   function playUpdate(dt) {
     g.clock += dt;
+    if (g.scene === 'out') { g.lastOut.x = g.player.x; g.lastOut.y = g.player.y; }
+    if (g.wetT > 0) g.wetT -= dt;
     if (g.player.vehicle) drive(dt); else walk(dt);
     npcUpdate(dt);
     pickupUpdate();
@@ -646,9 +641,12 @@ GTK.game = (function () {
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
     el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
     el.valMoney.textContent = g.money + ' €';
-    const stars = g.heat >= 60 ? '★★' : ((g.heat >= 30 || g.chasers.length) ? '★' : '');
-    el.wanted.hidden = !stars;
-    el.stars.textContent = stars;
+    const police = g.chasers.some(c => c.kind === 'poliisi');
+    const janitor = g.chasers.some(c => c.kind === 'ilpo');
+    const stars = police ? (g.heat >= 60 ? '★★' : '★') : (g.heat >= 30 ? '★' : '');
+    el.wanted.hidden = !(stars || janitor);
+    el.wantedLabel.textContent = janitor && !police ? 'ILPO JAHTAA' : 'POLIISI';
+    el.stars.textContent = janitor && !police ? '🧹' : stars;
 
     const obj = objective();
     el.arrow.hidden = !obj.target;

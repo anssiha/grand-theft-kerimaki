@@ -13,3 +13,10 @@
 - New building and interior: Poliisiasema (Mauno, notice board with the wanted poster of Nalle-Pekka, working cell).
 - HUD: police stars; screen-edge siren flashes.
 - Tests: `tests/chase.js`, `tests/screens.sh` (headless screenshots).
+
+## Phase 2: passing out and waking up elsewhere
+- `js/wake.js`: data-driven `GTK.wakeSpots` (school, church, lake shore, stadium goal, pub, anthill, tractor bed, lodge) chosen by weight and proximity; never the same spot twice in a row.
+- School wake-up: vomit puddle, Ilpo the janitor chases (follows through doors), catching you means mopping duty (-3 EUR).
+- Other spots have their own text and side effects (lost coins in the collection plate, wet clothes slow you down, a chicken on the tractor).
+- Vomit decals, HUD shows who is chasing.
+- Tests: `tests/wake.js`.

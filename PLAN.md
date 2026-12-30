@@ -43,19 +43,19 @@ Yleinen jahtaus-AI, jota käyttävät sekä poliisi että myöhemmin Ilpo.
 
 Nykyinen sammuminen siirtää vain vähän sivuun. Tehdään siitä oma, monipuolinen järjestelmä.
 
-- [ ] Datavetoinen herätyspaikkataulukko (`world.js`: `wakeSpots`). Jokaisella paikalla on sijainti, kohtaus, dialogi ja seuraus.
-- [ ] Paikkoja (valitaan sattumanvaraisesti, painotettu sijainnin mukaan):
-  - [ ] **Koulu** (oma suosikki): heräät luokasta oksennettuna. **Ilpo jahtaa** sinua siivousvälineiden kanssa. Pääset pois ovesta tai Ilpo saa sinut kiinni (lattianpesu = aikaa ja rahaa pois).
-  - [ ] **Kirkon penkki:** Kauko herää, Pappi on närkästynyt.
-  - [ ] **Järven ranta** kalamuseon takana: Taisto ihmettelee. Märät vaatteet.
-  - [ ] **Stadionin maali.**
-  - [ ] **Europubin vessa.** Pokkari vahtii ovella.
-  - [ ] **Poliisiasema (putka):** jos poliisi sai kiinni.
-  - [ ] **Muurahaiskeko** (paluu alkuun, mutta vaatteet ovat tallessa).
-  - [ ] **Traktorin kuormalavalla** (traktori on liikkunut itsestään).
-- [ ] Seuraukset vaihtelevat: rahaa katoaa, esine häviää (esim. vaate), promillet putoavat, krapula nousee, joskus löytyy jotain (bonus).
-- [ ] Oksennus: pieni visuaalinen jälki lattialle. Näkyy sammumispaikalla.
-- [ ] Ilpon jahti: käyttää vaiheen 1 jahtimoottoria.
+- [x] Datavetoinen herätyspaikkataulukko (`world.js`: `wakeSpots`). Jokaisella paikalla on sijainti, kohtaus, dialogi ja seuraus.
+- [x] Paikkoja (valitaan sattumanvaraisesti, painotettu sijainnin mukaan):
+  - [x] **Koulu** (oma suosikki): heräät luokasta oksennettuna. **Ilpo jahtaa** sinua siivousvälineiden kanssa. Pääset pois ovesta tai Ilpo saa sinut kiinni (lattianpesu = aikaa ja rahaa pois).
+  - [x] **Kirkon penkki:** Kauko herää, Pappi on närkästynyt.
+  - [x] **Järven ranta** kalamuseon takana: Taisto ihmettelee. Märät vaatteet.
+  - [x] **Stadionin maali.**
+  - [x] **Europubin vessa.** Pokkari vahtii ovella.
+  - [x] **Poliisiasema (putka):** jos poliisi sai kiinni.
+  - [x] **Muurahaiskeko** (paluu alkuun, mutta vaatteet ovat tallessa).
+  - [x] **Traktorin kuormalavalla** (traktori on liikkunut itsestään).
+- [x] Seuraukset vaihtelevat: rahaa katoaa, esine häviää (esim. vaate), promillet putoavat, krapula nousee, joskus löytyy jotain (bonus).
+- [x] Oksennus: pieni visuaalinen jälki lattialle. Näkyy sammumispaikalla.
+- [x] Ilpon jahti: käyttää vaiheen 1 jahtimoottoria.
 
 ## Vaihe 3: Äänet
 

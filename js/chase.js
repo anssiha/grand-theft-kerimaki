@@ -24,6 +24,19 @@ GTK.chaserTypes = {
   },
 };
 
+GTK.chaserTypes.ilpo = {
+  name: 'Ilpo',
+  speed: 64,            // just slower than a running player (98), faster than a hungover walk
+  rideSpeed: 64,
+  catchDist: 10,
+  giveUpDist: 300,
+  giveUpTime: 5,
+  waitIndoors: 0,
+  followDoors: true,    // follows you through doors
+  look: { shirt: '#2d5d8a', pants: '#2d5d8a', hair: '#4a3a2a', cap: '#2a2a2a' },
+  alertText: 'KUKA OKSENSI MUN LATTIALLE?!',
+};
+
 GTK.chase = (function () {
   const U = GTK.util, W = GTK.world;
 
@@ -127,9 +140,17 @@ GTK.chase = (function () {
       // The player went through a door.
       if (g.scene !== c.scene) {
         if (def.followDoors) {
-          // Follows through the door after a beat (handled by callers that set door info)
+          // Walks through the same door a moment later.
+          if (!c.pending) { c.pending = true; c.wait = 0.9; c.from = c.scene; }
           c.wait -= dt;
-          if (c.wait <= 0 && c.follow) { c.scene = g.scene; c.x = g.player.x + 8; c.y = g.player.y + 8; c.state = 'chase'; }
+          if (c.wait <= 0) {
+            let pos;
+            if (g.scene === 'out') {
+              const b = W.buildings.find(bb => bb.enter === c.from);
+              pos = { x: b.door.x, y: b.y + b.h + 10 };
+            } else pos = W.interiors[g.scene].spawn;
+            c.scene = g.scene; c.x = pos.x; c.y = pos.y; c.pending = false; c.state = 'chase';
+          }
           continue;
         }
         if (c.state !== 'waiting') { c.state = 'waiting'; c.wait = def.waitIndoors; }
@@ -181,6 +202,21 @@ GTK.chase = (function () {
     g.flags.jailed = (g.flags.jailed || 0) + 1;
     g.openDialog('Sinä', GTK.dialogue.jailWake(g), () => { g.give('kahvi'); });
   }
+
+  // Ilpo catches you: mop duty.
+  GTK.chaserTypes.ilpo.onCatch = function (g, c) {
+    g.openDialog('Ilpo', GTK.dialogue.ilpoCatch(g), () => {
+      const cost = Math.min(g.money, 3);
+      g.money -= cost;
+      g.hangover = Math.min(100, g.hangover + 10);
+      g.flags.mopped = (g.flags.mopped || 0) + 1;
+      g.vomits = g.vomits.filter(v => v.scene !== 'koulu');   // you cleaned it
+      remove(g, c);
+      const b = W.buildings.find(bb => bb.id === 'koulu');
+      g.changeScene('out', b.door.x, b.y + b.h + 12);
+      g.toast('Lattia pesty. -' + cost + ' € ämpäristä.', 3);
+    });
+  };
 
   // Police behaviour on catching the player.
   GTK.chaserTypes.poliisi.onCatch = function (g, c) {
