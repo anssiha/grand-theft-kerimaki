@@ -1,0 +1,103 @@
+'use strict';
+
+// Screen-space "being drunk / hungover" post-processing.
+// Takes the rendered scene canvas and composites it onto the visible canvas.
+//
+//   promille  -> row wobble, screen sway/zoom, double vision, blur, hue drift,
+//                eyelid blinks at high levels
+//   hangover  -> dark pulsing vignette, sickly green tint, blur
+//   wake      -> white-out when the game starts
+GTK.effects = (function () {
+  const C = GTK.config;
+
+  const canFilter = (function () {
+    try { return 'filter' in document.createElement('canvas').getContext('2d'); }
+    catch (e) { return false; }
+  })();
+
+  function apply(sctx, scene, g) {
+    const W = C.viewW, H = C.viewH, t = g.time;
+    const p = Math.min(g.promille, C.maxPromille);
+    const hang = g.hangover / 100;
+    const wake = g.wake / 3;
+
+    sctx.save();
+    sctx.imageSmoothingEnabled = false;
+    sctx.fillStyle = '#000';
+    sctx.fillRect(0, 0, W, H);
+
+    // Sway: slow rotation + zoom (zoom hides the rotated corners).
+    if (p > 0.15) {
+      sctx.translate(W / 2, H / 2);
+      sctx.rotate(Math.sin(t * 0.7) * 0.022 * p);
+      const z = 1 + 0.045 * p;
+      sctx.scale(z, z);
+      sctx.translate(-W / 2, -H / 2);
+    }
+
+    if (canFilter) {
+      const f = [];
+      const blur = p * 0.5 + hang * 0.7 + wake * 2.5;
+      if (blur > 0.05) f.push('blur(' + blur.toFixed(2) + 'px)');
+      if (p > 0.9) f.push('hue-rotate(' + (Math.sin(t * 0.4) * p * 14).toFixed(1) + 'deg) saturate(' + (1 + p * 0.12).toFixed(2) + ')');
+      if (f.length) sctx.filter = f.join(' ');
+    }
+
+    if (p > 0.08) {
+      // Horizontal wobble: draw the scene in 2px slices, each shifted sideways.
+      const amp = Math.min(p, 3) * 3.2;
+      for (let y = 0; y < H; y += 2) {
+        const dx = Math.sin(y * 0.06 + t * 2.2) * amp;
+        sctx.drawImage(scene, 0, y, W, 2, dx - amp, y, W + amp * 2, 2);
+      }
+    } else {
+      sctx.drawImage(scene, 0, 0);
+    }
+
+    // Double vision
+    if (p > 0.15) {
+      sctx.globalAlpha = Math.min(0.5, p * 0.28);
+      sctx.drawImage(scene, Math.sin(t * 1.1) * p * 3.5, Math.cos(t * 0.8) * p * 2);
+      sctx.globalAlpha = 1;
+    }
+    sctx.restore();
+
+    // ---- Overlays (not wobbled, not blurred) ----
+    if (hang > 0.02) {
+      sctx.fillStyle = 'rgba(120,140,60,' + (hang * 0.12).toFixed(3) + ')';
+      sctx.fillRect(0, 0, W, H);
+    }
+    const va = Math.min(0.85, 0.12 + hang * 0.5 + p * 0.05 + Math.sin(t * 5) * 0.04 * hang);
+    const grad = sctx.createRadialGradient(W / 2, H / 2, H * 0.32, W / 2, H / 2, W * 0.62);
+    grad.addColorStop(0, 'rgba(20,0,0,0)');
+    grad.addColorStop(1, 'rgba(20,0,0,' + va.toFixed(3) + ')');
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, W, H);
+
+    // Eyelid: heavy blinks when very drunk
+    if (p > 1.5) {
+      const lid = Math.pow(Math.max(0, Math.sin(t * 0.6)), 20) * Math.min(1, (p - 1.5) * 1.2);
+      if (lid > 0.01) {
+        sctx.fillStyle = 'rgba(0,0,0,' + (lid * 0.95).toFixed(3) + ')';
+        sctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    if (g.blackout > 0) {
+      sctx.fillStyle = 'rgba(0,0,0,' + Math.min(1, g.blackout).toFixed(3) + ')';
+      sctx.fillRect(0, 0, W, H);
+    }
+
+    if (g.fade > 0) {
+      sctx.fillStyle = 'rgba(0,0,0,' + Math.min(1, g.fade / 0.4).toFixed(3) + ')';
+      sctx.fillRect(0, 0, W, H);
+    }
+
+    if (wake > 0) {
+      sctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, wake).toFixed(3) + ')';
+      sctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  return { apply };
+})();

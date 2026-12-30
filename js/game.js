@@ -1,0 +1,703 @@
+'use strict';
+
+// Game state, update loop, interaction and HUD.
+// `g` is the single mutable game state object; item/dialogue code receives it.
+GTK.game = (function () {
+  const C = GTK.config, U = GTK.util, W = GTK.world, D = GTK.dialogue, ITEMS = GTK.items;
+  const input = GTK.input;
+  const $ = (id) => document.getElementById(id);
+
+  const screen = $('screen');
+  const sctx = screen.getContext('2d');
+  const scene = document.createElement('canvas');
+  scene.width = C.viewW;
+  scene.height = C.viewH;
+  const ctx = scene.getContext('2d');
+
+  const el = {
+    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'),
+    arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
+    dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
+    title: $('title'), ending: $('ending'), endStats: $('endStats'),
+  };
+
+  const g = {};
+  const thresholds = [
+    { p: 1.0, msg: 'Maailma alkaa kallistua.' },
+    { p: 1.8, msg: 'Lattia liikkuu. Tai sinä.' },
+    { p: 2.5, msg: 'Pokkari ei ota sinua sisään tässä kunnossa. Odota, että selviät.' },
+  ];
+
+  // ---- Setup -------------------------------------------------------------
+
+  function init() {
+    g.state = 'title';
+    g.time = 0;
+    g.clock = 0;
+    g.money = C.startMoney;
+    g.promille = C.startPromille;
+    g.hangover = C.startHangover;
+    g.wake = 0;
+    g.shake = 0;
+    g.stats = { bottles: 0, drinks: 0, hits: 0, bumps: 0, maxPromille: 0, earned: 0 };
+    g.crossed = 0;
+    g.scene = 'out';
+    g.flags = {};
+    // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
+    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0 };
+    g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
+    g.visions = [];
+    g.visionCd = 6;
+    g.passT = 0;
+    g.blackout = 0;
+    g.arrowQuest = true;
+    g.fade = 0;
+    g.player = { x: W.start.x, y: W.start.y, face: 1, phase: 0, moving: false, vehicle: null, stumbleCd: 3, stumbleT: 0, sx: 0, sy: 0 };
+    g.npcs = [];
+    const addNpcs = (list, scene) => list.forEach(n => g.npcs.push(Object.assign({ vx: 0, vy: 0, hitCd: 0, bubble: null, flags: {}, face: 1, scene }, n)));
+    addNpcs(W.npcs, 'out');
+    Object.keys(W.interiors).forEach(id => addNpcs(W.interiors[id].npcs, id));
+    g.vehicles = W.vehicles.map(v => Object.assign({ speed: 0 }, v, { type: GTK.vehicleTypes[v.type] }));
+    g.pickups = W.pickups.map(p => Object.assign({ alive: true, scene: 'out' }, p));
+    Object.keys(W.interiors).forEach(id => W.interiors[id].pickups.forEach(p => g.pickups.push(Object.assign({ alive: true, scene: id }, p))));
+    g.cam = { x: 0, y: 0 };
+    g.dlg = null;
+    g.toastT = 0;
+    g.interact = null;
+    updateCamera(1, true);
+    el.title.hidden = false;
+    el.ending.hidden = true;
+    el.dialog.hidden = true;
+    el.toast.classList.remove('on');
+  }
+
+  g.toast = function (msg, sec) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('on');
+    g.toastT = sec || 2.6;
+  };
+
+  g.drink = function (promille, hangoverRelief) {
+    g.promille = Math.min(C.maxPromille, g.promille + promille);
+    g.hangover = Math.max(0, g.hangover - hangoverRelief);
+    g.stats.drinks++;
+  };
+
+  g.pay = function (amount, msg) {
+    g.money += amount;
+    g.stats.earned += amount;
+    g.toast(msg || ('+' + amount + ' €'), 3);
+  };
+
+  g.dress = function (type) {
+    g.clothes[type] = true;
+    const n = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
+    if (n === 3 && !g.flags.dressed) {
+      g.flags.dressed = true;
+      g.toast('Täysin puettuna! Itäpuolen pensaikko väistyy. Tie aukeaa.', 4);
+    }
+  };
+
+  const visionKinds = { norsu: 'vaaleanpunainen norsu', kala: 'lentävä kala', nalle: 'Nalle-Pekka' };
+  g.spawnVision = function (kind) {
+    const S = scn();
+    const pl = g.player;
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 40;
+    const x = U.clamp(pl.x + Math.cos(a) * d, 30, S.w - 30), y = U.clamp(pl.y + Math.sin(a) * d, 60, S.h - 20);
+    g.visions.push({ x, y, kind, t: 0, life: 6, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.5) * 8 });
+  };
+
+  // Quest pickups are hidden until their quest reaches the required state.
+  g.pickupVisible = function (p) {
+    return !p.needs || g.q[p.needs.q] === p.needs.v;
+  };
+
+  g.give = function (type) {
+    const it = ITEMS[type];
+    it.apply(g);
+    g.toast(it.msg);
+  };
+
+  g.win = function () {
+    g.state = 'ending';
+    const s = g.stats, secs = Math.round(g.clock);
+    const mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
+    el.endStats.innerHTML =
+      'Aika: ' + mm + ':' + ss + '<br>' +
+      'Pulloja kerätty: ' + s.bottles + '<br>' +
+      'Juotuja juomia: ' + s.drinks + '<br>' +
+      'Suurin promille: ' + s.maxPromille.toFixed(2) + ' ‰<br>' +
+      'Kolhittuja kyläläisiä: ' + s.hits + '<br>' +
+      'Kolhittuja seiniä: ' + s.bumps + '<br>' +
+      'Palveluksilla ansaittu: ' + s.earned + ' €' +
+      (g.flags.knowsSecret ? '<br>Tiedät Pokkarin salaisuuden. Nalle-Pekka kiittää.' : '');
+    el.ending.hidden = false;
+  };
+
+  function start() {
+    el.title.hidden = true;
+    g.wake = 3;
+    openDialog('Sinä', D.intro);
+  }
+
+  // ---- Collision ---------------------------------------------------------
+
+  // The map the player is currently in: the outdoor world or an interior.
+  // Both expose w, h and solids.
+  function scn() { return g.scene === 'out' ? W : W.interiors[g.scene]; }
+
+  function collides(x, y, r) {
+    const S = scn();
+    if (x < r || y < r || x > S.w - r || y > S.h - r) return true;
+    const solids = S.solids;
+    for (let i = 0; i < solids.length; i++) {
+      if (U.hitRect(x, y, r, solids[i])) return true;
+    }
+    if (S === W && !g.flags.dressed && U.hitRect(x, y, r, W.gate)) return true;
+    return false;
+  }
+
+  // Axis-separated move so entities slide along walls. Returns true if blocked.
+  function moveCollide(e, dx, dy, r) {
+    let hit = false;
+    e.x += dx;
+    if (collides(e.x, e.y, r)) { e.x -= dx; hit = true; }
+    e.y += dy;
+    if (collides(e.x, e.y, r)) { e.y -= dy; hit = true; }
+    return hit;
+  }
+
+  // ---- Dialogue ----------------------------------------------------------
+
+  function openDialog(name, lines, after) {
+    g.state = 'dialog';
+    // Lines may be plain strings (spoken by `name`) or { who, text }.
+    const norm = lines.map(l => (typeof l === 'string' ? { who: name, text: l } : l));
+    g.dlg = { name, lines: norm, i: 0, shown: 0, after };
+    el.dialog.hidden = false;
+    el.dlgName.textContent = norm[0].who;
+    el.dlgText.textContent = '';
+  }
+
+  function closeDialog() {
+    const after = g.dlg.after;
+    g.dlg = null;
+    el.dialog.hidden = true;
+    g.state = 'play';
+    if (after) after();
+  }
+
+  function dialogUpdate(dt) {
+    const d = g.dlg;
+    const line = d.lines[d.i].text;
+    d.shown = Math.min(line.length, d.shown + dt * 55);
+    if (input.consume('act')) {
+      if (d.shown < line.length) {
+        d.shown = line.length;
+      } else {
+        d.i++;
+        d.shown = 0;
+        if (d.i >= d.lines.length) { closeDialog(); return; }
+      }
+    }
+    el.dlgName.textContent = d.lines[d.i].who;
+    el.dlgText.textContent = d.lines[d.i].text.slice(0, Math.floor(d.shown));
+  }
+
+  // ---- Player ------------------------------------------------------------
+
+  // Very drunk: now and then the controls flip for a moment.
+  function scramble(dt, p) {
+    const pl = g.player;
+    if (pl.invertT > 0) { pl.invertT -= dt; return -1; }
+    if (p > 1.6) {
+      pl.invertCd = (pl.invertCd == null ? 5 : pl.invertCd) - dt;
+      if (pl.invertCd <= 0) {
+        pl.invertCd = 7 + Math.random() * 7 / p;
+        pl.invertT = 0.6 + Math.random() * 0.5;
+        g.toast('Suunta hukassa!', 1.2);
+      }
+    }
+    return 1;
+  }
+
+  function walk(dt) {
+    const pl = g.player, p = g.promille;
+    const inp = input.axis();
+    const inv = scramble(dt, p);
+    let ax = inp.x * inv, ay = inp.y * inv;
+    const len = Math.hypot(ax, ay);
+    pl.moving = len > 0;
+    if (len > 0) {
+      ax /= len; ay /= len;
+      // Drunk steering: input direction drifts left and right.
+      const wob = (Math.sin(g.time * 1.9) + Math.sin(g.time * 3.3 + 1)) * 0.5 * Math.min(p, 3) * 0.55;
+      const c = Math.cos(wob), s = Math.sin(wob);
+      const nx = ax * c - ay * s;
+      ay = ax * s + ay * c;
+      ax = nx;
+      if (ax > 0.1) pl.face = 1; else if (ax < -0.1) pl.face = -1;
+    }
+
+    // Random stumbles when properly drunk.
+    if (p > 0.45) {
+      pl.stumbleCd -= dt;
+      if (pl.stumbleCd <= 0) {
+        pl.stumbleCd = 2 + Math.random() * 4 / p;
+        pl.stumbleT = 0.35;
+        const a = Math.random() * Math.PI * 2;
+        pl.sx = Math.cos(a) * (32 + 18 * Math.min(p, 3));
+        pl.sy = Math.sin(a) * (32 + 18 * Math.min(p, 3));
+        if (Math.random() < 0.4) g.toast('*hik*', 1);
+      }
+    }
+    if (pl.stumbleT > 0) {
+      pl.stumbleT -= dt;
+      moveCollide(pl, pl.sx * dt, pl.sy * dt, C.playerRadius);
+    }
+
+    let speed = input.held('run') ? C.runSpeed : C.walkSpeed;
+    speed *= 1 - (g.hangover / 100) * 0.3;
+    if (!g.clothes.kengat) speed *= 0.85;                      // barefoot
+    const blocked = moveCollide(pl, ax * speed * dt, ay * speed * dt, C.playerRadius);
+    if (blocked && !g.flags.dressed && g.scene === 'out' && pl.moving && g.time - (g.nakedMsgT || -9) > 4 &&
+        U.pointInRect(pl.x, pl.y, { x: W.harju.x - 14, y: W.harju.y - 14, w: W.harju.w + 28, h: W.harju.h + 28 })) {
+      g.nakedMsgT = g.time;
+      g.toast(g.clothes.kengat || g.clothes.housut || g.clothes.paita ? 'Vielä puuttuu vaatteita. Metsä ei päästä sinua.' : 'Et lähde alasti. Metsä on liian tiheää. Etsi vaatteet.', 3);
+    }
+    if (pl.moving) pl.phase += dt * (input.held('run') ? 14 : 9);
+  }
+
+  function drive(dt) {
+    const pl = g.player, v = pl.vehicle, T = v.type, p = g.promille;
+    const inp = input.axis();
+    inp.x *= scramble(dt, p);
+    const throttle = -inp.y;
+
+    if (throttle > 0) v.speed += T.accel * dt;
+    else if (throttle < 0) v.speed -= (v.speed > 0 ? T.brake : T.accel * 0.5) * dt;
+    else v.speed -= Math.sign(v.speed) * Math.min(Math.abs(v.speed), T.friction * dt);
+    v.speed = U.clamp(v.speed, -T.max * 0.4, T.max);
+
+    // Steering needs forward motion. Drunk drivers wander across the road.
+    const grip = Math.min(1, Math.abs(v.speed) / 40) * Math.sign(v.speed);
+    const drift = (Math.sin(g.time * 1.3) + Math.sin(g.time * 2.9 + 2)) * 0.5 * Math.min(p, 3) * 0.65;
+    v.h += (inp.x * T.turn + drift) * grip * dt;
+
+    const hit = moveCollide(v, Math.cos(v.h) * v.speed * dt, Math.sin(v.h) * v.speed * dt, T.r);
+    if (hit) {
+      if (Math.abs(v.speed) > 60) {
+        g.shake = 5;
+        g.stats.bumps++;
+        g.hangover = Math.min(100, g.hangover + 3);
+        g.toast(U.pick(D.bumpLines), 1.2);
+      }
+      v.speed *= 0.4;
+    }
+    pl.x = v.x; pl.y = v.y;
+    pl.moving = false;
+    if (Math.cos(v.h) > 0.2) pl.face = 1; else if (Math.cos(v.h) < -0.2) pl.face = -1;
+  }
+
+  function enterVehicle(v) {
+    const pl = g.player;
+    pl.vehicle = v;
+    pl.x = v.x; pl.y = v.y;
+    g.toast(v.type.name + ': ylös/alas kaasu ja jarru, sivulle ohjaus. E poistuu.', 3.2);
+  }
+
+  function exitVehicle() {
+    const pl = g.player, v = pl.vehicle;
+    for (let k = 0; k < 24; k++) {
+      const a = v.h + Math.PI / 2 + k * (Math.PI / 12);
+      const d = v.type.r + 8;
+      const x = v.x + Math.cos(a) * d, y = v.y + Math.sin(a) * d;
+      if (!collides(x, y, C.playerRadius)) {
+        pl.x = x; pl.y = y; pl.vehicle = null; v.speed = 0;
+        return;
+      }
+    }
+    g.toast('Ei tilaa poistua.');
+  }
+
+  // ---- NPCs / pickups ----------------------------------------------------
+
+  function npcUpdate(dt) {
+    for (const n of g.npcs) {
+      if (n.scene !== g.scene) continue;
+      if (n.hitCd > 0) n.hitCd -= dt;
+      if (n.stun > 0) n.stun -= dt;
+      // Cycling granny: follow the route, slow down near the player, stop while talking.
+      if (n.route && !(n.stun > 0) && g.state === 'play') {
+        const wp = n.route[n.wp || 0];
+        const dx = wp.x - n.x, dy = wp.y - n.y, d = Math.hypot(dx, dy);
+        if (d < 4) n.wp = ((n.wp || 0) + 1) % n.route.length;
+        else {
+          const pd = U.dist(g.player.x, g.player.y, n.x, n.y);
+          const slow = U.clamp((pd - 18) / 40, 0, 1);
+          n.x += (dx / d) * n.speed * slow * dt;
+          n.y += (dy / d) * n.speed * slow * dt;
+          if (Math.abs(dx) > 1) n.face = dx > 0 ? 1 : -1;
+        }
+      }
+      if (n.bubble) { n.bubble.t -= dt; if (n.bubble.t <= 0) n.bubble = null; }
+      if (n.vx || n.vy) {
+        moveCollide(n, n.vx * dt, n.vy * dt, 4);
+        const k = Math.exp(-4 * dt);
+        n.vx *= k; n.vy *= k;
+        if (Math.hypot(n.vx, n.vy) < 3) { n.vx = 0; n.vy = 0; }
+      }
+      // Running people over (very GTA).
+      for (const v of g.vehicles) {
+        if (Math.abs(v.speed) < 70 || n.hitCd > 0) continue;
+        if (U.dist(v.x, v.y, n.x, n.y) < v.type.r + 6) {
+          const dir = Math.sign(v.speed);
+          n.vx = Math.cos(v.h) * Math.abs(v.speed) * 1.1 * dir;
+          n.vy = Math.sin(v.h) * Math.abs(v.speed) * 1.1 * dir;
+          n.hitCd = 1.5;
+          if (n.route) n.stun = 2.5;
+          n.bubble = { text: U.pick(n.route ? D.grannyHitLines : D.hitLines), t: 1.8 };
+          g.stats.hits++;
+          g.shake = 4;
+        }
+      }
+    }
+  }
+
+  function pickupUpdate() {
+    const pl = g.player;
+    const reach = 11 + (pl.vehicle ? pl.vehicle.type.r : 0);
+    for (const p of g.pickups) {
+      if (!p.alive || p.scene !== g.scene || !g.pickupVisible(p)) continue;
+      if (U.dist(pl.x, pl.y, p.x, p.y) < reach) {
+        p.alive = false;
+        g.give(p.type);
+      }
+    }
+  }
+
+  function findInteraction() {
+    const pl = g.player;
+    if (pl.vehicle) return { kind: 'exit', label: 'Poistu: ' + pl.vehicle.type.name };
+    let best = null, bd = C.interactRange;
+    const consider = (d, it) => { if (d < bd) { bd = d; best = it; } };
+    for (const n of g.npcs) {
+      if (n.scene !== g.scene) continue;
+      const d = U.dist(pl.x, pl.y, n.x, n.y) * (C.interactRange / (n.reach || C.interactRange));
+      consider(d, { kind: 'npc', npc: n, label: 'Puhu: ' + n.name });
+    }
+    if (g.scene === 'out') {
+      for (const v of g.vehicles) {
+        consider(U.dist(pl.x, pl.y, v.x, v.y) - v.type.r + 6, { kind: 'vehicle', v, label: 'Nouse: ' + v.type.name });
+      }
+      for (const b of W.buildings) {
+        if (!b.enter) continue;
+        consider(U.dist(pl.x, pl.y, b.door.x, b.y + b.h), { kind: 'door', b, label: 'Mene sisään: ' + b.name });
+      }
+    } else {
+      for (const pr of W.interiors[g.scene].props) {
+        consider(U.dist(pl.x, pl.y, pr.x, pr.y), { kind: 'prop', prop: pr, label: pr.label });
+      }
+    }
+    return best;
+  }
+
+  function talk(n) {
+    const pl = g.player;
+    n.face = pl.x < n.x ? -1 : 1;
+    const res = D.npc[n.id](g, n);
+    openDialog(n.name, D.prelude(g, n).concat(res.lines), res.after);
+  }
+
+  function changeScene(scene, x, y) {
+    g.scene = scene;
+    g.player.x = x; g.player.y = y;
+    g.player.stumbleT = 0;
+    g.fade = 0.4;
+    g.interact = null;
+    updateCamera(1, true);
+  }
+
+  function enterBuilding(b) {
+    const I = W.interiors[b.enter];
+    // The bouncer decides who gets in. Without a pass the door "talks" to him.
+    if (b.enter === 'europub' && !g.flags.pubPass) {
+      talk(g.npcs.find(n => n.id === 'pokkari'));
+      return;
+    }
+    changeScene(b.enter, I.spawn.x, I.spawn.y);
+  }
+
+  function leaveBuilding() {
+    const b = W.buildings.find(bb => bb.enter === g.scene);
+    changeScene('out', b.door.x, b.y + b.h + 12);
+  }
+
+  function interact() {
+    const it = g.interact;
+    if (!it) return;
+    if (it.kind === 'exit') exitVehicle();
+    else if (it.kind === 'vehicle') enterVehicle(it.v);
+    else if (it.kind === 'door') enterBuilding(it.b);
+    else if (it.kind === 'prop') {
+      const res = D.props[it.prop.id](g);
+      openDialog(it.prop.label, res.lines, res.after);
+    } else if (it.kind === 'npc') talk(it.npc);
+  }
+
+  // ---- Per-frame update --------------------------------------------------
+
+  // ---- Hallucinations and passing out -----------------------------------
+
+  function updateVisions(dt) {
+    const pl = g.player, p = g.promille;
+    for (const v of g.visions) {
+      v.t += dt;
+      v.x += v.vx * dt; v.y += v.vy * dt;
+      if (U.dist(pl.x, pl.y, v.x, v.y) < 14 && v.t > 1) {
+        v.t = v.life;
+        g.toast('Se ei ollut oikea ' + visionKinds[v.kind] + '. Tai oli. Ei ollut.', 2.2);
+      }
+    }
+    g.visions = g.visions.filter(v => v.t < v.life);
+    if (p > 1.8) {
+      g.visionCd -= dt;
+      if (g.visionCd <= 0 && g.visions.length < 3) {
+        g.visionCd = (8 + Math.random() * 8) / Math.min(p, 3);
+        g.spawnVision(U.pick(['norsu', 'kala', 'nalle']));
+      }
+    }
+  }
+
+  function startPassout() {
+    const pl = g.player;
+    if (pl.vehicle) { pl.vehicle.speed = 0; pl.vehicle = null; }
+    g.state = 'passout';
+    g.passT = 4.5;
+    g.toast('Sammut.', 4);
+  }
+
+  function passoutUpdate(dt) {
+    g.passT -= dt;
+    g.blackout = U.clamp(Math.min(4.5 - g.passT, g.passT) / 0.8, 0, 1);
+    if (g.passT <= 0) {
+      const pl = g.player;
+      g.blackout = 0;
+      g.promille = 1.4;
+      g.hangover = Math.min(100, g.hangover + 25);
+      g.visions = [];
+      const lost = Math.min(3, g.money);
+      g.money -= lost;
+      // Wake up somewhere nearby that is not inside a wall.
+      for (let i = 0; i < 30; i++) {
+        const x = pl.x + (Math.random() - 0.5) * 240, y = pl.y + (Math.random() - 0.5) * 160;
+        if (!collides(x, y, C.playerRadius + 2)) { pl.x = x; pl.y = y; break; }
+      }
+      g.fade = 0.4;
+      updateCamera(1, true);
+      g.state = 'play';
+      openDialog('Sinä', [
+        'Heräät. Ei muistikuvaa. Poskessa on jälki jostain, mikä oli todennäköisesti kenkä.',
+        lost > 0 ? 'Taskut on käyty läpi. ' + lost + ' € puuttuu. Ei hätää, joku tarvitsi sitä selvästi enemmän.' : 'Taskut on käyty läpi. Löytyi tyhjää. Joku on pettynyt.',
+        'Krapula on takaisin. Promillet putosivat. Päässä soi jukeboksi.',
+      ]);
+    }
+  }
+
+  function playUpdate(dt) {
+    g.clock += dt;
+    if (g.player.vehicle) drive(dt); else walk(dt);
+    npcUpdate(dt);
+    pickupUpdate();
+
+    g.promille = Math.max(0, g.promille - C.promilleDecayPerSec * dt);
+    g.hangover = Math.max(0, g.hangover - C.hangoverDecayPerSec * dt);
+    g.stats.maxPromille = Math.max(g.stats.maxPromille, g.promille);
+
+    while (g.crossed < thresholds.length && g.promille >= thresholds[g.crossed].p) {
+      g.toast(thresholds[g.crossed].msg, 3.2);
+      g.crossed++;
+    }
+    while (g.crossed > 0 && g.promille < thresholds[g.crossed - 1].p - 0.2) g.crossed--;
+
+    updateVisions(dt);
+    if (g.promille >= 2.9 && Math.random() < dt * 0.4) { startPassout(); return; }
+
+    // Kitchen timer
+    const f = g.flags;
+    if (f.orderedAt != null && !f.pizzaReady && g.clock - f.orderedAt >= C.pizzaWaitSec) {
+      f.pizzaReady = true;
+      g.toast('Pitsa on valmis! Hae se tiskiltä.', 3.5);
+    }
+
+    // Walking into the exit zone leaves the building.
+    if (g.scene !== 'out') {
+      const ex = W.interiors[g.scene].exit;
+      if (U.pointInRect(g.player.x, g.player.y, ex)) { leaveBuilding(); return; }
+    }
+
+    if (input.consume('tab')) {
+      g.arrowQuest = !g.arrowQuest;
+      g.toast(g.arrowQuest ? 'Nuoli: tehtävä' : 'Nuoli: Europub', 1.2);
+    }
+    g.interact = findInteraction();
+    if (input.consume('act')) interact();
+  }
+
+  function updateCamera(dt, snap) {
+    if (g.scene !== 'out') { g.cam.x = 0; g.cam.y = 0; g.camX = 0; g.camY = 0; return; }
+    const pl = g.player, p = g.promille;
+    const tx = pl.x - C.viewW / 2, ty = pl.y - C.viewH / 2 - 10;
+    const k = snap ? 1 : Math.min(1, dt * 6);
+    g.cam.x += (tx - g.cam.x) * k;
+    g.cam.y += (ty - g.cam.y) * k;
+    let ox = Math.sin(g.time * 1.2) * p * 8, oy = Math.cos(g.time * 0.9) * p * 5;
+    if (g.shake > 0) { ox += (Math.random() - 0.5) * g.shake; oy += (Math.random() - 0.5) * g.shake; }
+    g.camX = Math.round(U.clamp(g.cam.x + ox, 0, W.w - C.viewW));
+    g.camY = Math.round(U.clamp(g.cam.y + oy, 0, W.h - C.viewH));
+  }
+
+  // Next quest destination (outdoors), or null.
+  function questTarget() {
+    const q = g.q;
+    const npc = (id) => g.npcs.find(n => n.id === id && n.scene === 'out');
+    const at = (text, o) => ({ text, x: o.x, y: o.y });
+    const stops = {
+      1: ['ilpo', 'Vie paketti Ilpolle (koulu)'],
+      2: ['pappi', 'Vie paketti Pappille (kirkko)'],
+      3: ['raili', 'Vie paketti Railille (stadion)'],
+      4: ['matti', 'Vie paketti Matille (Wanha Koira)'],
+      5: ['pokkari', 'Vie Nalle-Pekka Pokkarille (Europub)'],
+    };
+    const door = (id) => { const b = W.buildings.find(bb => bb.id === id); return { x: b.door.x, y: b.y + b.h }; };
+    if (q.paketti >= 1 && q.paketti <= 5) return at(stops[q.paketti][1], npc(stops[q.paketti][0]));
+    if (q.rehtori === 1) return at('Pyyhi liitutaulu koulussa', door('koulu'));
+    if (q.rehtori === 2) return at('Kerro Ijäkselle (koulu)', door('koulu'));
+    if (q.kello === 1) return at('Soita kirkonkelloa (kirkko)', door('kirkko'));
+    if (q.kello === 2) return at('Kerro Papille (kirkko)', npc('pappi'));
+    if (q.velka === 1) return at('Perimistä Matilta (Wanha Koira)', npc('matti'));
+    if (q.velka === 2) return at('Vie kolikot Pirkolle (Wanha Koira)', door('koira'));
+    if (q.kissa === 1) return at('Etsi Mauri-kissa stadionin pohjoispuolelta', g.pickups.find(p => p.type === 'kissa'));
+    if (q.kissa === 2) return at('Vie Mauri Railille (stadion)', npc('raili'));
+    if (q.kalja === 1) {
+      const n = g.stats.drinks - q.kaljaBase;
+      return n >= 2 ? at('Palaa Matin luo (Wanha Koira)', npc('matti'))
+                    : { text: 'Juo oluita Matin puolesta (' + n + '/2)', x: null };
+    }
+    return null;
+  }
+
+  function objective() {
+    const f = g.flags, price = C.pizzaPrice;
+    if (!f.dressed) {
+      const have = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
+      const miss = g.pickups.find(p => p.alive && !g.clothes[p.type] && ['kengat', 'housut', 'paita'].indexOf(p.type) >= 0 && p.scene === g.scene);
+      const target = miss ? { x: miss.x, y: miss.y } : null;
+      if (g.scene === 'out') return { text: 'Etsi vaatteet (' + have + '/3): kengät, housut, paita' + (g.clothes.paita ? '' : ' (paita majalla)'), target: g.clothes.paita ? target : W.buildings.find(b => b.id === 'harjumaja') && { x: 195, y: 1130 } };
+      return { text: 'Etsi vaatteet (' + have + '/3)', target };
+    }
+    if (g.scene === 'out') {
+      const need = Math.max(0, price - g.money);
+      const qt = questTarget();
+      if (qt && g.arrowQuest) {
+        return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '[Tab] Europub' };
+      }
+      const hint = qt ? '[Tab] tehtävä' : '';
+      if (f.pubPass) return { text: 'Europub, sisään', target: W.goal, hint };
+      return { text: 'Europub' + (need > 0 ? ' · pitsaan puuttuu ' + need + ' €' : ' · rahaa riittää'), target: W.goal, hint };
+    }
+    if (g.scene !== 'europub') {
+      const I = W.interiors[g.scene], q = g.q;
+      const npc = (id) => g.npcs.find(n => n.id === id && n.scene === g.scene);
+      const prop = (id) => I.props.find(pr => pr.id === id);
+      let t = null, text = 'Ulos: alareunan ovi';
+      if (g.scene === 'koulu') {
+        if (q.rehtori === 1) { t = prop('taulu'); text = 'Pyyhi liitutaulu'; }
+        else if (q.rehtori === 0 || q.rehtori === 2) { t = npc('ijas'); text = 'Puhu Ijäkselle'; }
+      } else if (g.scene === 'kirkko') {
+        if (q.kello === 1) { t = prop('kello'); text = 'Vedä kellonnuorasta'; }
+      } else if (g.scene === 'koira') {
+        if (q.velka === 0 || q.velka === 2) { t = npc('pirkko'); text = 'Puhu Pirkolle'; }
+      }
+      return { text, target: t ? { x: t.x, y: t.y } : { x: I.exit.x + 20, y: I.exit.y }, hint: '' };
+    }
+    const goal = W.interiors[g.scene].goal;
+    if (f.pizzaReady) return { text: 'Hae pitsa Pesoselta', target: goal };
+    if (f.orderedAt != null) return { text: 'Pitsa uunissa. Juo, pelaa, odota', target: null };
+    return { text: 'Tilaa pitsa Pesoselta', target: goal };
+  }
+
+  function updateHud(dt) {
+    el.barHang.style.width = g.hangover.toFixed(1) + '%';
+    el.barProm.style.width = Math.min(100, (g.promille / C.maxPromille) * 100).toFixed(1) + '%';
+    el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
+    el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
+    el.valMoney.textContent = g.money + ' €';
+
+    const obj = objective();
+    el.arrow.hidden = !obj.target;
+    if (obj.target) {
+      const dx = obj.target.x - g.player.x, dy = obj.target.y - g.player.y;
+      el.arrow.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+      el.goalText.textContent = obj.text + ' · ' + Math.round(Math.hypot(dx, dy) / 4) + ' m' + (obj.hint ? '  ' + obj.hint : '');
+    } else {
+      el.goalText.textContent = obj.text + (obj.hint ? '  ' + obj.hint : '');
+    }
+
+    el.prompt.textContent = (g.state === 'play' && g.interact) ? '[E] ' + g.interact.label : '';
+    if (g.toastT > 0) {
+      g.toastT -= dt;
+      if (g.toastT <= 0) el.toast.classList.remove('on');
+    }
+  }
+
+  function update(dt) {
+    g.time += dt;
+    if (g.wake > 0) g.wake = Math.max(0, g.wake - dt);
+    if (g.shake > 0) g.shake = Math.max(0, g.shake - dt * 12);
+    if (g.fade > 0) g.fade = Math.max(0, g.fade - dt);
+
+    if (g.state === 'title') {
+      if (input.consume('act')) start();
+    } else if (g.state === 'play') {
+      playUpdate(dt);
+    } else if (g.state === 'dialog') {
+      dialogUpdate(dt);
+      npcUpdate(dt);
+    } else if (g.state === 'passout') {
+      passoutUpdate(dt);
+    } else if (g.state === 'ending') {
+      if (input.consume('act')) init();
+    }
+    updateCamera(dt);
+    updateHud(dt);
+  }
+
+  function draw() {
+    // render.js reads g.cam; hand it the shaken/swayed integer camera.
+    const real = g.cam;
+    g.cam = { x: g.camX, y: g.camY };
+    GTK.render.drawScene(ctx, g);
+    g.cam = real;
+    GTK.effects.apply(sctx, scene, g);
+  }
+
+  let last = 0;
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - last) / 1000 || 0);
+    last = ts;
+    update(dt);
+    draw();
+    input.endFrame();
+    requestAnimationFrame(frame);
+  }
+
+  function boot() {
+    GTK.render.bake(W);
+    init();
+    requestAnimationFrame(frame);
+  }
+
+  boot();
+  return { state: g };
+})();

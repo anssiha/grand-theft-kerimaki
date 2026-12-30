@@ -1,0 +1,79 @@
+'use strict';
+
+// Pickup definitions. `apply(g)` receives the game state object.
+// shape is used by the renderer: bottle | can | thermos | spirits
+GTK.items = {
+  pullo: {
+    name: 'Pullo',
+    shape: 'bottle',
+    color: '#3a8f3a',
+    msg: 'Pullo! +2 €',
+    apply(g) { g.money += 2; g.stats.bottles++; },
+  },
+  olut: {
+    name: 'Olut',
+    shape: 'can',
+    color: '#e0b02a',
+    msg: 'Olut. Hiuksia koiralta.',
+    apply(g) { g.drink(0.6, 12); },
+  },
+  lonkero: {
+    name: 'Lonkero',
+    shape: 'can',
+    color: '#d86a8a',
+    msg: 'Lonkero. Maistuu limsalta, vaikuttaa kuin lekalta.',
+    apply(g) { g.drink(0.7, 10); },
+  },
+  kahvi: {
+    name: 'Kahvi',
+    shape: 'thermos',
+    color: '#c0392b',
+    msg: 'Kahvia. Krapula -25.',
+    apply(g) {
+      g.hangover = Math.max(0, g.hangover - 25);
+      g.promille = Math.max(0, g.promille - 0.15);
+    },
+  },
+  kissa: {
+    name: 'Mauri',
+    shape: 'cat',
+    color: '#d08a3a',
+    msg: 'Mauri-kissa nousee olkapäällesi ja sihisee. Vie se Railille.',
+    apply(g) { g.q.kissa = 2; },
+  },
+  kengat: {
+    name: 'Kengät',
+    shape: 'shoes',
+    color: '#5a3a22',
+    msg: 'Kengät! Toinen on märkä, mutta ne ovat kengät.',
+    apply(g) { g.dress('kengat'); },
+  },
+  housut: {
+    name: 'Housut',
+    shape: 'pants',
+    color: '#34495e',
+    msg: 'Housut! Ne roikkuivat kuusessa. Kysymättä: miksi.',
+    apply(g) { g.dress('housut'); },
+  },
+  paita: {
+    name: 'Paita',
+    shape: 'shirt',
+    color: '#c0392b',
+    msg: 'Paita! Nuhjuinen, mutta sinun.',
+    apply(g) { g.dress('paita'); },
+  },
+  marjaviini: {
+    name: 'Mummon marjaviini',
+    shape: 'spirits',
+    color: '#c8a0d8',
+    msg: 'Mummon marjaviini. Maistuu mansikalta ja kuulostaa vaaralta.',
+    apply(g) { g.drink(1.0, 20); },
+  },
+  kossu: {
+    name: 'Kossupullo',
+    shape: 'spirits',
+    color: '#dfeef5',
+    msg: 'Kossua. Huono idea. Otat silti.',
+    apply(g) { g.drink(1.2, 25); },
+  },
+};

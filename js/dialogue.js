@@ -1,0 +1,583 @@
+'use strict';
+
+// Dialogue. Each NPC id maps to a function (g, npc) -> { lines: [...], after?: fn }.
+// `g` is the game state; npc.flags is per-NPC memory for "already talked" logic.
+GTK.dialogue = {
+  intro: [
+    'Ugh. Aurinko on henkilökohtainen loukkaus.',
+    'Jokin kutittaa. Kaikkialla. Avaat silmäsi: makaat muurahaiskeossa. Alasti.',
+    'Muurahaiset pitävät sinua uutena naapurina. Sinulla ei ole housuja, paitaa eikä kenkiä. Ja ihan kaikkialla on muurahaisia.',
+    'Harjumajan metsä on liian tiheää alasti kuljettavaksi. Etsi vaatteet: kengät, housut ja paita. Sitten pubille.',
+    'Pitsa maksaa 12 €. Taskussa ei ole taskuja, mutta jostain löytyy 4 €. Rahaa saa palveluksilla.',
+  ],
+
+  // Slurred speech for a drunk player. k grows with promille.
+  slur(text, p) {
+    const k = Math.min(1, Math.max(0, (p - 0.6) / 2.2));
+    return text.split(' ').map(w => {
+      if (Math.random() > k * 0.9 || w.length < 3) return w;
+      const r = Math.random();
+      if (r < 0.35) return w.replace(/[aeiouyäö]/, m => m + m + m);
+      if (r < 0.6) return w + '-' + w.slice(0, 2) + '...';
+      if (r < 0.8) return w.replace(/s/g, 'sh');
+      return w + ' *hic*';
+    }).join(' ');
+  },
+
+  drunkOpeners: [
+    'Moi, mä halusin vain... jutella. Kaikkien kanssa. Oon ihan selvä.',
+    'Kuule, onks täällä... sellanen... kuule.',
+    'Hei! Sä oot kaks! Hei kaikki!',
+    'Mä en ole humalassa. Mä olen vain vähän nopeampi kuin lattia.',
+    'Mitäs sulle kuuluu... ja mulle... tai sulle?',
+    'Anna mulle yks... anna mulle mitä sulla on. Mä otan sen.',
+  ],
+
+  confusedReplies: [
+    'Mitä? En ymmärtänyt sanaakaan. Okei, kerro uudestaan.',
+    'Puhutko sä suomea? Ei väliä. Kuuntelen.',
+    'Nyt hiljaa ja kiltisti. Mä yritän ymmärtää.',
+    'Joo joo. Sä tarkoitit jotain. Tiedän, mitä. Ehkä.',
+  ],
+
+  // Lines shown before an NPC's own lines when the player is drunk enough.
+  prelude(g, npc) {
+    const p = g.promille;
+    const out = [];
+    if (p >= 1.0 && Math.random() < 0.65) {
+      out.push({ who: 'Sinä', text: this.slur(GTK.util.pick(this.drunkOpeners), p) });
+      if (p >= 2.0 && Math.random() < 0.7) out.push({ who: npc.name, text: GTK.util.pick(this.confusedReplies) });
+    }
+    return out;
+  },
+
+  // Shown over an NPC's head when a vehicle hits them.
+  hitLines: [
+    'AU, VITTU!',
+    'Perkele!',
+    'Mihin sä ajat!',
+    'Mun polvi!',
+    'Hei! HEI!',
+    'Saatanan juntti!',
+    'Mä soitan Kimmolle!',
+  ],
+
+  grannyHitLines: ['HOH! MUN PYÖRÄ!', 'Katso eteesi, poika!', 'Mä kerron äidillesi!', 'Mun viini! Mun viini!', 'Tämä on viimeinen pisara, tämä!'],
+
+  // Shown as a toast when you crash.
+  bumpLines: ['Bonk.', 'Aijai.', 'Se oli seinä.', 'Puu ei väistänyt.', 'Ei se ollut siinä äsken.'],
+
+  npc: {
+    reijo(g, npc) {
+      if (!g.flags.dressed) {
+        npc.flags.hint = true;
+        return {
+          lines: [
+            'Jaaha. Harjumajan muurahaiskeossa tuhisee taas joku. Alasti. Kolmas viikko putkeen.',
+            'Älä katso mua noin. En mä ole ottanut sun vaatteita. Ne on levinneet pitkin metsää.',
+            'Kengät on jossain hiekalla, housut roikkuu puussa ja paita on majassa. Kysymättä miksi.',
+            'Metsä ei päästä sua ulos alasti. Ihan oikeasti. Sama juttu viime kerrallakin.',
+          ],
+        };
+      }
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        g.q.paketti = 1;
+        return {
+          lines: [
+            'Ahaa! Vaatteet päällä. Nyt näytät melkein ihmiseltä. Melkein.',
+            'Europubiin? Pitsalle? Pitsa maksaa 12 euroa. Sulla on taskussa 4 ja muurahaisia.',
+            'Tee mulle palvelus. Vie tää paketti Ilpolle koululle. Älä avaa. Se kolisee, mutta älä välitä siitä.',
+            'Ilpo maksaa kuljetuksesta. Sitten se ohjaa sua eteenpäin. Näin ne asiat täällä toimii.',
+            'Mopo on tuossa tien vieressä. En ole nähnyt mitään. Tässä kahvia.',
+          ],
+          after() { g.give('kahvi'); g.toast('Uusi tehtävä: Kiertävä paketti', 3); },
+        };
+      }
+      if (g.q.paketti === 1) return { lines: ['Paketti Ilpolle. Koululle. Pohjoiseen tietä pitkin. Mene jo.'] };
+      return { lines: ['Europub on itään. Mene jo. Mulla on latuja hoidettavana, ja yksi mies, joka ei lähde.'] };
+    },
+
+    ilpo(g, npc) {
+      if (g.q.paketti === 1) {
+        g.q.paketti = 2;
+        return {
+          lines: [
+            'Ilpo, koulun talkkari. Ai paketti Reijolta. Kolisee kivasti.',
+            'Hmm. Ei tää mulle kuulu. Tää on Pappin. Ne vaihtaa näitä keskenään kuin kortteja.',
+            'Tässä 4 euroa kuljetuksesta. Vie se Pappille kirkolle. Älä kysy mitä siinä on. Mä kysyin kerran.',
+          ],
+          after() { g.pay(4, 'Ilpo maksoi 4 €. Paketti: Pappille.'); },
+        };
+      }
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Pst. Ilpo, koulun talkkari. Älä kerro rehtorille. Tää on siivousainetta.',
+            '...No ei ole. Mutta se on 5,5 prosenttia.',
+            'Ota lonkero. Mulla on varasto lämmityskattilan takana.',
+          ],
+          after() { g.give('lonkero'); },
+        };
+      }
+      return { lines: ['Mä en oo nähnyt sua. Sä et oo nähnyt mua. Kouluun ei mennä tänään.'] };
+    },
+
+    pappi(g, npc) {
+      if (g.q.paketti === 2) {
+        g.q.paketti = 3;
+        return {
+          lines: [
+            'Poikani. Mitä sinulla on siinä paketissa? ...Älä vastaa.',
+            'Herra siunatkoon. Tämä ei ole minun. Tämä on Railin. Tai sitten Railin edesmenneen miehen.',
+            'Tässä viisi euroa. Pidä se kolehtina. Ja jos joku kysyy, et nähnyt minua.',
+          ],
+          after() { g.pay(5, 'Pappi maksoi 5 €. Paketti: Railille.'); },
+        };
+      }
+      const offer = [
+        'Kirkon kellot eivät ole soineet viikkoon. Suntio Kauko nukkuu penkissä, eikä ketään ole saanut hänestä irti.',
+        'Mene kirkkoon ja soita kellonnuoraa. Maksan 4 euroa. Ja jos Kauko herää, älä kerro hänelle, että minä käskin.',
+      ];
+      if (g.q.kello === 2) {
+        g.q.kello = 3;
+        return {
+          lines: ['Kellot soivat! Koko kylä kuuli. Jopa Kauko heräsi. Hetkeksi.', 'Tässä 4 euroa. Jumala kiittää. Ja minä.'],
+          after() { g.pay(4, 'Pappi maksoi 4 €.'); },
+        };
+      }
+      if (g.q.kello === 1) return { lines: ['Kellonnuora on kirkon sisällä, vasemmalla. Vedä. Voimalla.'] };
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        g.q.kello = 1;
+        return {
+          lines: [
+            'Poikani. Tämä on maailman suurin puukirkko. Kolmetuhatta nelisataa istumapaikkaa.',
+            'Viimeksi täällä oli yhtä paljon väkeä kuin sinulla on promilleja.',
+            'Jumala antaa anteeksi. Europubin Pokkari ei. Hän ei anna anteeksi mitään.',
+            'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.',
+          ].concat(offer),
+          after() { g.toast('Uusi tehtävä: Soita kirkonkelloja', 3); },
+        };
+      }
+      if (g.q.kello === 0) {
+        g.q.kello = 1;
+        return { lines: offer, after() { g.toast('Uusi tehtävä: Soita kirkonkelloja', 3); } };
+      }
+      return { lines: ['Mene rauhassa. Äläkä aja mopolla hautausmaan läpi. Se oli viime kerta.'] };
+    },
+
+    raili(g, npc) {
+      const q = g.q;
+      if (q.paketti === 3) {
+        q.paketti = 4;
+        return {
+          lines: [
+            'Kuule nuori mies! Mikäs paketti se siinä on? Anna tänne.',
+            '...Ei hyvä isä. Tämä ei ole minun. Tämä on Matin. Se unohti tämän tänne 1994.',
+            'Tässä 4 euroa. Mene viemään se Matille. Se on Wanhan Koiran terassilla. Tai sen alla.',
+          ],
+          after() { g.pay(4, 'Raili maksoi 4 €. Paketti: Matille.'); },
+        };
+      }
+      if (q.kissa === 0) {
+        q.kissa = 1;
+        return {
+          lines: [
+            'Kuule nuori mies! Haiset samalta kuin edesmennyt mieheni vuonna 1987.',
+            'Mauri-kissa karkasi. Se on lihava, ilkeä ja ainoa, joka vielä kuuntelee mua.',
+            'Se menee aina stadionin katsomon taakse. Hae se. Maksan 5 euroa. Ja älä kutsu sitä lihavaksi, se tietää.',
+          ],
+          after() { g.toast('Uusi tehtävä: Mauri-kissa', 3); },
+        };
+      }
+      if (q.kissa === 1) return { lines: ['Mauri on stadionin pohjoispuolella. Se sihisee. Älä ota henkilökohtaisesti.'] };
+      if (q.kissa === 2) {
+        q.kissa = 3;
+        return {
+          lines: [
+            'Mauri! Voi sinä pieni vastenmielinen otus! Missä sä olet ollut?!',
+            'Mauri sihisee sinulle. Se on kiitos.',
+            'Tässä viisi euroa. Ja kerro, jos näet Matin. Se on mulle velkaa kaksi kiloa silakkaa.',
+          ],
+          after() { g.pay(5, 'Raili maksoi 5 €.'); },
+        };
+      }
+      return { lines: ['Ei mulla ole enempää! Mene pesulle!'] };
+    },
+
+    matti(g, npc) {
+      const q = g.q;
+      if (q.paketti === 4) {
+        q.paketti = 5;
+        return {
+          lines: [
+            'Heeei! Paketti! Jaa jaa, mä avaan sen. Hic.',
+            '...',
+            'Voi vittu. Tää ei ole mun. Tää on Nalle-Pekka. Pokkarin Nalle-Pekka. Se nukkuu sen kanssa vieläkin.',
+            'Pokkari, ne iso koulukiusaaja. Se on hävinnyt sen -97, ja sillä oli sitten hirveä kuukausi, jonka koko koulu muistaa.',
+            'Tässä 4 euroa. Vie se Pokkarille Europubin ovelle. Mutta älä katso sitä silmiin. Ja älä naura. Tai naura, mutta vasta kun se on kääntänyt selän.',
+          ],
+          after() { g.pay(4, 'Matti maksoi 4 €. Nalle-Pekka: Pokkarille.'); },
+        };
+      }
+      if (q.velka === 1) {
+        q.velka = 2;
+        return {
+          lines: [
+            'Mitä?! Pirkko?! Hic. Mä en oo... ai. Se kolmen euron juttu.',
+            'Tässä. *kourallinen kolikoita, nöyhtää ja yksi hammas* Sano sille, että mä rakastan sitä. Tai ei. Ei, älä sano.',
+          ],
+          after() { g.toast('Sait Matilta kolikot. Vie ne Pirkolle.', 3); },
+        };
+      }
+      if (q.kalja === 0) {
+        q.kalja = 1;
+        q.kaljaBase = g.stats.drinks;
+        return {
+          lines: [
+            'Heeei! Sä oot se Harjumajan kaveri! Tää on Wanha Koira. Kermakannu on sisällä.',
+            'Kuule, mulla on yksi pyyntö. Juo mun kanssa kaksi olutta. Mä en juo yksin. Siitä tulee olo, että mä olen juoppo.',
+            'Mä maksan viisi euroa. Se on halvin hinta mitä on koskaan ollut sille, että joku tekee musta vähemmän yksinäisen.',
+            'Oluita on tuolla ja tuolla ja ainakin yksi puun alla. Hic.',
+          ],
+          after() { g.toast('Uusi tehtävä: Juo kaksi olutta (Matin kanssa)', 3.5); },
+        };
+      }
+      if (q.kalja === 1) {
+        const n = g.stats.drinks - q.kaljaBase;
+        if (n >= 2) {
+          q.kalja = 2;
+          return {
+            lines: [
+              'Kaksi?! Sä oot mun paras ystävä! Hic. Tai joku tuttu. Pirkko?',
+              'Tässä viisi euroa. Ja jos näät Pirkon, sano ettei mua ole.',
+            ],
+            after() { g.pay(5, 'Matti maksoi 5 €.'); },
+          };
+        }
+        return { lines: ['Vielä ' + (2 - n) + ' olutta. Mä odotan. Mä olen hyvä siinä. Mä olen odottanut Pirkkoa 1994 asti.'] };
+      }
+      return { lines: ['Zzz... mitä... ai sä. Onks Pirkko kysellyt?'] };
+    },
+
+    hayka(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Hoh hoh! Håykkä täällä, poika! Pyöräilen kylältä kylälle. Joka ikinen päivä. Vuodesta 1971.',
+            'Mä tiedän kaiken. Pappi vaihtaa viiniä, Ilpo vie siivousainetta, ja Pokkari itkee yksin kylpyhuoneessa.',
+            'Ota marjaviiniä. Itse tehty. Poliisi ei tiedä, ja jos tietää, se on mun veljenpoika.',
+          ],
+          after() { g.give('marjaviini'); },
+        };
+      }
+      const gossip = [
+        'Hoh! Pyörä tarvitsee öljyä. Ja mä tarvitsen lisää viiniä.',
+        'Pirkko ja Matti. Siitä ei sanota mitään. Hoh hoh. Siitä sanotaan kaikki.',
+        'Älä aja traktorilla mun yli. Viimeksi se oli Sepi. Hän istuu yhä siinä jakkarassa.',
+        'Ijäs ei ole se, joka hän luulee olevansa. Ei kukaan meistä. Hoh.',
+        'Jos näet norsun, se on viinan syytä. Jos näet vaaleanpunaisen norsun, se on mun viinan syytä.',
+      ];
+      const lines = [GTK.util.pick(gossip)];
+      if (g.promille > 1.5) lines.unshift('Hoh, sä näytät kahdelta. Ota vettä. Tai viinaa. Sama.');
+      return { lines };
+    },
+
+    ijas(g, npc) {
+      const q = g.q;
+      if (q.rehtori === 0) {
+        q.rehtori = 1;
+        const lines = [];
+        if (g.promille > 1) lines.push('Haiset kossulta. Oletko oppilas? Ei. Vanhempi? Ei. Vierailija. Kamalaa.');
+        lines.push(
+          'Ijäs. Rehtori. Kalju, iso ja kiinnostunut kurinpidosta.',
+          'Joku on piirtänyt taululle minusta kuvan. Se ei muistuta minua. Se muistuttaa minua koko koulun mielestä.',
+          'Pyyhi se pois. Maksan 5 euroa. Epäilen Pokkaria. Hän on yhä kolmannella luokalla, henkisesti.'
+        );
+        return { lines, after() { g.toast('Uusi tehtävä: Pyyhi taulu', 3); } };
+      }
+      if (q.rehtori === 1) return { lines: ['Taulu. Pyyhi se. Nyt. Se on tuolla seinällä, ja siinä on päätä.'] };
+      if (q.rehtori === 2) {
+        q.rehtori = 3;
+        return {
+          lines: [
+            'Taulu on puhdas. Ei jälkeäkään. Hyvä.',
+            'Tässä 5 euroa. Unohda koko asia. Muuten saat jälki-istuntoa. Aikuisena. Se on mahdollista.',
+          ],
+          after() { g.pay(5, 'Ijäs maksoi 5 €.'); },
+        };
+      }
+      return { lines: ['Koulu on tänään kiinni. Miksi sinä täällä olet? Mene pois. Ja älä mene Ilpon varastoon.'] };
+    },
+
+    pirkko(g, npc) {
+      const q = g.q;
+      if (q.velka === 0) {
+        q.velka = 1;
+        return {
+          lines: [
+            'Pirkko. Wanhan Koiran emäntä. Täällä ollaan oltu yhdeksänkymmentäkolmesta.',
+            'Matti on mulle velkaa 3 euroa kermakannusta. Käy kysymässä. Saat 4 euroa provisiota.',
+            'Se on vähän enemmän kuin velka, mutta kuka laskee.',
+          ],
+          after() { g.toast('Uusi tehtävä: Perimistä Matilta', 3); },
+        };
+      }
+      if (q.velka === 1) return { lines: ['Matti on ulkona terassilla. Sano että Pirkko kysyi. Se tietää jo.'] };
+      if (q.velka === 2) {
+        q.velka = 3;
+        return {
+          lines: [
+            'Kolikot... ja nöyhtää... ja hammas. Ihan Matti.',
+            'Tässä sun provisio. Neljä euroa. Ja jos näet sen, älä sano, että mä itkin.',
+          ],
+          after() { g.pay(4, 'Pirkko maksoi 4 €.'); },
+        };
+      }
+      return { lines: ['Kermakannu on tuossa. Älä juo sitä. Tai juo, mutta älä kerro, että mä sanoin.'] };
+    },
+
+    kauko(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Kauko. Suntio. Zzz... hm? Mitä? Nukuin vain silmiä lepuuttaen.',
+            'Kolmetuhatta nelisataa istumapaikkaa, ja mä oon löytänyt tän yhden. Kellot... joo. Ne soitetaan joskus. Kun Pappi huutaa.',
+          ],
+        };
+      }
+      return { lines: ['Zzz... aamen... zzz...'] };
+    },
+
+    taisto(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Tervetuloa Järvikalamuseoon. Meillä on 31 kalalajia, joista neljä on elävinä. Kolme ehkä.',
+            'Tuo hauki on 1,3 metriä pitkä. Pyydetty 1983. Se ei ole kuollut. Se vain lepää, hyvin pitkään.',
+            'Älä koske akvaarioon. Siellä asuu yksi kala. Se tietää asioita.',
+          ],
+        };
+      }
+      return { lines: ['Jos kuulet kalan puhuvan, sinun pitää lopettaa juominen. Tai ei. Pidetään vain hauskaa.'] };
+    },
+
+    kalle(g, npc) {
+      return {
+        lines: [
+          'Järvikalamuseo on kiinni. Hauki on sairaslomalla.',
+          'Ahven kuoli viime viikolla. Täytetty, joten se on nyt vähän eri tavalla kuollut.',
+        ],
+      };
+    },
+
+    // Bouncer. Talking to him, or trying the pub door, runs this. When he is
+    // satisfied he sets g.flags.pubPass and the door opens.
+    pokkari(g, npc) {
+      const price = GTK.config.pizzaPrice;
+      // Plot twist: the circling package is Pokkari's childhood teddy bear.
+      if (g.q.paketti === 5) {
+        g.q.paketti = 6;
+        return {
+          lines: [
+            'Mitä sulla on siinä? ...',
+            '...',
+            'NALLE-PEKKA. Mistä sä...! Kuka on nähnyt tän?! Sä oot nähnyt tän?!',
+            'Pokkari nyyhkii. Iso mies, pieni nalle. Kaksi vihollista kiltisti keskenään.',
+            'Okei. Kuuntele. Tää ei koskaan tapahtunut. Tässä 10 euroa. Ja ovet on sulle aina auki. Ja jos Matti kertoo jollekin...',
+            'Ei. Matti ei kerro. Mä käyn käymässä Matilla. Pelkästään juttelemassa.',
+          ],
+          after() {
+            g.pay(10, 'Pokkari maksoi 10 € vaitiolorahaa.');
+            g.flags.pubPass = true;
+            g.flags.knowsSecret = true;
+          },
+        };
+      }
+      if (g.flags.pubPass) {
+        return { lines: [g.flags.knowsSecret
+          ? 'Sisään vaan. Ja jos sanot sanaakaan Pekasta, mä... mä lopetan portsarina.'
+          : 'Sisään vaan. Ja älä välitä siitä, mitä tapahtui kolmannella luokalla. Se oli kehittävää.'] };
+      }
+      if (g.promille > GTK.config.refuseAbovePromille) {
+        return {
+          lines: [
+            'Ei. Sä et seiso edes itse. Mä näen sut kahtena, ja molemmat on yhtä surkeita.',
+            'Kävele kortteli ympäri, juo vettä, tule takaisin.',
+          ],
+        };
+      }
+      if (g.money < price) {
+        return {
+          lines: [
+            'Pokkari. Iso. Koulukiusaaja. Ammatiltani nykyään portsari.',
+            'Pitsa maksaa ' + price + ' euroa, enkä mä päästä sisään ketään, jolla ei ole varaa.',
+            'Sulla on ' + g.money + '. Käy tekemässä palveluksia kyläläisille. Tai anna mulle välipalarahat. Vitsi. Tai ei.',
+          ],
+        };
+      }
+      return {
+        lines: [
+          'Pokkari. Muistatko mut? Mä muistan sut. Kolmas luokka, välitunti, se liukumäki.',
+          'Rahaa on ' + g.money + ' €. No hyvä. Sä olet kasvanut. Vähän.',
+          'Sisään vaan. Pesonen on tiskillä.',
+        ],
+        after() { g.flags.pubPass = true; g.toast('Pokkari päästi sinut sisään.'); },
+      };
+    },
+
+    // ---- Inside Europub ----
+    pesonen(g, npc) {
+      const price = GTK.config.pizzaPrice;
+      const f = g.flags;
+      if (f.pizzaReady) {
+        return {
+          lines: [
+            'Pitsa. Ananasta, koska muuta ei ollut.',
+            'Ja iso olut. Siinä on kaikki, mitä tarvitset. Ja mitä et.',
+          ],
+          after() { g.win(); },
+        };
+      }
+      if (f.orderedAt != null) {
+        const left = Math.max(1, Math.ceil(GTK.config.pizzaWaitSec - (g.clock - f.orderedAt)));
+        return { lines: ['Uunissa. Vielä noin ' + left + ' sekuntia. Istu alas. Älä koske jukeboksiin.'] };
+      }
+      if (g.money < price) {
+        return {
+          lines: [
+            'Pesonen. Pitsa ja iso olut: ' + price + ' euroa.',
+            'Sulla on ' + g.money + '. En anna velaksi. Sepille annoin kerran, ja nyt hän asuu tuolla jakkaralla.',
+          ],
+        };
+      }
+      return {
+        lines: [
+          'No niin. Pesonen. Pitsa ja iso olut: ' + price + ' euroa.',
+          'Maksettu. Uuniin meni. Noin ' + GTK.config.pizzaWaitSec + ' sekuntia. Mene vaikka heittämään biljardia.',
+        ],
+        after() {
+          g.money -= price;
+          f.orderedAt = g.clock;
+          g.toast('Pitsa tilattu. -' + price + ' €', 3);
+        },
+      };
+    },
+
+    sepi(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Hic. Sepi. Mä en oo juonu kuin... kaks tuntia. Eikun kaksi päivää. Ihan sama.',
+            'Mä istun tässä, koska jakkara on mun. Tai Pesosen. Se ei oo tarkistanut.',
+            'Ota tuoppi. Mä löysin sen jostain. En muista mistä, mutta se oli täysi.',
+          ],
+          after() { g.give('olut'); },
+        };
+      }
+      return { lines: ['Mä lähden kotiin kohta. Tai en lähde. Kumpi on lyhyempi matka?'] };
+    },
+
+    erkko(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return {
+          lines: [
+            'Erkko. Iso mies. Mahtuu hädin tuskin tähän pubiin.',
+            'Biljardissa mä oon lyömätön. Kerran hävisin, mutta se oli pöydän vika.',
+            'Tässä, vedä tää kossu, niin kerron salaisuuden.',
+            'Salaisuus: Sepi ei oikeasti ole pieni. Muut vaan seisoo liian kaukana.',
+          ],
+          after() { g.give('kossu'); },
+        };
+      }
+      return { lines: ['Mä pelaan yksin, koska kukaan ei voita. Eikä uskalla.'] };
+    },
+  },
+
+  // Interactable objects in interiors. id matches `props` in world.js.
+  // Return { lines, after? } just like NPC dialogue.
+  props: {
+    jukebox(g) {
+      const songs = [
+        'Jukeboksi soittaa: "Kerimäen Kaiho" (humppaversio).',
+        'Jukeboksi soittaa: "Puruveden pohjamutaa" kuusi kertaa putkeen.',
+        'Jukeboksi soittaa: jotain, mikä kuulostaa ananaspitsalta.',
+        'Jukeboksi soittaa: "Savonlinnan sumussa". Pokkari laulaa mukana väärin.',
+      ];
+      return { lines: [GTK.util.pick(songs)] };
+    },
+
+    kermakannu(g) {
+      if (g.flags.kermaJuotu) return { lines: ['Tyhjä. Pirkko katsoo sinua. Tiedät, mitä teit.'] };
+      return {
+        lines: [
+          'Kermakannu. Sisällä jotain valkoista ja viileää.',
+          'Maistat. Se on kermaa. Tai jotain kermaa muistuttavaa. Vatsa kiittää, silmät eivät.',
+        ],
+        after() {
+          g.flags.kermaJuotu = true;
+          g.hangover = Math.max(0, g.hangover - 15);
+          g.promille = Math.max(0, g.promille - 0.2);
+          g.toast('Krapula -15, promillet -0,2.');
+        },
+      };
+    },
+
+    dog() {
+      return { lines: [GTK.util.pick([
+        'Wanha koira. Täytetty vuonna 1987. Se oli pubin ensimmäinen asiakas.',
+        'Täytetty koira katsoo sinua. Sillä on parempi ilme kuin useimmilla asiakkailla.',
+        'Koiran kaulassa roikkuu kyltti: "ÄLÄ ANNA KALJAA". Joku on antanut. Sen kuonossa on vaahtoa.',
+      ])] };
+    },
+
+    kello(g) {
+      if (g.q.kello === 1) {
+        return {
+          lines: [
+            'Vedät nuorasta. Kerimäen kirkonkellot soivat. Kolmetuhatta nelisataa istumapaikkaa värähtää.',
+            'Kauko herää, huutaa ja nukahtaa uudelleen.',
+          ],
+          after() { g.q.kello = 2; g.toast('Kellot soivat! Kerro Papille.', 3); },
+        };
+      }
+      return { lines: ['Et uskalla vetää nuorasta ilman lupaa. Pappi voisi kuulla. Tai Jumala.'] };
+    },
+
+    taulu(g) {
+      if (g.q.rehtori === 1) {
+        return {
+          lines: ['Pyyhit taulun. Piirros katoaa. Jäljelle jää vain nolo olo ja liituhaju.'],
+          after() { g.q.rehtori = 2; g.toast('Taulu pyyhitty. Kerro Ijäkselle.', 3); },
+        };
+      }
+      if (g.q.rehtori >= 2) return { lines: ['Taulu on puhdas. Siinä lukee vain "Pyyhitty". Täydellistä.'] };
+      return { lines: ['Taululla on piirros kaljusta, isosta miehestä. Alla lukee IJÄS. Joku ei ole pitänyt hänestä.'] };
+    },
+
+    akvaario(g) {
+      return {
+        lines: [
+          'Katsot akvaarioon. Kala katsoo sinua. Se vilkuttaa. Se ei ole mahdollista.',
+          'Se kuiskaa jotain. Jotain Pokkarista. Ja nallesta.',
+        ],
+        after() { g.spawnVision('kala'); },
+      };
+    },
+
+    hauki() {
+      return { lines: ['Täytetty hauki. 1,3 metriä. Silmät seuraavat sinua. Pidät kiinni lompakostasi.'] };
+    },
+
+    sukset() {
+      return { lines: ['Sukset. Tuoksuvat vahalta ja katkenneilta haaveilta.'] };
+    },
+  },
+};

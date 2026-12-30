@@ -1,0 +1,125 @@
+# Grand Theft Kerimäki: vaiheistus
+
+Tämä on työjärjestys. Jokainen vaihe jättää pelin pelattavaan tilaan. Ruksit päivitetään sitä mukaa kuin vaiheet valmistuvat.
+
+## Työtavat (yön yli ajettaessa)
+
+- Vaiheet tehdään järjestyksessä. Yksi vaihe kerrallaan, ei rinnakkain.
+- Jokaisen vaiheen lopuksi:
+  1. `node --check` kaikille tiedostoille.
+  2. Savutestit (`tests/`) ajetaan. Testit tallennetaan projektiin, ei väliaikaiskansioon.
+  3. Headless-Chromella otetaan ruutukaappaukset uusista asioista ja katsotaan ne.
+  4. `PLAN.md`:n ruksit ja `CHANGELOG.md` päivitetään.
+- Jos jokin ei toimi eikä korjaudu kohtuullisessa ajassa, se merkitään `PLAN.md`:hen avoimeksi ja siirrytään eteenpäin. Peliä ei jätetä rikki.
+- Ei riippuvuuksia, ei build-vaihetta. Kaikki relatiivisilla poluilla, jotta GitHub Pages toimii sellaisenaan.
+- Muutokset pidetään pieninä ja datavetoisina (`world.js`, `dialogue.js`, `items.js`), kuten tähänkin asti.
+- Ei kysymyksiä yön aikana. Oletukset on kirjattu tähän tiedostoon.
+
+## Vaihe 0: Talous ja pohja
+
+Rahaa on nyt liikaa (noin 40 € tarjolla, pitsa 12 €).
+
+- [ ] Pitsan hinta 12 € → **20 €**. Aloitusraha 4 € pysyy.
+- [ ] Palkkiot noin puoleen: paketin pysähdykset 2–3 €, Pokkarin vaitiolo 6 €, muut 3–4 €. Tarjolla yhteensä noin 30 €, eli tarvitaan noin 5–6 palvelusta.
+- [ ] Pullot 1 € ja vain kaksi kappaletta.
+- [ ] Rahanmenoa: sakot (poliisi), tiskiltä lisäolut 4 €, sammumisessa menetetään osa rahoista.
+- [ ] Palkkiot ja hinnat keskitetään yhteen paikkaan (`js/config.js`), jotta säätö on helppoa.
+- [ ] Siirrä savutestit projektiin (`tests/smoke.js`, `tests/screens.sh`). Testit eivät saa riippua väliaikaiskansiosta.
+- [ ] `CHANGELOG.md` aloitetaan.
+
+## Vaihe 1: Jahtimoottori ja poliisi
+
+Yleinen jahtaus-AI, jota käyttävät sekä poliisi että myöhemmin Ilpo.
+
+- [ ] Jahtaaja-NPC: tilat `idle → alert → chase → catch → cooldown`. Nopeus, näkökenttä ja kantama ovat dataa.
+- [ ] Törmäyskäyttäytyminen: jahtaaja väistelee seiniä (yksinkertainen ohjautuminen, ei reitinhakua).
+- [ ] Karkaaminen: pääset pakoon, kun olet riittävän kaukana tarpeeksi kauan, menet sisätilaan tai hyppäät ajoneuvoon, jota jahtaaja ei saa kiinni.
+- [ ] **Kyläpoliisi:** ilmestyy, kun ajat humalassa (> 0,5 ‰) tai ajat jonkun päälle. Aluksi jalan, kovemmassa tilanteessa poliisimopolla.
+- [ ] Kiinniotto: sakko (esim. 8 €, vähemmän jos rahaa on vähän), promillemittaus, hauska dialogi, puhallus. Jos rahat eivät riitä, otetaan esine tai yö putkassa (herää poliisiasemalta, katso vaihe 2).
+- [ ] Poliisi-NPC:t ja dialogi (esim. poliisi on Håykän veljenpoika: "En ole nähnyt mitään, mutta puhalla").
+- [ ] HUD: pieni varoitus kun poliisi huomaa.
+
+## Vaihe 2: Sammuminen ja herääminen eri paikoista
+
+Nykyinen sammuminen siirtää vain vähän sivuun. Tehdään siitä oma, monipuolinen järjestelmä.
+
+- [ ] Datavetoinen herätyspaikkataulukko (`world.js`: `wakeSpots`). Jokaisella paikalla on sijainti, kohtaus, dialogi ja seuraus.
+- [ ] Paikkoja (valitaan sattumanvaraisesti, painotettu sijainnin mukaan):
+  - [ ] **Koulu** (oma suosikki): heräät luokasta oksennettuna. **Ilpo jahtaa** sinua siivousvälineiden kanssa. Pääset pois ovesta tai Ilpo saa sinut kiinni (lattianpesu = aikaa ja rahaa pois).
+  - [ ] **Kirkon penkki:** Kauko herää, Pappi on närkästynyt.
+  - [ ] **Järven ranta** kalamuseon takana: Taisto ihmettelee. Märät vaatteet.
+  - [ ] **Stadionin maali.**
+  - [ ] **Europubin vessa.** Pokkari vahtii ovella.
+  - [ ] **Poliisiasema (putka):** jos poliisi sai kiinni.
+  - [ ] **Muurahaiskeko** (paluu alkuun, mutta vaatteet ovat tallessa).
+  - [ ] **Traktorin kuormalavalla** (traktori on liikkunut itsestään).
+- [ ] Seuraukset vaihtelevat: rahaa katoaa, esine häviää (esim. vaate), promillet putoavat, krapula nousee, joskus löytyy jotain (bonus).
+- [ ] Oksennus: pieni visuaalinen jälki lattialle. Näkyy sammumispaikalla.
+- [ ] Ilpon jahti: käyttää vaiheen 1 jahtimoottoria.
+
+## Vaihe 3: Äänet
+
+Ei äänitiedostoja. Kaikki WebAudiolla syntetisoituna (pieni, ei lataamista, toimii offline ja GitHub Pagesissa).
+
+- [ ] `js/audio.js`: master-ääni, mykistys (M), aloitus käyttäjän ensimmäisestä napautuksesta (selainten vaatimus).
+- [ ] Tehosteet: askeleet, esineen nosto, raha, ovi, jukeboksi, törmäys, tööttäys, kello (kirkonkello oikeasti soi), poliisisireeni, oksennus.
+- [ ] Moottorit: mopo (korkea), traktori (matala jyske), nopeuden mukaan.
+- [ ] Dialogiäänet: jokaiselle hahmolle oma "puhetonaliteetti" (hupaisa blip-ääni, kuten vanhoissa peleissä).
+- [ ] Musiikki: pieni proseduraalinen humppa/iskelmä-silmukka ulkona, jukeboksilla soi oikeasti, kirkossa urut, pubissa taustakohinaa.
+- [ ] Humala vaikuttaa ääneen: matalapäästösuodin, äänenkorkeuden huojunta, kaiku kovassa humalassa.
+- [ ] Äänenvoimakkuuden säätö HUD:ssa.
+
+## Vaihe 4: Mobiili ja GitHub Pages
+
+- [ ] **Kosketusohjaus:** virtuaalinen ohjaussauva (vasen peukalo), toimintopainikkeet E (puhu/nouse) ja juoksu (oikea peukalo), Tab-nappi tehtävänuolelle. Näkyvät vain kosketuslaitteella.
+- [ ] Dialogin etenemisen napautus. Valikot ja nappulat tarpeeksi isoja.
+- [ ] Responsiivinen asettelu: pysty- ja vaakatila, `viewport`-meta, ei tuplanapautuszoomia, `touch-action: none`, ei sivun vierittymistä.
+- [ ] Koko näytön tila ja pysty-/vaakakehotus.
+- [ ] Suorituskyky: törmäysruudukko (spatial grid) staattisille esteille, `filter`-tehosteiden vara-ratkaisu (Safari/mobiili), tarvittaessa matalamman resoluution tila.
+- [ ] Tallennus (`localStorage`): automaattinen tallennus, "Jatka"-painike, nollaus. Välttämätön mobiilissa, koska välilehti voi kuolla.
+- [ ] PWA: `manifest.webmanifest`, ikonit (generoidaan canvasilla), service worker offline-käyttöön, "Lisää kotinäytölle".
+- [ ] GitHub Pages -valmius: kaikki polut relatiivisia, `.nojekyll`, README:ssä julkaisuohje, valinnainen GitHub Actions -workflow.
+- [ ] Testaus mobiilikoossa headless-Chromella (laiteemulaatio, kosketustapahtumat).
+
+## Vaihe 5: Lisää dialogia
+
+- [ ] Reaktiojärjestelmä: NPC:t reagoivat pelaajan tilaan. Humalaan, vaatteisiin, ajoneuvoon (ajat mopolla heidän viereensä), rahamäärään, tehtävien tilaan, siihen onko Pokkarin salaisuus tiedossa.
+- [ ] Jokaiselle hahmolle 4–8 vaihtuvaa toistolinjaa (ei sama lause joka kerta) sekä oma tyyli.
+- [ ] Hahmojen väliset viittaukset (juoru kiertää: Håykkä tietää kaiken).
+- [ ] **Ambient-hahmot:** ohikulkijat ja kylänmiehet, jotka heittävät yhden repliikin ohi mennessä (puhekuplana).
+- [ ] Uusia hahmoja: kaupan kassa, nakkikioskin pitäjä, hiihtoseuran pj, viina-Aaro (vitsi: aina sama kaveri joka tietää kaiken Wanhasta Koirasta).
+- [ ] Pesosen tarjoilijadialogi laajennetaan: lisätilauksia ja kommentteja, jos juot tiskillä.
+- [ ] Roisi huumori säilyy (K-18), mutta ei kohdistu todellisiin ihmisiin muuten kuin lempeän naapurisovun hengessä.
+
+## Vaihe 6: Syvyys ja silmänruoka
+
+Ideoita, tehdään tässä järjestyksessä niin pitkälle kuin ehditään.
+
+- [ ] **Kauppa / K-market:** osta vettä, nakki, kahvi (selvittää), lisää olutta. Rahaa kuluu.
+- [ ] **Nakkikioski** stadionin lähellä: nakki + kahvi vähentää krapulaa.
+- [ ] **Kellonaika ja päivänvalo:** päivä kuluu, ilta tummuu (kerros päälle), pubi sulkeutuu, yöllä poliisi aktiivisempi.
+- [ ] **Satunnaiset tapahtumat:** hirvi tiellä, hääkulkue, traktori jumissa, kalamies tarjoaa kalaa.
+- [ ] **Minipelit:** tikanheitto pubissa (humala heiluttaa tähtäintä), biljardi Erkon kanssa, pullonpalautusautomaatti, kalastus.
+- [ ] **Lisää ajoneuvoja:** potkukelkka (talvi?), soutuvene järvelle, polkupyörä (Håykän vuokra).
+- [ ] **Varasto:** pieni esineluettelo (nalle, vaatteet, avain).
+- [ ] **Useita loppuja:** pitsa ja olut (nykyinen), putka (sakot), järvi (sammuit veteen), Pokkarin salaisuus (nalle-loppu), kokonaan alasti paikalla.
+- [ ] **Saavutukset:** "Kolhi 5 kyläläistä", "Heräsit kolmesta eri paikasta", "Sammuit ennen kymmentä".
+- [ ] **Sauna Harjumajalla:** selvittää hitaasti, mutta Reijo on siellä.
+
+## Vaihe 7: Viimeistely ja QA
+
+- [ ] Tasapainotus: raha, humalan vaikeus, poliisin hankaluus, tehtävien määrä.
+- [ ] Kaikkien sisätilojen ja hahmojen läpikäynti ruutukaappauksin.
+- [ ] Suorituskyvyn tarkistus.
+- [ ] Mobiili- ja pöytäkonetestaus.
+- [ ] README ja DESIGN ajan tasalle, `CHANGELOG.md` viimeistellään.
+
+## Oletukset (kirjattu, jotta ei tarvitse kysyä)
+
+| Asia | Oletus |
+| --- | --- |
+| Pitsan hinta | 20 € |
+| Versionhallinta | Paikallinen git (käyttäjän lupa). Yksi commit per vaihe, ei pusketa minnekään. Ennen vaihetta tehdään lähtötilan commit |
+| Ääni | Kaikki synteettistä (WebAudio), ei ulkoisia tiedostoja |
+| Kieli | Pelin teksti suomeksi, koodikommentit englanniksi |
+| Mobiili | Selain (Safari/Chrome), ei natiivia sovellusta |

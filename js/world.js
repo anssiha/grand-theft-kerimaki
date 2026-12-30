@@ -1,0 +1,356 @@
+'use strict';
+
+// World data. Everything here is plain data: add a building, NPC, pickup or
+// vehicle by adding an entry. Coordinates are world pixels (2400 x 1600).
+//
+// Rough layout:
+//   south-west: Harjumaja (start)      centre: church, school
+//   centre-east: Wanha Koira, Europub  south: stadium    far east: lake + fish museum
+GTK.world = (function () {
+  const U = GTK.util;
+  const w = 2400, h = 1600;
+
+  const roads = [
+    { x: 0,    y: 880,  w: 2280, h: 30 },   // main road (east-west)
+    { x: 480,  y: 880,  w: 30,   h: 520 },  // down to Harjumaja
+    { x: 1400, y: 230,  w: 30,   h: 1370 }, // village road (north-south)
+    { x: 1900, y: 230,  w: 30,   h: 680 },  // to the museum
+    { x: 1085, y: 710,  w: 30,   h: 170 },  // church
+    { x: 665,  y: 700,  w: 30,   h: 180 },  // school
+    { x: 1430, y: 782,  w: 150,  h: 20 },   // Wanha Koira
+    { x: 1430, y: 1112, w: 150,  h: 20 },   // Europub
+    { x: 1930, y: 672,  w: 240,  h: 20 },   // museum
+  ];
+
+  // kind: sand | asphalt | track | field  (walkable, drawn under buildings)
+  const ground = [
+    { kind: 'sand',    x: 90,   y: 1130, w: 390, h: 260 }, // Harjumaja sand field
+    { kind: 'asphalt', x: 580,  y: 700,  w: 200, h: 140 }, // school yard
+    { kind: 'track',   x: 1000, y: 1080, w: 340, h: 220 }, // stadium track
+    { kind: 'field',   x: 1030, y: 1110, w: 280, h: 160 }, // stadium pitch
+  ];
+
+  // Solid water. The lake runs along the east edge and the north-east bay.
+  const water = [
+    { x: 2280, y: 0, w: 120, h: 1600 },
+    { x: 1700, y: 0, w: 700, h: 230 },
+  ];
+
+  // style: lodge | church | school | stands | house | pub | museum
+  // door.x is on the south wall; the door's y is b.y + b.h.
+  const buildings = [
+    { id: 'harjumaja', name: 'Harjumaja',   style: 'lodge',  x: 130,  y: 1060, w: 130, h: 70,  wall: '#8a5a32', roof: '#4a3a32', door: { x: 195 }, enter: 'harjumaja' },
+    { id: 'kirkko',    name: 'Kerimäen kirkko', style: 'church', x: 950, y: 450, w: 300, h: 260, wall: '#e8dfc0', roof: '#3f6b4a', door: { x: 1100 }, enter: 'kirkko' },
+    { id: 'koulu',     name: 'Kerimäen koulu', style: 'school', x: 580, y: 600, w: 200, h: 100, wall: '#d8b24a', roof: '#a8442f', door: { x: 680 }, enter: 'koulu' },
+    { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 } },
+    { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
+    { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
+    { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
+  ];
+
+  const start = { x: 290, y: 1255 };
+
+  // Where the arrow points and where the game is won (talk to the bouncer).
+  const goal = { x: 1555, y: 1124 };
+
+  const npcs = [
+    { id: 'reijo',    name: 'Reijo',   x: 330,  y: 1190, shirt: '#2e6f9e', pants: '#3a3a3a', hair: '#bbbbbb' },
+    { id: 'ilpo',     name: 'Ilpo',    x: 740,  y: 765,  shirt: '#2d5d8a', pants: '#2d5d8a', hair: '#4a3a2a', cap: '#2a2a2a' },
+    { id: 'pappi',    name: 'Pappi',   x: 1145, y: 742,  shirt: '#161616', pants: '#161616', hair: '#8a8a8a', collar: true },
+    { id: 'raili',    name: 'Raili',   x: 1368, y: 1180, shirt: '#b0508c', pants: '#6a4a6a', hair: '#e6e6e6' },
+    { id: 'matti',    name: 'Matti',   x: 1585, y: 800,  shirt: '#a0762a', pants: '#3a2f20', hair: '#2a1a0a' },
+    { id: 'hayka',    name: 'Håykkä',  x: 520,  y: 895,  shirt: '#7a4a8a', pants: '#4a3a5a', hair: '#e0e0e0', bike: true, speed: 50,
+      route: [{ x: 520, y: 895 }, { x: 1415, y: 895 }, { x: 1915, y: 895 }, { x: 1915, y: 350 }, { x: 1915, y: 895 }, { x: 1415, y: 895 }, { x: 1415, y: 1300 }, { x: 1415, y: 895 }] },
+    { id: 'kalle',    name: 'Kalle',   x: 2100, y: 702,  shirt: '#2a7a8a', pants: '#2a2a3a', hair: '#7a4a1a' },
+    { id: 'pokkari',  name: 'Pokkari', x: 1532, y: 1126, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
+  ];
+
+  const pickups = [
+    // A few bottles: +2 € each. Real money comes from favours (see quests).
+    { type: 'pullo',   x: 430,  y: 1170 },
+    { type: 'pullo',   x: 900,  y: 925  },
+    { type: 'pullo',   x: 1415, y: 1190 },
+    // Booze: gets you drunk early, which is half the game
+    { type: 'olut',    x: 360,  y: 1160 }, { type: 'lonkero', x: 500,  y: 1000 },
+    { type: 'olut',    x: 560,  y: 895  }, { type: 'olut',    x: 1250, y: 780  },
+    { type: 'olut',    x: 1180, y: 1230 }, { type: 'olut',    x: 1415, y: 1060 },
+    { type: 'kossu',   x: 1100, y: 432  },
+    // Hangover cure
+    { type: 'kahvi',   x: 1100, y: 960  },
+    // Clothes. Harjumaja is sealed until all three are found (the shirt is in the lodge).
+    { type: 'kengat',  x: 140,  y: 1350 },
+    { type: 'housut',  x: 330,  y: 1398 },
+    // Quest item: only visible while Raili's cat quest is active
+    { type: 'kissa',   x: 1075, y: 1022, needs: { q: 'kissa', v: 1 } },
+  ];
+
+  const vehicles = [
+    { type: 'mopo',     x: 545, y: 1080, h: Math.PI / 2 },
+    { type: 'traktori', x: 880, y: 960,  h: 0 },
+  ];
+
+
+  // ---- Harjumaja enclosure ----------------------------------------------
+  // You wake up naked in an anthill. The woods around the sand field are
+  // impassable until you have shoes, trousers and a shirt; then the east gate
+  // (thicket) opens.
+  const harju = { x: 60, y: 1040, w: 410, h: 380 };
+  const harjuWalls = [
+    { x: 50,  y: 1030, w: 10,  h: 400 },  // west
+    { x: 50,  y: 1030, w: 430, h: 10 },   // north
+    { x: 50,  y: 1420, w: 430, h: 10 },   // south
+  ];
+  const gate = { x: 470, y: 1030, w: 10, h: 400 };  // east, opens when dressed
+  const anthill = { x: 290, y: 1262 };
+
+  // ---- Interiors ---------------------------------------------------------
+  const std = () => ({
+    w: 480, h: 270,
+    spawn: { x: 240, y: 244 },
+    exit: { x: 220, y: 254, w: 40, h: 16 },
+    walls: [
+      { x: 0,   y: 0,   w: 480, h: 40 },
+      { x: 0,   y: 0,   w: 10,  h: 270 },
+      { x: 470, y: 0,   w: 10,  h: 270 },
+      { x: 0,   y: 258, w: 220, h: 12 },
+      { x: 260, y: 258, w: 220, h: 12 },
+    ],
+  });
+  // Each interior is a single 480x270 screen (no scrolling). Coordinates are
+  // local to the room. `furniture` is drawn by render.js (kind decides the art)
+  // and is solid unless `solid: false`. Room walls are added automatically.
+  const interiors = {
+    europub: {
+      id: 'europub',
+      name: 'Europub',
+      w: 480, h: 270,
+      spawn: { x: 240, y: 244 },
+      exit: { x: 220, y: 254, w: 40, h: 16 },   // walk into this to leave
+      goal: { x: 150, y: 70 },                  // where the objective arrow points
+      walls: [
+        { x: 0,   y: 0,   w: 480, h: 40 },
+        { x: 0,   y: 0,   w: 10,  h: 270 },
+        { x: 470, y: 0,   w: 10,  h: 270 },
+        { x: 0,   y: 258, w: 220, h: 12 },
+        { x: 260, y: 258, w: 220, h: 12 },
+      ],
+      furniture: [
+        { kind: 'counter', x: 10,  y: 72,  w: 310, h: 18 },
+        { kind: 'fridge',  x: 320, y: 40,  w: 40,  h: 50 },
+        { kind: 'jukebox', x: 400, y: 42,  w: 26,  h: 32 },
+        { kind: 'pool',    x: 340, y: 150, w: 100, h: 54 },
+        { kind: 'table',   x: 70,  y: 150, w: 28,  h: 18 },
+        { kind: 'table',   x: 170, y: 192, w: 28,  h: 18 },
+        { kind: 'table',   x: 250, y: 150, w: 28,  h: 18 },
+        { kind: 'table',   x: 90,  y: 215, w: 28,  h: 18 },
+        { kind: 'stool',   x: 75,  y: 104, solid: false },
+        { kind: 'stool',   x: 125, y: 104, solid: false },
+        { kind: 'stool',   x: 175, y: 104, solid: false },
+        { kind: 'stool',   x: 225, y: 104, solid: false },
+        { kind: 'stool',   x: 62,  y: 172, solid: false },
+        { kind: 'stool',   x: 106, y: 172, solid: false },
+        { kind: 'stool',   x: 262, y: 172, solid: false },
+        { kind: 'stool',   x: 158, y: 214, solid: false },
+        { kind: 'stool',   x: 210, y: 214, solid: false },
+      ],
+      props: [
+        { id: 'jukebox', label: 'Jukeboksi', x: 413, y: 82 },
+      ],
+      npcs: [
+        { id: 'pesonen', name: 'Pesonen', x: 150, y: 62,  reach: 42, shirt: '#6a6a7a', pants: '#2a3a5a', hair: '#8a8a8a', stache: true },
+        { id: 'sepi',    name: 'Sepi',    x: 225, y: 104, seated: true, shirt: '#7a2a2a', pants: '#222222', hair: '#2a1a0a', goatee: true, scale: 0.9 },
+        { id: 'erkko',   name: 'Erkko',   x: 322, y: 178, shirt: '#3a3a4a', pants: '#2a3a5a', hair: '#d9a577', scale: 1.3 },
+      ],
+      pickups: [
+        { type: 'olut',  x: 205, y: 160 },
+        { type: 'pullo', x: 380, y: 232 },
+      ],
+    },
+
+    koira: Object.assign(std(), {
+      id: 'koira', name: 'Wanha Koira & Kermakannu', floor: 'wood',
+      goal: { x: 110, y: 74 },
+      furniture: [
+        { kind: 'counter', x: 10,  y: 82,  w: 230, h: 16 },
+        { kind: 'fridge',  x: 240, y: 40,  w: 30,  h: 58 },
+        { kind: 'jug',     x: 168, y: 82,  solid: false },
+        { kind: 'fireplace', x: 370, y: 40, w: 70, h: 44 },
+        { kind: 'dog',     x: 310, y: 58,  w: 26,  h: 18 },
+        { kind: 'table',   x: 300, y: 150, w: 28,  h: 18 },
+        { kind: 'table',   x: 110, y: 170, w: 28,  h: 18 },
+        { kind: 'table',   x: 200, y: 210, w: 28,  h: 18 },
+        { kind: 'table',   x: 380, y: 200, w: 28,  h: 18 },
+        { kind: 'stool', x: 290, y: 176, solid: false }, { kind: 'stool', x: 338, y: 176, solid: false },
+        { kind: 'stool', x: 100, y: 196, solid: false }, { kind: 'stool', x: 148, y: 196, solid: false },
+        { kind: 'stool', x: 190, y: 236, solid: false }, { kind: 'stool', x: 240, y: 236, solid: false },
+        { kind: 'stool', x: 80,  y: 116, solid: false }, { kind: 'stool', x: 130, y: 116, solid: false },
+      ],
+      props: [
+        { id: 'kermakannu', label: 'Kermakannu', x: 170, y: 108 },
+        { id: 'dog', label: 'Täytetty koira', x: 322, y: 86 },
+      ],
+      npcs: [
+        { id: 'pirkko', name: 'Pirkko', x: 110, y: 72, reach: 42, shirt: '#b04a6a', pants: '#2a2a3a', hair: '#c8742a' },
+      ],
+      pickups: [
+        { type: 'olut',  x: 305, y: 172 },
+        { type: 'pullo', x: 60,  y: 236 },
+      ],
+    }),
+
+    kirkko: Object.assign(std(), {
+      id: 'kirkko', name: 'Kerimäen kirkko', floor: 'stone',
+      goal: { x: 240, y: 90 },
+      furniture: [
+        { kind: 'carpet', x: 222, y: 40, w: 36, h: 220, solid: false, color: '#8a1f2a' },
+        { kind: 'altar',  x: 196, y: 44, w: 88, h: 28 },
+        { kind: 'pulpit', x: 60,  y: 48, w: 28, h: 28 },
+        { kind: 'organ',  x: 392, y: 42, w: 52, h: 34 },
+        { kind: 'pew', x: 50, y: 112, w: 150, h: 12 }, { kind: 'pew', x: 280, y: 112, w: 150, h: 12 },
+        { kind: 'pew', x: 50, y: 140, w: 150, h: 12 }, { kind: 'pew', x: 280, y: 140, w: 150, h: 12 },
+        { kind: 'pew', x: 50, y: 168, w: 150, h: 12 }, { kind: 'pew', x: 280, y: 168, w: 150, h: 12 },
+        { kind: 'pew', x: 50, y: 196, w: 150, h: 12 }, { kind: 'pew', x: 280, y: 196, w: 150, h: 12 },
+        { kind: 'rope', x: 82, y: 218, solid: false },
+      ],
+      props: [
+        { id: 'kello', label: 'Kellonnuora', x: 82, y: 240 },
+      ],
+      npcs: [
+        { id: 'kauko', name: 'Kauko', x: 120, y: 158, seated: true, shirt: '#4a4a5a', pants: '#2a2a2a', hair: '#9a9a9a' },
+      ],
+      pickups: [
+        { type: 'kahvi', x: 100, y: 228 },
+        { type: 'kossu', x: 240, y: 90 },
+      ],
+    }),
+
+    koulu: Object.assign(std(), {
+      id: 'koulu', name: 'Kerimäen koulu', floor: 'lino',
+      goal: { x: 240, y: 60 },
+      furniture: [
+        { kind: 'desk', x: 200, y: 78, w: 72, h: 18 },
+        { kind: 'lockers', x: 12, y: 44, w: 72, h: 32 },
+        { kind: 'desk', x: 80,  y: 128, w: 40, h: 16 }, { kind: 'desk', x: 170, y: 128, w: 40, h: 16 },
+        { kind: 'desk', x: 300, y: 128, w: 40, h: 16 }, { kind: 'desk', x: 390, y: 128, w: 40, h: 16 },
+        { kind: 'desk', x: 80,  y: 164, w: 40, h: 16 }, { kind: 'desk', x: 170, y: 164, w: 40, h: 16 },
+        { kind: 'desk', x: 300, y: 164, w: 40, h: 16 }, { kind: 'desk', x: 390, y: 164, w: 40, h: 16 },
+        { kind: 'desk', x: 80,  y: 200, w: 40, h: 16 }, { kind: 'desk', x: 170, y: 200, w: 40, h: 16 },
+        { kind: 'desk', x: 300, y: 200, w: 40, h: 16 }, { kind: 'desk', x: 390, y: 200, w: 40, h: 16 },
+        { kind: 'plant', x: 440, y: 56, w: 18, h: 18 },
+      ],
+      props: [
+        { id: 'taulu', label: 'Liitutaulu', x: 240, y: 52 },
+      ],
+      npcs: [
+        { id: 'ijas', name: 'Ijäs', x: 160, y: 62, reach: 36, shirt: '#3a3a52', pants: '#2a2a3a', hair: '#e8b78a', scale: 1.3 },
+      ],
+      pickups: [
+        { type: 'lonkero', x: 58,  y: 92 },
+        { type: 'pullo',   x: 110, y: 236 },
+      ],
+    }),
+
+    kalamuseo: Object.assign(std(), {
+      id: 'kalamuseo', name: 'Järvikalamuseo', floor: 'tile',
+      goal: { x: 240, y: 170 },
+      furniture: [
+        { kind: 'tank', x: 40,  y: 44, w: 96, h: 36 },
+        { kind: 'tank', x: 344, y: 44, w: 96, h: 36 },
+        { kind: 'pike', x: 170, y: 100, w: 140, h: 46 },
+        { kind: 'case', x: 40,  y: 140, w: 64, h: 30 }, { kind: 'case', x: 376, y: 140, w: 64, h: 30 },
+        { kind: 'case', x: 60,  y: 200, w: 64, h: 30 }, { kind: 'case', x: 356, y: 200, w: 64, h: 30 },
+      ],
+      props: [
+        { id: 'akvaario', label: 'Akvaario', x: 88, y: 88 },
+        { id: 'hauki', label: 'Hauki', x: 240, y: 158 },
+      ],
+      npcs: [
+        { id: 'taisto', name: 'Taisto', x: 300, y: 196, shirt: '#2a6a8a', pants: '#3a3a3a', hair: '#6a4a2a', stache: true },
+      ],
+      pickups: [
+        { type: 'pullo', x: 240, y: 222 },
+      ],
+    }),
+
+    harjumaja: Object.assign(std(), {
+      id: 'harjumaja', name: 'Harjumaja', floor: 'wood',
+      goal: { x: 60, y: 100 },
+      furniture: [
+        { kind: 'bed',   x: 20,  y: 48, w: 74, h: 36 },
+        { kind: 'bed',   x: 110, y: 48, w: 74, h: 36 },
+        { kind: 'stove', x: 400, y: 44, w: 40, h: 34 },
+        { kind: 'skis',  x: 220, y: 40, w: 90, h: 24, solid: false },
+        { kind: 'table', x: 300, y: 150, w: 28, h: 18 },
+        { kind: 'stool', x: 290, y: 176, solid: false }, { kind: 'stool', x: 338, y: 176, solid: false },
+        { kind: 'carpet', x: 180, y: 190, w: 120, h: 50, solid: false, color: '#3a5a7a' },
+      ],
+      props: [
+        { id: 'sukset', label: 'Sukset', x: 265, y: 72 },
+      ],
+      npcs: [],
+      pickups: [
+        { type: 'paita', x: 60,  y: 100 },
+        { type: 'kahvi', x: 312, y: 176 },
+      ],
+    }),
+  };
+  Object.keys(interiors).forEach(id => {
+    const I = interiors[id];
+    I.solids = I.walls.slice();
+    I.furniture.forEach(f => { if (f.solid !== false) I.solids.push({ x: f.x, y: f.y, w: f.w, h: f.h }); });
+  });
+
+  // ---- Solids (collision rects) ------------------------------------------
+  const solids = [];
+  buildings.forEach(b => solids.push({ x: b.x, y: b.y, w: b.w, h: b.h }));
+  water.forEach(r => solids.push(r));
+  harjuWalls.forEach(r => solids.push(r));
+
+  // ---- Trees (seeded, kept away from anything important) ------------------
+  const keep = [];
+  const pad = (r, p, bottom) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p + (bottom || 0) });
+  buildings.forEach(b => keep.push(pad(b, 16, 30)));
+  roads.forEach(r => keep.push(pad(r, 14)));
+  ground.forEach(z => keep.push(pad(z, 8)));
+  water.forEach(r => keep.push(pad(r, 14)));
+  const around = (o, r) => keep.push({ x: o.x - r, y: o.y - r, w: 2 * r, h: 2 * r });
+  around(start, 50);
+  pickups.forEach(p => around(p, 12));
+  npcs.forEach(n => around(n, 18));
+  vehicles.forEach(v => around(v, 26));
+
+  const trees = [];
+  const rnd = U.rng(20241230);
+  const kinds = ['kuusi', 'kuusi', 'koivu', 'manty'];
+  for (let tries = 0; tries < 6000 && trees.length < 520; tries++) {
+    const x = 12 + rnd() * (w - 24);
+    const y = 24 + rnd() * (h - 36);
+    let ok = true;
+    for (const k of keep) {
+      if (U.pointInRect(x, y, k)) { ok = false; break; }
+    }
+    if (!ok) continue;
+    // Not too close to another tree.
+    for (const t of trees) {
+      if (Math.abs(t.x - x) < 14 && Math.abs(t.y - y) < 10) { ok = false; break; }
+    }
+    if (!ok) continue;
+    trees.push({ x, y, kind: kinds[(rnd() * kinds.length) | 0], s: 0.85 + rnd() * 0.4 });
+  }
+  // Dense forest ring around Harjumaja (visual only: the wall strips do the blocking).
+  const ring = (x0, y0, x1, y1, gateTree) => {
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    for (let d = 0; d < len; d += 11) {
+      const x = x0 + ((x1 - x0) * d) / len + (rnd() - 0.5) * 5;
+      const y = y0 + ((y1 - y0) * d) / len + (rnd() - 0.5) * 5;
+      trees.push({ x, y: y + 6, kind: rnd() < 0.7 ? 'kuusi' : 'koivu', s: 1.0 + rnd() * 0.3, wall: true, gate: !!gateTree });
+    }
+  };
+  ring(52, 1034, 52, 1428);
+  ring(52, 1034, 478, 1034);
+  ring(52, 1424, 478, 1424);
+  ring(474, 1034, 474, 1428, true);
+  trees.forEach(t => { if (!t.wall) solids.push({ x: t.x - 3, y: t.y - 4, w: 6, h: 5 }); });
+
+  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill };
+})();

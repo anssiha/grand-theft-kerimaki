@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Theft Kerimäki</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="screen" width="480" height="270"></canvas>
+
+    <div id="hud">
+      <div class="stat">
+        <label>KRAPULA</label>
+        <div class="bar hang"><i id="barHang"></i></div>
+      </div>
+      <div class="stat">
+        <label>PROMILLET <span id="valPromille">0.00 ‰</span></label>
+        <div class="bar prom"><i id="barProm"></i></div>
+      </div>
+      <div class="stat money"><label>RAHA</label> <span id="valMoney">0 €</span></div>
+      <div id="goal"><span id="arrow">➤</span><span id="goalText"></span></div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="prompt"></div>
+
+    <div id="dialog" hidden>
+      <div id="dlgName"></div>
+      <div id="dlgText"></div>
+      <div id="dlgHint">[E] jatka</div>
+    </div>
+
+    <div id="title" class="overlay">
+      <h1>GRAND THEFT<br>KERIMÄKI</h1>
+      <p class="tagline">Pitsaa. Olutta. Huonoja päätöksiä.</p>
+      <ul class="controls">
+        <li><b>WASD / nuolet</b> liiku</li>
+        <li><b>Shift</b> juokse</li>
+        <li><b>E / väli</b> puhu, nouse ajoneuvoon, poistu ajoneuvosta</li>
+      </ul>
+      <p class="start">[E] Aloita</p>
+      <p class="warn">K-18: alkoholia, kirosanoja ja huonoa käytöstä. Prototyyppi.</p>
+    </div>
+
+    <div id="ending" class="overlay" hidden>
+      <h1>PITSA JA OLUT</h1>
+      <p class="tagline">Perille päästiin. Jotenkin.</p>
+      <div id="endStats"></div>
+      <p class="start">[E] Uudestaan</p>
+      <p class="warn">Prototyyppi. Jatkuu...</p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
