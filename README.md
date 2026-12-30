@@ -43,6 +43,7 @@ You wake up naked in an anthill at Harjumaja. The forest is sealed until you fin
 | `js/chase.js` | Chase engine: `GTK.chaserTypes` (police, janitor), heat meter, arrest and jail |
 | `js/wake.js` | Passout wake-up spots (`GTK.wakeSpots`, data-driven) |
 | `js/audio.js` | WebAudio synthesis: SFX, engines, dialogue blips, music, drunk filter |
+| `js/clock.js`, `js/events.js`, `js/darts.js`, `js/extras.js`, `js/banter.js` | Time of day and pub closing; random events; darts; endings and achievements; reactive dialogue |
 | `js/touch.js`, `js/save.js` | Touch controls and fullscreen; autosave and continue |
 | `js/input.js`, `js/util.js` | Keyboard and virtual input, helpers |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA: offline play and "add to home screen" |
@@ -51,7 +52,7 @@ You wake up naked in an anthill at Harjumaja. The forest is sealed until you fin
 ## Tests
 
 ```
-for t in smoke chase wake audio mobile banter; do node tests/$t.js | tail -1; done
+tests/all.sh
 ```
 
 Tests run headless in Node against a stubbed DOM and canvas (`tests/harness.js`).

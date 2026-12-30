@@ -166,6 +166,7 @@ GTK.world = (function () {
       ],
       props: [
         { id: 'jukebox', label: 'Jukeboksi', x: 413, y: 82 },
+        { id: 'tikat', label: 'Tikkataulu (heitä tikkaa)', x: 448, y: 58 },
       ],
       npcs: [
         { id: 'pesonen', name: 'Pesonen', x: 150, y: 62,  reach: 42, shirt: '#6a6a7a', pants: '#2a3a5a', hair: '#8a8a8a', stache: true },

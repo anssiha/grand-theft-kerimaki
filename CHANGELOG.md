@@ -47,3 +47,13 @@
 - Pesonen escalates as you buy extra beers and finally hands out free water.
 - New items: nakki, vesi.
 - Tests: `tests/banter.js`.
+
+## Phase 6: depth
+- Time of day (`js/clock.js`): game starts 10:00, evening darkens the outdoors, the pub closes at 02:00 and throws you out into the next morning (day counter, pizza order lost), police are quicker at night. Ordinary blackouts cost two hours.
+- K-market with shelves (water, coffee, beer, lonkero, kossu), cashier Sirkka and a bottle machine.
+- Endings (`js/extras.js`): pizza, nalle (secret known), putka (third night in the cell), jarvi (pass out at the shore, 50 %). Stats and achievements on the end screen.
+- 18 achievements, stored in localStorage.
+- Random events (`js/events.js`): moose on the road, fisherman who gives you a fish, wedding procession.
+- Håykkä's rental bike, sauna at Harjumaja (sobers up, takes 45 minutes), darts in Europub (aim swings with drunkenness, payout capped at two per game).
+- Tests: `tests/clock.js`, `extras.js`, `shop.js`, `events.js`, `darts.js`, runner `tests/all.sh`.
+- Not done: inventory screen, rowboat, kicksled, billiards, fishing, a working bottle return, naked ending.

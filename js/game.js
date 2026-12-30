@@ -739,6 +739,8 @@ GTK.game = (function () {
     } else if (g.state === 'dialog') {
       dialogUpdate(dt);
       npcUpdate(dt);
+    } else if (g.state === 'darts') {
+      GTK.darts.update(g, dt);
     } else if (g.state === 'passout') {
       passoutUpdate(dt);
     } else if (g.state === 'ending') {

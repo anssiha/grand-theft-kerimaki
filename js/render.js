@@ -631,6 +631,10 @@ GTK.render = (function () {
       g.strokeStyle = '#c8a040'; g.strokeRect(203.5, 229.5, 73, 25);
     }
     (decor[I.id] || decor.europub)(g, I, rng);
+    if (I.id === 'europub') {                                                       // dartboard on the north wall
+      const bx = 448, by = 22;
+      [[13, '#222'], [11, '#e8e0c0'], [8, '#c22'], [6, '#222'], [3, '#1a8a3a'], [1.5, '#d12']].forEach(([r, c]) => { g.fillStyle = c; g.beginPath(); g.arc(bx, by, r, 0, Math.PI * 2); g.fill(); });
+    }
 
     // Side walls and bottom wall with door gap
     g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : (I.id === 'poliisiasema' ? '#8a96a2' : '#4a2f1c')));

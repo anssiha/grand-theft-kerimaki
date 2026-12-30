@@ -95,16 +95,16 @@ Ei äänitiedostoja. Kaikki WebAudiolla syntetisoituna (pieni, ei lataamista, to
 
 Ideoita, tehdään tässä järjestyksessä niin pitkälle kuin ehditään.
 
-- [ ] **Kauppa / K-market:** osta vettä, nakki, kahvi (selvittää), lisää olutta. Rahaa kuluu.
-- [ ] **Nakkikioski** stadionin lähellä: nakki + kahvi vähentää krapulaa.
-- [ ] **Kellonaika ja päivänvalo:** päivä kuluu, ilta tummuu (kerros päälle), pubi sulkeutuu, yöllä poliisi aktiivisempi.
-- [ ] **Satunnaiset tapahtumat:** hirvi tiellä, hääkulkue, traktori jumissa, kalamies tarjoaa kalaa.
-- [ ] **Minipelit:** tikanheitto pubissa (humala heiluttaa tähtäintä), biljardi Erkon kanssa, pullonpalautusautomaatti, kalastus.
-- [ ] **Lisää ajoneuvoja:** potkukelkka (talvi?), soutuvene järvelle, polkupyörä (Håykän vuokra).
-- [ ] **Varasto:** pieni esineluettelo (nalle, vaatteet, avain).
-- [ ] **Useita loppuja:** pitsa ja olut (nykyinen), putka (sakot), järvi (sammuit veteen), Pokkarin salaisuus (nalle-loppu), kokonaan alasti paikalla.
-- [ ] **Saavutukset:** "Kolhi 5 kyläläistä", "Heräsit kolmesta eri paikasta", "Sammuit ennen kymmentä".
-- [ ] **Sauna Harjumajalla:** selvittää hitaasti, mutta Reijo on siellä.
+- [x] **Kauppa / K-market:** osta vettä, nakki, kahvi (selvittää), lisää olutta. Rahaa kuluu.
+- [x] **Nakkikioski** stadionin lähellä: nakki + kahvi vähentää krapulaa.
+- [x] **Kellonaika ja päivänvalo:** päivä kuluu, ilta tummuu (kerros päälle), pubi sulkeutuu, yöllä poliisi aktiivisempi.
+- [x] **Satunnaiset tapahtumat:** hirvi tiellä, hääkulkue, traktori jumissa, kalamies tarjoaa kalaa.
+- [x] **Minipelit (tikanheitto tehty; biljardi, pullonpalautus ja kalastus jäivät auki):** tikanheitto pubissa (humala heiluttaa tähtäintä), biljardi Erkon kanssa, pullonpalautusautomaatti, kalastus.
+- [x] **Lisää ajoneuvoja (polkupyörä tehty; soutuvene ja potkukelkka jäivät auki):** potkukelkka (talvi?), soutuvene järvelle, polkupyörä (Håykän vuokra).
+- [ ] **Varasto (EI tehty, jätetty tietoisesti: esineet käytetään heti, joten luettelolle ei ole tarvetta):** pieni esineluettelo (nalle, vaatteet, avain).
+- [x] **Useita loppuja:** pitsa ja olut (nykyinen), putka (sakot), järvi (sammuit veteen), Pokkarin salaisuus (nalle-loppu), kokonaan alasti paikalla (viimeinen jätetty pois: Harjumajan portti estää alastomana etenemisen).
+- [x] **Saavutukset:** "Kolhi 5 kyläläistä", "Heräsit kolmesta eri paikasta", "Sammuit ennen kymmentä".
+- [x] **Sauna Harjumajalla:** selvittää hitaasti, mutta Reijo on siellä.
 
 ## Vaihe 7: Viimeistely ja QA
 

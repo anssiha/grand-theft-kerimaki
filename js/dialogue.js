@@ -784,6 +784,16 @@ GTK.dialogue = {
       ] };
     },
 
+    tikat(g) {
+      return {
+        lines: [
+          { who: 'Erkko', text: 'Tikkaa? Panos on sun ylpeys. Jos saat yli 70, mä maksan kaksi euroa. Yli 120, neljä.' },
+          'Kolme tikkaa. Tähtäin heiluu sitä enemmän, mitä enemmän olet juonut. Heitä painamalla E.',
+        ],
+        after() { GTK.darts.start(g); },
+      };
+    },
+
     sauna(g) {
       const lines = [
         'Harjumajan sauna. Kiuas on valmiiksi lämmin. Se on aina lämmin. Reijo lämmittää sitä myös kesällä, periaatteesta.',
