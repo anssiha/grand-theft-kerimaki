@@ -91,4 +91,16 @@ check('load works', GTK.save.load());
 check('clues survive save/load', C.has(g, 'sauna') && C.has(g, 'pubi') && C.count(g) === 2 && g.clueN === 2);
 GTK.save.clear();
 
+// ---- flashbacks ----
+(function () {
+  GTK.clues.showMemories = true;
+  const g2 = g; g2.clues = {}; g2.clueSeq = 0; g2.memoryQueue = []; g2.state = 'play'; g2.dlg = null; g2.promille = 0;
+  GTK.clues.find(g2, 'sauna', true);
+  check('finding a clue queues its memory', g2.memoryQueue.length === 1);
+  g2.scene = 'out'; g2.player.vehicle = null; step(3);
+  check('the memory is shown as a dialogue', g2.state === 'dialog' && g2.memoryQueue.length === 0, g2.state);
+  check('with a sepia flashback', g2.flashEnd > g2.time);
+  talkAll();
+  check('all 12 clues have a memory', GTK.clues.list.every((c) => GTK.clues.memoryOf(c.id)));
+})();
 h.done();

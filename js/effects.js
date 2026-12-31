@@ -107,6 +107,15 @@ GTK.effects = (function () {
       if (d > 0.02 && d < 0.6) { sctx.fillStyle = 'rgba(255,140,60,' + (0.16 * Math.sin(Math.min(1, d / 0.6) * Math.PI)).toFixed(3) + ')'; sctx.fillRect(0, 0, W, H); }
     }
 
+    // Flashback after finding a clue: warm sepia fading out
+    if (g.flashEnd && g.time < g.flashEnd) {
+      const k = Math.min(1, (g.flashEnd - g.time) / 2);
+      sctx.fillStyle = 'rgba(235,205,150,' + (0.34 * k).toFixed(3) + ')'; sctx.fillRect(0, 0, W, H);
+      const vg = sctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, W * 0.6);
+      vg.addColorStop(0, 'rgba(255,248,230,0)'); vg.addColorStop(1, 'rgba(255,248,230,' + (0.55 * k).toFixed(3) + ')');
+      sctx.fillStyle = vg; sctx.fillRect(0, 0, W, H);
+    }
+
     // Rain
     if (g.rainLevel > 0.02) {
       const lv = g.rainLevel;

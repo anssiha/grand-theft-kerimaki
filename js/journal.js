@@ -60,6 +60,17 @@ GTK.journal = (function () {
     $('jBody').innerHTML = html;
   }
 
+  // Shows arbitrary HTML in the journal overlay (used for the newspaper).
+  function openHtml(title, html, cls) {
+    g.stateBefore = g.state;
+    g.state = 'journal';
+    $('jTitle').textContent = title;
+    $('jBody').innerHTML = html;
+    $('jBody').scrollTop = 0;
+    $('journal').classList.toggle('paper', cls === 'paper');
+    $('journal').hidden = false;
+  }
+
   function open() {
     g.stateBefore = g.state;
     g.state = 'journal';
@@ -68,7 +79,7 @@ GTK.journal = (function () {
     $('journal').hidden = false;
   }
   function close() {
-    $('journal').hidden = true;
+    $('journal').hidden = true; $('journal').classList.remove('paper'); $('jTitle').textContent = 'MUISTIKIRJA';
     g.state = 'play';
   }
 
@@ -119,5 +130,5 @@ GTK.journal = (function () {
 
   g.openMenu = openMenu;
 
-  return { open, close, update, render, openMenu, menuUpdate, openFavours };
+  return { openHtml, open, close, update, render, openMenu, menuUpdate, openFavours };
 })();

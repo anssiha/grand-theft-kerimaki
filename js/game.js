@@ -47,7 +47,7 @@ GTK.game = (function () {
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
-    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0 };
+    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, bait: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
     GTK.clock.init(g);
@@ -646,6 +646,19 @@ GTK.game = (function () {
     if (g.wetT > 0) g.wetT -= dt;
     if (g.player.vehicle) drive(dt); else walk(dt);
     swimUpdate(dt);
+    if (GTK.news) GTK.news.update(g, dt);
+    if (g.pendingRead && g.state === 'play') { g.pendingRead = false; if (GTK.news) GTK.news.read(g); }
+    if (GTK.clues.showMemories && g.memoryQueue && g.memoryQueue.length && g.state === 'play' && !g.dlg && !g.player.vehicle) {
+      const id = g.memoryQueue.shift(), lines = GTK.clues.memoryOf(id);
+      if (lines) {
+        const blurry = g.promille > 1.8;
+        g.flashEnd = g.time + 7;
+        openDialog('Muistikuva', blurry
+          ? lines.map(l => D.slur(l, g.promille + 0.8)).concat(['(Muisto on sumea. Päiväkirjassa se on silti tallessa.)'])
+          : lines);
+      }
+    }
+    if (GTK.schedule) GTK.schedule.update(g, dt);
     if (GTK.sidequests) GTK.sidequests.update(g, dt);
     {
       const tr = g.scene === 'out' && GTK.clock.raining(g) ? 1 : 0, was = g.rainLevel || 0;
@@ -727,7 +740,7 @@ GTK.game = (function () {
   function questTarget() {
     const q = g.q;
     const npc = (id) => g.npcs.find(n => n.id === id && n.scene === 'out');
-    const at = (text, o) => ({ text, x: o.x, y: o.y });
+    const at = (text, o) => (o ? { text, x: o.x, y: o.y } : { text: text + ' (poissa, odota aamua)', x: null, y: null });
     const stops = {
       1: ['ilpo', 'Vie paketti Ilpolle (koulu)'],
       2: ['pappi', 'Vie paketti Pappille (kirkko)'],
@@ -820,7 +833,9 @@ GTK.game = (function () {
         target = { x: I2.exit.x + 20, y: I2.exit.y };
       }
     }
-    return { text: lead.text, target };
+    let ltext = lead.text;
+    if (!npc && !lead.prop && GTK.schedule && GTK.schedule.isAway(g, lead.npc)) ltext += ' (poissa yöllä, odota aamua)';
+    return { text: ltext, target };
   }
 
   function updateHud(dt) {
@@ -832,6 +847,10 @@ GTK.game = (function () {
     el.valMoney.textContent = g.money + ' €';
     el.valClock.textContent = GTK.clock.hhmm(g);
     el.valClues.textContent = GTK.clues.count(g) + '/' + GTK.clues.total;
+    {
+      const rd = $('radio');
+      if (rd) { const on = !!g.radioMsg && g.state !== 'title' && g.state !== 'ending'; rd.hidden = !on; if (on) $('radioText').textContent = g.radioMsg; }
+    }
     el.valBottles.textContent = String(g.bottles || 0);
     const police = g.chasers.some(c => c.kind === 'poliisi');
     const janitor = g.chasers.some(c => c.kind === 'ilpo');

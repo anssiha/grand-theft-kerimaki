@@ -29,7 +29,7 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - **Äänet:** kaikki WebAudiolla syntetisoitu. Askeleet, moottorit, kellot, sireeni, hahmokohtaiset puheäänet, humppa/iskelmä/urut. Humala tukahduttaa ja kaikuttaa äänen. M mykistää.
 - **Mobiili ja GitHub Pages:** kosketusohjaus, automaattitallennus ja Jatka-painike, PWA (offline), valmis Actions-työnkulku.
 - **Dialogi:** reaktiot pelaajan tilaan (alasti, humalassa, märkä, etsintäkuulutettu, ajoneuvo vieressä), juorut tekemisistäsi (Håykkä tietää kaiken), 4-8 toistolinjaa hahmoa kohden, ohikulkijoiden huudot.
-- **Uudet paikat ja hahmot:** K-market (Sirkka, hyllyt), nakkikioski (Tuula), poliisiasema (Mauno), Lasse (hiihtoseura), Viina-Aaro (Wanha Koira), Seppo, Aune ja Tapio kävelevät kylällä.
+- **Uudet paikat ja hahmot:** Sairasen kauppa (Sirkka, hyllyt), nakkikioski (Tuula), poliisiasema (Mauno), Lasse (hiihtoseura), Viina-Aaro (Wanha Koira), Seppo, Aune ja Tapio kävelevät kylällä.
 - **Vuorokausi:** peli alkaa klo 10, iltaisin pimenee, Europub sulkeutuu klo 02 ja yö päättyy uuteen aamuun (päivälaskuri).
 - **Satunnaiset tapahtumat:** hirvi tiellä, kalamies, hääkulkue.
 - **Muuta:** polkupyörä, sauna (selvittää), viisi loppua (Kimmo, pitsa, nalle, putka, järvi), 29 saavutusta.
@@ -44,6 +44,7 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - **Tunnelma:** järven kimallus, savu piipuista, linnut, tulikärpäset yöllä ja tuulessa huojuvat puut.
 - **Aloitus:** herääminen Kimmon kämpän kylpyhuoneessa (lähikamera). Vaatteet etsitään kämpästä, ovenkahva löytyy jääkaapista.
 - **Luonto:** Jouhenjoki (likainen, jättää hajun), Kirkkolampi (peseytyminen, ankat), jänikset, kukkaniityt, sade.
+- **Päivärytmi:** kyläläisillä on työajat (kioski, koulu, kauppa, kirkko), Pirkko ja Tuula menevät yöksi kotiin, Mauno juo illalla Wanhassa Koirassa ja Taisto kävelee unissaan museon luona. **Muistikuvat:** jokaisesta vihjeestä näytetään lyhyt takauma.
 - Terveyskeskus: kolarointi mopolla (nopeus 125+) vie tajuttomana terveyskeskukseen, ja laskun maksat itse.
 
 ## Auki jääneet ideat

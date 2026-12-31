@@ -63,6 +63,7 @@ GTK.clock = (function () {
     if (!g.dayEnd) { g.min += 120; return; }   // an ordinary blackout costs two hours
     g.dayEnd = false;
     g.day++;
+    g.pendingPaper = true;           // the morning paper (news.js)
     g.min = (g.day - 1) * 1440 + C.startHour * 60;
     g.flags.orderedAt = null;
     g.flags.pizzaReady = false;

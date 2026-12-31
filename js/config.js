@@ -35,7 +35,7 @@ GTK.config = {
   extraBeerPrice: 4,
   beerPrice: 4,             // beer at the bar
   shotPrice: 2,             // a shot at the bar
-  bottlesPerEuro: 2,        // bottle deposit: 2 bottles = 1 EUR at the K-market
+  bottlesPerEuro: 2,        // bottle deposit: 2 bottles = 1 EUR at Sairasen kauppa
   pubEntry: 2,              // Pokkari's "cloakroom" fee at the Europub door
   nakkiPrice: 3,
   startHour: 10,            // the game starts at 10:00

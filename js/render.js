@@ -1139,11 +1139,22 @@ GTK.render = (function () {
     ctx.font = 'bold 8px monospace';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const w = Math.ceil(ctx.measureText(text).width) + 6;
-    const bx = Math.round(x - w / 2), by = Math.round(y - 30);
+    // Keep the bubble inside the visible area (and clear of the HUD in the top-left corner).
+    const g = GTK.game.state, vw = GTK.config.viewW, vh = GTK.config.viewH;
+    const I = g.scene === 'out' ? null : GTK.world.interiors[g.scene];
+    const z = I && I.zoom ? I.zoom : 1;
+    const ox = g.scene === 'out' ? g.cam.x : (vw - vw / z) / 2, oy = g.scene === 'out' ? g.cam.y : (vh - vh / z) / 2;
+    const rx = ox + vw / z, top = oy + 4;
+    let bx = Math.round(x - w / 2), by = Math.round(y - 30), below = false;
+    if (by < top) { by = Math.round(y + 8); below = true; }                       // no room above: put it under the speaker
+    bx = Math.max(Math.round(ox + 3), Math.min(bx, Math.round(rx - 3 - w)));
+    const hudR = ox + 136 / z, hudB = oy + 108 / z;
+    if (bx < hudR && by < hudB && g.scene === 'out') bx = Math.min(Math.round(hudR + 2), Math.round(rx - 3 - w));
+    const tx = Math.max(bx + 2, Math.min(Math.round(x), bx + w - 2));
     ctx.fillStyle = '#000'; ctx.fillRect(bx - 1, by - 1, w + 2, 13);
     ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, w, 11);
-    ctx.fillStyle = '#000'; ctx.fillText(text, Math.round(x), by + 6);
-    ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(x) - 1, by + 11, 3, 2);
+    ctx.fillStyle = '#000'; ctx.fillText(text, bx + w / 2, by + 6);
+    ctx.fillStyle = '#fff'; ctx.fillRect(tx - 1, below ? by - 2 : by + 11, 3, 2);
   }
 
   // ---- Ambient life (outdoors only) -----------------------------------------

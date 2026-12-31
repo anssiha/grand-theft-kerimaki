@@ -7,7 +7,7 @@ GTK.items = {
     name: 'Pullo',
     shape: 'bottle',
     color: '#3a8f3a',
-    msg: (g) => 'Pullo! Taskussa ' + g.bottles + ' kpl. Pantti K-marketissa.',
+    msg: (g) => 'Pullo! Taskussa ' + g.bottles + ' kpl. Pantti Sairasen kaupassa.',
     apply(g) { g.bottles = (g.bottles || 0) + 1; g.stats.bottles++; },
   },
   olut: {
@@ -61,6 +61,27 @@ GTK.items = {
     color: '#2a6ac0',
     msg: 'Uolevin uimahousut. Märät, ruskeat ja kiistattoman hajuiset. Vie ne Uolevelle.',
     apply(g) { g.q.uimahousut = 2; },
+  },
+  mato: {
+    name: 'Madot',
+    shape: 'can',
+    color: '#a0623a',
+    msg: 'Kolme matoa purkissa. Ne ovat vähän elossa. Kalat tykkäävät.',
+    apply(g) { g.q.bait = (g.q.bait || 0) + 3; },
+  },
+  lehti: {
+    name: 'Puruvesi',
+    shape: 'can',
+    color: '#e8e0c0',
+    msg: 'Puruvesi, päivän lehti. Uutiset ovat tuoreita, tai ainakin kirjoitettu tänään.',
+    apply(g) { g.pendingRead = true; },
+  },
+  munat: {
+    name: 'Munat',
+    shape: 'can',
+    color: '#f0e8d0',
+    msg: 'Kolme kananmunaa. Tuoreita. Tai ainakin tuoreen oloisia.',
+    apply(g) { g.q.eggs = (g.q.eggs || 0) + 3; },
   },
   puhelin: {
     name: 'Puhelin',

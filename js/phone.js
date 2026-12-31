@@ -26,11 +26,16 @@ GTK.phone = (function () {
     if (!g.flags.phone) { g.toast('Sulla ei ole puhelinta. Katso kämpästä.', 2.5); return; }
     g.openMenu({
       title: 'Puhelin (akku 4 %)',
-      options: [{ label: 'Soita Kimmolle' }, { label: 'Soita Maunolle (poliisi)' }, { label: 'Soita Reijolle' }, { label: 'Soita Pokkarille', note: 'huono idea' }, { label: 'Sulje' }],
+      options: [{ label: 'Soita Kimmolle' }, { label: 'Soita Maunolle (poliisi)' }, { label: 'Soita Reijolle' }, { label: 'Soita Pokkarille', note: 'huono idea' }, { label: 'Lue Puruvesi', note: 'päivän lehti' }, { label: 'Radio Kerimäki', note: 'kuuntele uutiset' }, { label: 'Sulje' }],
       onPick(i) {
         if (i === 0) g.openDialog('Puhelin', kimmoLines(g));
         else if (i === 1) g.openDialog('Puhelin', [g.heat > 0 ? 'Mauno: "Etsintäkuulutus on voimassa. Jari on jo liikkeellä. En kertonut sulle mitään."' : 'Mauno: "Ei ilmoituksia. Jari on tauolla. Jari on aina tauolla."']);
         else if (i === 2) g.openDialog('Puhelin', ['Reijo: "Mä olen saunassa. Täällä ei ole kenttää. Soita kun ei ole." Tut tut tut.']);
+        else if (i === 4) GTK.news.read(g);
+        else if (i === 5) {
+          const r = GTK.news.nextBulletin(g);
+          g.radioMsg = r ? r.text : 'Radio Kerimäki: hiljaisuutta. Se on ohjelma.'; g.radioUntil = g.clock + 10; g.radioN = (g.radioN || 0) + 1; if (r) g.flags.radioSeen[r.id] = true;
+        }
         else if (i === 3) g.openDialog('Puhelin', ['Pokkari: "KUKA SIELLÄ." ...', 'Lopetat puhelun. Käsi tärisee. Pokkari soittaa takaisin. Et vastaa.'], () => { g.toast('Pokkari tietää nyt numerosi.', 2.5); });
       },
     });

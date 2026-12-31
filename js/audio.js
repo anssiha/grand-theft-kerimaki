@@ -293,6 +293,8 @@ GTK.audio = (function () {
       const sw = !!g.swimming, bite = !!(g.fishing && g.fishing.state === 'bite');
       if ((sw && !st.swim) || (bite && !st.bite)) noise({ f: 1200, f2: 500, d: 0.25, v: 0.12 });
       st.swim = sw; st.bite = bite;
+      if ((g.radioN || 0) > (st.radioN || 0)) { tone({ type: 'square', f: 880, d: 0.09, v: 0.06 }); tone({ type: 'square', f: 660, t: now() + 0.11, d: 0.09, v: 0.06 }); tone({ type: 'square', f: 880, t: now() + 0.22, d: 0.14, v: 0.06 }); }
+      st.radioN = g.radioN || 0;
       if (st.scene !== null && g.scene !== st.scene) sfx('door');
       st.scene = g.scene;
       if (g.stats.drinks > st.drinks) sfx('gulp'); st.drinks = g.stats.drinks;

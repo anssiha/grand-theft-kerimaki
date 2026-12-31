@@ -56,7 +56,7 @@ GTK.dialogue = {
     return L;
   },
 
-  // A shelf in the K-market: pay and get the item.
+  // A shelf in Sairasen kauppa: pay and get the item.
   shelf(g, type, price, blurb) {
     if (g.money < price) return { lines: [blurb, 'Hinta ' + price + ' €. Sulla on ' + g.money + ' €. Sirkka katsoo sua kassalta. Hän ei sano mitään. Se on pahinta.'] };
     return {
@@ -475,19 +475,27 @@ GTK.dialogue = {
     },
 
     sirkka(g, npc) {
-      if (!npc.flags.met) {
-        npc.flags.met = true;
-        return { lines: [
-          'Sirkka. K-market. Kaikki mitä tarvitset, ja kaikki mitä et.',
-          'Hyllyt ovat tuolla. Ota mitä haluat, maksa kassalle. Ei, ei kassalle. Tämä on itsepalvelua. Maksa suoraan hyllylle. Se on uusi järjestelmä.',
-        ] };
-      }
-      const price = GTK.config.pizzaPrice;
-      return { lines: [GTK.util.pick([
-        'Hyvää päivää. Tai iltaa. Oletko tulossa ostamaan vai vain katsomaan, miten kallista kaikki on?',
-        'Pullot palautetaan tuolla. Pantti jää mulle. Se on periaatekysymys.',
+      const first = !npc.flags.met;
+      npc.flags.met = true;
+      const items = [
+        { label: 'Olut', price: GTK.config.beerPrice, type: 'olut' },
+        { label: 'Vesi', price: 1, type: 'vesi' },
+        { label: 'Kahvi', price: 2, type: 'kahvi' },
+        { label: 'Nakki', price: GTK.config.nakkiPrice, type: 'nakki' },
+        { label: 'Madot (3 kpl)', price: 1, type: 'mato' },
+        { label: 'Puruvesi (päivän lehti)', price: 1, type: 'lehti' },
+      ];
+      if (g.q.opa === 1) items.push({ label: 'Munat (3 kpl)', price: 2, type: 'munat' });
+      const lines = first ? [
+        'Sirkka Sairanen. Sairasen kauppa, perustettu 1974. Tavaraa on, ja kun ei ole, tilataan. Tilataan, ja sitten odotetaan.',
+        'Maksa mulle suoraan. Ei hyllylle. Ei, tämä ei ole itsepalvelu. Se oli vitsi. Se oli hyvä vitsi.',
+      ] : [GTK.util.pick([
+        'Hyvää päivää. Tai iltaa. Ostamaan vai katsomaan, miten kallista kaikki on?',
+        'Pullot palautetaan tuolla koneeseen. Pantti on pantti. Se on periaatekysymys.',
         'Älä koske jäätelöaltaaseen. Siellä on Pokkarin salainen varasto.',
-      ])] };
+        g.rainLevel > 0.4 ? 'Sataa. Sateenvarjoja ei ole. Ei ole koskaan ollut. Se on kylän suurin puute.' : 'Lehti tuli tänä aamuna. Tai ei tullut. Se on aina sama lehti.',
+      ])];
+      return { lines, after() { GTK.dialogue.bar(g, 'Sirkka', items, []); } };
     },
 
     tuula(g, npc) {
@@ -951,6 +959,9 @@ GTK.dialogue = {
     hylly_vesi(g) { return GTK.dialogue.shelf(g, 'vesi', 1, 'Vesi. Kerimäellä sitä tulee myös hanasta, mutta tämä on pullossa. Se on hienompaa.'); },
     hylly_kahvi(g) { return GTK.dialogue.shelf(g, 'kahvi', 2, 'Kahvi. Pannukahvia termoksessa. Sirkka keitti sen viime viikolla.'); },
     hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 5, 'Lonkero. Maistuu limsalta, mutta potkii kuin muuli. Tiedät sen jo.'); },
+    hylly_lehti(g) { return GTK.dialogue.shelf(g, 'lehti', 1, 'Lehtiteline. Puruvesi on ainoa lehti, jota kylällä painetaan. Se on myös ainoa, jota luetaan.'); },
+    hylly_mato(g) { return GTK.dialogue.shelf(g, 'mato', 1, 'Matopurkki: "Elävää syöttiä. Kohtuullisen elävää."'); },
+    hylly_nakki(g) { return GTK.dialogue.shelf(g, 'nakki', GTK.config.nakkiPrice, 'Kuumatiski. Nakkeja on aina. Se on kylän vakaa perusta.'); },
     hylly_kossu(g) { return GTK.dialogue.shelf(g, 'kossu', 8, 'Kossu. Pullo on pienempi kuin se tuntuu. Sen vaikutus on isompi.'); },
     pullokone(g) {
       const per = GTK.config.bottlesPerEuro, have = g.bottles || 0;

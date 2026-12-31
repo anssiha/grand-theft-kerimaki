@@ -127,3 +127,14 @@
 - The Harjumaja sauna now also removes the smell.
 - Rain sound, splash sounds, puddles that dry after rain, a warm dusk/dawn tint, and village cameos at the Kimmo ending for finished side stories.
 - Update notice (`js/update.js`): when a new version has been deployed the game shows a banner ("Päivitä" / "Myöhemmin") and a title-screen entry. Nothing reloads by itself; updating saves the game and continues from the save. The service worker no longer calls `skipWaiting` on its own, and the deploy workflow stamps the commit id into `sw.js` (`BUILD`).
+
+## Phase 19: daily rhythm and flashbacks (uncommitted work)
+- `js/schedule.js`: villagers keep hours (Tuula, Sirkka, Ijäs, Kauko, the vicar and Pirkko go home at night; Mauno drinks at Wanha Koira from 20:00; Taisto sleepwalks outside the museum 22:00-05:00). Moves wait until the player looks away. The objective arrow says when a lead is away ("poissa yöllä, odota aamua").
+- Every clue now has a flashback: a few lines of last night in a warm sepia effect after the clue is found (blurred when very drunk).
+- Tests: `tests/schedule.js`; the shared test harness turns the schedule and flashbacks off unless a test enables them (`GTK_SCHEDULE`, `GTK_MEMORIES`).
+
+## Phase 20: radio, Puruvesi, Sairasen kauppa, phone fixes (uncommitted work)
+- `js/news.js`: Radio Kerimäki shows a bulletin every minute or two (about 30 topics reacting to what you have done; also from the phone menu). Puruvesi, the local paper, is delivered every morning (opens like a newspaper in the journal overlay) and can be bought for 1 € or read from the phone. Headlines follow what changed since the last edition.
+- The K-market is now "Sairasen kauppa". Sirkka opens a shop menu (beer, water, coffee, sausage, worms, the paper, eggs while the car quest is active); two new shelves. Worms shorten the wait when fishing.
+- Phone fixes: speech bubbles are kept inside the visible area (and below the speaker when there is no room above, shifted away from the HUD); the small touch buttons moved to the right edge, the main buttons are smaller, and see-through indoors, so the bottom-right corner stays visible.
+- Tests: `tests/news.js`.

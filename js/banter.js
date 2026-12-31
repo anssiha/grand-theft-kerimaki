@@ -174,7 +174,7 @@ GTK.banter = (function () {
       'Kunnon kissa palaa aina kotiin. Mauri ei ole kunnon kissa. Mutta mä rakastan sitä.',
       'Mä katson ikkunasta joka päivä. Joskus siellä on joku. Yleensä Ilpo.',
       'Piirakoita on kaksi tusinaa. Ei, älä ota. Ne ovat pastorille. Hän ei ole koskaan syönyt yhtäkään.',
-      'Nuoret eivät osaa enää leipoa. Ne ostavat. K-marketista. Ihmisten muistot ovat pakastimessa.',
+      'Nuoret eivät osaa enää leipoa. Ne ostavat. Sairasen kaupasta. Ihmisten muistot ovat pakastimessa.',
     ],
     matti: [
       'Mä olen istunut tällä terassilla 30 vuotta. Ihmiset tulevat, kysyvät reittiä, ja mä en tiedä. Mutta mä näytän asialliselta.',
@@ -282,7 +282,7 @@ GTK.banter = (function () {
       'Mä olen miettinyt maailman kokoa. Se on pienempi kuin mä luulin.',
     ],
     sirkka: [
-      'K-marketissa on kaikkea. Paitsi sitä, mitä sä haet.',
+      'Sairasen kaupassa on kaikkea. Paitsi sitä, mitä sä haet.',
       'Vesi on tänään kaksi prosenttia kalliimpi. Hanavesi on ilmaista, mutta hana on lukitun oven takana.',
       'Mä olen ollut tässä kassalla 19 vuotta. Mä tunnen jokaisen kylän ostoskorin.',
       'Pesonen tulee joka aamu ostamaan tupakkaa. Ei, hän ei polta. Hän vain ostaa.',

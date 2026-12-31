@@ -58,7 +58,7 @@ GTK.world = (function () {
     { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 } },
     { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
     { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
-    { id: 'kmarket',    name: 'K-market',    style: 'house', x: 610, y: 940, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 695 }, enter: 'kmarket', labelColor: '#ffffff' },
+    { id: 'kmarket',    name: 'Sairasen kauppa', style: 'house', x: 610, y: 940, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 695 }, enter: 'kmarket', labelColor: '#ffffff' },
     { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 850, y: 800, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 885 }, labelColor: '#ffd84a' },
     { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 1700, y: 740, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1775 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
     { id: 'terveyskeskus', name: 'Terveyskeskus', style: 'house', x: 1160, y: 925, w: 150, h: 70, wall: '#eef0ec', roof: '#2f8a7a', door: { x: 1235 }, enter: 'terveyskeskus', labelColor: '#ffffff' },
@@ -349,7 +349,7 @@ GTK.world = (function () {
 
 
     kmarket: Object.assign(std(), {
-      id: 'kmarket', name: 'K-market', floor: 'tile',
+      id: 'kmarket', name: 'Sairasen kauppa', floor: 'tile',
       goal: { x: 360, y: 88 },
       furniture: [
         { kind: 'counter', x: 290, y: 66, w: 150, h: 16 },
@@ -360,6 +360,8 @@ GTK.world = (function () {
         { kind: 'shelf', x: 330, y: 120, w: 110, h: 22, goods: ['#e8e8f0', '#3a6ac8', '#e8e8f0'] },
         { kind: 'machine', x: 392, y: 190, w: 54, h: 40 },
         { kind: 'fridge', x: 20, y: 44, w: 30, h: 50 },
+        { kind: 'shelf', x: 70,  y: 48, w: 56, h: 16, goods: ['#a0623a', '#a0623a', '#7a4a2a'] },
+        { kind: 'shelf', x: 200, y: 48, w: 60, h: 16, goods: ['#e8e0c0', '#c0392b', '#3a6ac8'] },
       ],
       props: [
         { id: 'hylly_olut',    label: 'Olut (4 €)',       x: 85,  y: 134 },
@@ -368,6 +370,8 @@ GTK.world = (function () {
         { id: 'hylly_lonkero', label: 'Lonkero (5 €)',    x: 235, y: 194 },
         { id: 'hylly_kossu',   label: 'Kossu (8 €)',      x: 385, y: 154 },
         { id: 'pullokone',     label: 'Pullonpalautus',   x: 419, y: 244 },
+        { id: 'hylly_lehti',   label: 'Puruvesi (1 €)',   x: 230, y: 78 },
+        { id: 'hylly_mato',    label: 'Madot (1 €)',      x: 98,  y: 78 },
       ],
       npcs: [
         { id: 'sirkka', name: 'Sirkka', x: 365, y: 50, reach: 46, shirt: '#c8262a', pants: '#2a2a3a', hair: '#8a5a2a' },
@@ -487,7 +491,7 @@ GTK.world = (function () {
 
   // ---- Bottles ---------------------------------------------------------------
   // Empty bottles lie around the village. Two of them are worth 1 EUR at the
-  // K-market bottle machine. Spots are drawn from zones, away from walls.
+  // Sairasen kauppa bottle machine. Spots are drawn from zones, away from walls.
   const bottleZones = [
     { x: 520,  y: 850, w: 700,  h: 90,  n: 4 },    // main road, west
     { x: 1250, y: 850, w: 1000, h: 90,  n: 4 },    // main road, east

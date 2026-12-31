@@ -37,9 +37,11 @@ GTK.fishing = (function () {
   }
 
   function start(g, sp) {
-    g.fishing = { sp, state: 'wait', t: 0, wait: 2 + Math.random() * 3.5, bt: 0 };
+    let wait = 2 + Math.random() * 3.5;
+    if (g.q.bait > 0) { g.q.bait--; wait = 1 + Math.random() * 1.6; }
+    g.fishing = { sp, state: 'wait', t: 0, wait, bt: 0, bait: wait < 2.7 };
     g.player.face = sp.tx >= g.player.x ? 1 : -1;
-    g.toast('Heitit uistimen. Odota, että koho vajoaa. Sitten E.', 3);
+    g.toast(g.fishing.bait ? 'Mato koukkuun ja siima veteen. Kala tulee pian. (Matoja ' + g.q.bait + ')' : 'Heitit uistimen. Odota, että koho vajoaa. Sitten E.', 3);
   }
 
   function pickCatch(kind) {

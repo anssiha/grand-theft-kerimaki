@@ -10,7 +10,7 @@ const path = require('path');
 const JS = path.join(__dirname, '..', 'js');
 const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'sidequests', 'input', 'render', 'effects', 'game'];
 // Optional files, loaded in this order when present (added in later phases).
-const OPTIONAL = ['clock', 'chase', 'banter', 'events', 'darts', 'clues', 'finale', 'critters', 'phone', 'fishing', 'wake', 'audio'];
+const OPTIONAL = ['clock', 'chase', 'banter', 'events', 'darts', 'clues', 'finale', 'critters', 'schedule', 'news', 'phone', 'fishing', 'wake', 'audio'];
 // Optional files that need GTK.game, so they load after it.
 const AFTER_GAME = ['journal', 'touch', 'save', 'extras'];
 
@@ -61,6 +61,9 @@ module.exports = function load() {
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(JS, f + '.js'), 'utf8'), sandbox, { filename: f + '.js' });
 
   const GTK = sandbox.GTK;
+  if (GTK.schedule && !process.env.GTK_SCHEDULE) GTK.schedule.enabled.on = false;   // tests walk to NPCs at any hour; tests/schedule.js turns it on
+  if (GTK.news && !process.env.GTK_NEWS) GTK.news.enabled.on = false;                 // radio and morning paper are tested in tests/news.js
+  if (GTK.clues && !process.env.GTK_MEMORIES) GTK.clues.showMemories = false;     // flashbacks interrupt scripted tests; tests/clues.js turns them on
   const g = GTK.game.state;
   const W = GTK.world;
   let t = 0;

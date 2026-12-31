@@ -223,6 +223,18 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 #tbtns button.big { width: 84px; height: 84px; border-radius: 42px; font-size: 28px; background: rgba(176, 58, 46, 0.6); }
 #tbtns button.small { min-width: 48px; height: 48px; border-radius: 24px; }
 #tbtns button.down { background: rgba(255, 216, 74, 0.55); color: #000; }
+/* The small buttons (journal, phone, arrow) live on the right edge, out of the bottom-right corner. */
+#tbtns button.small { position: fixed; right: max(8px, env(safe-area-inset-right)); width: 44px; min-width: 44px; height: 44px; opacity: 0.8; }
+#tbtns button.small:nth-child(1) { top: 26%; }
+#tbtns button.small:nth-child(2) { top: calc(26% + 52px); }
+#tbtns button.small:nth-child(3) { top: calc(26% + 104px); }
+#tbtns button.big { width: 72px; height: 72px; border-radius: 36px; }
+#tbtns button { min-width: 56px; height: 56px; border-radius: 28px; }
+/* Indoors the rooms fill the whole screen: make the controls smaller and see-through. */
+.touch.indoor #tbtns { opacity: 0.5; }
+.touch.indoor #tbtns button.big { width: 58px; height: 58px; border-radius: 29px; font-size: 22px; }
+.touch.indoor #tbtns button { min-width: 46px; height: 46px; border-radius: 23px; }
+.touch.indoor #tbtns button.small { width: 38px; min-width: 38px; height: 38px; }
 
 /* On touch the dialogue hint is a tap hint. */
 .touch #dlgHint { font-size: 0; }
@@ -295,3 +307,21 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 #updateBar button { font: inherit; background: #ffd84a; color: #111; border: 0; padding: 5px 10px; cursor: pointer; }
 #updateBar button#updLater { background: #444; color: #fff; }
 .cont.upd { color: #ffd84a; }
+
+/* Radio bulletin (news.js) */
+#radio { position: absolute; left: 50%; bottom: 12cqh; transform: translateX(-50%); max-width: 70cqw; z-index: 30; background: rgba(12, 18, 30, 0.88); border: 2px solid #6ab0f0; color: #e8f2ff; padding: 0.7cqw 1.2cqw; font-size: 1.5cqw; line-height: 1.35; pointer-events: none; }
+#radio b { color: #6ab0f0; margin-right: 0.6em; }
+#radio[hidden] { display: none; }
+/* The newspaper uses the journal overlay */
+#journal.paper { background: #efe6cc; color: #1c1c1c; font-family: Georgia, 'Times New Roman', serif; }
+#journal.paper h2 { color: #1c1c1c; letter-spacing: 0.35em; font-size: 4cqw; border-bottom: 3px double #1c1c1c; margin-bottom: 0.4cqw; }
+#journal.paper h3.big { font-size: 2.6cqw; line-height: 1.15; color: #111; border: 0; margin: 1cqw 0 0.4cqw; letter-spacing: 0; }
+#journal.paper h4 { font-size: 1.8cqw; margin: 1.1cqw 0 0.2cqw; color: #222; }
+#journal.paper p { color: #222; }
+#journal.paper { background-image: none; }
+#journal.paper .paperHead { text-align: center; }
+#journal.paper .paperHead span { display: none; }
+#journal.paper .paperHead small { font-size: 1.25cqw; color: #444; }
+#journal.paper .paperBox { border: 1px solid #333; padding: 0.6cqw 0.9cqw; margin-top: 1cqw; font-size: 1.4cqw; }
+#journal.paper .paperBox.small { font-size: 1.25cqw; background: rgba(0, 0, 0, 0.05); }
+#journal.paper .warn { color: #444; }
