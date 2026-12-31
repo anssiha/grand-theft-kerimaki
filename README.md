@@ -30,9 +30,9 @@ The game autosaves every few seconds (and when the tab is hidden) to `localStora
 
 ## Goal
 
-You wake up naked in an anthill at Harjumaja at 10:00 with a hangover, and your friend Kimmo is gone. Find him.
+You wake up naked on the bathroom floor of Kimmo's flat at 10:00 with a hangover, and your friend Kimmo is gone. Find him.
 
-Dress yourself first (shoes, trousers, shirt; the forest is sealed until you do). Then ask around: twelve clues are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
+Dress yourself first (shoes, trousers, shirt), and find the missing door handle (try the fridge). Jouhenjoki is a dirty river: swimming there makes you smell, and Kirkkolampi by the church washes it off. Then ask around: twelve clues are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
 
 Money comes from favours and from returning bottles (two bottles = 1 EUR at the shop); pubs sell beer (4 EUR) and shots (2 EUR). Pokkari guards Europub and turns you away if you are too drunk (above 2.5 per mille). Once the last clue points at the pier behind the fish museum, go there and wake Kimmo. The pizza at Europub is still on the menu, but ordering it ends the game early with the "gave up" ending.
 
@@ -52,6 +52,7 @@ Along the way: three side stories (Sepi's gold tooth, the pike murder, flowers f
 | `js/chase.js` | Chase engine: `GTK.chaserTypes` (police, janitor), heat meter, arrest and jail |
 | `js/wake.js` | Passout wake-up spots (`GTK.wakeSpots`, data-driven) |
 | `js/audio.js` | WebAudio synthesis: SFX, engines, dialogue blips, music, drunk filter |
+| `js/critters.js` | Rabbits and ducks |
 | `js/clues.js`, `js/journal.js`, `js/finale.js`, `js/sidequests.js` | The Kimmo clue chain, the journal and menu overlays, the pier finale, side stories |
 | `js/clock.js`, `js/events.js`, `js/darts.js`, `js/extras.js`, `js/banter.js` | Time of day and pub closing; random events; darts; endings and achievements; reactive dialogue |
 | `js/touch.js`, `js/save.js` | Touch controls and fullscreen; autosave and continue |

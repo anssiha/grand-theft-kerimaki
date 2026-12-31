@@ -101,6 +101,19 @@ GTK.effects = (function () {
       }
     }
 
+    // Rain
+    if (g.rainLevel > 0.02) {
+      const lv = g.rainLevel;
+      sctx.fillStyle = 'rgba(40,55,80,' + (0.2 * lv).toFixed(3) + ')'; sctx.fillRect(0, 0, W, H);
+      sctx.strokeStyle = 'rgba(210,225,240,' + (0.4 * lv).toFixed(3) + ')'; sctx.lineWidth = 1;
+      sctx.beginPath();
+      for (let i = 0, n = Math.floor(150 * lv); i < n; i++) {
+        const x = (i * 97.3 + t * 40) % (W + 20) - 10, y = (i * 61.7 + t * 280 + i * i) % H;
+        sctx.moveTo(x, y); sctx.lineTo(x - 2, y + 7);
+      }
+      sctx.stroke();
+    }
+
     // Police siren: red/blue flashing screen edges
     if (g.siren) {
       const ph = Math.floor(t * 5) % 2;

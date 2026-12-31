@@ -104,3 +104,19 @@
 
 ## Phase 13b: ambient graphics
 - Sunlight glints on the lake, chimney smoke from houses, birds by day, fireflies at night, and trees that sway slightly in the wind (all drawn dynamically in `render.js`, outdoors only).
+
+## Phase 15: flat start, nature and pubs (uncommitted work)
+- The game now starts in Kimmo's flat (`asunto`): a small, zoomed-in room (interior `zoom`), waking up naked on the bathroom floor. Shoes, trousers and shirt are in the flat; trying to leave naked, or without the door handle, shows a message. The handle is in the fridge. The old forest clothes pickups were removed.
+- New swimming spots (`W.swim`): Jouhenjoki (dirty, you smell afterwards, Pokkari and Pirkko refuse you) and Kirkkolampi (the beach by the church, washes the smell off, ducks).
+- `js/critters.js`: rabbits that bolt when you approach, ducks. Flower meadows are baked into the ground.
+- Nine more regulars in Europub and Wanha Koira (ambient NPCs with their own lines); ambient NPCs now repeat their own barks.
+- Tests: `tests/swim.js`; smoke test updated for the flat start.
+
+## Phase 16: more to do outdoors (uncommitted work)
+- Fourth side story: Uolevi, the swimming master at Kirkkolampi, lost his trunks in Jouhenjoki.
+- Rain: about a quarter of the day, a pure function of the clock (`GTK.clock.raining`), drawn in `effects.js` with a smooth fade and a few reactions.
+- Six new achievements (river swimmer, clean conscience, rabbit scarer, roadkill, fast flat exit, trunks rescuer). Driving over a rabbit is possible.
+
+## Phase 17: Opa's car (uncommitted work)
+- Fifth side story: Kosti the fish seller is owed 140 € by Opa and gives you six eggs to throw at Opa's Saab in the Europub yard. Opa alternates on a fixed clock between the car (16 s) and the pub bar (24 s); a throw while he is outside gets you caught (egg wasted, up to 3 € damages). Five hits finish the quest for 12 €; more eggs cost 2 €.
+- The car is drawn dynamically (`GTK.sidequests.draw`) and shows a splat for each hit. New NPCs: Opa, Kosti. Tests added to `tests/sidequests.js`.

@@ -4,10 +4,10 @@
 // `g` is the game state; npc.flags is per-NPC memory for "already talked" logic.
 GTK.dialogue = {
   intro: [
-    'Ugh. Aurinko on henkilökohtainen loukkaus.',
-    'Jokin kutittaa. Kaikkialla. Avaat silmäsi: makaat muurahaiskeossa. Alasti.',
-    'Eilisillasta ei ole jäljellä kuin yksi asia: Kimmo. Kimmo oli mukana. Kimmoa ei näy missään.',
-    'Harjumajan metsä on liian tiheä alasti kuljettavaksi. Etsi ensin vaatteet: kengät, housut ja paita.',
+    'Ugh. Kylpyhuoneen lattia on kylmä ja poskessa on ruudun kuvio.',
+    'Olet alasti. Vessanpytty on nähnyt sinut huonoimmillasi, eikä se sano mitään.',
+    'Eilisillasta ei ole jäljellä kuin yksi asia: Kimmo. Kimmo oli mukana. Kimmoa ei näy missään. Kämppä on hiljainen.',
+    'Ensin vaatteet: kengät, housut ja paita. Sitten ulos. Etsi, kunnes löydät, ja tutki kaikki, mikä näyttää epäilyttävältä.',
     'Sitten kyläläisten luo. Joku näki jotain. Vihjeet kertyvät muistikirjaan [J]. Rahaa saa palveluksilla ja pulloilla, ja ' + GTK.config.startMoney + ' € löytyy taskusta, vaikka taskuja ei ole.',
   ],
 
@@ -142,10 +142,9 @@ GTK.dialogue = {
         npc.flags.hint = true;
         return {
           lines: [
-            'Jaaha. Harjumajan muurahaiskeossa tuhisee taas joku. Alasti. Kolmas viikko putkeen.',
-            'Älä katso mua noin. En mä ole ottanut sun vaatteita. Ne on levinneet pitkin metsää.',
-            'Kengät on jossain hiekalla, housut roikkuu puussa ja paita on majassa. Älä kysy miksi.',
-            'Metsä ei päästä sua ulos alasti. Ihan oikeasti. Sama juttu viime kerrallakin.',
+            'Jaaha. Taas joku vaeltaa alasti Harjumajan pihalla. Kolmas viikko putkeen.',
+            'Älä katso mua noin. En mä ole ottanut sun vaatteita. Ne ovat varmaan Kimmon kämpällä.',
+            'Mene takaisin portaita ylös ja pue päällesi jotain. Ihan oikeasti.',
           ],
         };
       }
@@ -591,6 +590,43 @@ GTK.dialogue = {
       return { lines, after() { GTK.finale.chooseAndWin(g); } };
     },
 
+    opa(g, npc) {
+      const q = g.q, hit = q.opaHits > 0;
+      if (npc.flags.caught) { npc.flags.caught = false; return { lines: ['SÄ! Sä heitit mun autoon munan! Mä näin sen! Mä näin kanan kasvot!', 'Kolme euroa vahingonkorvausta. Pesu maksaa ainakin sen.'], after() { const f = Math.min(3, g.money); g.money -= f; g.toast('-' + f + ' € vahingonkorvausta', 3); } }; }
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Opa. Mulla on Saab, vuosimallia 1991. Se on täysin ongelmaton ja täydellinen. Älä katso sitä liian läheltä, se tuntee sen.', 'Joo, mä olen vähän velkaa kalasta. Mutta kala on jo syöty. Velka on... käsitteellinen.'] }; }
+      if (hit) return { lines: [GTK.util.pick(['Joku on heittänyt munia mun Saabiin. Mä en tiedä kuka. Mä epäilen kanaa.', 'Auto on ihan kuin kokkeli. Kokkeli tuntuu pahalta.', 'Mä vartioin autoa nyt. Mä olen koko ajan siellä. Melkein.'])] };
+      return { lines: [GTK.util.pick(['Mun auto on kuin lapsi. Joka ei koskaan puhu takaisin.', 'Kala oli hyvää. Maksan kun kala on kasvanut takaisin.', 'Jos kuulet jonkun kysyvän rahaa, en ole täällä.'])] };
+    },
+
+    kosti(g, npc) {
+      const q = g.q, S = GTK.sidequests;
+      if (q.opa === 0) {
+        q.opa = 1; npc.flags.met = true; q.eggs = 6;
+        return { lines: [
+          'Kosti. Kalakauppias. Myyn kalaa kaikille ja kaikesta. Mutta yksi mies on velkaa mulle 140 euroa, eikä maksa.',
+          'Opa. Sillä on Saab Europubin pihassa. Mä en saa rahaa, joten otan ainakin hyvityksen. Munilla.',
+          'Tässä kuusi munaa. Heitä niitä Opan autoon. Viisi osumaa riittää. Mutta tee se, kun Opa ei ole näkemässä!',
+          'Opa käy vuoroin pubissa ja vuoroin autonsa luona. Kun hän on sisällä, auto on vapaa. Kun hän on ulkona, hän näkee kaiken. Hän ei ole fiksu, mutta hänellä on silmät.',
+        ], after() { g.toast('Uusi tehtävä: Opan Saab. Munia: 6', 3.5); } };
+      }
+      if (q.opa === 1) {
+        if ((q.eggs || 0) === 0 && q.opaHits < 5) {
+          if (g.money >= 2) return { lines: ['Munat loppu? Tässä kolme lisää. Kaksi euroa. Älä suutu, kuluja on.'], after() { g.money -= 2; q.eggs = 3; g.toast('-2 €. Munia: 3', 2.5); } };
+          return { lines: ['Munat on loppu, mutta uudet maksavat 2 €. Tule takaisin rahan kanssa.'] };
+        }
+        return { lines: ['Viisi osumaa. Muna lentää, kun Opa ei näe. Munia: ' + (q.eggs || 0) + ', osumia: ' + q.opaHits + '/5.'] };
+      }
+      if (q.opa === 2) return { lines: [
+        'Kuulin jo. Koko kylä puhuu autosta, joka on kuin omelettipannu.',
+        'Tässä kaksitoista euroa. En saanut rahaa Opalta, mutta sain tyydytystä. Se on melkein sama.',
+      ], after() { q.opa = 3; g.pay(12, 'Kosti maksoi 12 €.'); } };
+      return { lines: ['Opa on nyt kiltimpi. Tai vain varovaisempi. Kala on silti maksamatta.'] };
+    },
+
+    uolevi(g, npc) {
+      return { lines: [npc.flags.met ? 'Uimakausi on aina. Vesi on märkää. Se on kaikki, mitä mä tiedän.' : (npc.flags.met = true, 'Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.')] };
+    },
+
     hirvi(g, npc) {
       if (!npc.flags.met) {
         npc.flags.met = true;
@@ -630,7 +666,9 @@ GTK.dialogue = {
         npc.flags.met = true;
         return { lines: npc.intro || ['Päivää.'] };
       }
-      return { lines: [GTK.util.pick(['Niin?', 'No?', 'Mitä nyt?', 'Hm.'])] };
+      const extra = ['Niin?', 'No?', 'Mitä nyt?', 'Hm.', 'Onko Kimmo kysellyt susta? Ei? No, hyvä.', 'Haiset kahvilta ja huonoilta päätöksiltä. Tervetuloa.', 'Ei mulla ole mitään uutta. Vanhaa on.'];
+      const own = npc.barks && npc.barks.length ? npc.barks : [];
+      return { lines: [GTK.util.pick(own.concat(own, extra))] };
     },
 
     taisto(g, npc) {
@@ -799,6 +837,41 @@ GTK.dialogue = {
   // Interactable objects in interiors. id matches `props` in world.js.
   // Return { lines, after? } just like NPC dialogue.
   props: {
+    // ---- Kimmon kämppä (the starting flat) ----
+    wc(g) {
+      return { lines: g.flags.wcSeen
+        ? ['Vessa. Vetäisit, mutta et uskalla katsoa.']
+        : ['Vessanpytyn takana on tyhjä pizzalaatikko, ja laatikossa luki "Kimmo + minä, ei kerrota Pokkarille". Ei sano mitään muuta.'],
+        after() { g.flags.wcSeen = true; } };
+    },
+    peili(g) {
+      const dressed = g.flags.dressed;
+      return { lines: dressed
+        ? ['Peilissä on joku, joka näyttää ihmiseltä. Melkein. Hampaissa on nakin kääre.']
+        : ['Peilissä on alaston mies, jonka poskessa on laatan kuvio ja otsassa teksti "KIMMO" tussilla. Ei, tämä on peilikuva. Se on "OMMIK". Joku on kirjoittanut sen väärinpäin.'] };
+    },
+    poyta(g) {
+      return { lines: ['Pöydällä on tyhjä pizzalaatikko, yksi olut ja lappu: "Takaisin kohta. K." Lapun alareunassa on öljytahra ja ranskalainen piirros kalasta.', 'Kohta voi tarkoittaa mitä tahansa. Se on Kimmon lempisana.'] };
+    },
+    sanky(g) {
+      return { lines: ['Kimmon sänky. Peitto on lattialla, tyyny on pesualtaassa. Sängyssä ei ole ketään, mutta peiton alla on yksi märkä pyyhe.', 'Märkä pyyhe. Kuka lähtee pyyhe mukanaan mihinkään?'] };
+    },
+    jaakaappi(g) {
+      if (g.flags.handle) return { lines: ['Jääkaapissa on enää kaksi ketsuppipulloa ja yksi sinappi. Ei sen enempää hyvää.'] };
+      return { lines: [
+        'Avaat jääkaapin. Sisällä on ketsuppia, kolme kananmunaa, sipulinpuolikas ja... ovenkahva.',
+        'Ovenkahva. Jääkaapissa. Voin-rasian vieressä. Kimmo on selvästi ajatellut jotain.',
+        'Pidät sen kädessäsi hetken. Se on kylmä. Se on varmasti ainoa asia tässä kämpässä, joka on.',
+        'Myös yksi olut kaapin ovessa. Otat sen. Se on aamu, ja olet itsekin vain ihminen.',
+      ], after() { g.flags.handle = true; g.give('olut'); g.toast('Ovenkahva! Ulko-ovi aukeaa nyt.', 3.5); } };
+    },
+    ovi(g) {
+      const f = g.flags;
+      if (!f.dressed) return { lines: ['Alasti ulos? Ei. Naapuri soittaa taas poliisille. Etsi vaatteet.'] };
+      if (!f.handle) return { lines: ['Ulko-ovessa on reikä, jossa kahvan pitäisi olla. Kuka vie ovenkahvan? Kimmo vie ovenkahvan.', 'Katso keittiöstä. Tai jääkaapista. Tai mistä tahansa, minne kukaan ei viisaana laittaisi ovenkahvaa.'] };
+      return { lines: ['Kahva on paikoillaan. Ovi aukeaa. Maailma odottaa ulkona, ja sen mukana Kimmo. Ehkä.'] };
+    },
+
     jukebox(g) {
       const songs = [
         'Jukeboksi soittaa: "Kerimäen Kaiho" (humppaversio).',

@@ -19,7 +19,7 @@ for (const n of g.npcs) {
 }
 g.scene = 'out';
 check('all NPCs stand on free ground and have dialogue', bad.length === 0, bad.join(' '));
-const named = [...ids].filter((id) => !['seppo', 'aune', 'tapio'].includes(id));
+const named = [...ids].filter((id) => !g.npcs.find((n) => n.id === id).ambient || id === 'kimmo');   // ambient extras share a pool
 const poor = named.filter((id) => !(B.idle[id] && B.idle[id].length >= 4));
 check('every named character has 4+ idle lines', poor.length === 0, poor.join(','));
 check('character count is 22+', ids.size >= 22, ids.size);

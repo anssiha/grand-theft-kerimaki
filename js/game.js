@@ -43,11 +43,11 @@ GTK.game = (function () {
     g.shake = 0;
     g.stats = { bottles: 0, drinks: 0, hits: 0, bumps: 0, maxPromille: 0, earned: 0 };
     g.crossed = 0;
-    g.scene = 'out';
+    g.scene = 'asunto';
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
-    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, hammas: 0, murha: 0, kukat: 0 };
+    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
     GTK.clock.init(g);
@@ -55,20 +55,21 @@ GTK.game = (function () {
     g.run = [];
     g.visions = [];
     g.vomits = [];
-    g.wetT = 0;
-    g.lastOut = { x: W.start.x, y: W.start.y };
+    g.wetT = 0; g.smelly = false; g.swimming = null; g.swimT = 0; g.swimApplied = null;
+    g.lastOut = { x: 195, y: 1142 };           // in front of Harjumaja, below the flat
     g.visionCd = 6;
     g.passT = 0;
     g.blackout = 0;
     g.arrowQuest = false;   // false: arrow follows the Kimmo lead, true: the open favour
     g.fade = 0;
-    g.player = { x: W.start.x, y: W.start.y, face: 1, phase: 0, moving: false, vehicle: null, stumbleCd: 3, stumbleT: 0, sx: 0, sy: 0 };
+    g.player = { x: W.interiors.asunto.spawn.x, y: W.interiors.asunto.spawn.y, face: 1, phase: 0, moving: false, vehicle: null, stumbleCd: 3, stumbleT: 0, sx: 0, sy: 0 };
     g.npcs = [];
     const addNpcs = (list, scene) => list.forEach(n => g.npcs.push(Object.assign({ vx: 0, vy: 0, hitCd: 0, bubble: null, flags: {}, face: 1, scene }, n)));
     addNpcs(W.npcs, 'out');
     Object.keys(W.interiors).forEach(id => addNpcs(W.interiors[id].npcs, id));
     g.baseNpcs = g.npcs.length;
     if (GTK.events) GTK.events.reset();
+    if (GTK.critters) GTK.critters.init(g);
     g.vehicles = W.vehicles.map(v => Object.assign({ speed: 0 }, v, { type: GTK.vehicleTypes[v.type] }));
     g.pickups = W.pickups.map(p => Object.assign({ alive: true, scene: 'out' }, p));
     Object.keys(W.interiors).forEach(id => W.interiors[id].pickups.forEach(p => g.pickups.push(Object.assign({ alive: true, scene: id }, p))));
@@ -107,7 +108,7 @@ GTK.game = (function () {
     const n = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
     if (n === 3 && !g.flags.dressed) {
       g.flags.dressed = true;
-      g.toast('Täysin puettuna! Itäpuolen pensaikko väistyy. Tie aukeaa.', 4);
+      g.toast(g.scene === 'asunto' ? 'Vaatteet päällä! Nyt vain ovi.' : 'Täysin puettuna! Itäpuolen pensaikko väistyy. Tie aukeaa.', 4);
     }
   };
 
@@ -317,6 +318,7 @@ GTK.game = (function () {
     let speed = input.held('run') ? C.runSpeed : C.walkSpeed;
     speed *= 1 - (g.hangover / 100) * 0.3;
     if (!g.clothes.kengat) speed *= 0.85;                      // barefoot
+    if (g.swimming) speed *= 0.65;                             // wading
     if (g.wetT > 0) speed *= 0.88;                             // soaked clothes
     const blocked = moveCollide(pl, ax * speed * dt, ay * speed * dt, C.playerRadius);
     if (blocked && !g.flags.dressed && g.scene === 'out' && pl.moving && g.time - (g.nakedMsgT || -9) > 4 &&
@@ -452,6 +454,10 @@ GTK.game = (function () {
       for (const v of g.vehicles) {
         consider(U.dist(pl.x, pl.y, v.x, v.y) - v.type.r + 6, { kind: 'vehicle', v, label: 'Nouse: ' + v.type.name });
       }
+      if (g.q.opa === 1 && g.q.eggs > 0) {
+        const car = W.car;
+        consider(U.dist(pl.x, pl.y, car.x + car.w / 2, car.y + car.h / 2) - 22, { kind: 'car', label: 'Heitä muna autoon (' + g.q.eggs + ')' });
+      }
       for (const b of W.buildings) {
         if (!b.enter) continue;
         consider(U.dist(pl.x, pl.y, b.door.x, b.y + b.h), { kind: 'door', b, label: 'Mene sisään: ' + b.name });
@@ -490,6 +496,12 @@ GTK.game = (function () {
       talk(g.npcs.find(n => n.id === 'pokkari'));
       return;
     }
+    if (g.smelly && (b.enter === 'europub' || b.enter === 'koira')) {
+      openDialog(b.enter === 'europub' ? 'Pokkari' : 'Pirkko', b.enter === 'europub'
+        ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sä haiset joelta. Joelta, joka on haistanut jotain pahempaa. Käy Kirkkolammessa ja tule sitten takaisin.']
+        : ['Älä astu tänne tuolla hajulla. Pesonenkin sulkisi ovensa.', 'Kirkkolampi on kirkon vieressä. Se on ilmainen. Haju ei ole.']);
+      return;
+    }
     if (b.enter === 'europub' && !GTK.clock.pubOpen(g)) {
       openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mä olen isompi kuin sun väitteet.']);
       return;
@@ -498,7 +510,8 @@ GTK.game = (function () {
   }
 
   function leaveBuilding() {
-    const b = W.buildings.find(bb => bb.enter === g.scene);
+    if (g.scene === 'asunto' && g.clock < 90) g.flags.fastExit = true;
+    const b = W.buildings.find(bb => bb.enter === g.scene) || W.buildings.find(bb => bb.id === 'harjumaja');
     changeScene('out', b.door.x, b.y + b.h + 12);
   }
 
@@ -506,6 +519,7 @@ GTK.game = (function () {
     const it = g.interact;
     if (!it) return;
     if (it.kind === 'exit') exitVehicle();
+    else if (it.kind === 'car') GTK.sidequests.throwEgg(g);
     else if (it.kind === 'vehicle') enterVehicle(it.v);
     else if (it.kind === 'door') enterBuilding(it.b);
     else if (it.kind === 'prop') {
@@ -599,11 +613,42 @@ GTK.game = (function () {
     }
   }
 
+  // Wading in Jouhenjoki (dirty, you start to smell) or Kirkkolampi (clean, the smell goes).
+  function swimUpdate(dt) {
+    g.swimming = null;
+    const s = g.scene === 'out' && !g.player.vehicle && W.swim.find(r => U.pointInRect(g.player.x, g.player.y, r));
+    if (!s) { g.swimT = 0; g.swimApplied = null; return; }
+    g.swimming = s;
+    g.wetT = Math.max(g.wetT, 45);
+    g.swimT += dt;
+    if (g.swimT > 1.2 && g.swimApplied !== s.id) {
+      g.swimApplied = s.id;
+      if (s.dirty) {
+        g.toast(g.smelly ? 'Vesi on yhä yhtä ruskeaa. Haisit jo valmiiksi.' : 'Vesi on ruskeaa ja siinä kelluu jotain. Nyt sinäkin haiset.', 4);
+        g.smelly = true;
+      } else if (g.smelly) {
+        g.smelly = false; g.stats.washed = 1;
+        g.toast('Peseydyit Kirkkolammessa. Haju lähti, ja lampi muistaa.', 4);
+      } else {
+        g.hangover = Math.max(0, g.hangover - 10);
+        g.toast('Virkistävä uinti. Krapula -10.', 3);
+      }
+    }
+  }
+
   function playUpdate(dt) {
     g.clock += dt;
     if (g.scene === 'out') { g.lastOut.x = g.player.x; g.lastOut.y = g.player.y; }
     if (g.wetT > 0) g.wetT -= dt;
     if (g.player.vehicle) drive(dt); else walk(dt);
+    swimUpdate(dt);
+    if (GTK.sidequests) GTK.sidequests.update(g, dt);
+    {
+      const tr = g.scene === 'out' && GTK.clock.raining(g) ? 1 : 0, was = g.rainLevel || 0;
+      g.rainLevel = was + (tr - was) * Math.min(1, dt * 0.6);
+      if (was < 0.3 && g.rainLevel >= 0.3 && tr) g.toast('Alkoi sataa. Hyvä, että haiset jo valmiiksi sateelta.', 3);
+    }
+    if (GTK.critters) GTK.critters.update(g, dt);
     npcUpdate(dt);
     pickupUpdate();
     GTK.chase.update(g, dt);
@@ -636,7 +681,17 @@ GTK.game = (function () {
     // Walking into the exit zone leaves the building.
     if (g.scene !== 'out') {
       const ex = W.interiors[g.scene].exit;
-      if (U.pointInRect(g.player.x, g.player.y, ex)) { leaveBuilding(); return; }
+      if (U.pointInRect(g.player.x, g.player.y, ex)) {
+        if (g.scene === 'asunto' && (!g.flags.dressed || !g.flags.handle)) {
+          g.player.y = ex.y - 6;
+          if (g.time - (g.nakedMsgT || -9) > 3) {
+            g.nakedMsgT = g.time;
+            g.toast(!g.flags.dressed ? 'En mene ulos alasti. Naapuri soitti jo kerran poliisille.' : 'Ovi ei aukea: ovenkahva puuttuu. Kuka vie ovenkahvan?', 3.5);
+          }
+          return;
+        }
+        leaveBuilding(); return;
+      }
     }
 
     if (input.consume('tab')) {
@@ -693,6 +748,10 @@ GTK.game = (function () {
 
   function objective() {
     const f = g.flags;
+    if (g.scene === 'asunto' && f.dressed && !f.handle) {
+      const fr = W.interiors.asunto.props.find(p => p.id === 'jaakaappi');
+      return { text: 'Ovenkahva puuttuu. Missä se voi olla?', target: { x: fr.x, y: fr.y }, hint: '' };
+    }
     if (!f.dressed) {
       const have = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
       const miss = g.pickups.find(p => p.alive && !g.clothes[p.type] && ['kengat', 'housut', 'paita'].indexOf(p.type) >= 0 && p.scene === g.scene);

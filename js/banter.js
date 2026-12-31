@@ -50,6 +50,22 @@ GTK.banter = (function () {
       'Krapula, vai? Mä tunnistan sen. Kaikki tunnistavat.',
     ] },
     // --- other states
+    { key: 'smell', w: 8, when: (g) => g.smelly, lines: [
+      'Voi taivas. Sä haiset Jouhenjoelta. Kirkkolampi on tuolla, ja se on ilmainen.',
+      'Mikä tuo haju on? Älä vastaa. Mene lampeen.',
+      'Mä tunnen sut kaukaa. Valitettavasti myös nenällä.',
+      'Pysy tuulen alapuolella. Ihan oikeasti. Alapuolella.',
+      'Sä olet uinut Jouhenjoessa. Se on ensimmäinen virhe. Toinen on tulla tänne.',
+    ] },
+    { key: 'flat', w: 1, when: (g) => g.flags.dressed && g.clues && GTK.clues.count(g) === 0 && g.clock < 240, lines: [
+      'Sä näytät siltä, että heräsit kylpyhuoneen lattialla. Kuka tahansa tunnistaa sen ilmeestä.',
+      'Onko sulla ovenkahva takataskussa? Ei? Katso jääkaapista. Se on Kimmon juttu.',
+    ] },
+    { key: 'rain', w: 3, when: (g) => g.rainLevel > 0.5, lines: [
+      'Sataa. Kerimäellä sataa aina. Se on osa kylän tunnelmaa ja vesivahinkoja.',
+      'Hyvä sää kalalle. Huono sää kaikelle muulle.',
+      'Sä olet märkä ja mä olen märkä. Ollaan nyt vain märkiä yhdessä.',
+    ] },
     { key: 'wet', w: 4, when: (g) => g.wetT > 0, lines: [
       'Sä loiskut. Missä sä olet uinut? Älä vastaa.',
       'Märät housut. Selitystä ei tarvita, mutta mä haluan sellaisen.',
@@ -314,6 +330,26 @@ GTK.banter = (function () {
       'Morsian on mun serkun tytär. Tai joku sellainen. Mä tulin vain ruokaan.',
       'Häät ovat kuin hautajaiset, mutta ruoka on parempaa.',
       'Missä se bändi on? Tuolla. Soittaa humppaa. Aina.',
+    ],
+    opa: [
+      'Saab on kuin hyvä viini. Se paranee iän myötä. Tai ainakin ruostuu hitaammin.',
+      'Mä en ole velkaa kenellekään. Mä olen vain... ajoitusongelmainen.',
+      'Kuka siellä? Ei kukaan. Hyvä. Ei kukaan koskaan.',
+      'Mun auto on mun koti. Mun koti on mun auto. Ja kala on mun velka.',
+      'Auto on puhdas. Auto on aina puhdas. Älä katso sitä liian tarkasti.',
+    ],
+    kosti: [
+      'Tuoretta kalaa! Eilen vielä uiskenteli. Nyt uiskentelee vähän vähemmän.',
+      'Opa on velkaa. Mä en sano summaa. Ihan sama, sanon: 140 euroa.',
+      'Muna on aseena aliarvostettu. Ja halpa.',
+      'Kala ei valehtele. Mutta Opa kyllä.',
+    ],
+    uolevi: [
+      'Uimakausi alkoi vuonna 1962 ja jatkuu edelleen.',
+      'Vesi on 17 astetta. Se on lämmintä. Se on lähes kuuma. Älä kysy keneltä.',
+      'Mä olen pelastanut täällä yhden ihmisen. Hän oli jo pelastettu.',
+      'Kirkkolampi on puhtainta vettä Kerimäellä. Jouhenjoki on... mielipidekysymys.',
+      'Ankat ovat mun työtovereita. Ne ovat laiskoja.',
     ],
     ambient: [
       'Päivää. En tunne sua. Se on hyvä.',

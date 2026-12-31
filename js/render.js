@@ -254,9 +254,28 @@ GTK.render = (function () {
         g.fillStyle = '#a06a3c'; g.fillRect(f.x, f.y, f.w, 6);                  // top
         g.fillStyle = '#c08a58'; g.fillRect(f.x, f.y, f.w, 1);
         g.fillStyle = '#6a6a6a';                                                // beer taps
-        for (let i = 0; i < 4; i++) { g.fillRect(f.x + 120 + i * 8, f.y - 4, 2, 6); g.fillRect(f.x + 118 + i * 8, f.y - 5, 6, 2); }
+        for (let i = 0; i < (f.w > 200 ? 4 : 0); i++) { g.fillRect(f.x + 120 + i * 8, f.y - 4, 2, 6); g.fillRect(f.x + 118 + i * 8, f.y - 5, 6, 2); }
         g.fillStyle = 'rgba(255,255,255,0.08)';
         for (let x = f.x + 6; x < f.x + f.w; x += 14) g.fillRect(x, f.y + 8, 1, f.h - 10);
+        break;
+      case 'toilet':
+        g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(f.x + 1, f.y + f.h, f.w, 3);
+        g.fillStyle = '#e8eef0'; g.fillRect(f.x, f.y, f.w, 7);
+        g.fillStyle = '#f6fafb'; g.beginPath(); g.ellipse(f.x + f.w / 2, f.y + 13, f.w / 2, 7, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#b8c8cc'; g.beginPath(); g.ellipse(f.x + f.w / 2, f.y + 13, f.w / 2 - 3, 4, 0, 0, Math.PI * 2); g.fill();
+        break;
+      case 'sink':
+        g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(f.x, f.y + f.h, f.w, 3);
+        g.fillStyle = '#e8eef0'; g.fillRect(f.x, f.y, f.w, f.h);
+        g.fillStyle = '#9ab0b8'; g.fillRect(f.x + 4, f.y + 3, f.w - 8, f.h - 6);
+        g.fillStyle = '#888'; g.fillRect(f.x + f.w / 2 - 1, f.y, 2, 3);
+        break;
+      case 'sofa':
+        g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(f.x + 2, f.y + f.h, f.w, 3);
+        g.fillStyle = '#6a3a3a'; g.fillRect(f.x, f.y, f.w, f.h);
+        g.fillStyle = '#8a4a4a'; g.fillRect(f.x + 3, f.y + 8, f.w - 6, f.h - 11);
+        g.fillStyle = '#5a2a2a'; g.fillRect(f.x, f.y, f.w, 7); g.fillRect(f.x, f.y, 5, f.h); g.fillRect(f.x + f.w - 5, f.y, 5, f.h);
+        g.fillStyle = '#d8c070'; g.fillRect(f.x + 12, f.y + 10, 12, 8);
         break;
       case 'fridge':
         g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(f.x, f.y + f.h, f.w, 4);
@@ -631,6 +650,7 @@ GTK.render = (function () {
   };
 
   function bakeInterior(I) {
+    if (I.id === 'asunto') return bakeFlat(I);
     const c = document.createElement('canvas');
     c.width = I.w; c.height = I.h;
     const g = c.getContext('2d');
@@ -661,6 +681,54 @@ GTK.render = (function () {
 
   const bakedInt = {};
 
+  // The starting flat: a black screen with one small lit room (see world.js `asunto`).
+  function bakeFlat(I) {
+    const c = document.createElement('canvas');
+    c.width = I.w; c.height = I.h;
+    const out = c.getContext('2d');
+    const tmp = document.createElement('canvas');
+    tmp.width = I.w; tmp.height = I.h;
+    const g = tmp.getContext('2d');
+    const rng = U.rng(777), R = I.room;
+    g.fillStyle = '#0a0806'; g.fillRect(0, 0, I.w, I.h);
+    // Living room: wooden floor
+    g.fillStyle = '#8a6a44'; g.fillRect(R.x, R.y, R.w, R.h);
+    for (let y = 78; y < R.y + R.h; y += 7) { g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(R.x, y, R.w, 1); for (let x = R.x + ((y / 7) % 2) * 26; x < R.x + R.w; x += 52) g.fillRect(x, y, 1, 7); }
+    speckle(g, rng, { x: R.x, y: 78, w: R.w, h: R.h - 18 }, ['#7a5a38', '#9a7a52'], 220, 2, 1);
+    // Bathroom tiles
+    g.fillStyle = '#b8cdd2'; g.fillRect(R.x + 4, 78, 76, 46);
+    g.fillStyle = 'rgba(0,0,0,0.1)';
+    for (let x = R.x + 4; x < R.x + 80; x += 8) g.fillRect(x, 78, 1, 46);
+    for (let y = 78; y < 124; y += 8) g.fillRect(R.x + 4, y, 76, 1);
+    g.fillStyle = '#7a3a3a'; g.fillRect(132, 100, 22, 12);                       // bath mat
+    // Rug in the living room and the cheap door mat
+    g.fillStyle = '#3a4a6a'; g.fillRect(200, 140, 80, 50);
+    g.strokeStyle = '#c8b070'; g.strokeRect(203.5, 143.5, 73, 43);
+    g.fillStyle = '#5a4630'; g.fillRect(226, 196, 28, 12);
+    // North wall face
+    g.fillStyle = '#c9bfa3'; g.fillRect(R.x, R.y, R.w, 18);
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(R.x, R.y + 14, R.w, 4);
+    g.fillStyle = '#a9c9dd'; g.fillRect(236, 64, 36, 10);                        // window over the counter
+    g.fillStyle = '#e8f4fa'; g.fillRect(238, 66, 14, 6);
+    g.fillStyle = '#6a5a40'; g.fillRect(253, 64, 2, 10);
+    g.fillStyle = '#8a1a1a'; g.fillRect(212, 62, 28, 12);                        // faded poster: "Kerimäki 2019"
+    g.fillStyle = '#f0e0b0'; g.fillRect(214, 64, 24, 8);
+    // Walls and bathroom partition
+    g.fillStyle = '#b0a688';
+    g.fillRect(188, 78, 6, 46); g.fillRect(112, 118, 34, 6); g.fillRect(170, 118, 24, 6);   // bathroom partition
+    g.fillStyle = '#7a6a50';                                                      // room outline
+    g.fillRect(R.x - 4, R.y, 4, R.h); g.fillRect(R.x + R.w, R.y, 4, R.h);
+    g.fillRect(R.x, R.y + R.h, 112, 4); g.fillRect(260, R.y + R.h, 112, 4);
+    // Door gap: a door in a frame, with a hole where the handle should be
+    g.fillStyle = '#4a3220'; g.fillRect(220, 204, 40, 6);
+    g.fillStyle = '#7a5230'; g.fillRect(222, 205, 36, 5);
+    g.fillStyle = '#2a190c'; g.fillRect(250, 207, 3, 3);
+    // The art above is drawn with the bathroom on the left; the room itself is mirrored.
+    out.translate(I.w, 0); out.scale(-1, 1); out.drawImage(tmp, 0, 0); out.setTransform(1, 0, 0, 1, 0, 0);
+    I.furniture.forEach(f => drawFurniture(out, f, rng));
+    return c;
+  }
+
   function bake(W) {
     const c = document.createElement('canvas');
     c.width = W.w; c.height = W.h;
@@ -673,6 +741,17 @@ GTK.render = (function () {
     const all = { x: 0, y: 0, w: W.w, h: W.h };
     speckle(g, rng, all, ['#528636', '#68a04a', '#4f8233'], 16000, 2, 2);
     speckle(g, rng, all, ['#f0e060', '#ffffff', '#e08080'], 500, 1, 1);
+    // Flower meadows: little clusters of stems and heads (roads, ground and buildings are painted over them later)
+    const heads = ['#f2e050', '#ffffff', '#e8648a', '#9a6ae0', '#f08a30', '#6ab0f0'];
+    for (let p = 0; p < 150; p++) {
+      const cx = rng() * W.w, cy = rng() * W.h, col = heads[(rng() * heads.length) | 0], rad = 14 + rng() * 34, n = 8 + ((rng() * 16) | 0);
+      for (let i = 0; i < n; i++) {
+        const a = rng() * Math.PI * 2, d = rng() * rad, x = Math.round(cx + Math.cos(a) * d), y = Math.round(cy + Math.sin(a) * d * 0.7);
+        g.fillStyle = '#3f7a2c'; g.fillRect(x, y + 1, 1, 3);
+        g.fillStyle = rng() < 0.75 ? col : heads[(rng() * heads.length) | 0]; g.fillRect(x - 1, y - 1, 3, 2); g.fillRect(x, y - 2, 1, 4);
+        g.fillStyle = '#f6d44a'; g.fillRect(x, y - 1, 1, 1);
+      }
+    }
 
     W.ground.forEach(z => drawGround(g, z, rng));
 
@@ -729,6 +808,26 @@ GTK.render = (function () {
     });
 
     drawPier(g, rng);
+
+    // Swimming spots
+    W.swim.forEach(s => {
+      if (s.dirty) {
+        g.fillStyle = '#7a6a42'; g.fillRect(s.x - 3, s.y - 3, s.w + 6, s.h + 6);
+        g.fillStyle = '#5a6a3a'; g.fillRect(s.x, s.y, s.w, s.h);
+        speckle(g, rng, s, ['#6a7a44', '#4a5a2e', '#7a6a3a'], (s.w * s.h) / 40, 3, 1);
+      } else {
+        g.fillStyle = '#e4d29a'; g.beginPath(); g.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2 + 12, s.h / 2 + 10, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#3a8ac4'; g.beginPath(); g.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#58a6dc'; g.beginPath(); g.ellipse(s.x + s.w / 2 - 6, s.y + s.h / 2 - 6, s.w / 2 - 22, s.h / 2 - 20, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#d83a3a'; g.fillRect(s.x + 20, s.y + 10, 3, 3); g.fillRect(s.x + 40, s.y + 4, 3, 3);   // buoys
+        g.fillStyle = '#fff'; g.fillRect(s.x + 21, s.y + 11, 1, 1); g.fillRect(s.x + 41, s.y + 5, 1, 1);
+      }
+    });
+    g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    [['Kirkkolampi (uimaranta)', 850, 520], ['Jouhenjoki (ei uimaan)', 720, 1340], ['Jouhenjoki (ei uimaan)', 1180, 1350]].forEach(([t, x, y]) => {
+      g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(x - 56, y - 6, 112, 12);
+      g.fillStyle = '#f4ecc8'; g.fillText(t, x, y);
+    });
 
     // Building shadows then buildings
     W.buildings.forEach(b => {
@@ -1111,10 +1210,13 @@ GTK.render = (function () {
   function drawScene(ctx, g) {
     const W = GTK.world, cam = g.cam, vw = GTK.config.viewW, vh = GTK.config.viewH;
     const outside = g.scene === 'out';
+    const zoom = !outside && W.interiors[g.scene].zoom;
+    if (zoom) { ctx.fillStyle = '#0a0806'; ctx.fillRect(0, 0, vw, vh); ctx.save(); ctx.translate(vw / 2, vh / 2); ctx.scale(zoom, zoom); ctx.translate(-vw / 2, -vh / 2); }
     if (outside) ctx.drawImage(baked, cam.x, cam.y, vw, vh, 0, 0, vw, vh);
     else {
       ctx.drawImage(bakedInt[g.scene], 0, 0);
       if (g.scene === 'kalamuseo' && g.clues && g.clues.vene) drawEmptyPlinth(ctx);
+      if (g.scene === 'asunto' && g.flags.handle) { ctx.fillStyle = '#d8d8d8'; ctx.fillRect(226, 207, 5, 2); ctx.fillRect(226, 206, 2, 4); }
       if (g.scene === 'koulu' && g.q.rehtori >= 2) {
         ctx.fillStyle = '#2f4f3f'; ctx.fillRect(148, 7, 184, 24);
         ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 7px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1135,7 +1237,7 @@ GTK.render = (function () {
     }
     for (const p of g.pickups) if (p.alive && p.scene === g.scene && g.pickupVisible(p) && vis(p.x, p.y, 20)) drawPickup(ctx, p, g.time);
 
-    if (outside) { drawWaterGlints(ctx, g, vis); drawSmoke(ctx, g, vis); }
+    if (outside) { drawWaterGlints(ctx, g, vis); drawSmoke(ctx, g, vis); if (GTK.critters) GTK.critters.draw(ctx, g, vis); if (GTK.sidequests) GTK.sidequests.draw(ctx, g, vis); }
 
     const list = [];
     if (outside) {
@@ -1189,6 +1291,21 @@ GTK.render = (function () {
       else drawPerson(ctx, e.o.x, e.o.y, playerLook);
     }
 
+    if (outside && g.swimming) {        // water around the swimmer's legs
+      const t = g.time, px = Math.round(pl.x), py = Math.round(pl.y);
+      ctx.fillStyle = g.swimming.dirty ? 'rgba(90,106,58,0.7)' : 'rgba(58,138,196,0.6)';
+      ctx.beginPath(); ctx.ellipse(px, py - 2, 8, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(px, py - 1, 9 + Math.sin(t * 4) * 1.5, 4.5, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (outside && g.smelly) {          // green stink lines over the player
+      const t = g.time, px = Math.round(pl.x), py = Math.round(pl.y);
+      ctx.fillStyle = 'rgba(150,190,60,0.75)';
+      for (let i = 0; i < 3; i++) {
+        const ph = (t * 0.8 + i / 3) % 1, x = px - 5 + i * 5 + Math.sin(ph * 9 + i) * 2;
+        ctx.fillRect(x, Math.round(py - 14 - ph * 14), 1, 4); ctx.fillRect(x + 1, Math.round(py - 12 - ph * 14), 1, 2);
+      }
+    }
     for (const c of g.chasers) {
       if (c.scene === g.scene && c.bubble && vis(c.x, c.y, 30)) drawBubble(ctx, c.x, c.y, c.bubble.text);
     }
@@ -1199,6 +1316,7 @@ GTK.render = (function () {
       if (n.bubble && vis(n.x, n.y, 30)) drawBubble(ctx, n.x, n.y, n.bubble.text);
     }
     ctx.restore();
+    if (zoom) ctx.restore();
   }
 
   return { bake, drawScene };

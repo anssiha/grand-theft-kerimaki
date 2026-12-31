@@ -39,6 +39,13 @@ GTK.world = (function () {
     { x: 2352, y: 604, w: 48,  h: 24 },     // open water at the end of the pier
     { x: 1700, y: 0, w: 700, h: 230 },
   ];
+  // Swimming spots: walkable shallow water (not solid). Jouhenjoki is dirty and makes you smell;
+  // Kirkkolampi (the beach by the church) washes the smell off.
+  const swim = [
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 520, y: 1352, w: 420, h: 22 },
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 920, y: 1362, w: 470, h: 22 },
+    { id: 'kirkkolampi', name: 'Kirkkolampi', dirty: false, x: 790, y: 430,  w: 120, h: 76 },
+  ];
   const pier = { x: 2256, y: 604, w: 96, h: 24 };
   const boat = { x: 2374, y: 616 };          // Taisto's rowing boat, moored at the end of the pier
 
@@ -57,6 +64,9 @@ GTK.world = (function () {
     { id: 'terveyskeskus', name: 'Terveyskeskus', style: 'house', x: 1160, y: 925, w: 150, h: 70, wall: '#eef0ec', roof: '#2f8a7a', door: { x: 1235 }, enter: 'terveyskeskus', labelColor: '#ffffff' },
     { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
   ];
+
+  // Opa's car in the Europub yard (solid, drawn dynamically so it can show egg splats)
+  const car = { x: 1668, y: 1040, w: 58, h: 28 };
 
   const start = { x: 104, y: 1268 };  // on the anthill, in the west woods of Harjumaja
 
@@ -81,6 +91,11 @@ GTK.world = (function () {
     { id: 'tapio',    name: 'Tapio',   x: 1600, y: 900,  ambient: true, talk: 'ambient', speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mä etsin kalaa. Se on kyllä museossa. Mutta mä etsin silti.'],
       route: [{ x: 1600, y: 900 }, { x: 2200, y: 900 }] },
     // Kimmo sleeps in the boat. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
+    // Opa (car owner) walks between his car and the Europub bar; Kosti is owed money for fish. See sidequests.js.
+    { id: 'opa', name: 'Opa', x: 1660, y: 1078, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
+    { id: 'kosti', name: 'Kosti', x: 1700, y: 1140, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
+    { id: 'uolevi', name: 'Uolevi', x: 770, y: 520, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
+      intro: ['Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.'] },
     { id: 'kimmo', name: 'Kimmo', scene: 'hidden', talk: 'kimmo', ambient: true, barks: ['Zzz...', 'Zzzzz...', '*kuorsaa*', 'Hauki... ei... ei...'], x: 2372, y: 622, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
     { id: 'pokkari',  name: 'Pokkari', x: 1532, y: 1126, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
   ];
@@ -95,12 +110,11 @@ GTK.world = (function () {
     // Hangover cure
     { type: 'kahvi',   x: 1100, y: 960  },
     // Clothes. Harjumaja is sealed until all three are found (the shirt is in the lodge).
-    { type: 'kengat',  x: 140,  y: 1350 },
-    { type: 'housut',  x: 330,  y: 1398 },
     // Quest item: only visible while Raili's cat quest is active
     { type: 'kissa',   x: 1075, y: 1022, needs: { q: 'kissa', v: 1 } },
     { type: 'hammas',  x: 1460, y: 1090, needs: { q: 'hammas', v: 1 } },
     { type: 'kukat',   x: 300,  y: 1090, needs: { q: 'kukat', v: 1 } },
+    { type: 'uimahousut', x: 760, y: 1363, needs: { q: 'uimahousut', v: 1 } },
   ];
 
   const vehicles = [
@@ -181,6 +195,19 @@ GTK.world = (function () {
         { id: 'pesonen', name: 'Pesonen', x: 150, y: 62,  reach: 42, shirt: '#6a6a7a', pants: '#2a3a5a', hair: '#8a8a8a', stache: true },
         { id: 'sepi',    name: 'Sepi',    x: 225, y: 104, seated: true, shirt: '#7a2a2a', pants: '#222222', hair: '#2a1a0a', goatee: true, scale: 0.9 },
         { id: 'erkko',   name: 'Erkko',   x: 322, y: 178, shirt: '#3a3a4a', pants: '#2a3a5a', hair: '#d9a577', scale: 1.3 },
+        // Regulars: ambient patrons who chat when talked to and bark when you pass
+        { id: 'jorma', name: 'Jorma', x: 75, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#4a6a8a', pants: '#2a2a3a', hair: '#8a8a8a',
+          intro: ['Jorma. Mä pelaan korttia itseäni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Hmm. Ässä.', 'Kukaan ei huijaa, kun on yksin. Paitsi mä.', 'Tämä on sentään pelkkää urheilua.'] },
+        { id: 'marketta', name: 'Marketta', x: 125, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#9a4a6a', pants: '#3a3a4a', hair: '#d8d8c8',
+          intro: ['Marketta. Mä käyn täällä joka päivä kello neljä. Se on mun terapiapäivä. Pesonen on terapeutti. Hän ei tiedä sitä.'], barks: ['Yksi pieni vielä.', 'Pesonen, sä olet ihmisen paras ystävä.', 'Mä en ole humalassa. Mä olen vain ilmava.'] },
+        { id: 'reino', name: 'Reino', x: 84, y: 180, seated: true, ambient: true, talk: 'ambient', shirt: '#6a5a3a', pants: '#2a2a2a', hair: '#5a4a3a',
+          intro: ['Reino. Mä tulin tänne hakemaan tupakkaa. Tää on pubi. Mä tulen aina väärään paikkaan. Se on mun lahjakkuus.'], barks: ['Tupakkaa en saanut. Sain olutta. Se on lähes sama.', 'Kello on kohta jotain.', 'Hyvä biisi. Aina sama.'] },
+        { id: 'lea', name: 'Lea', x: 264, y: 180, seated: true, ambient: true, talk: 'ambient', shirt: '#3a8a6a', pants: '#3a3a5a', hair: '#c8a050',
+          intro: ['Lea. Mä odotan Reinoa. Hän istuu tuolla. Ei hän tiedä sitä. Se on kolmas vuosi.'], barks: ['Ihan sama, mä olen täällä.', 'Älä katso mua. Katso taulua.', 'Pesonen, yksi lisää, ja sano Reinolle, että mä olen kiireinen.'] },
+        { id: 'veijo', name: 'Veijo', x: 330, y: 224, ambient: true, talk: 'ambient', shirt: '#8a3a3a', pants: '#2a2a4a', hair: '#2a1a0a', stache: true,
+          intro: ['Veijo. Mä odotan biljardivuoroa. Erkko pelaa yksin. Se on pelannut samaa peliä kolme päivää. Mä odotan.'], barks: ['Seuraava vuoro. Tai ylihuomenna.', 'Erkko, sä et voi pelata mustalla ja valkoisella.', 'Mä olen ylpeä odottaja.'] },
+        { id: 'aino', name: 'Aino', x: 184, y: 224, seated: true, ambient: true, talk: 'ambient', shirt: '#c08a3a', pants: '#3a2a2a', hair: '#7a3a1a',
+          intro: ['Aino. Mä olen kyläkirjailija. Kirjoitan kirjaa kylän asukkaista. Sinä olet luku seitsemän. "Se, joka ei muista." Hyvä nimi.'], barks: ['Tämä menee kirjaan.', 'Hmm. Hyvä repliikki. Kirjoitan sen muistiin.', 'Älä liiku, mä luonnostelen sua.'] },
       ],
       pickups: [
         { type: 'olut',  x: 205, y: 160 },
@@ -213,6 +240,12 @@ GTK.world = (function () {
       npcs: [
         { id: 'pirkko', name: 'Pirkko', x: 110, y: 72, reach: 42, shirt: '#b04a6a', pants: '#2a2a3a', hair: '#c8742a' },
         { id: 'aaro', name: 'Viina-Aaro', x: 338, y: 176, seated: true, shirt: '#5a4a2a', pants: '#2a2a2a', hair: '#3a2a1a', stache: true },
+        { id: 'toivo', name: 'Toivo', x: 110, y: 192, seated: true, ambient: true, talk: 'ambient', shirt: '#4a5a7a', pants: '#2a2a2a', hair: '#9a9a9a', stache: true,
+          intro: ['Toivo. Mä olen koiran vartija. Koira on täytetty. Se ei karkaa. Mutta mä vartioin silti, ihan varmuuden vuoksi.'], barks: ['Hyvä poika. Ei, ei sinä. Koira.', 'Rymy ei syö mitään. Siksi se on niin pitkäikäinen.', 'Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.'] },
+        { id: 'hilkka', name: 'Hilkka', x: 150, y: 192, seated: true, ambient: true, talk: 'ambient', shirt: '#8a5a8a', pants: '#3a3a3a', hair: '#e8e0d0',
+          intro: ['Hilkka. Mä tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täällä kuulee kaiken ennen kuin se on tapahtunut.'], barks: ['Hiljaa. Kuuntelen.', 'Se Pokkarin nalle... no, ei mitään.', 'Hyvä juoru ei vanhene.'] },
+        { id: 'osmo', name: 'Osmo', x: 240, y: 240, seated: true, ambient: true, talk: 'ambient', shirt: '#6a7a4a', pants: '#2a3a2a', hair: '#4a3a2a',
+          intro: ['Osmo. Mä istun tässä, koska tuolit ovat ilmaisia. Kaljakin olisi, mutta se maksaa. Joten mä istun.'], barks: ['Istua on hienoa.', 'Ei kukaan nouse ylös ilman syytä.', 'Joku pyöräilee ulkona. Häiritsevää.'] },
       ],
       pickups: [
         { type: 'olut',  x: 305, y: 172 },
@@ -309,7 +342,6 @@ GTK.world = (function () {
       ],
       npcs: [],
       pickups: [
-        { type: 'paita', x: 60,  y: 100 },
         { type: 'kahvi', x: 312, y: 176 },
       ],
     }),
@@ -367,6 +399,49 @@ GTK.world = (function () {
         { type: 'kahvi', x: 60, y: 110 },
       ],
     }),
+    // The flat where the game starts. One small room, shown zoomed in (zoom 1.8 around the
+    // screen centre); everything outside the room rectangle is black and solid.
+    asunto: {
+      id: 'asunto', name: 'Kimmon kämppä', w: 480, h: 270, zoom: 1.8,
+      room: { x: 108, y: 60, w: 264, h: 150 },
+      spawn: { x: 150, y: 104 },
+      exit: { x: 222, y: 212, w: 36, h: 14 },
+      goal: { x: 240, y: 200 },
+      walls: [
+        { x: 0,   y: 0,   w: 480, h: 78 },
+        { x: 0,   y: 0,   w: 112, h: 270 },
+        { x: 368, y: 0,   w: 112, h: 270 },
+        { x: 0,   y: 210, w: 220, h: 60 },
+        { x: 260, y: 210, w: 220, h: 60 },
+        { x: 188, y: 78,  w: 6,   h: 46 },     // bathroom partition
+        { x: 112, y: 118, w: 34,  h: 6 },
+        { x: 170, y: 118, w: 24,  h: 6 },
+      ],
+      furniture: [
+        { kind: 'toilet',  x: 114, y: 80,  w: 14, h: 20 },
+        { kind: 'sink',    x: 158, y: 78,  w: 24, h: 12 },
+        { kind: 'lockers', x: 304, y: 78,  w: 56, h: 30 },
+        { kind: 'counter', x: 228, y: 78,  w: 62, h: 16 },
+        { kind: 'fridge',  x: 196, y: 78,  w: 32, h: 44 },
+        { kind: 'table',   x: 246, y: 150, w: 36, h: 22 },
+        { kind: 'bed',     x: 300, y: 166, w: 64, h: 40 },
+        { kind: 'sofa',    x: 122, y: 176, w: 70, h: 26 },
+      ],
+      props: [
+        { id: 'jaakaappi', label: 'Jääkaappi', x: 212, y: 130 },
+        { id: 'wc',        label: 'Vessa', x: 124, y: 106 },
+        { id: 'peili',     label: 'Peili', x: 170, y: 96 },
+        { id: 'poyta',     label: 'Pöytä', x: 264, y: 178 },
+        { id: 'sanky',     label: 'Sänky', x: 330, y: 212 },
+        { id: 'ovi',       label: 'Ulko-ovi', x: 240, y: 204 },
+      ],
+      npcs: [],
+      pickups: [
+        { type: 'paita',  x: 124, y: 112 },
+        { type: 'housut', x: 220, y: 160 },
+        { type: 'kengat', x: 270, y: 190 },
+      ],
+    },
     terveyskeskus: Object.assign(std(), {
       id: 'terveyskeskus', name: 'Terveyskeskus', floor: 'tile',
       goal: { x: 330, y: 92 },
@@ -389,6 +464,12 @@ GTK.world = (function () {
       pickups: [],
     }),
   };
+  // The flat is written with the bathroom on the left; mirror it so the HUD (top left) does not cover the spawn.
+  (function () {
+    const A = interiors.asunto, flip = (o, w) => { o.x = 480 - o.x - (w || 0); };
+    A.walls.forEach(w => flip(w, w.w)); A.furniture.forEach(f => flip(f, f.w));
+    A.props.forEach(p => flip(p)); A.pickups.forEach(p => flip(p)); flip(A.spawn); flip(A.exit, A.exit.w); flip(A.goal);
+  })();
   Object.keys(interiors).forEach(id => {
     const I = interiors[id];
     I.solids = I.walls.slice();
@@ -398,6 +479,7 @@ GTK.world = (function () {
   // ---- Solids (collision rects) ------------------------------------------
   const solids = [];
   buildings.forEach(b => solids.push({ x: b.x, y: b.y, w: b.w, h: b.h }));
+  solids.push({ x: car.x, y: car.y, w: car.w, h: car.h });
   water.forEach(r => solids.push(r));
   harjuWalls.forEach(r => solids.push(r));
 
@@ -435,9 +517,11 @@ GTK.world = (function () {
   const keep = [];
   const pad = (r, p, bottom) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p + (bottom || 0) });
   buildings.forEach(b => keep.push(pad(b, 16, 30)));
+  keep.push(pad(car, 20, 20));
   roads.forEach(r => keep.push(pad(r, 14)));
   ground.forEach(z => keep.push(pad(z, 8)));
   water.forEach(r => keep.push(pad(r, 14)));
+  swim.forEach(r => keep.push(pad(r, 18)));
   const around = (o, r) => keep.push({ x: o.x - r, y: o.y - r, w: 2 * r, h: 2 * r });
   around(start, 50);
   pickups.forEach(p => around(p, 12));
@@ -486,5 +570,5 @@ GTK.world = (function () {
   }
   trees.forEach(t => { if (!t.wall) solids.push({ x: t.x - 3, y: t.y - 4, w: 6, h: 5 }); });
 
-  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat };
+  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, swim, car };
 })();

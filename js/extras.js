@@ -32,6 +32,12 @@ GTK.extras = (function () {
   // ---- Achievements ---------------------------------------------------------
   const wakeKinds = () => Object.keys(g.stats.wakeSpots || {}).length;
   const achievements = [
+    { id: 'haisu',    name: 'Jokiuimari',           desc: 'Uida Jouhenjoessa ja ala haista.',      test: () => g.smelly },
+    { id: 'puhdas',   name: 'Puhdas omatunto',      desc: 'Peseydy Kirkkolammessa.',               test: () => g.stats.washed > 0 },
+    { id: 'jänis',    name: 'Jäniksen painajainen', desc: 'Säikäytä 15 jänistä.',                  test: () => g.stats.scared >= 15 },
+    { id: 'jänis2',   name: 'Valitettava tapaus',   desc: 'Aja jäniksen yli.',                     test: () => g.stats.roadkill > 0 },
+    { id: 'kämppä',   name: 'Nopea lähtijä',        desc: 'Pääse ulos kämpästä alle 90 sekunnissa.', test: () => g.flags.fastExit },
+    { id: 'uimahousut', name: 'Uimahousujen pelastaja', desc: 'Pelasta Uolevin uimahousut joesta.', test: () => g.q.uimahousut >= 3 },
     { id: 'kolhi5',   name: 'Kyläkolhija',          desc: 'Kolhi 5 kyläläistä.',                   test: () => g.stats.hits >= 5 },
     { id: 'heräsit3', name: 'Maailmanmatkaaja',     desc: 'Herää kolmesta eri paikasta.',          test: () => wakeKinds() >= 3 },
     { id: 'aikainen', name: 'Aamuvirkku',           desc: 'Sammu ennen kello yhtätoista.',             test: () => g.flags.earlyPassout },

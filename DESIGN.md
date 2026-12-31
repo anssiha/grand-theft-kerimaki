@@ -32,7 +32,7 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - **Uudet paikat ja hahmot:** K-market (Sirkka, hyllyt), nakkikioski (Tuula), poliisiasema (Mauno), Lasse (hiihtoseura), Viina-Aaro (Wanha Koira), Seppo, Aune ja Tapio kävelevät kylällä.
 - **Vuorokausi:** peli alkaa klo 10, iltaisin pimenee, Europub sulkeutuu klo 02 ja yö päättyy uuteen aamuun (päivälaskuri).
 - **Satunnaiset tapahtumat:** hirvi tiellä, kalamies, hääkulkue.
-- **Muuta:** polkupyörä, sauna (selvittää), viisi loppua (Kimmo, pitsa, nalle, putka, järvi), 23 saavutusta.
+- **Muuta:** polkupyörä, sauna (selvittää), viisi loppua (Kimmo, pitsa, nalle, putka, järvi), 29 saavutusta.
 
 ## Kimmo-juoni (vaiheet 9-14)
 
@@ -42,6 +42,8 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - **Loppu:** Kimmo nukkuu soutuveneessä laiturin päässä museon takana, täytetty hauki kainalossa. Lopussa valitaan haukensa kohtalo (museoon, järveen, Kimmolle). Lopputeksti riippuu myös siitä, palautuiko Pokkarin nalle.
 - **Sivutarinat:** Sepin kultahammas, hauki-murha (Taisto on unissakävelijä), Matin kukat Pirkolle.
 - **Tunnelma:** järven kimallus, savu piipuista, linnut, tulikärpäset yöllä ja tuulessa huojuvat puut.
+- **Aloitus:** herääminen Kimmon kämpän kylpyhuoneessa (lähikamera). Vaatteet etsitään kämpästä, ovenkahva löytyy jääkaapista.
+- **Luonto:** Jouhenjoki (likainen, jättää hajun), Kirkkolampi (peseytyminen, ankat), jänikset, kukkaniityt, sade.
 - Terveyskeskus: kolarointi mopolla (nopeus 125+) vie tajuttomana terveyskeskukseen, ja laskun maksat itse.
 
 ## Auki jääneet ideat

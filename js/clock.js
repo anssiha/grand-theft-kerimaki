@@ -70,5 +70,8 @@ GTK.clock = (function () {
     g.toast('Uusi päivä. Kello on ' + hhmm(g) + '. Pitsa meni Erkolle.', 5);
   }
 
-  return { init, update, hhmm, darkness, isNight, pubOpen, endOfDay, afterWake };
+  // Rain: roughly one 90-minute spell in four, the same every run (a function of the clock).
+  const raining = (g) => { const k = (Math.floor(g.min / 90) * 7 + 5) % 9; return k === 0 || k === 1; };
+
+  return { init, update, raining, hhmm, darkness, isNight, pubOpen, endOfDay, afterWake };
 })();

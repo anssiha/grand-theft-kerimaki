@@ -55,6 +55,13 @@ GTK.items = {
     msg: 'Vettä. Hämmästyttävän hyvää. Krapula -15.',
     apply(g) { g.hangover = Math.max(0, g.hangover - 15); g.promille = Math.max(0, g.promille - 0.15); },
   },
+  uimahousut: {
+    name: 'Uimahousut',
+    shape: 'pants',
+    color: '#2a6ac0',
+    msg: 'Uolevin uimahousut. Märät, ruskeat ja kiistattoman hajuiset. Vie ne Uolevelle.',
+    apply(g) { g.q.uimahousut = 2; },
+  },
   hammas: {
     name: 'Kultahammas',
     shape: 'tooth',

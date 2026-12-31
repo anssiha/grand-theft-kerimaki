@@ -4,26 +4,26 @@ const h = require('./harness')();
 const { g, W, GTK, step, press, key, visit, talkAll, npc, check } = h;
 const price = GTK.config.pizzaPrice;
 
-// ---- start, naked in the anthill ----
+// ---- start: naked in the bathroom of Kimmo's flat ----
 step(3); press('KeyE'); step(2); talkAll();
 check('game starts in play state', g.state === 'play');
-check('player starts naked', !g.flags.dressed && !g.clothes.paita);
-
-// ---- sealed forest ----
-g.player.x = 300; g.player.y = 1260; key('KeyD', true); step(300); key('KeyD', false);
-check('gate blocks east while naked', g.player.x < 470, g.player.x | 0);
-visit('reijo'); check('Reijo gives hint, no package while naked', g.q.paketti === 0 && npc('reijo').flags.hint);
+check('player starts naked in the flat', g.scene === 'asunto' && !g.flags.dressed && !g.clothes.paita);
+const ex = W.interiors.asunto.exit;
+const tryExit = () => { g.player.x = ex.x + 18; g.player.y = ex.y + 3; step(3); };
+tryExit();
+check('cannot leave the flat naked', g.scene === 'asunto', g.scene);
 
 // ---- clothes ----
 const pk = (t, sc) => g.pickups.find((p) => p.type === t && (sc ? p.scene === sc : true));
-for (const t of ['kengat', 'housut']) { const p = pk(t); g.player.x = p.x; g.player.y = p.y; step(3); }
-const lodge = W.buildings.find((b) => b.id === 'harjumaja');
-g.player.x = lodge.door.x; g.player.y = lodge.y + lodge.h + 4; step(2); press('KeyE'); step(5);
-check('entered lodge', g.scene === 'harjumaja');
-const shirt = pk('paita', 'harjumaja'); g.player.x = shirt.x; g.player.y = shirt.y; step(3);
+for (const t of ['kengat', 'housut', 'paita']) { const p = pk(t, 'asunto'); check(t + ' is in the flat and reachable', p && !g.collides(p.x, p.y, 6)); g.player.x = p.x; g.player.y = p.y; step(3); }
 check('dressed after finding all three', g.flags.dressed);
-g.player.x = 240; g.player.y = 256; step(3);
-check('left lodge', g.scene === 'out');
+tryExit();
+check('cannot leave without the door handle', g.scene === 'asunto', g.scene);
+const fr = W.interiors.asunto.props.find((p) => p.id === 'jaakaappi');
+g.player.x = fr.x; g.player.y = fr.y; step(3); press('KeyE'); step(2); talkAll();
+check('the handle is in the fridge', g.flags.handle);
+tryExit();
+check('left the flat', g.scene === 'out', g.scene);
 g.player.x = 450; g.player.y = 1260; key('KeyD', true); step(120); key('KeyD', false);
 check('east gate open when dressed', g.player.x > 490, g.player.x | 0);
 
@@ -88,7 +88,7 @@ press('KeyE'); step(2); talkAll(); check('game won', g.state === 'ending');
 
 // ---- replay resets state ----
 press('KeyE'); step(3);
-check('replay resets to title', g.state === 'title' && g.scene === 'out' && g.q.paketti === 0 && !g.flags.dressed);
+check('replay resets to title', g.state === 'title' && g.scene === 'asunto' && g.q.paketti === 0 && !g.flags.dressed);
 
 // ---- drunk systems don't crash ----
 g.state = 'play'; g.promille = 2.4; g.visionCd = 0; step(20);

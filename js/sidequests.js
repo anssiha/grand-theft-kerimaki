@@ -114,12 +114,105 @@ GTK.sidequests = (function () {
     ], after() { g.q.kukat = 3; g.give('pullo'); } };
   });
 
+  // ---- 4. Uolevi's trunks ---------------------------------------------------
+  wrap('uolevi', (g, npc) => {
+    const q = g.q;
+    if (q.uimahousut === 0) {
+      npc.flags.met = true; q.uimahousut = 1;
+      return { lines: [
+        'Hei, sä. Mä olen Uolevi. Kirkkolammen uimamestari. Ja mä olen tässä pyyhkeessä, koska mun uimahousut karkasivat.',
+        'Ne lähtivät Jouhenjokeen. Mä hyppäsin sinne, ja ne lähtivät mukaan. Ei kukaan uskalla mennä sinne. Mä en uskalla.',
+        'Jos haet ne, mä maksan viisi euroa. Ne ovat sinisiä. Ne ovat vähän ruskeita nyt.',
+      ], after() { g.toast('Uusi tehtävä: Uolevin uimahousut', 3); } };
+    }
+    if (q.uimahousut === 1) return { lines: ['Ne ovat joessa. Jouhenjoessa, kylän eteläpuolella. Mene vain. Haiset hetken. Se on hinta.'] };
+    if (q.uimahousut === 2) {
+      return { lines: [
+        'Mun UIMAHOUSUT! Voi, nuo ovat... hyvin ruskeat. Ja ne haisevat. Mutta ne ovat MUN.',
+        g.smelly ? 'Haiset sä itsekin. Mene lampeen. Mä en katso.' : 'Hyvä, että pesit itsesi. Mä pesen nämä. Joskus.',
+        'Tässä viisi euroa. Ja tämä kunniamitali: "Uimamestarin ystävä". Se on pahvia, mutta se on kunniamitali.',
+      ], after() { g.q.uimahousut = 3; g.pay(5, 'Uolevi maksoi 5 €.'); } };
+    }
+    return null;
+  });
+
+  // ---- 5. Opa's car ----------------------------------------------------------
+  const OPA_CYCLE = 40, OPA_OUT = 16;          // seconds: out at the car for 16 s, in the pub for 24 s
+  const opaOutside = (g) => g.clock % OPA_CYCLE >= OPA_CYCLE - OPA_OUT;
+  const fx = [];
+
+  function update(g, dt) {
+    const opa = g.npcs.find((n) => n.id === 'opa');
+    if (opa) {
+      const out = opaOutside(g), want = out ? 'out' : 'europub';
+      if (opa.scene !== want) {
+        opa.scene = want;
+        if (out) { opa.x = 1660; opa.y = 1078; opa.face = -1; } else { opa.x = 300; opa.y = 124; opa.face = 1; }
+      }
+    }
+    for (let i = fx.length - 1; i >= 0; i--) {
+      fx[i].t += dt;
+      if (fx[i].t >= 0.4) { fx.splice(i, 1); }
+    }
+  }
+
+  function throwEgg(g) {
+    const q = g.q, car = GTK.world.car, pl = g.player;
+    if (!(q.eggs > 0)) { g.toast('Munat loppuivat. Kosti myy lisää.', 2.5); return; }
+    q.eggs--;
+    fx.push({ t: 0, x0: pl.x, y0: pl.y - 8, x1: car.x + 8 + Math.random() * (car.w - 16), y1: car.y + 6 + Math.random() * (car.h - 12) });
+    const opa = g.npcs.find((n) => n.id === 'opa');
+    if (opa && opa.scene === 'out') {
+      // Opa is watching: caught red-handed
+      opa.flags.caught = true;
+      g.toast('Opa huomasi! "HEI!" Muna meni hukkaan.', 3);
+      g.state = 'play';
+      g.openDialog('Opa', D.npc.opa(g, opa).lines, () => { const f = Math.min(3, g.money); g.money -= f; g.toast('-' + f + ' € vahingonkorvausta', 3); });
+      opa.flags.caught = false;
+      return;
+    }
+    q.opaHits++;
+    g.toast(q.opaHits >= 5 ? 'Viides osuma! Palaa Kostin luo.' : 'Mätsähti! Osumia ' + q.opaHits + '/5, munia ' + q.eggs + '.', 2.8);
+    if (q.opaHits >= 5) q.opa = 2;
+    else if (q.eggs === 0) g.toast('Munat loppuivat. Kosti myy lisää, 2 €.', 3.5);
+  }
+
+  function draw(ctx, g, vis) {
+    const car = GTK.world.car;
+    if (!vis(car.x + car.w / 2, car.y + car.h / 2, 60)) return;
+    const x = car.x, y = car.y, w = car.w, h = car.h;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(x + 3, y + h - 2, w, 5);
+    ctx.fillStyle = '#7a1e24'; ctx.fillRect(x, y + 6, w, h - 6);                    // body
+    ctx.fillStyle = '#9a2a30'; ctx.fillRect(x + 2, y + 6, w - 4, 4);
+    ctx.fillStyle = '#5a1418'; ctx.fillRect(x + 12, y, w - 26, 12);                 // cabin
+    ctx.fillStyle = '#a8c8d8'; ctx.fillRect(x + 14, y + 2, w - 30, 8);
+    ctx.fillStyle = '#6a8a9a'; ctx.fillRect(x + w / 2 - 2, y + 2, 2, 8);
+    ctx.fillStyle = '#111'; ctx.fillRect(x + 6, y + h - 4, 9, 6); ctx.fillRect(x + w - 15, y + h - 4, 9, 6);
+    ctx.fillStyle = '#f4e8a0'; ctx.fillRect(x + w - 3, y + 10, 3, 4);
+    ctx.fillStyle = '#d83030'; ctx.fillRect(x, y + 10, 2, 4);
+    ctx.fillStyle = '#f4f4e8'; ctx.fillRect(x + w / 2 - 6, y + h - 7, 12, 3);        // number plate
+    const hits = g.q.opaHits || 0;
+    for (let i = 0; i < hits; i++) {                                              // splats, same place every frame
+      const sx = x + 6 + ((i * 29 + 7) % (w - 12)), sy = y + 4 + ((i * 17 + 3) % (h - 10));
+      ctx.fillStyle = '#f2d84a'; ctx.fillRect(sx, sy, 5, 4); ctx.fillRect(sx - 1, sy + 1, 7, 2);
+      ctx.fillStyle = 'rgba(255,255,240,0.9)'; ctx.fillRect(sx + 1, sy - 1, 3, 2); ctx.fillRect(sx + 2, sy + 4, 1, 3);
+    }
+    for (const e of fx) {                                                         // egg in flight
+      const k = e.t / 0.4, ex = e.x0 + (e.x1 - e.x0) * k, ey = e.y0 + (e.y1 - e.y0) * k - Math.sin(k * Math.PI) * 14;
+      ctx.fillStyle = '#fff6e0'; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 3, 3);
+    }
+  }
+
   // ---- Journal and arrow ----------------------------------------------------
   function open(g) {
     const q = g.q, out = [];
     if (q.hammas === 1) out.push('Sepi: etsi hänen kultahampaansa kylältä.');
     if (q.hammas === 2) out.push('Sepi: vie kultahammas hänelle (Wanha Koira).');
     if (q.murha === 1) out.push('Taisto: selvitä, kuka puri haukea (todistajia ' + witnessCount(g) + '/2: Tuula, Mauno, Aaro).');
+    if (q.opa === 1) out.push('Kosti: heitä munia Opan autoon Europubin pihalla, kun Opa ei näe (' + q.opaHits + '/5, munia ' + (q.eggs || 0) + ').');
+    if (q.opa === 2) out.push('Kosti: kerro, että auto on kokkelia.');
+    if (q.uimahousut === 1) out.push('Uolevi: etsi hänen uimahousunsa Jouhenjoesta.');
+    if (q.uimahousut === 2) out.push('Uolevi: vie uimahousut hänelle (Kirkkolampi).');
     if (q.kukat === 1) out.push('Matti: tuo kukkia Pirkolle (Wanha Koira) tuntemattomalta ihailijalta.');
     if (q.kukat === 2) out.push('Pirkko: vie kukat hänelle.');
     if (q.kukat === 3) out.push('Matti: kerro, että Pirkko tiesi.');
@@ -132,11 +225,15 @@ GTK.sidequests = (function () {
     if (q.hammas === 1) { const p = g.pickups.find((x) => x.type === 'hammas'); if (p && p.alive) return at('Etsi Sepin kultahammas kylältä', p); }
     if (q.hammas === 2) return at('Vie kultahammas Sepille (Wanha Koira)', door('koira'));
     if (q.murha === 1) return at('Kysele todistajia (Järvikalamuseo, Wanha Koira, poliisi)', door('kalamuseo'));
+    if (q.opa === 1) return (q.eggs || 0) > 0 ? at('Heitä munia Opan autoon (' + q.opaHits + '/5), kun hän on pubissa', { x: GTK.world.car.x + 30, y: GTK.world.car.y + 40 }) : at('Osta lisää munia Kostilta', npc('kosti'));
+    if (q.opa === 2) return at('Kerro Kostille (Europubin piha)', npc('kosti'));
+    if (q.uimahousut === 1) { const p = g.pickups.find((x) => x.type === 'uimahousut'); if (p && p.alive) return at('Etsi Uolevin uimahousut Jouhenjoesta', p); }
+    if (q.uimahousut === 2) return at('Vie uimahousut Uolevelle (Kirkkolampi)', npc('uolevi'));
     if (q.kukat === 1) { const p = g.pickups.find((x) => x.type === 'kukat'); if (p && p.alive) return at('Poimi kukkia kylältä', p); }
     if (q.kukat === 2) return at('Vie kukat Pirkolle (Wanha Koira)', door('koira'));
     if (q.kukat === 3) return at('Kerro Matille (Wanha Koira)', npc('matti'));
     return null;
   }
 
-  return { open, objective, witnessCount };
+  return { open, objective, witnessCount, update, draw, throwEgg, opaOutside };
 })();
