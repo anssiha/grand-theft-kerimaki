@@ -5,7 +5,7 @@
 GTK.dialogue = {
   intro: [
     'Ugh. Kylpyhuoneen lattia on kylmä ja poskessa on ruudun kuvio.',
-    'Olet alasti. Vessanpytty on nähnyt sinut huonoimmillasi, eikä se sano mitään.',
+    'Olet alasti. Vessanpytty on nähnyt sinut pahimmillasi, mutta se ei kerro kenellekään.',
     'Eilisillasta on jäljellä yksi asia: Kimmo. Kimmo oli mukana. Kimmoa ei näy missään. Kämppä on hiljainen.',
     'Ensin vaatteet: kengät, housut ja paita. Sitten ulos.',
     {

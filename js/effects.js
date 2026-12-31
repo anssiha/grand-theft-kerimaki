@@ -48,7 +48,9 @@ GTK.effects = (function () {
       sctx.translate(-W / 2, -H / 2);
     }
 
-    const blur = p * 0.5 + hang * 0.7 + wake * 2.5;
+    // Light drinking keeps the picture sharp: sway starts early, but blur, ghosting and
+    // wobble fade in only above roughly 0.6 promille. Hangover blur needs a real hangover.
+    const blur = Math.max(0, p - 0.6) * 0.55 + Math.max(0, hang - 0.35) * 1.1 + wake * 2.5;
     let src = scene;
     if (!canFilter && blur > 0.35) {
       src = softened(scene, blur);
@@ -61,9 +63,9 @@ GTK.effects = (function () {
       if (f.length) sctx.filter = f.join(' ');
     }
 
-    if (p > 0.08) {
+    if (p > 0.3) {
       // Horizontal wobble: draw the scene in 2px slices, each shifted sideways.
-      const amp = Math.min(p, 3) * 3.2;
+      const amp = Math.min(p - 0.3, 2.7) * 3.2;
       for (let y = 0; y < H; y += 2) {
         const dx = Math.sin(y * 0.06 + t * 2.2) * amp;
         sctx.drawImage(src, 0, y * src.height / H, src.width, 2 * src.height / H, dx - amp, y, W + amp * 2, 2);
@@ -73,8 +75,8 @@ GTK.effects = (function () {
     }
 
     // Double vision
-    if (p > 0.15) {
-      sctx.globalAlpha = Math.min(0.5, p * 0.28);
+    if (p > 0.7) {
+      sctx.globalAlpha = Math.min(0.5, (p - 0.7) * 0.3);
       sctx.drawImage(src, 0, 0, src.width, src.height, Math.sin(t * 1.1) * p * 3.5, Math.cos(t * 0.8) * p * 2, W, H);
       sctx.globalAlpha = 1;
     }
