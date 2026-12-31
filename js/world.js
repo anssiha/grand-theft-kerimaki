@@ -32,10 +32,15 @@ GTK.world = (function () {
   ];
 
   // Solid water. The lake runs along the east edge and the north-east bay.
+  // The pier behind the museum (y 604-628) is a gap in the water.
   const water = [
-    { x: 2280, y: 0, w: 120, h: 1600 },
+    { x: 2280, y: 0,   w: 120, h: 604 },
+    { x: 2280, y: 628, w: 120, h: 972 },
+    { x: 2352, y: 604, w: 48,  h: 24 },     // open water at the end of the pier
     { x: 1700, y: 0, w: 700, h: 230 },
   ];
+  const pier = { x: 2256, y: 604, w: 96, h: 24 };
+  const boat = { x: 2374, y: 616 };          // Taisto's rowing boat, moored at the end of the pier
 
   // style: lodge | church | school | stands | house | pub | museum
   // door.x is on the south wall; the door's y is b.y + b.h.
@@ -75,6 +80,8 @@ GTK.world = (function () {
       route: [{ x: 1415, y: 320 }, { x: 1415, y: 860 }] },
     { id: 'tapio',    name: 'Tapio',   x: 1600, y: 900,  ambient: true, talk: 'ambient', speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mä etsin kalaa. Se on kyllä museossa. Mutta mä etsin silti.'],
       route: [{ x: 1600, y: 900 }, { x: 2200, y: 900 }] },
+    // Kimmo sleeps in the boat. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
+    { id: 'kimmo', name: 'Kimmo', scene: 'hidden', talk: 'kimmo', ambient: true, barks: ['Zzz...', 'Zzzzz...', '*kuorsaa*', 'Hauki... ei... ei...'], x: 2372, y: 622, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
     { id: 'pokkari',  name: 'Pokkari', x: 1532, y: 1126, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
   ];
 
@@ -477,5 +484,5 @@ GTK.world = (function () {
   }
   trees.forEach(t => { if (!t.wall) solids.push({ x: t.x - 3, y: t.y - 4, w: 6, h: 5 }); });
 
-  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill };
+  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat };
 })();

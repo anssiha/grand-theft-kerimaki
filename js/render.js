@@ -728,6 +728,8 @@ GTK.render = (function () {
       speckle(g, rng, r, ['#4b8cc8', '#2a62a0'], (r.w * r.h) / 120, 6, 1);
     });
 
+    drawPier(g, rng);
+
     // Building shadows then buildings
     W.buildings.forEach(b => {
       g.fillStyle = 'rgba(0,0,0,0.25)';
@@ -747,6 +749,61 @@ GTK.render = (function () {
 
     baked = c;
     Object.keys(W.interiors).forEach(id => { bakedInt[id] = bakeInterior(W.interiors[id]); });
+  }
+
+  // The pier and Taisto's boat behind the museum.
+  function drawPier(g, rng) {
+    const W = GTK.world, p = W.pier, b = W.boat;
+    g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(p.x + 3, p.y + 6, p.w, p.h);
+    g.fillStyle = '#7a5a36'; g.fillRect(p.x, p.y, p.w, p.h);
+    for (let x = p.x; x < p.x + p.w; x += 5) {
+      g.fillStyle = ((x - p.x) / 5) % 2 ? '#8a6a42' : '#6e5030';
+      g.fillRect(x, p.y + 1, 4, p.h - 2);
+    }
+    g.fillStyle = '#4a3420'; g.fillRect(p.x, p.y, p.w, 2); g.fillRect(p.x, p.y + p.h - 2, p.w, 2);
+    g.fillStyle = '#3a2814';
+    for (let dx = 4; dx < p.w; dx += 30) { g.fillRect(p.x + dx, p.y - 3, 3, 5); g.fillRect(p.x + dx, p.y + p.h - 2, 3, 5); }
+    // Hot dog wrappers floating by the boat (Tuula's twelve sausages)
+    for (let i = 0; i < 7; i++) {
+      g.fillStyle = i % 2 ? '#f0e8d8' : '#c0392b';
+      g.fillRect(b.x - 30 + ((rng() * 62) | 0), b.y - 16 + ((rng() * 32) | 0), 3, 2);
+    }
+    // The boat: shadow on the water, hull, planks, oars and a mooring rope
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(b.x + 2, b.y + 4, 21, 9, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#5a3a1c'; g.beginPath(); g.ellipse(b.x, b.y, 21, 9, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#9a6a3a'; g.beginPath(); g.ellipse(b.x, b.y, 17, 6, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7a5028'; g.fillRect(b.x - 12, b.y - 6, 2, 12); g.fillRect(b.x + 10, b.y - 5, 2, 10);
+    g.fillStyle = '#c8a070'; g.fillRect(b.x - 1, b.y - 5, 3, 10);
+    g.strokeStyle = '#6a4a28'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(b.x - 4, b.y - 8); g.lineTo(b.x - 12, b.y - 14); g.moveTo(b.x - 4, b.y + 8); g.lineTo(b.x - 12, b.y + 14); g.stroke();
+    g.strokeStyle = '#d8cfa0';
+    g.beginPath(); g.moveTo(p.x + p.w - 2, p.y + 12); g.lineTo(b.x - 20, b.y); g.stroke();
+  }
+
+  // After the "vene" clue: the museum's pike is gone, only the plinth and a note remain.
+  function drawEmptyPlinth(ctx) {
+    ctx.fillStyle = '#8fa3aa'; ctx.fillRect(166, 96, 148, 58);
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    for (let y = 104; y < 154; y += 16) ctx.fillRect(166, y, 148, 1);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(173, 146, 140, 5);
+    ctx.fillStyle = '#5a4630'; ctx.fillRect(170, 132, 140, 14);
+    ctx.fillStyle = '#7a6040'; ctx.fillRect(170, 132, 140, 3);
+    ctx.fillStyle = '#f2ecd0'; ctx.fillRect(232, 134, 16, 9);
+    ctx.fillStyle = '#222'; ctx.fillRect(234, 136, 12, 1); ctx.fillRect(234, 139, 8, 1);
+  }
+
+  // Kimmo's pike (it is his pillow too) and a floating "Zzz".
+  function drawPikeInArms(ctx, x, y, t) {
+    x = Math.round(x); y = Math.round(y);
+    ctx.fillStyle = '#6a8a58'; ctx.beginPath(); ctx.ellipse(x + 1, y - 3, 10, 3, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8aa86e'; ctx.fillRect(x - 6, y - 5, 12, 1);
+    ctx.fillStyle = '#6a8a58'; ctx.beginPath(); ctx.moveTo(x + 9, y - 3); ctx.lineTo(x + 14, y - 7); ctx.lineTo(x + 14, y + 1); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(x - 8, y - 4, 2, 2);
+    ctx.fillStyle = '#f0f0e0'; ctx.fillRect(x - 9, y - 2, 4, 1);
+    const k = Math.floor(t * 1.2) % 3;
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 7px monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('z', x + 5 + k * 3, y - 18 - k * 4);
+    if (k > 0) ctx.fillText('Z', x + 9 + k * 3, y - 22 - k * 4);
   }
 
   // ---- Dynamic things ----------------------------------------------------
@@ -987,6 +1044,7 @@ GTK.render = (function () {
     if (outside) ctx.drawImage(baked, cam.x, cam.y, vw, vh, 0, 0, vw, vh);
     else {
       ctx.drawImage(bakedInt[g.scene], 0, 0);
+      if (g.scene === 'kalamuseo' && g.clues && g.clues.vene) drawEmptyPlinth(ctx);
       if (g.scene === 'koulu' && g.q.rehtori >= 2) {
         ctx.fillStyle = '#2f4f3f'; ctx.fillRect(148, 7, 184, 24);
         ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 7px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1033,6 +1091,7 @@ GTK.render = (function () {
           drawPerson(ctx, e.o.x, e.o.y - 3, Object.assign({ face: e.o.face, moving: false }, e.o), true);
         } else {
           drawPerson(ctx, e.o.x, e.o.y, Object.assign({ face: e.o.face, phase: g.time * 6, moving: Math.hypot(e.o.vx, e.o.vy) > 10 }, e.o), !!e.o.seated);
+          if (e.o.hugPike) drawPikeInArms(ctx, e.o.x, e.o.y, g.time);
         }
       }
       else if (e.k === 'c') {

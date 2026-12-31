@@ -159,6 +159,6 @@ Vihje "vene" paljastaa laiturin ja Kimmon. Kimmo nukkuu veneessä museon takana,
 - [x] **Vaihe 9: perusta.** `js/clues.js` (vihjedata, `find`, `nextLead`), `js/journal.js` (muistikirja J + valintavalikko `g.openMenu`), HUD-rivi "VIHJEET n/12", uusi tavoite-nuoli (Tab vaihtaa tehtävä/Kimmo), alkuteksti, tallennus, testit.
 - [x] **Vaihe 10: talous.** Pulloja ~24 kylälle, pantti K-marketissa (1 € / 2 pulloa), pubien tiski (olut 4 €, shotti 2 €, pitsa = luovutusloppu), Pokkarin sisäänpääsy, tasapainotus.
 - [x] **Vaihe 11: vihjeet pelaajalle.** Kaikki 12 vihjettä hahmoihin, repliikit, sivuhahmojen reaktiot, vihjeiden portit.
-- [ ] **Vaihe 12: loppu.** Laituri ja soutuvene, Kimmo, hauki pois museosta, Pokkari laiturilla, loppu `kimmo` ja sen variantit, saavutukset.
+- [x] **Vaihe 12: loppu.** Laituri ja soutuvene, Kimmo, hauki pois museosta, Pokkari laiturilla, loppu `kimmo` ja sen variantit, saavutukset.
 - [ ] **Vaihe 13: sivutarinat ja grafiikka.** Vähintään kolme sivutarinaa (esim. Hauki-murha, Sepin jakkara, Pirkon ja Matin kukat), grafiikan parannuksia (veden animaatio, savu, linnut, yötaivas, tuuli puissa).
 - [ ] **Vaihe 14: viimeistely.** Testit, tasapainotus, fuzz, README/DESIGN/CHANGELOG, ruutukaappaukset.

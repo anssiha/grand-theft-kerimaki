@@ -199,6 +199,13 @@ GTK.banter = (function () {
       'Pappi sanoo, että Jumala kuulee kaiken. Silloin Hän kuulee myös mun nimeni. En halua sitä.',
       'Penkki on kova. Sitä ei voi ymmärtää muuten kuin istumalla.',
     ],
+    kimmo: [
+      'Zzz... hauki... sä et saa... zzz...',
+      'Mä en nukkunut. Mä lepäsin silmiä. Hauki on todistaja.',
+      'Hei, mikä sun nimi oli? Ei, älä sano. Sano vasta, kun olen hereillä.',
+      'Mä tiesin, että sä tulet. Tai että joku tulee. Tai että hauki tulee.',
+      'Soutaminen on helppoa. Pysähtyminen on vaikeaa. Se selittää nukahtamisen.',
+    ],
     helmi: [
       'Mopolla seinään. Kolme kertaa kuukaudessa. Se on tilasto, jota ei ole vielä uskallettu julkaista.',
       'Pyörätuoli on sinne päin. Se on ollut siellä niin kauan, että se on osa rakennetta.',

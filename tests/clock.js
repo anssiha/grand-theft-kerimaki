@@ -34,7 +34,7 @@ g.state = 'play'; g.scene = 'out'; setT(26, 5); g.day = 2; g.min = 1440 + 1440 +
 check('pub closed after 02:00', !K.pubOpen(g));
 // Ordinary passout skips two hours
 g.day = 2; setT(0); g.min = 1440 + 12 * 60; const t1 = g.min;
-g.promille = 3.3; g.state = 'play'; g.scene = 'out'; for (let i = 0; i < 900 && g.state !== 'passout'; i++) step(1);
+g.promille = 3.3; g.state = 'play'; g.scene = 'out'; g.player.x = 700; g.player.y = 895; g.chasers = []; for (let i = 0; i < 900 && g.state !== 'passout'; i++) step(1);
 step(60 * 6); talkAll();
 check('ordinary blackout costs about two hours', g.min - t1 > 100 && g.min - t1 < 160, (g.min - t1).toFixed(0));
 // Time never skips the end of the day: simulate a skip past closing

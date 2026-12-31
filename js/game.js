@@ -139,7 +139,8 @@ GTK.game = (function () {
     if (X) X.onWin(kind);
     const E = X ? X.endings[kind] : { title: 'PITSA JA OLUT', tag: 'Perille päästiin. Jotenkin.' };
     el.endTitle.textContent = E.title;
-    el.endTag.textContent = E.tag;
+    el.endTag.textContent = g.endTagOverride || E.tag;
+    g.endTagOverride = null;
     const s = g.stats, secs = Math.round(g.clock);
     const mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
     el.endStats.innerHTML =

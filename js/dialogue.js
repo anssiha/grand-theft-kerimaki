@@ -565,6 +565,32 @@ GTK.dialogue = {
       };
     },
 
+    // The finale. Kimmo sleeps in the boat; talking to him wakes him up.
+    kimmo(g, npc) {
+      const C = GTK.clues;
+      const nalle = g.q.paketti === 6;
+      const lines = [
+        { who: 'Sinä', text: 'Veneessä nukkuu mies pyyhkeessä. Kainalossa on täytetty hauki, ympärillä kelluu nakinkääreitä.' },
+        { who: 'Sinä', text: 'Kimmo.' },
+        { who: 'Sinä', text: 'KIMMO.' },
+        'Mmh... hauki... ei... mitä? Kuka? Mitä kello on?',
+        'Sä! Sä olet elossa! Mä luulin, että sä kuolit saunassa!',
+        { who: 'Sinä', text: 'Sä jätit mut muurahaiskekoon.' },
+        'Sä lähdit itse! Sanoit "haen happea" ja kaaduit. Mä peittelin sut lehdillä. Se oli kaikkein suurin ystävyydenosoitus, minkä olen koskaan tehnyt.',
+        { who: 'Sinä', text: 'Miksi sulla on museon hauki?' },
+        'Sä sanoit eilen, että hauki kuuluu järveen. Mä olin samaa mieltä. Se oli ainoa asia, mistä me oltiin koko illan samaa mieltä.',
+        'Mä soudin keskelle järveä, mutta hauki kellui. Mä yritin työntää sen pohjaan, ja sitten mä nukahdin. Se on edelleen tässä. Se katsoo mua.',
+        nalle
+          ? 'Ja se nalle! Pokkari sai sen, eikö? Mä en kuullut mitään kauheaa. Se on hyvä merkki. Tai sitten se kuuluu vasta kohta.'
+          : 'Ja se nalle... Reijo ei ole antanut sitä Pokkarille vielä? Voi ei. Se on ainoa osa suunnitelmasta, jonka mä tiesin menevän pieleen.',
+        'Eikä sitä mun suunnitelmaa oikeasti ollut. Mä vain halusin voittaa jonkun vedon.',
+        'Hei, vielä yksi juttu. Anteeksi, mutta... mikä sun nimi oli? Mä kysyin kolme kertaa eilen, ja sä sanoit joka kerta eri.',
+        { who: 'Sinä', text: '...' },
+        'Okei. Hauki ensin. Mitä me tehdään sille?',
+      ];
+      return { lines, after() { GTK.finale.chooseAndWin(g); } };
+    },
+
     hirvi(g, npc) {
       if (!npc.flags.met) {
         npc.flags.met = true;

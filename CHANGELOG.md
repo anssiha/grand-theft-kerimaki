@@ -90,3 +90,9 @@
 - Reijo tells about the sauna night (and still hands over the package); Pesonen shows the tab; Erkko only talks to dart players (`flags.dartsPlayed`); Viina-Aaro needs a shot; Pokkari names the thief when the teddy is returned; Kauko, Tuula, Ilpo, Håykkä, Taisto and Mauno each have a clue; wiping the school board reveals the artist.
 - The objective arrow sends you to the dart board first for Erkko's clue.
 - Tests: `tests/story.js` walks through every clue.
+
+## Phase 12: the finale
+- New pier and rowing boat behind the museum (`W.pier`, `W.boat`; water now has a gap for the pier). Kimmo sleeps in the boat with the stuffed pike; he is hidden until the "vene" clue (`GTK.finale.sync`, also run after loading a save).
+- Talking to Kimmo ends with a menu: return the pike to the museum, release it, or let Kimmo keep it. The ending text is composed from the choice and from whether Pokkari got his teddy back.
+- New ending `kimmo` ("KIMMO LÖYTYI"); the pizza ending is now the "gave up" ending. New achievements: Löysit Kimmon, Vapaa hauki, Etsivä, Nopea etsivä. The museum shows an empty plinth with a note once the "vene" clue is found.
+- Tests: `tests/finale.js`; `tests/clock.js` no longer flakes when a random wake spot leaves the player at the lake.

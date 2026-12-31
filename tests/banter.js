@@ -7,6 +7,8 @@ const B = GTK.banter;
 step(3); press('KeyE'); step(2); talkAll();
 g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 };
 
+// Kimmo is hidden until the "vene" clue; reveal him so the loops below cover him too.
+g.clues = { vene: 1 }; GTK.finale.sync(g);
 // ---- every NPC: placed in free space, has a dialogue function and enough idle lines ----
 const ids = new Set(); let bad = [];
 for (const n of g.npcs) {
