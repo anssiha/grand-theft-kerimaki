@@ -168,3 +168,7 @@
 - From 1.0 per mille on, hallucinations appear and become more frequent and more numerous with promille (1 at 1.0, up to 7 at once). Mild ones first (pink elephant, flying fish, Nalle-Pekka, dancing sausage), then fiddling hen, upright pike and a ghostly Kimmo, and above 2.4 absurd ones: a walking church, eyes in the sky, a moon-shaped beer.
 - Above 2.0 the world slides into a dream: a slowly shifting colour wash, drifting bubbles and a breathing vignette (slow, never flashing).
 - When you are far gone, villagers start saying nonsense in conversation and in their speech bubbles ("Kirkko käveli tänne. Se oli pahoillaan."). Test: `tests/hallu.js`.
+
+## Phase 27: taxi home and an angry Opa (uncommitted work)
+- Taxi: from the phone menu you can order a taxi when you are drunk (1.5 per mille or more) and outdoors. The fare is 5-14 € depending on distance and the ride ends in Kimmo's flat with the sleep menu open. Not available when sober, broke or indoors. Pokkari mentions it when he sends you away. Test: `tests/taxi.js`.
+- Opa rages whenever his car has been egged, with more fury the more hits it has taken, and wonders who did it (also on a first meeting). The revenge storyline is dropped.

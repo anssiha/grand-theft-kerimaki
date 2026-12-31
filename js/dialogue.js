@@ -623,8 +623,22 @@ GTK.dialogue = {
     opa(g, npc) {
       const q = g.q, hit = q.opaHits > 0;
       if (npc.flags.caught) { npc.flags.caught = false; return { lines: ['SIE! Sie heitit mun autoon munan! Mie näin sen! Mie näin kanan kasvot!', 'Kolme euroa vahingonkorvausta. Pesu maksaa ainaki sen.'], after() { const f = Math.min(3, g.money); g.money -= f; g.toast('-' + f + ' € vahingonkorvausta', 3); } }; }
+      if (hit) {
+        npc.flags.met = true;
+        const n = q.opaHits;
+        const pool = n >= 5 ? [
+          ['MUN SAAB! MUN SAAB ON KUIN OMELETTIPANNU! KUKA SEN ON TEHNY?!', 'Sie! Sie näit varmaan jotain! Kuka se oli?! Mie vannon, mie löydän sen! Mie tunnistan sen kanan jäljistä!'],
+          ['Viis munaa! VIIS! Joku on suunnitellu tän! Joku VIISAS! Tai tyhmä, mutta sitkeä!', 'Kuka? KUKA?! Sano nyt! ...Ei, älä sano. Mie en kestä tietää.'],
+        ] : n >= 3 ? [
+          ['Mun auto on täynnä munaa! MUNAA! Kuka heittää munia autoon?!', 'Sie et varmaan oo nähny ketään? Joku pitkä tai lyhyt tai... joku? Kana?'],
+          ['Munakeltasta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!', 'Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.'],
+        ] : [
+          ['Mitä ihmettä?! Munaa! Mun autossa on MUNAA!', 'Kuka sen on tehny? Mie vartioin tästä lähtien. Tai oon vartioinu koko ajan. Mutta joku onnistu.'],
+          ['Joku on heittäny munia mun Saabiin! Kuka tekee tommosta?!', 'Mie epäilen kanaa. Tai naapuria. Tai kanan naapuria.'],
+        ];
+        return { lines: GTK.util.pick(pool) };
+      }
       if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Opa. Mulla on Saab, vuosimallia 1991. Se on täysin ongelmaton ja täydellinen. Älä katso sitä liian läheltä, se tuntee sen.', 'Joo, vähäsen mie oon velkaa kalasta. Mutta kala on jo syöty. Velka on... käsitteellinen.'] }; }
-      if (hit) return { lines: [GTK.util.pick(['Joku on heitelly munia mun Saabiin. En mie tiiä kuka. Mie epäilen kanaa.', 'Auto on ihan ku kokkeli. Ja kokkeli tuntuu pahalta.', 'Mie vartioin autoa nyt. Mie oon koko ajan siellä. Melekein.'])] };
       return { lines: [GTK.util.pick(['Mun auto on ku lapsi. Mikä ei koskaan puhu takasin.', 'Kala oli hyvää. Maksan sitte ku kala on kasvanu takasin.', 'Jos kuulet jonku kyselevän rahaa, en mie oo täälä.'])] };
     },
 
@@ -780,7 +794,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Ei. Sie et pysy edes pystyssä. Mie näen sut kahtena, ja molemmat näyttää yhtä surkeilta.',
-            'Kävele kortteli ympäri, juo vettä ja tule takasin.',
+            'Kävele kortteli ympäri, juo vettä ja tule takasin. Tai soita taksi, jos on rahaa.',
           ],
         };
       }
