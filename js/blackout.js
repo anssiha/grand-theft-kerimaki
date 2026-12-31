@@ -61,8 +61,8 @@ GTK.blackout = (function () {
       const orig = D.npc[id];
       D.npc[id] = function (g, npc) { return active(g) ? { lines } : orig.call(this, g, npc); };
     };
-    dead('sirkka', ['Sähkökatko. Kassa ei aukea, eikä mulla ole laskinta. Kynttilöitä ei ole. Tule, kun valot palaa.']);
-    dead('tuula', ['Nakkikeitin on kylmä. Sähkökatko. Tänään ei ole nakkeja, vain filosofiaa. Tule myöhemmin.']);
+    dead('sirkka', ['Sähkökatko. Kassa ei aukea, eikä mulla oo laskinta. Kynttilöitä ei oo. Tule sitte ku valot palaa.']);
+    dead('tuula', ['Nakkikeitin on kylmä. Sähkökatko. Nyt ei oo nakkeja, vaan filosofiaa. Tule myöhemmin.']);
     const pk = D.props.pullokone;
     D.props.pullokone = function (g) { return active(g) ? { lines: ['Pullonpalautusautomaatin näyttö on musta. Se on sähkökatkon kunniaksi hiljaa. Pullot odottavat.'] } : pk.call(this, g); };
   }

@@ -78,7 +78,7 @@ GTK.clues = (function () {
     },
     {
       id: 'hayka', main: true, time: '06:30', place: 'Pääkatu', title: 'Hauki kainalossa',
-      text: 'Håykkä näki Kimmon kävelevän järvelle päin täytetty hauki kainalossa. Kimmo huusi: "Mä löysin sen!" Håykkä ei pysähtynyt, koska reitti oli kesken.',
+      text: 'Håykkä näki Kimmon kävelevän järvelle päin täytetty hauki kainalossa. Kimmo huusi: "Mie löysin sen!" Håykkä ei pysähtynyt, koska reitti oli kesken.',
       hint: 'Håykkä kertoo vain sen, minkä hän on itse nähnyt reitillään.',
       lead: { scene: 'out', npc: 'hayka', text: 'Etsi Håykkä (hän polkee pääkatua)' }, pri: 7,
       need: { of: ['sauna', 'pubi', 'tikka', 'haaste', 'pokkari', 'nakit', 'kirkko', 'ilpo', 'taulu'], n: 2 },
@@ -116,18 +116,18 @@ GTK.clues = (function () {
   // Record a clue. Returns true only the first time (and only if allowed).
   // Flashbacks: a few lines of last night, shown (sepia) after a clue is found.
   const memory = {
-    pubi: ['Europub, klo 18.30. Kimmo nojaa tiskiin: "Mä maksan myöhemmin." Pesonen kirjoittaa sen vihkoon yhdeksännen kerran.', 'Sinä sanot: "Ei hän maksa." Kimmo vastaa: "Maksan sulle myöhemmin kans." Te kilistätte.'],
-    tikka: ['Tikkataulu. Kimmo heittää silmät kiinni. Kolme kertaa kympin. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Kimmo: "Taulu on vinossa." Erkko: "Ei ole." Kimmo: "Sitten se on mun käsi." Erkko ei vastaa.'],
-    haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Mä lyön vetoa, ettet uskalla viedä Pokkarin nallea."', 'Kimmo nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Kimmo, älä". Lause jää kesken.'],
-    sauna: ['Harjumajan sauna. Kiuas sihisee, Reijo on lauteilla toinen jalka ylhäällä. Kimmo kantaa pakettia kuin vauvaa.', 'Kimmo: "Tää pitää viedä ennen aamua." Sinä: "Mihin?" Kimmo: "Pois." Löylyä heitetään, aika katoaa.'],
+    pubi: ['Europub, klo 18.30. Kimmo nojaa tiskiin: "Mie maksan myöhemmin." Pesonen kirjoittaa sen vihkoon yhdeksännen kerran.', 'Sinä sanot: "Ei se maksa." Kimmo vastaa: "Maksan sulle myöhemmin kans." Te kilistätte.'],
+    tikka: ['Tikkataulu. Kimmo heittää silmät kiinni. Kolme kertaa kympin. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Kimmo: "Taulu on vinossa." Erkko: "Ei oo." Kimmo: "Sitten se on mun käsi." Erkko ei vastaa.'],
+    haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Lyön vetoa, ettet sie uskalla viedä Pokkarin nallea."', 'Kimmo nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Kimmo, älä". Lause jää kesken.'],
+    sauna: ['Harjumajan sauna. Kiuas sihisee, Reijo on lauteilla toinen jalka ylhäällä. Kimmo kantaa pakettia kuin vauvaa.', 'Kimmo: "Tää pitää viedä ennen aamua." Sinä: "Minne?" Kimmo: "Pois." Löylyä heitetään, aika katoaa.'],
     pokkari: ['Europubin ovi. Pokkari seisoo, kädet ristissä. Kimmo ojentaa nallen yhdellä kädellä, toisella vilkuttaa.', 'Pokkari ei sano mitään. Hänen alahuulensa tärisee. Kimmo juoksee. Sinä et.'],
     taulu: ['Koulu, yö. Kimmo piirtää liidulla taululle jotain, joka muistuttaa kalaa. Tai Ijästä.', 'Kimmo: "Taide on aina vähän vaarallista." Hän allekirjoittaa kulmaan "K." ja nostaa peukalon.'],
     ilpo: ['Koulun varasto. Kimmo nukahtaa mattojen päälle. Sinä istut vieressä ja ihmettelet, miksi kaikki on märkää.', 'Ilpo avaa oven, katsoo teitä ja sulkee sen hiljaa. Hän on ammattilainen.'],
     kirkko: ['Kirkko. Kimmo istuu etupenkissä ja kuiskaa: "Kalat kuulevat kellot, jos ne soivat tarpeeksi lujaa."', 'Kauko kuorsaa kaksi penkkiä edempänä. Kimmo nyökkää hänelle kunnioittavasti.'],
     nakit: ['Nakkikioski, kuuden aikaan. Kimmo ostaa kaksitoista nakkia ja kysyy, voiko kalaa syöttää nakilla.', 'Tuula sanoo "en tiedä". Kimmo sanoo "selvitetään". Tuula kirjaa tapauksen ennätykseksi.'],
-    hayka: ['Pääsiäisaamun valo. Håykkä ohittaa polkupyörällä. Kimmo kävelee järvelle päin pyyhe lanteilla ja hauki kainalossa.', 'Hän huutaa: "Mä löysin sen!" Håykkä ei pysähdy. Reitti on kesken. Reitti on aina kesken.'],
-    vene: ['Laituri, aamu. Kimmo laskee hauen veneeseen kuin kuninkaan arkkuun ja istuu viereen.', 'Kimmo: "Mä lepään vain hetken." Vene keinuu. Vesi kimaltaa. Joku kuorsaa. Se olet sinä, mutta myös Kimmo.'],
-    poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo teitä ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Kimmo kuiskaa: "Se tietää kaiken." Sinä: "Se ei tiedä mitään." Kimmo: "Siksi se on vaarallinen."'],
+    hayka: ['Aamun ensimmäinen valo. Håykkä ohittaa polkupyörällä. Kimmo kävelee järvelle päin pyyhe lanteilla ja hauki kainalossa.', 'Hän huutaa: "Mie löysin sen!" Håykkä ei pysähdy. Reitti on kesken. Reitti on aina kesken.'],
+    vene: ['Laituri, aamu. Kimmo laskee hauen veneeseen kuin kuninkaan arkkuun ja istuu viereen.', 'Kimmo: "Mie lepään vaan hetken." Vene keinuu. Vesi kimaltaa. Joku kuorsaa. Se olet sinä, mutta myös Kimmo.'],
+    poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo teitä ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Kimmo kuiskaa: "Se tietää kaiken." Sinä: "Se ei tiedä mitään." Kimmo: "Siks se on vaarallinen."'],
   };
 
   function find(g, id, silent) {

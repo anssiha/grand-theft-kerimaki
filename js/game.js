@@ -501,12 +501,12 @@ GTK.game = (function () {
     }
     if (g.smelly && (b.enter === 'europub' || b.enter === 'koira')) {
       openDialog(b.enter === 'europub' ? 'Pokkari' : 'Pirkko', b.enter === 'europub'
-        ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sä haiset joelta. Joelta, joka on haistanut jotain pahempaa. Käy Kirkkolammessa ja tule sitten takaisin.']
+        ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sie haiset joelta. Joelta, joka on haistanu jotain pahempaa. Käy Kirkkolammessa ja tule sitte takasin.']
         : ['Älä astu tänne tuolla hajulla. Pesonenkin sulkisi ovensa.', 'Kirkkolampi on kirkon vieressä. Se on ilmainen. Haju ei ole.']);
       return;
     }
     if (b.enter === 'europub' && !GTK.clock.pubOpen(g)) {
-      openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mä olen isompi kuin sun väitteet.']);
+      openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mie oon isompi ku sun väitteet.']);
       return;
     }
     changeScene(b.enter, I.spawn.x, I.spawn.y);

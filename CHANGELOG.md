@@ -151,3 +151,7 @@
 - Kimmo's locked cupboard in the flat: an electronic four-digit lock. Pick the year Sairasen kauppa was founded (1974, Sirkka tells it), or visit in a blackout and the lock fails. Contains Kimmo's diary (a pointer to the rowing boat), 25 €, the achievement "Kimmon salaisuus", and a line in the ending. New achievement "Pimeän kylän asukas".
 - The trousers in the flat now hang on the front door (lighter colour so they are not lost against the rug).
 - Tests: `tests/blackout.js`.
+
+## Phase 23: text review and North Karelian dialect (uncommitted work)
+- Went through the villagers' lines, gossip, idle lines, barks, quest texts, wake-up scenes, phone and shop texts for tone and fit: wrong grammar fixed, odd wording and context slips corrected (for example the "2 euro banknote" in the collection plate, "Auto oli ei Opan" in the paper, repeated explanations).
+- Villagers now speak North Karelian where it suits them: "mie" and "sie" instead of "mä" and "sä", "oon/oot/ei oo", "ku", "myö/työ" and some local words. The priest, nurse (Helmi), principal (Ijäs) and the museum guide (Taisto) keep a formal register, Kimmo and the narrator stay standard Finnish.

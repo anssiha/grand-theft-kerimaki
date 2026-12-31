@@ -57,10 +57,10 @@ GTK.darts = (function () {
     if (pay) { g.flags.dartsPaid++; g.pay(pay, 'Erkko maksoi ' + pay + ' € tikoista.'); }
     g.stats.darts = (g.stats.darts || 0) + 1;
     g.flags.dartsPlayed = true;
-    const lines = total >= 120 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollut tuuria. Tässä rahat."']
+    const lines = total >= 120 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollu tuuria. Tässä rahat."']
       : total >= 70 ? ['Tulos ' + total + '. Erkko tuhahtaa ja kaivaa kolikot.']
       : ['Tulos ' + total + '. Yksi tikka on seinässä. Yksi on Sepin hiuksissa. Sepi ei huomaa.'];
-    if (pay === 0 && payout(total) > 0) lines.push('Erkko: "Mä olen jo maksanut tänään tarpeeksi. Tule huomenna."');
+    if (pay === 0 && payout(total) > 0) lines.push('Erkko: "Mie oon jo maksanu tänään tarpeeks. Tule huomenna."');
     st.on = false;
     els().root.hidden = true;
     g.state = 'play';

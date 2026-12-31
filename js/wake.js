@@ -27,7 +27,7 @@ GTK.wakeSpots = [
     lines: [
       'Heräät kirkon penkin alta. Katossa kaikuu jotain. Se on sinun kuorsauksesi.',
       'Kauko katsoo sinua penkistä. Hän ei sano mitään. Hän on nähnyt pahempaakin. Ei ole.',
-      'Kolehtihaarikasta on käyty. Joku pani siihen sinun kahden euron setelin. Kukaan ei muista kuka. Tiedät kuka.',
+      'Kolehtihaarikasta on käyty. Joku pani siihen sinun kahden euron kolikkosi. Kukaan ei muista kuka. Tiedät kuka.',
     ],
   },
   {
@@ -43,7 +43,7 @@ GTK.wakeSpots = [
     id: 'stadion', scene: 'out', x: 1050, y: 1190, weight: 1, near: { x: 1170, y: 1190, r: 400 },
     lines: [
       'Heräät stadionin maalissa. Sinulla on verkko päällä. Se sopii sinulle.',
-      'Raili seisoo kentän laidalla: "Kuule nuori mies! Pyysin sinua tekemään palveluksia, en makaamaan maalissa!"',
+      'Raili seisoo kentän laidalla: "Kuules nuori mies! Mie pyysin sua tekemään palveluksia enkä makaamaan maalissa!"',
       'Painat verkon pois. Pelissä ei ollut tänään ketään. Kenttä oli vain sinun.',
     ],
   },
@@ -52,7 +52,7 @@ GTK.wakeSpots = [
     apply(g) { g.hangover = Math.max(0, g.hangover - 5); },
     lines: [
       'Heräät Europubin pöydän alta. Jalkasi on jonkun jakkaralla. Jakkaran omistaja ei ole paikalla.',
-      'Pesonen pyyhkii lasia: "Hyvää huomenta. Pöydän alla nukkuminen on ilmaista. Ei se hinnastossa ole, mutta kukaan ei kysynyt."',
+      'Pesonen pyyhkii lasia: "Huomenta. Pöydän alla nukkuminen on ilmasta. Ei se hinnastossa oo, mutta ei kukaan kysyny."',
       'Sepi nukkuu tiskillä. Erkko katsoo biljardipalloa liian pitkään. Normaali päivä.',
     ],
   },
@@ -108,7 +108,7 @@ GTK.wakeSpots = [
     apply(g) { g.hangover = Math.max(0, g.hangover - 10); },
     lines: [
       'Heräät Harjumajan punkasta. Joku on peitellyt sinut. Peitto haisee vahalta.',
-      'Reijo kolistelee keittiössä: "Oletko vihdoin hereillä? Nukuit kolme tuntia. Puhuit unissasi Pokkarista. Se oli kiusallista."',
+      'Reijo kolistelee keittiössä: "Oletkos vihdoin hereillä? Sie nukuit kolme tuntia. Puhuit unissas Pokkarista. Se oli kiusallista."',
       'Selkä on kunnossa, kerrankin. Krapulakin helpotti hieman.',
     ],
   },
