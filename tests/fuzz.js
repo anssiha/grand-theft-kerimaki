@@ -7,7 +7,7 @@ const SECS = parseInt(process.argv[2] || '900', 10);
 let seed = parseInt(process.argv[3] || '12345', 10);
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft'];
-const STATES = new Set(['title', 'play', 'dialog', 'passout', 'ending', 'darts']);
+const STATES = new Set(['title', 'play', 'dialog', 'passout', 'ending', 'darts', 'menu', 'journal']);
 
 // Make the run lively: keep the player drinking and driving.
 step(3); press('KeyE'); step(2);
@@ -37,6 +37,7 @@ for (let f = 0; f < SECS * 60 && !bad; f++) {
   if (rnd() < 0.04) press('KeyE');
   if (rnd() < 0.003) press('Tab');
   if (rnd() < 0.002) press('KeyM');
+  if (rnd() < 0.004) press('KeyJ');
   // booze / events to reach deep states
   if (rnd() < 0.0015) g.drink(0.6, 0);
   if (rnd() < 0.0008) { g.money += 15; }
