@@ -28,6 +28,13 @@ GTK.finale = (function () {
       ? 'Pokkari odotti rannassa. Hän ei ollut vihainen vaan liikuttunut, ja halasi Kimmoa niin, että luut naksuivat.'
       : 'Pokkari odotti laiturin päässä rystyset valkoisina. Kimmo hyppäsi järveen ja ui Savonlinnaan.');
     parts.push(pikeText[pike]);
+    const extra = [];
+    if (g.q.hammas >= 3) extra.push('Sepi hymyili kultahampaallaan rannalla');
+    if (g.q.kukat >= 4) extra.push('Matti ja Pirkko seisoivat käsi kädessä (melkein)');
+    if (g.q.uimahousut >= 3) extra.push('Uolevi oli uimahousuissa, jotka haisivat yhä');
+    if (g.q.opa >= 3) extra.push('Opa seisoi autonsa vieressä, joka haisi kananmunalle');
+    if (g.q.murha >= 3) extra.push('Taisto nukkui laiturilla, haarukka kädessä');
+    if (extra.length) parts.push('Rannalle oli kerääntynyt koko kylä: ' + extra.join('. ') + '.');
     parts.push('Kimmo kysyi vielä: "Mikä sun nimi oli?"');
     return parts.join(' ');
   }

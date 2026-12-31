@@ -12,6 +12,7 @@ GTK.input = (function () {
     KeyE: 'act', Space: 'act', Enter: 'act',
     Tab: 'tab',
     KeyJ: 'journal', Escape: 'journal',
+    KeyP: 'phone',
   };
 
   window.addEventListener('keydown', (e) => {

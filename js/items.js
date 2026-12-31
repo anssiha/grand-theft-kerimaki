@@ -62,6 +62,20 @@ GTK.items = {
     msg: 'Uolevin uimahousut. Märät, ruskeat ja kiistattoman hajuiset. Vie ne Uolevelle.',
     apply(g) { g.q.uimahousut = 2; },
   },
+  puhelin: {
+    name: 'Puhelin',
+    shape: 'can',
+    color: '#3a3a44',
+    msg: 'Puhelin! Akkua 4 %. Paina P soittaaksesi (ensimmäisenä tietysti Kimmolle).',
+    apply(g) { g.flags.phone = true; },
+  },
+  onki: {
+    name: 'Onki',
+    shape: 'thermos',
+    color: '#8a6a3a',
+    msg: 'Uolevin vanha onki. Mene veden ääreen ja paina E.',
+    apply(g) { g.flags.rod = true; },
+  },
   hammas: {
     name: 'Kultahammas',
     shape: 'tooth',

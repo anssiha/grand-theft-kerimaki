@@ -288,3 +288,10 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 #menuList li.sel { background: rgba(255, 216, 74, 0.22); outline: 1px solid #ffd84a; }
 #menuList li.sel span::before { content: "▶ "; color: #ffd84a; }
 #menu .warn { margin-top: 0.8cqw; }
+
+/* Update notice (see js/update.js) */
+#updateBar { position: fixed; left: 50%; top: 1.5cqh; transform: translateX(-50%); z-index: 60; background: #1d2a1d; border: 2px solid #ffd84a; color: #fff; padding: 8px 12px; font: 14px monospace; display: flex; gap: 8px; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
+#updateBar[hidden] { display: none; }
+#updateBar button { font: inherit; background: #ffd84a; color: #111; border: 0; padding: 5px 10px; cursor: pointer; }
+#updateBar button#updLater { background: #444; color: #fff; }
+.cont.upd { color: #ffd84a; }

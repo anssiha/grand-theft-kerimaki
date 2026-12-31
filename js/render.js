@@ -1237,7 +1237,18 @@ GTK.render = (function () {
     }
     for (const p of g.pickups) if (p.alive && p.scene === g.scene && g.pickupVisible(p) && vis(p.x, p.y, 20)) drawPickup(ctx, p, g.time);
 
-    if (outside) { drawWaterGlints(ctx, g, vis); drawSmoke(ctx, g, vis); if (GTK.critters) GTK.critters.draw(ctx, g, vis); if (GTK.sidequests) GTK.sidequests.draw(ctx, g, vis); }
+    if (outside && g.puddle > 0.1) {       // puddles on the roads, drying slowly after the rain
+      W.roads.forEach((rd) => {
+        if (!vis(rd.x + rd.w / 2, rd.y + rd.h / 2, Math.max(rd.w, rd.h))) return;
+        for (let i = 0, n = Math.min(40, Math.floor(rd.w * rd.h / 2500)); i < n; i++) {
+          const px = rd.x + ((i * 193 + rd.x) % Math.max(10, rd.w - 16)) + 8, py = rd.y + ((i * 71 + rd.y * 3) % Math.max(6, rd.h - 8)) + 4;
+          if (!vis(px, py, 10)) continue;
+          ctx.fillStyle = 'rgba(90,120,160,' + (0.5 * Math.min(1, g.puddle)).toFixed(2) + ')'; ctx.beginPath(); ctx.ellipse(px, py, 6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(220,235,250,' + (0.35 * Math.min(1, g.puddle)).toFixed(2) + ')'; ctx.fillRect(px - 3, py - 1, 3, 1);
+        }
+      });
+    }
+    if (outside) { drawWaterGlints(ctx, g, vis); drawSmoke(ctx, g, vis); if (GTK.critters) GTK.critters.draw(ctx, g, vis); if (GTK.sidequests) GTK.sidequests.draw(ctx, g, vis); if (GTK.fishing) GTK.fishing.draw(ctx, g, vis); }
 
     const list = [];
     if (outside) {

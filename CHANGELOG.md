@@ -120,3 +120,10 @@
 ## Phase 17: Opa's car (uncommitted work)
 - Fifth side story: Kosti the fish seller is owed 140 € by Opa and gives you six eggs to throw at Opa's Saab in the Europub yard. Opa alternates on a fixed clock between the car (16 s) and the pub bar (24 s); a throw while he is outside gets you caught (egg wasted, up to 3 € damages). Five hits finish the quest for 12 €; more eggs cost 2 €.
 - The car is drawn dynamically (`GTK.sidequests.draw`) and shows a splat for each hit. New NPCs: Opa, Kosti. Tests added to `tests/sidequests.js`.
+
+## Phase 18: phone, fishing, sauna, update notice (uncommitted work)
+- Phone (key P, 📱 on touch): voicemail from Kimmo that changes with progress, plus Mauno, Reijo and Pokkari. Picked up in the flat or handed over at the door.
+- Fishing (`js/fishing.js`): old rod near Kirkkolampi; cast at the pond, the river or the lake/pier and press E when the bobber dips. Kosti buys the catch. The river gives smelly junk.
+- The Harjumaja sauna now also removes the smell.
+- Rain sound, splash sounds, puddles that dry after rain, a warm dusk/dawn tint, and village cameos at the Kimmo ending for finished side stories.
+- Update notice (`js/update.js`): when a new version has been deployed the game shows a banner ("Päivitä" / "Myöhemmin") and a title-screen entry. Nothing reloads by itself; updating saves the game and continues from the save. The service worker no longer calls `skipWaiting` on its own, and the deploy workflow stamps the commit id into `sw.js` (`BUILD`).

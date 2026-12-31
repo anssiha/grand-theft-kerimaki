@@ -30,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stamp the build id into the service worker
+        run: sed -i "s/const BUILD = 'dev';/const BUILD = '${GITHUB_SHA::7}';/" sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

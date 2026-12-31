@@ -1,18 +1,23 @@
 'use strict';
 // Service worker: makes the game work offline. Network first (so updates
 // show up immediately and local development is never stale), cache as fallback.
-const CACHE = 'gtk-v1';
+// BUILD is replaced with the commit id when the site is deployed (see .github/workflows/pages.yml).
+// Any change to this file makes browsers fetch a new worker, which the game offers to the player.
+const BUILD = 'dev';
+const CACHE = 'gtk-' + BUILD;
 const FILES = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'js/config.js', 'js/util.js', 'js/items.js', 'js/world.js', 'js/dialogue.js', 'js/input.js',
-  'js/render.js', 'js/effects.js', 'js/clock.js', 'js/chase.js', 'js/banter.js', 'js/events.js', 'js/darts.js', 'js/clues.js', 'js/finale.js', 'js/critters.js', 'js/sidequests.js', 'js/wake.js', 'js/audio.js', 'js/game.js',
-  'js/journal.js', 'js/extras.js', 'js/touch.js', 'js/save.js',
+  'js/render.js', 'js/effects.js', 'js/clock.js', 'js/chase.js', 'js/banter.js', 'js/events.js', 'js/darts.js', 'js/clues.js', 'js/finale.js', 'js/critters.js', 'js/phone.js', 'js/fishing.js', 'js/sidequests.js', 'js/wake.js', 'js/audio.js', 'js/game.js',
+  'js/journal.js', 'js/extras.js', 'js/touch.js', 'js/save.js', 'js/update.js',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // No skipWaiting here: the new worker waits until the player chooses to update (see js/update.js).
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
 });
+self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });

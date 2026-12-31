@@ -288,6 +288,11 @@ GTK.audio = (function () {
         if (g.money > st.money) sfx('coin'); else if (g.money < st.money) sfx('pay');
       }
       st.money = g.money;
+      // Rain patter outdoors, a splash when wading starts or a fish bites
+      if (g.rainLevel > 0.2 && g.state === 'play') { st.rainT = (st.rainT || 0) - dt; if (st.rainT <= 0) { noise({ f: 3500 + Math.random() * 2000, d: 0.07, v: 0.02 * g.rainLevel, ftype: 'highpass' }); st.rainT = 0.04 + Math.random() * 0.06; } }
+      const sw = !!g.swimming, bite = !!(g.fishing && g.fishing.state === 'bite');
+      if ((sw && !st.swim) || (bite && !st.bite)) noise({ f: 1200, f2: 500, d: 0.25, v: 0.12 });
+      st.swim = sw; st.bite = bite;
       if (st.scene !== null && g.scene !== st.scene) sfx('door');
       st.scene = g.scene;
       if (g.stats.drinks > st.drinks) sfx('gulp'); st.drinks = g.stats.drinks;

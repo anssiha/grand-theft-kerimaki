@@ -1003,6 +1003,7 @@ GTK.dialogue = {
         after() {
           g.hangover = Math.max(0, g.hangover - 40);
           g.promille = Math.max(0, g.promille - 0.5);
+          if (g.smelly) { g.smelly = false; g.stats.washed = 1; g.toast('Sauna vei hajun. Reijo ei kommentoinut. Se oli ystävällistä.', 3.5); }
           g.min += 45;
           g.fade = 0.8;
           g.flags.sauna = (g.flags.sauna || 0) + 1;

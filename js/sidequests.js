@@ -136,6 +136,14 @@ GTK.sidequests = (function () {
     return null;
   });
 
+  // ---- Kosti buys fish ----
+  wrap('kosti', (g) => {
+    const q = g.q;
+    if (!(q.fishN > 0)) return null;
+    const n = q.fishN, v = q.fishVal;
+    return { lines: ['Kalaa! Tuoretta! No, tuoretta ennen kuin nostit sen. ' + n + ' kalaa, ' + v + ' euroa. Kaupat.'], after() { q.fishN = 0; q.fishVal = 0; g.pay(v, 'Kosti osti kalat: +' + v + ' €'); } };
+  });
+
   // ---- 5. Opa's car ----------------------------------------------------------
   const OPA_CYCLE = 40, OPA_OUT = 16;          // seconds: out at the car for 16 s, in the pub for 24 s
   const opaOutside = (g) => g.clock % OPA_CYCLE >= OPA_CYCLE - OPA_OUT;

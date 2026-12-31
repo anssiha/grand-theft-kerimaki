@@ -112,6 +112,7 @@ GTK.world = (function () {
     // Clothes. Harjumaja is sealed until all three are found (the shirt is in the lodge).
     // Quest item: only visible while Raili's cat quest is active
     { type: 'kissa',   x: 1075, y: 1022, needs: { q: 'kissa', v: 1 } },
+    { type: 'onki',    x: 775, y: 548 },
     { type: 'hammas',  x: 1460, y: 1090, needs: { q: 'hammas', v: 1 } },
     { type: 'kukat',   x: 300,  y: 1090, needs: { q: 'kukat', v: 1 } },
     { type: 'uimahousut', x: 760, y: 1363, needs: { q: 'uimahousut', v: 1 } },
@@ -438,6 +439,7 @@ GTK.world = (function () {
       npcs: [],
       pickups: [
         { type: 'paita',  x: 124, y: 112 },
+        { type: 'puhelin', x: 150, y: 140 },
         { type: 'housut', x: 220, y: 160 },
         { type: 'kengat', x: 270, y: 190 },
       ],

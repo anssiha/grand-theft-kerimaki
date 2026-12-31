@@ -101,6 +101,12 @@ GTK.effects = (function () {
       }
     }
 
+    // Dawn and dusk: a warm tint while it is getting dark or light
+    if (g.scene === 'out' && GTK.clock) {
+      const d = GTK.clock.darkness(g);
+      if (d > 0.02 && d < 0.6) { sctx.fillStyle = 'rgba(255,140,60,' + (0.16 * Math.sin(Math.min(1, d / 0.6) * Math.PI)).toFixed(3) + ')'; sctx.fillRect(0, 0, W, H); }
+    }
+
     // Rain
     if (g.rainLevel > 0.02) {
       const lv = g.rainLevel;

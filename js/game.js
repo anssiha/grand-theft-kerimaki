@@ -47,7 +47,7 @@ GTK.game = (function () {
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
-    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0 };
+    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
     GTK.clock.init(g);
@@ -454,6 +454,8 @@ GTK.game = (function () {
       for (const v of g.vehicles) {
         consider(U.dist(pl.x, pl.y, v.x, v.y) - v.type.r + 6, { kind: 'vehicle', v, label: 'Nouse: ' + v.type.name });
       }
+      const fs = GTK.fishing && GTK.fishing.spot(g);
+      if (fs && !g.fishing) consider(12, { kind: 'fish', spot: fs, label: 'Onki: kalasta' });
       if (g.q.opa === 1 && g.q.eggs > 0) {
         const car = W.car;
         consider(U.dist(pl.x, pl.y, car.x + car.w / 2, car.y + car.h / 2) - 22, { kind: 'car', label: 'Heitä muna autoon (' + g.q.eggs + ')' });
@@ -511,6 +513,7 @@ GTK.game = (function () {
 
   function leaveBuilding() {
     if (g.scene === 'asunto' && g.clock < 90) g.flags.fastExit = true;
+    if (g.scene === 'asunto' && !g.flags.phone) { g.flags.phone = true; g.toast('Puhelin oli oven vieressä. Otat sen mukaan. [P]', 3.5); }
     const b = W.buildings.find(bb => bb.enter === g.scene) || W.buildings.find(bb => bb.id === 'harjumaja');
     changeScene('out', b.door.x, b.y + b.h + 12);
   }
@@ -520,6 +523,7 @@ GTK.game = (function () {
     if (!it) return;
     if (it.kind === 'exit') exitVehicle();
     else if (it.kind === 'car') GTK.sidequests.throwEgg(g);
+    else if (it.kind === 'fish') GTK.fishing.start(g, it.spot);
     else if (it.kind === 'vehicle') enterVehicle(it.v);
     else if (it.kind === 'door') enterBuilding(it.b);
     else if (it.kind === 'prop') {
@@ -646,6 +650,7 @@ GTK.game = (function () {
     {
       const tr = g.scene === 'out' && GTK.clock.raining(g) ? 1 : 0, was = g.rainLevel || 0;
       g.rainLevel = was + (tr - was) * Math.min(1, dt * 0.6);
+      g.puddle = g.rainLevel > (g.puddle || 0) ? g.rainLevel : Math.max(0, (g.puddle || 0) - dt / 150);
       if (was < 0.3 && g.rainLevel >= 0.3 && tr) g.toast('Alkoi sataa. Hyvä, että haiset jo valmiiksi sateelta.', 3);
     }
     if (GTK.critters) GTK.critters.update(g, dt);
@@ -699,6 +704,8 @@ GTK.game = (function () {
       g.toast(g.arrowQuest ? 'Nuoli: palvelus' : 'Nuoli: Kimmo', 1.2);
     }
     if (input.consume('journal') && GTK.journal) { GTK.journal.open(); return; }
+    if (input.consume('phone') && GTK.phone) { GTK.phone.open(g); return; }
+    if (GTK.fishing && GTK.fishing.update(g, dt)) { g.interact = null; return; }
     g.interact = findInteraction();
     if (input.consume('act')) interact();
   }

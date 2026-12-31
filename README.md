@@ -20,6 +20,7 @@ python3 -m http.server 8000
 | Shift | Run |
 | E / Space / Enter | Talk, enter or exit a vehicle, advance dialogue |
 | J / Esc | Open or close the journal (clues and favours) |
+| P | Phone (call Kimmo and others) |
 | Tab | Switch the HUD arrow between the Kimmo lead and the current favour |
 | M | Mute / unmute (there is also a volume slider in the HUD) |
 | C (title screen) | Continue from the autosave |
@@ -59,6 +60,10 @@ Along the way: three side stories (Sepi's gold tooth, the pike murder, flowers f
 | `js/input.js`, `js/util.js` | Keyboard and virtual input, helpers |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA: offline play and "add to home screen" |
 | `tests/` | `node tests/smoke.js` (and `chase`, `wake`, `audio`, `mobile`); `tests/screens.sh` takes headless Chrome screenshots |
+
+## Updates
+
+When a new version is deployed, installed copies (PWA) show an "update available" banner. The player chooses when to update; the game saves first and continues from the save. The deploy workflow stamps the commit id into `sw.js`, which is what makes browsers notice the change. If you deploy by other means, change `BUILD` in `sw.js` on every release.
 
 ## Tests
 
