@@ -25,9 +25,9 @@ GTK.banter = (function () {
     // --- state of dress
     { key: 'naked', w: 5, when: (g) => clothesCount(g) === 0, lines: [
       'Missä sun vaatteet ovat? Ei, älä kerro. En halua tietää.',
-      'Sä olet alasti. Tiesitkö? Joku sanoi sulle kai jo.',
+      'Sä olet alasti. Tiesitkö? Joku on varmaan jo sanonut.',
       'Mä katson nyt toisaalle. Kovasti.',
-      'Muurahaisia sun takapuolessa. Se on tänään trendi.',
+      'Muurahaisia sun takapuolessa. Nykyään se on muotia.',
     ] },
     { key: 'half', w: 3, when: (g) => { const c = clothesCount(g); return c > 0 && c < 3; }, lines: [
       'Sulta puuttuu vielä jotain päältä. Tai alta. Mä en laske.',
@@ -36,9 +36,9 @@ GTK.banter = (function () {
     // --- drunkenness
     { key: 'drunk', w: 3, when: (g) => g.promille > 1.5, lines: [
       'Sä heilut. Tai kylä heiluu. Ei sillä ole väliä, istu.',
-      'Sä haiset koko kyläkaupalta, mutta syvällä sisällä.',
-      'Mä en tunne sua, mutta sä haluat halata mua. Ei.',
-      'Ota vettä. Tai istu. Tai molemmat. Mieluiten ei lähelle mua.',
+      'Sä haiset koko kyläkaupan alkoholiosastolta.',
+      'Mä en tunne sua, mutta sä näytät siltä, että haluat halata. Ei.',
+      'Ota vettä. Tai istu. Tai molemmat. Mieluiten kauempana musta.',
     ] },
     { key: 'tipsy', w: 1, when: (g) => g.promille > 0.6 && g.promille <= 1.5, lines: [
       'Onko sulla jo se hymy? Se, joka tulee kolmannesta tuopista.',
@@ -52,7 +52,7 @@ GTK.banter = (function () {
     // --- other states
     { key: 'wet', w: 4, when: (g) => g.wetT > 0, lines: [
       'Sä loiskut. Missä sä olet uinut? Älä vastaa.',
-      'Märät housut. Selitys ei tarvita, mutta mä haluan sen.',
+      'Märät housut. Selitystä ei tarvita, mutta mä haluan sellaisen.',
     ] },
     { key: 'broke', w: 1, when: (g) => g.money === 0, lines: [
       'Sulla ei ole rahaa, eihän? Mä näen sen. Taskut roikkuvat.',
@@ -63,7 +63,7 @@ GTK.banter = (function () {
     ] },
     { key: 'wanted', w: 5, when: (g) => g.heat >= 30 || g.chasers.some(c => c.kind === 'poliisi'), lines: [
       'Poliisi etsii sua. Mä en ole nähnyt sua. Ketään. Mitään.',
-      'Jari kysyi musta sua. Sanoin, ettet ole täällä. Seisot silti siinä.',
+      'Jari kysyi susta. Sanoin, ettet ole täällä. Silti sä seisot siinä.',
     ] },
     { key: 'parked', w: 4, when: nearVehicle, lines: [
       'Onko tuo sun ajoneuvo tuolla? Älä aja sillä mun yli.',
@@ -79,14 +79,14 @@ GTK.banter = (function () {
       'Sä seisot tuolla kuin tuuliviiri. Pidä kiinni tiskistä.',
     ] },
     { key: 'i-puke', to: ['ilpo'], w: 8, when: (g) => g.flags.mopped, lines: [
-      'Sä. Mä muistan sut. Sun lattia oli viimeksi se kaikkein vihreinpi.',
-      'Älä astu sisään. Mä näen sun kengät. Ne on hyviä kenkiä, ne kyllä menee seinän läpi.',
+      'Sä. Mä muistan sut. Sun lattia oli kaikista lattioista se vihrein.',
+      'Älä astu sisään. Mä näen jo sun kengistä, mihin ne sut vie.',
     ] },
     { key: 'ij-naked', to: ['ijas'], w: 8, when: (g) => clothesCount(g) < 3, lines: [
       'Koulun pihalla ei ole pukeutumispakkoa. Mutta rehtori suosittelee.',
     ] },
     { key: 'k-cat', to: ['raili'], w: 5, when: (g) => g.q.kissa === 2, lines: [
-      'MAURI! Onko tuo MAURI? Anna se heti tänne, hän on ollut huolissaan.',
+      'MAURI! Onko tuo MAURI? Anna se heti tänne, mä olen ollut huolesta suunniltani.',
     ] },
   ];
 
@@ -98,28 +98,28 @@ GTK.banter = (function () {
     { fact: 'hit', test: (g) => g.stats.hits > 0, chance: 0.6, say: {
       hayka: 'Hoh! Kuulin, että ajoit jonkun päälle. Kylällä kerrotaan, että hän lensi aika kauas. Hyvä. Hoh.',
       pesonen: 'Joku kertoi, että ajelet ihmisten päälle. Sepi sanoi, että se oli mopo. Sepi sanoo ties mitä.',
-      pokkari: 'Mä kuulin, että oot kolhinut kyläläisiä. Hyvä. Joku muu tekee sen sun puolesta.',
+      pokkari: 'Mä kuulin, että oot kolhinut kyläläisiä. Hyvä. Se säästää mun omaa vaivaa.',
       _: 'Kuulin, että ajelit jonkun päälle. Kylä puhuu. Älä tee sitä enää.' } },
     { fact: 'jail', test: (g) => g.flags.jailed > 0, chance: 0.6, say: {
       hayka: 'Hoh hoh! Mun veljenpoika kertoi, että sä olit putkassa. Hän ei kertonut sitä mulle. Hän kertoi sen kaikille.',
       mauno: 'Selli on sun nimellä varattu. Tai se oli jonkun muun. Mä en tarkista.',
-      _: 'Putkassa kuulemma? Pekka oli siellä myös. Kaikki on joskus.' } },
+      _: 'Putkassa kuulemma? Pekka oli siellä myös. Kaikki käyvät siellä joskus.' } },
     { fact: 'mopped', test: (g) => g.flags.mopped > 0, chance: 0.5, say: {
       hayka: 'Hoh! Sä oksensit koululle ja Ilpo pesetti sen sulla. Kylä nauroi. Mä nauroin eniten.',
       ijas: 'Koulun lattialla on ollut jotain vihreää. Kukaan ei tunnusta. Mä katson sua.',
-      _: 'Joku oksensi koulun lattiaan. Ilpo oli aivan sekaisin. Hän huusi. Se oli oikein kuulumisen arvoista.' } },
+      _: 'Joku oksensi koulun lattiaan. Ilpo oli aivan raivona. Hän huusi. Se kuului pitkälle.' } },
     { fact: 'puke', test: (g) => Object.keys(g.stats.wakeSpots || {}).length > 0, chance: 0.4, say: {
       hayka: 'Sä olet sammunut jossain! Hoh. Ei haittaa. Kaikki ovat joskus.',
-      _: 'Joku sammui ja heräsi väärästä paikasta. Se olit varmaan sä. Tuntuu siltä.' } },
+      _: 'Joku sammui ja heräsi aivan väärässä paikassa. Se olit varmaan sä.' } },
     { fact: 'crash', test: (g) => g.flags.crashed > 0, chance: 0.6, say: {
       hayka: 'Hoh! Sä menit mopolla seinään ja päädyit Helmille. Mä tiesin sen jo ennen kuin ambulanssi lähti. Hoh.',
       helmi: 'Sä olet taas täällä. Sänky kolme on sun. Sille on tulossa nimikyltti.',
       _: 'Kuulin, että ajoit täysillä seinään ja päädyit terveyskeskukseen. Kylä sanoo, että seinä voitti.' } },
     { fact: 'fined', test: (g) => (g.stats.fines || 0) > 0, chance: 0.5, say: {
-      hayka: 'Hoh! Poliisi puhalluttaa taas. Mun veljenpoika kehuu aina, kuinka monta hän saa kiinni. Sulla oli numero kaksi.',
+      hayka: 'Hoh! Poliisi puhalluttaa taas. Mun veljenpoika laskee aina, kuinka monta hän on saanut kiinni. Sä olit numero kaksi.',
       _: 'Kuulin, että Jari sakotti sut. Se tulee kalliiksi. Hän ottaa sen vakavasti. Hän ottaa kaiken vakavasti.' } },
     { fact: 'secret', test: (g) => g.flags.knowsSecret, chance: 1, only: ['hayka'], say: {
-      hayka: 'Hoh! Mä tiedän, että tiedät Nalle-Pekasta. Mä tiedän sen kauan ennen sua. Mä en ole koskaan sanonut mitään. Muuta kuin nyt.' } },
+      hayka: 'Hoh! Mä tiedän, että tiedät Nalle-Pekasta. Mä tiesin sen kauan ennen sua. Mä en ole koskaan sanonut mitään. Muuta kuin nyt.' } },
     { fact: 'kello', test: (g) => g.q.kello === 3, chance: 0.5, say: {
       pappi: 'Kellot soivat taas. Kiitos, lapsi. Kauko heräsi. Se ei ollut hänen tarkoituksensa.',
       kauko: 'Joku soitti kelloja. Heräsin. Se oli kamalaa. Hyvää työtä.',
@@ -129,43 +129,43 @@ GTK.banter = (function () {
   // ---- Idle lines (repeat conversations) -------------------------------------
   const idle = {
     reijo: [
-      'Harjumajan hiihtomaja on 1952. Se on yhtä vanha kuin mun polvet, ja huonompi kunnossa.',
+      'Harjumajan hiihtomaja on vuodelta 1952. Se on yhtä vanha kuin mun polvet, ja huonompi kunnossa.',
       'Mä en kysy, miksi heräsit alasti. Mä kysyn vain, onko sulla sauna-aikaa.',
-      'Mä siivoan latuja kesälläkin. Se on terapiaa. Vähän sitä, että sille ei ole nimeä.',
+      'Mä siivoan latuja kesälläkin. Se on terapiaa. Sellaista, jolle ei ole vielä nimeä.',
       'Pokkarin nalle... ei. Älä kysy. Mä en tiedä mistään.',
       'Kahvi on loppu. Se on aina loppu. Se on sellainen talo.',
-      'Hiihtäjät ovat oma kansansa. Ne eivät kerro koskaan, kuinka kauas ne ovat menneet.',
+      'Hiihtäjät ovat oma kansansa. Ne eivät koskaan kerro, kuinka kauas ovat menneet.',
     ],
     ilpo: [
       'Mä olen pessyt tämän lattian 11 000 kertaa. Se ei ole siisti. Se on vain märkä.',
       'Koulun aula haisee kahvilta ja vanhoilta kengiltä. Mä rakastan sitä.',
-      'Lapset jättävät purkkaa pulpetin alle. Mä olen pyytänyt rehtoria laittamaan niille kameran. Hän ei kuuntele.',
-      'Avaimia on 127. Mä tunnen jokaisen. Yhtäkään ei ole oikeaa.',
-      'Ijäs sanoi, että mä saan lomaa. Mä sanoin, että mulla ei ole mitään lomalla tehtävää. Hän ei vastannut.',
+      'Lapset jättävät purkkaa pulpetin alle. Mä olen pyytänyt rehtoria laittamaan sinne kameran. Hän ei kuuntele.',
+      'Avaimia on 127. Mä tunnen jokaisen. Yksikään ei sovi mihinkään.',
+      'Ijäs sanoi, että mä saan lomaa. Mä sanoin, ettei mulla ole mitään tekemistä lomalla. Hän ei vastannut.',
       'Se kuvittelee, että mä en tiedä. Mä tiedän kaiken. Mä olen siivooja.',
     ],
     pappi: [
-      'Jumala näkee kaiken. Myös sen, että sä olet taas kirkon edessä pelaamassa jotain peliä.',
+      'Jumala näkee kaiken. Myös sen, että sä olet taas kirkon edessä. Taas.',
       'Kerimäen kirkko on maailman suurin puukirkko. Se on aika hyvä. Kaikki muu on pienempää.',
       'Mä julistan evankeliumia 400 hengelle. Tulee yleensä kuusi. Ja Kauko, joka ei kuuntele.',
       'Ehtoollisviiniä on kuulemma vähemmän kuin eilen. Tutkin asiaa. Tutkin sitä huolellisesti. Joka ilta.',
-      'Anteeksi. Mä olin ajatuksissa. Se on se ripsiaivo.',
-      'Sunnuntaina on messu. Tule. Tuo vaatteet.',
+      'Anteeksi. Mä olin ajatuksissa. Se on iän tuoma vaiva.',
+      'Sunnuntaina on messu. Tule. Vaatteet päällä.',
     ],
     raili: [
-      'Mauri on ollut kateissa jo kolme viikkoa. Mä en nuku. Mä en syö. Mä teen vain karjalanpiirakkaa.',
-      'Nuorena mä tanssin joka lauantai. Sitten nuori mies meni naimisiin mun siskon kanssa. Se on toinen tarina.',
+      'Mauri on ollut kateissa jo kolme viikkoa. Mä en nuku. Mä en syö. Mä leivon vain karjalanpiirakoita.',
+      'Nuorena mä tanssin joka lauantai. Sitten se mies meni naimisiin mun siskon kanssa. Se on toinen tarina.',
       'Kunnon kissa palaa aina kotiin. Mauri ei ole kunnon kissa. Mutta mä rakastan sitä.',
       'Mä katson ikkunasta joka päivä. Joskus siellä on joku. Yleensä Ilpo.',
-      'Piirakoita on kaksi tusinaa. Ei, älä ota. Ne ovat pastorille. Hän ei ole syönyt koskaan yhtäkään.',
+      'Piirakoita on kaksi tusinaa. Ei, älä ota. Ne ovat pastorille. Hän ei ole koskaan syönyt yhtäkään.',
       'Nuoret eivät osaa enää leipoa. Ne ostavat. K-marketista. Ihmisten muistot ovat pakastimessa.',
     ],
     matti: [
-      'Mä olen tehnyt tätä työtä 30 vuotta. Ihmiset tulevat, kysyvät reittiä, ja mä en tiedä. Mutta mä näytän hyvältä kysyessä.',
+      'Mä olen istunut tällä terassilla 30 vuotta. Ihmiset tulevat, kysyvät reittiä, ja mä en tiedä. Mutta mä näytän asialliselta.',
       'Kerimäen karttaa ei ole. Se on kaikkien päässä. Siksi kukaan ei löydä mitään.',
       'Pirkko on mun naapuri. Ei muuta. Ihan naapuri. Hän tuo mulle piirakkaa. Joka päivä. Naapurina.',
       'Mä olen miettinyt, että perustaisin kalastuskerhon. Sitten muistin, että mä en kalasta.',
-      'Postilaatikko kolahti. Se oli tuuli. Ei, se oli sivupostia. Tuuli on postia.',
+      'Jokin kolahti. Se oli varmaan tuuli. Ei, se oli Pirkko. Tai tuuli.',
       'Älä kysy mun paketista. Mä en ole vastuussa siitä, mitä toinen laittaa pakettiin.',
     ],
     hayka: [
@@ -185,10 +185,10 @@ GTK.banter = (function () {
       'Opetussuunnitelma on selvä. Matematiikka, suomi, ja kaikki muu on Ilpon asia.',
     ],
     pirkko: [
-      'Matti? Ei kun... naapuri. Mä tuon sille vain piirakoita. Ei se ole mitään. Ihan naapuri-asiaa.',
-      'Kerimäellä kaikki tietää kaiken. Sitä paitsi, älä sano sitä kenellekään.',
+      'Matti? Ei kun... naapuri. Mä tuon sille vain piirakoita. Ei se ole mitään. Ihan naapuriapua.',
+      'Kerimäellä kaikki tietävät kaiken. Älä sano tätä kenellekään.',
       'Mä luen paljon. Kirjastosta. Mä en palauta niitä. Kukaan ei kysy.',
-      'Musta lähti hampaat tässä viikolla. Ihan oikeasti. Vessan peilistä.',
+      'Matilta putosi hammas tällä viikolla. Kukaan ei ihmettele, missä se on.',
       'Raili on tehnyt taas kissapostereita. Hän laittaa niitä lyhtypylväisiin. Pylväät eivät välitä.',
       'Oletko nähnyt miehiä, jotka osaavat ostaa kukkia? Mä en ole.',
     ],
@@ -196,13 +196,13 @@ GTK.banter = (function () {
       'Mä en nuku. Mä lepään. Silmät kiinni. Kuuntelen.',
       'Kirkossa on hyvä akustiikka. Kuorsaus kuuluu takarivillekin.',
       'Mä soitin kelloja 40 vuotta. Nyt joku muu soittaa. En ymmärrä. Mutta hyvä.',
-      'Pappi sanoo, että Jumala kuulee kaiken. Silloin Hän kuulee myös mun nimen. En halua sitä.',
+      'Pappi sanoo, että Jumala kuulee kaiken. Silloin Hän kuulee myös mun nimeni. En halua sitä.',
       'Penkki on kova. Sitä ei voi ymmärtää muuten kuin istumalla.',
     ],
     helmi: [
-      'Mopolla seinään. Kolme kuukaudessa. Se on tilasto, jota ei olla vielä uskallettu julkaista.',
+      'Mopolla seinään. Kolme kertaa kuukaudessa. Se on tilasto, jota ei ole vielä uskallettu julkaista.',
       'Pyörätuoli on sinne päin. Se on ollut siellä niin kauan, että se on osa rakennetta.',
-      'Hoitajan työ on olla rauhallinen. Sen takia mä en katso mopojen perään.',
+      'Hoitajan työ on olla rauhallinen. Siksi mä en vilkaise ikkunasta, kun mopot menevät ohi.',
       'Verenpaine, kuume, humala. Kaikki mitataan samalla laitteella. Se on aina oikeassa.',
       'Jos tuntuu pahalta, tule käymään. Jos tuntuu hyvältä, mene pois. Näin tämä toimii.',
     ],
@@ -210,21 +210,21 @@ GTK.banter = (function () {
       'Täällä ei ole tapahtunut mitään sitten vuoden 1997. Se oli hyvä vuosi.',
       'Pokkarin nalle... Se oli suurin tutkimus, jonka olen koskaan johtanut. Se ei edennyt.',
       'Jari on innokas. Mä olin myös, ennen. Sitten tuli keskiviikko.',
-      'Kahvinkeitin on rikki. Se on ollut rikki 8 vuotta. Kukaan ei ole tilannut uutta, koska se on tapa.',
+      'Kahvinkeitin on rikki. Se on ollut rikki 8 vuotta. Kukaan ei ole tilannut uutta, koska rikkinäinen keitin on jo perinne.',
       'Putka on meidän ylpeys. Siellä on televisio, mutta sitä ei saa käyttää.',
     ],
     taisto: [
-      'Hauki on 1,4 metriä. Se on suurin koskaan pyydetty. Se oli myös ainoa. Ja se on täytetty.',
-      'Mä olen kalastaja. Mä olen kuvaillut sitä kaikille. Kukaan ei ole kysynyt.',
+      'Hauki on 1,3 metriä. Se on suurin koskaan pyydetty. Se oli myös ainoa. Ja se on täytetty.',
+      'Mä olen kalastaja. Mä olen kertonut siitä kaikille. Kukaan ei ole kysynyt.',
       'Järvi on elämän lähde. Se on myös paikka, jonne mä pudotan kaiken.',
-      'Matalalla vesi, korkealla vesi. Tämä on mun filosofia.',
+      'Joko vesi on matalalla tai korkealla. Se on mun filosofia.',
       'Syöksykala on mun uusin keksintö. Se ei toimi. Mutta se näyttää hyvältä.',
     ],
     kalle: [
-      'Museon oppaana mä näen kaiken. Pääasiassa sen, että ei tule ketään.',
+      'Museon oppaana mä näen kaiken. Pääasiassa sen, ettei tule ketään.',
       'Ahven on parempi kuin hauki. Mutta sitä ei kysytä.',
       'Mä kirjoitan kirjaa. Se kertoo kalasta. Ja ihmisistä. Ja kalasta.',
-      'Viime viikolla oli kolme kävijää. Ne olivat Pappi, Kauko ja yksi harhautunut pyöräilijä.',
+      'Viime viikolla oli kolme kävijää. Ne olivat Pappi, Kauko ja yksi eksynyt pyöräilijä.',
       'Mulla on akvaario. Siellä on yksi kala. Se on nimeltään Pertti. Ei, toinen Pertti.',
     ],
     pokkari: [
@@ -236,31 +236,31 @@ GTK.banter = (function () {
       'Pitkä päivä. Seison, katson, ja jos joku nauraa, mä muistan sen.',
     ],
     pesonen: [
-      'Pesonen. Anna tulla. Ei, älä anna. Mä oon tässä tiskin takana, mä en liiku.',
-      'Pitsa on hyvää. Hinta on kovaa. Elämä on sellaista.',
+      'Pesonen. Mitä saisi olla? Ei, älä kerro, mä arvaan.',
+      'Pitsa on hyvää. Hinta on kova. Elämä on sellaista.',
       'Jos joku kysyy, mä en tarjoile Sepille. Mä vain en ota maksua.',
       'Mulla on sääntö: ei laulua klo 22 jälkeen. Se on ainoa sääntö. Kukaan ei noudata sitä.',
       'Biljardipöytä on vinossa. Mä en ole korjannut sitä. Se tuo persoonaa.',
-      'Mulla on oluen hanassa kolme eri laatua. Ne maistuvat samalta. Mutta mä kerron, että ne ovat eri.',
+      'Mulla on hanassa kolme eri olutta. Ne maistuvat samalta, mutta mä kerron, että ne ovat eri.',
     ],
     sepi: [
       'Mä olen ollut täällä aina. Kysy keneltä tahansa. Älä kysy Pesoselta.',
       'Mulla on vaimo. Se asuu Joensuussa. Ei, ex-vaimo. Se asuu Joensuussa.',
       'Jakkara on mun. Se on mun perintö. Isä jätti sen mulle. Ja velan.',
       'Hic. Mä en ole humalassa. Mä olen vain... hyvin rentoutunut.',
-      'Mä tunnen kaikki. Ja kaikki tuntee mut. Siksi kukaan ei istu mun viereen.',
+      'Mä tunnen kaikki, ja kaikki tuntevat mut. Siksi kukaan ei istu mun viereen.',
       'Kerran mä voitin kilpailun. En muista mitä. Mutta voitin.',
     ],
     erkko: [
-      'Biljardi on matematiikkaa. Mä olen matemaatikko. Mulla on vain huono osaaminen.',
-      'Mä olen iso, koska mä olen syönyt kaikki ne pitsat. Jokainen palkitsee.',
-      'Pokkari ja mä ollaan kavereita. Vähän niin kuin kaksi isoa koiraa, jotka ei voi haukkua toisiaan.',
+      'Biljardi on matematiikkaa. Mä olen matemaatikko. Mulla vain on huono tuuri.',
+      'Mä olen iso, koska mä olen syönyt kaikki ne pitsat. Jokainen oli sen arvoinen.',
+      'Pokkari ja mä ollaan kavereita. Vähän niin kuin kaksi isoa koiraa, jotka eivät uskalla haukkua toisiaan.',
       'Sepi on mun paras kaveri. Hän ei muista sitä. Mä muistan kaiken.',
       'Mä olen miettinyt maailman kokoa. Se on pienempi kuin mä luulin.',
     ],
     sirkka: [
-      'K-marketissa on kaikkea. Paitsi sitä mitä sä haet.',
-      'Vesi on tänään kaksi prosenttia kalliimpaa. Hanasta vesi on ilmaista, mutta hana on oven takana.',
+      'K-marketissa on kaikkea. Paitsi sitä, mitä sä haet.',
+      'Vesi on tänään kaksi prosenttia kalliimpi. Hanavesi on ilmaista, mutta hana on lukitun oven takana.',
       'Mä olen ollut tässä kassalla 19 vuotta. Mä tunnen jokaisen kylän ostoskorin.',
       'Pesonen tulee joka aamu ostamaan tupakkaa. Ei, hän ei polta. Hän vain ostaa.',
       'Ihmiset ostavat olutta kuin se olisi leipää. Ja leipää kuin se olisi olutta.',
@@ -268,7 +268,7 @@ GTK.banter = (function () {
     ],
     tuula: [
       'Nakki on nakki. Ja sinappi on sinappi. Se on filosofia, jota ei tarvitse selittää.',
-      'Mä olen myynyt nakkeja 22 vuotta. Mä en ole koskaan syönyt yhtäkään. Katsot ihmisiä, joilla on nälkä.',
+      'Mä olen myynyt nakkeja 22 vuotta. Mä en ole koskaan syönyt yhtäkään. Mä katson vain, kun muut syövät.',
       'Humalaiset ostavat aina kaksi. Toinen on heille, toinen on... ei kenellekään. Ne vain ostavat kaksi.',
       'Kioski aukeaa aamulla kuudelta. Ensimmäinen asiakas on aina Sepi. Hän ei osta. Hän vain katsoo.',
       'Mulla on salainen sinappi. Ei, se ei ole salainen. Se on vain halpaa.',
@@ -276,14 +276,14 @@ GTK.banter = (function () {
     lasse: [
       'Hiihtoseuralla on 14 jäsentä. Heistä 11 on kuollut. Mutta jäsenmaksut maksetaan silti.',
       'Latuja on 40 kilometriä. Niistä 38 on mutaa. Mutta hiihtäjä näkee lumen, jota ei ole.',
-      'Mä olen puheenjohtaja koska kukaan muu ei halunnut. Se on kunniatehtävä.',
+      'Mä olen puheenjohtaja, koska kukaan muu ei halunnut. Se on kunniatehtävä.',
       'Harjumajan hiekkakenttä on parasta hiihtostadionia. Siinä ei ole lunta, mutta ei myöskään ongelmia.',
       'Kerran mä voitin SM-hopeaa. Veteraanisarjassa. Kolmen hengen kisassa. Kolmas oli kuollut.',
       'Hiihtäjä ei pysähdy. Hiihtäjä vain hidastaa, kun se on ylämäki. Ja kun se on alamäki.',
     ],
     aaro: [
-      'Mä tiedän kaiken Wanhasta Koirasta. Kysy mitä vain. Ei, ei se ole sulle. Se on mulle.',
-      'Wanha Koira rakennettiin vuonna 1923. Tai 1932. Tai joku muu. Mä olin silloin paikalla.',
+      'Mä tiedän kaiken Wanhasta Koirasta. Kysy mitä vain. Ei, älä kysy. Mä kerron kuitenkin.',
+      'Wanha Koira rakennettiin vuonna 1923. Tai 1932. Tai joku muu vuosi. Mä olin silloin paikalla.',
       'Kermakannu tuli vuoden 1971 remontissa. Sen suunnitteli arkkitehti, joka ei koskaan käynyt täällä.',
       'Koira on elävä. Tai täytetty. Mä en ole varma, mutta se on ollut samassa paikassa kolmekymmentä vuotta.',
       'Täällä on huhu, että kellarissa on aarre. Siellä on perunoita. Mutta ne ovat tosi vanhoja.',
@@ -297,10 +297,10 @@ GTK.banter = (function () {
       '*Hirvi vilkaisee tietä ja sitten sinua. Se on vähän pettynyt molempiin.*',
     ],
     kalamies: [
-      'Ahven ei ota, hauki ei ota. Eikä ota Taistokaan, mutta se ei ole kalasta kiinni.',
+      'Ahven ei ota, hauki ei ota. Eikä Taistokaan ota, mutta ei se ole kalasta kiinni.',
       'Mä olen kalastanut täällä 40 vuotta. Saalis: yksi saapas.',
       'Vene vuotaa. Mä en. Tai no, vähän.',
-      'Älä kerro Taistolle, että mä myyn kalaa. Se on hänen bisneksensä. Ja hän ei sitä tiedä.',
+      'Älä kerro Taistolle, että mä myyn kalaa. Se on hänen bisneksensä, vaikka hän ei sitä tiedä.',
     ],
     haat: [
       'Onnea ja iloa! Ota kuohuviiniä. Ei, ei ole. Mutta onnea ja iloa!',
@@ -309,8 +309,8 @@ GTK.banter = (function () {
       'Missä se bändi on? Tuolla. Soittaa humppaa. Aina.',
     ],
     ambient: [
-      'Päivää. Sä vaikutat tuntemattomalta. Se on hyvä.',
-      'Mä menen kauppaan. Ei, ei ole kauppaa. Mä vain kävelen.',
+      'Päivää. En tunne sua. Se on hyvä.',
+      'Mä menen kauppaan. Ei, se on kiinni. Mä vain kävelen.',
       'Kerimäki on kaunis kylä. Jos ei katso liikaa.',
       'Siellä oli kala. Iso. Sitten se oli pieni. Sitten se oli mun appi.',
     ],
@@ -319,19 +319,19 @@ GTK.banter = (function () {
   // ---- Barks: what passers-by shout as you walk past ------------------------
   const barks = {
     normal: [
-      'Päivää!', 'Moi.', 'Kauniin päivän.', 'Taas se sama kylä.', 'Mitäs kuuluu?', 'Ei kai taas sataa.',
-      'Kuuluuko sulle jotain?', 'Jaa, onko se se?', 'Sä siinä.', 'Huomenta. Tai iltapäivää. Ihan sama.',
+      'Päivää!', 'Moi.', 'Kaunista päivää.', 'Taas se sama kylä.', 'Mitäs kuuluu?', 'Ei kai taas sataa.',
+      'Onko kaikki hyvin?', 'Jaa, sinäkö se olit?', 'Sä siinä.', 'Huomenta. Tai iltapäivää. Ihan sama.',
     ],
     naked: [
       'Voi hyvänen aika!', 'Hei! Pukeudu!', 'Mä en näe mitään. Mä en näe!', 'Onko tämä taidetta?', 'Lapset, katsokaa toisaalle!',
-      'Sulla on muurahaisia siellä.', 'Kerimäellä on ilmaa. Mutta ei näin paljon.',
+      'Sulla on muurahaisia siellä.', 'Ilmaa on, mutta ei sentään näin paljon.',
     ],
     drunk: [
-      'Menee jo hyvin.', 'Hoh, kaksi kertaa! Ei, yksi.', 'Älä kaadu. Tai kaadu, mutta toisaalle.', 'Hei, humalainen! Moi!',
-      'Hän sanoo, että hän on selvä. Kaikki sanovat niin.', 'Pitäisi soittaa jollekin.',
+      'Menee jo hyvin.', 'Hoh, kaksi! Ei, yksi.', 'Älä kaadu. Tai kaadu, mutta toisaalle.', 'Hei, humalainen! Moi!',
+      'Se väittää olevansa selvä. Kaikki väittävät.', 'Pitäisi soittaa jollekin.',
     ],
     vehicle: [
-      'Hei! Hidasta!', 'Oletko ajokortillinen? Ei, älä vastaa.', 'Mun polvi!', 'Mopolla ei ajeta kävelytiellä!', 'Soitan Jarille!',
+      'Hei! Hidasta!', 'Onko sulla ajokortti? Ei, älä vastaa.', 'Mun polvi!', 'Mopolla ei ajeta kävelytiellä!', 'Soitan Jarille!',
     ],
     wanted: [
       'Poliisi on perässä!', 'Juokse!', 'Mä en nähnyt mitään. En!', 'Siellä tulee se Jari!',

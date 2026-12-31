@@ -14,14 +14,14 @@ GTK.items = {
     name: 'Olut',
     shape: 'can',
     color: '#e0b02a',
-    msg: 'Olut. Hiuksia koiralta.',
+    msg: 'Olut. Krapulan vastalääke, ainakin periaatteessa.',
     apply(g) { g.drink(0.6, 12); },
   },
   lonkero: {
     name: 'Lonkero',
     shape: 'can',
     color: '#d86a8a',
-    msg: 'Lonkero. Maistuu limsalta, vaikuttaa kuin lekalta.',
+    msg: 'Lonkero. Maistuu limsalta, mutta potkii kuin muuli.',
     apply(g) { g.drink(0.7, 10); },
   },
   kahvi: {
@@ -73,7 +73,7 @@ GTK.items = {
     name: 'Housut',
     shape: 'pants',
     color: '#34495e',
-    msg: 'Housut! Ne roikkuivat kuusessa. Kysymättä: miksi.',
+    msg: 'Housut! Ne roikkuivat kuusessa. Älä kysy miksi.',
     apply(g) { g.dress('housut'); },
   },
   paita: {

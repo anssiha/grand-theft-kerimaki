@@ -7,8 +7,8 @@ GTK.dialogue = {
     'Ugh. Aurinko on henkilökohtainen loukkaus.',
     'Jokin kutittaa. Kaikkialla. Avaat silmäsi: makaat muurahaiskeossa. Alasti.',
     'Muurahaiset pitävät sinua uutena naapurina. Sinulla ei ole housuja, paitaa eikä kenkiä. Ja ihan kaikkialla on muurahaisia.',
-    'Harjumajan metsä on liian tiheää alasti kuljettavaksi. Etsi vaatteet: kengät, housut ja paita. Sitten pubille.',
-    'Pitsa maksaa ' + GTK.config.pizzaPrice + ' €. Taskussa ei ole taskuja, mutta jostain löytyy ' + GTK.config.startMoney + ' €. Rahaa saa palveluksilla, ja niitä tarvitaan monta.',
+    'Harjumajan metsä on liian tiheä alasti kuljettavaksi. Etsi vaatteet: kengät, housut ja paita. Sitten pubille.',
+    'Pitsa maksaa ' + GTK.config.pizzaPrice + ' €. Taskussa ei ole taskuja, mutta jostain löytyy ' + GTK.config.startMoney + ' €. Rahaa saa tekemällä palveluksia, ja niitä tarvitaan monta.',
   ],
 
   // Slurred speech for a drunk player. k grows with promille.
@@ -48,10 +48,10 @@ GTK.dialogue = {
     ];
     const p = info.promille;
     L.push('Puhallus: ' + p.toFixed(2) + ' ‰. ' + (p > 1.5 ? 'Voi veljet. Voi veljet.' : (p > 0.5 ? 'Ei hyvä.' : 'Aika selvä. Epäilyttävää.')));
-    if (info.drunkDriving) L.push('Ajoit ajoneuvolla humalassa. Se on laitonta ja tyhmää. Ajoneuvo takavarikoon.');
+    if (info.drunkDriving) L.push('Ajoit ajoneuvolla humalassa. Se on laitonta ja tyhmää. Ajoneuvo takavarikoidaan.');
     if (info.hits > 0) L.push('Lisäksi ajoit ' + (info.hits > 1 ? info.hits + ' kyläläisen' : 'kyläläisen') + ' päälle. Ihmiset valittavat. Erityisesti ne ihmiset.');
     L.push('Sakko: ' + info.fine + ' €.');
-    if (info.canPay) L.push('Maksettu. Kiitos. Mene. Ja älä aja. Ja ole hyvä, älä sano äidille.');
+    if (info.canPay) L.push('Maksettu. Kiitos. Mene. Äläkä aja. Äläkä sano äidille.');
     else L.push('Sulla on vain ' + info.paid + ' €. Se ei riitä. Yö putkaan. Ota se rauhallisesti. Se on kuin hotelli, mutta ilman hotellia.');
     return L;
   },
@@ -67,9 +67,9 @@ GTK.dialogue = {
 
   ilpoCatch(g) {
     return [
-      'SINÄ! Kuka oksensi luokkahuoneeseen?! Ei, älä vastaa. Näen sinusta.',
+      'SINÄ! Kuka oksensi luokkahuoneeseen?! Ei, älä vastaa. Näen sen sinusta.',
       'Tämä lattia on pesty tänä aamuna. Ja eilen. Ja se on pesty jokainen aamu 1994 asti.',
-      'Tässä ämpäri. Tässä mopp. Ota se ja tee se. Tämä ei ole ehdotus.',
+      'Tässä ämpäri. Tässä moppi. Ota ne ja pese. Tämä ei ole ehdotus.',
       '...Hyvä. Ei, vielä nurkka. Ja se toinen nurkka. Ja se, joka on sinun takanasi.',
       'Valmis. Mene. Ja älä koskaan palaa. Tai palaa, mutta selvänä. Se on pahempaa.',
     ];
@@ -77,10 +77,10 @@ GTK.dialogue = {
 
   jailWake(g) {
     return [
-      'Heräät putkasta. Selkä on kuin pannukakku.',
+      'Heräät putkasta. Selkä on litteä kuin pannukakku.',
       'Seinässä lukee "Pekka oli täällä". Alla: "Mä myös." Alla: "Mä ensin."',
       'Selli on auki. Mauno unohti lukita. Hän nukkuu pöydällä.',
-      'Päässä jyskyttää. Promillet ovat poissa, ja kaikki rahat myös. Ainakin sakon verran.',
+      'Päässä jyskyttää. Promillet ovat poissa, ja rahaakin on vähemmän. Ainakin sakon verran.',
     ];
   },
 
@@ -119,7 +119,7 @@ GTK.dialogue = {
           lines: [
             'Jaaha. Harjumajan muurahaiskeossa tuhisee taas joku. Alasti. Kolmas viikko putkeen.',
             'Älä katso mua noin. En mä ole ottanut sun vaatteita. Ne on levinneet pitkin metsää.',
-            'Kengät on jossain hiekalla, housut roikkuu puussa ja paita on majassa. Kysymättä miksi.',
+            'Kengät on jossain hiekalla, housut roikkuu puussa ja paita on majassa. Älä kysy miksi.',
             'Metsä ei päästä sua ulos alasti. Ihan oikeasti. Sama juttu viime kerrallakin.',
           ],
         };
@@ -130,7 +130,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Ahaa! Vaatteet päällä. Nyt näytät melkein ihmiseltä. Melkein.',
-            'Europubiin? Pitsalle? Pitsa maksaa ' + GTK.config.pizzaPrice + ' euroa. Sulla on taskussa ' + g.money + ' ja muurahaisia.',
+            'Europubiin? Pitsalle? Pitsa maksaa ' + GTK.config.pizzaPrice + ' euroa. Sulla on taskussa ' + g.money + ' euroa ja muurahaisia.',
             'Tee mulle palvelus. Vie tää paketti Ilpolle koululle. Älä avaa. Se kolisee, mutta älä välitä siitä.',
             'Ilpo maksaa kuljetuksesta. Sitten se ohjaa sua eteenpäin. Näin ne asiat täällä toimii.',
             'Mopo on tuossa tien vieressä. En ole nähnyt mitään. Tässä kahvia.',
@@ -181,13 +181,13 @@ GTK.dialogue = {
         };
       }
       const offer = [
-        'Kirkon kellot eivät ole soineet viikkoon. Suntio Kauko nukkuu penkissä, eikä ketään ole saanut hänestä irti.',
+        'Kirkon kellot eivät ole soineet viikkoon. Suntio Kauko nukkuu penkissä, eikä kukaan ole saanut häntä hereille.',
         'Mene kirkkoon ja soita kellonnuoraa. Maksan ' + GTK.R.kello + ' euroa. Ja jos Kauko herää, älä kerro hänelle, että minä käskin.',
       ];
       if (g.q.kello === 2) {
         g.q.kello = 3;
         return {
-          lines: ['Kellot soivat! Koko kylä kuuli. Jopa Kauko heräsi. Hetkeksi.', 'Tässä ' + GTK.R.kello + ' euroa. Jumala kiittää. Ja minä.'],
+          lines: ['Kellot soivat! Koko kylä kuuli. Jopa Kauko heräsi. Hetkeksi.', 'Tässä ' + GTK.R.kello + ' euroa. Jumala kiittää, ja minä myös.'],
           after() { g.pay(GTK.R.kello, 'Pappi maksoi ' + GTK.R.kello + ' €.'); },
         };
       }
@@ -198,7 +198,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Poikani. Tämä on maailman suurin puukirkko. Kolmetuhatta nelisataa istumapaikkaa.',
-            'Viimeksi täällä oli yhtä paljon väkeä kuin sinulla on promilleja.',
+            'Viimeksi täällä oli väkeä yhtä paljon kuin sinulla on järkeä.',
             'Jumala antaa anteeksi. Europubin Pokkari ei. Hän ei anna anteeksi mitään.',
             'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.',
           ].concat(offer),
@@ -209,7 +209,7 @@ GTK.dialogue = {
         g.q.kello = 1;
         return { lines: offer, after() { g.toast('Uusi tehtävä: Soita kirkonkelloja', 3); } };
       }
-      return { lines: ['Mene rauhassa. Äläkä aja mopolla hautausmaan läpi. Se oli viime kerta.'] };
+      return { lines: ['Mene rauhassa. Äläkä aja mopolla hautausmaan läpi. Siitä on jo puhuttu.'] };
     },
 
     raili(g, npc) {
@@ -219,7 +219,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Kuule nuori mies! Mikäs paketti se siinä on? Anna tänne.',
-            '...Ei hyvä isä. Tämä ei ole minun. Tämä on Matin. Se unohti tämän tänne 1994.',
+            '...Voi hyvänen aika. Tämä ei ole minun. Tämä on Matin. Se unohti tämän tänne 1994.',
             'Tässä ' + GTK.R.raili + ' euroa. Mene viemään se Matille. Se on Wanhan Koiran terassilla. Tai sen alla.',
           ],
           after() { g.pay(GTK.R.raili, 'Raili maksoi ' + GTK.R.raili + ' €. Paketti: Matille.'); },
@@ -260,7 +260,7 @@ GTK.dialogue = {
             'Heeei! Paketti! Jaa jaa, mä avaan sen. Hic.',
             '...',
             'Voi vittu. Tää ei ole mun. Tää on Nalle-Pekka. Pokkarin Nalle-Pekka. Se nukkuu sen kanssa vieläkin.',
-            'Pokkari, ne iso koulukiusaaja. Se on hävinnyt sen -97, ja sillä oli sitten hirveä kuukausi, jonka koko koulu muistaa.',
+            'Pokkari, se iso koulukiusaaja. Se hukkasi sen vuonna -97, ja sillä oli sen jälkeen hirveä kuukausi, jonka koko koulu muistaa.',
             'Tässä ' + GTK.R.matti + ' euroa. Vie se Pokkarille Europubin ovelle. Mutta älä katso sitä silmiin. Ja älä naura. Tai naura, mutta vasta kun se on kääntänyt selän.',
           ],
           after() { g.pay(GTK.R.matti, 'Matti maksoi ' + GTK.R.matti + ' €. Nalle-Pekka: Pokkarille.'); },
@@ -282,8 +282,8 @@ GTK.dialogue = {
         return {
           lines: [
             'Heeei! Sä oot se Harjumajan kaveri! Tää on Wanha Koira. Kermakannu on sisällä.',
-            'Kuule, mulla on yksi pyyntö. Juo mun kanssa kaksi olutta. Mä en juo yksin. Siitä tulee olo, että mä olen juoppo.',
-            'Mä maksan ' + GTK.R.kalja + ' euroa. Se on halvin hinta mitä on koskaan ollut sille, että joku tekee musta vähemmän yksinäisen.',
+            'Kuule, mulla on yksi pyyntö. Juo mun kanssa kaksi olutta. Mä en juo yksin. Siitä tulee sellainen olo, että olen juoppo.',
+            'Mä maksan ' + GTK.R.kalja + ' euroa. Se on halvin hinta, jolla kukaan on koskaan saanut mut tuntemaan itseni vähemmän yksinäiseksi.',
             'Oluita on tuolla ja tuolla ja ainakin yksi puun alla. Hic.',
           ],
           after() { g.toast('Uusi tehtävä: Juo kaksi olutta (Matin kanssa)', 3.5); },
@@ -301,7 +301,7 @@ GTK.dialogue = {
             after() { g.pay(GTK.R.kalja, 'Matti maksoi ' + GTK.R.kalja + ' €.'); },
           };
         }
-        return { lines: ['Vielä ' + (2 - n) + ' olutta. Mä odotan. Mä olen hyvä siinä. Mä olen odottanut Pirkkoa 1994 asti.'] };
+        return { lines: ['Vielä ' + (2 - n) + ' olutta. Mä odotan. Mä olen hyvä siinä. Mä olen odottanut Pirkkoa vuodesta 1994.'] };
       }
       return { lines: ['Zzz... mitä... ai sä. Onks Pirkko kysellyt?'] };
     },
@@ -312,7 +312,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Hoh hoh! Håykkä täällä, poika! Pyöräilen kylältä kylälle. Joka ikinen päivä. Vuodesta 1971.',
-            'Mä tiedän kaiken. Pappi vaihtaa viiniä, Ilpo vie siivousainetta, ja Pokkari itkee yksin kylpyhuoneessa.',
+            'Mä tiedän kaiken. Pappi maistaa kirkkoviinit etukäteen, Ilpo vie siivousainetta, ja Pokkari itkee yksin kylpyhuoneessa.',
             'Ota marjaviiniä. Itse tehty. Poliisi ei tiedä, ja jos tietää, se on mun veljenpoika.',
           ],
           after() { g.give('marjaviini'); },
@@ -326,7 +326,7 @@ GTK.dialogue = {
         'Jos näet norsun, se on viinan syytä. Jos näet vaaleanpunaisen norsun, se on mun viinan syytä.',
       ];
       const lines = [GTK.util.pick(gossip)];
-      if (g.promille > 1.5) lines.unshift('Hoh, sä näytät kahdelta. Ota vettä. Tai viinaa. Sama.');
+      if (g.promille > 1.5) lines.unshift('Hoh, sä näytät kahtena. Ota vettä. Tai viinaa. Sama.');
       return { lines };
     },
 
@@ -338,18 +338,18 @@ GTK.dialogue = {
         if (g.promille > 1) lines.push('Haiset kossulta. Oletko oppilas? Ei. Vanhempi? Ei. Vierailija. Kamalaa.');
         lines.push(
           'Ijäs. Rehtori. Kalju, iso ja kiinnostunut kurinpidosta.',
-          'Joku on piirtänyt taululle minusta kuvan. Se ei muistuta minua. Se muistuttaa minua koko koulun mielestä.',
+          'Joku on piirtänyt taululle minusta kuvan. Se ei muistuta minua. Koko koulun mielestä se muistuttaa minua täsmälleen.',
           'Pyyhi se pois. Maksan ' + GTK.R.rehtori + ' euroa. Epäilen Pokkaria. Hän on yhä kolmannella luokalla, henkisesti.'
         );
         return { lines, after() { g.toast('Uusi tehtävä: Pyyhi taulu', 3); } };
       }
-      if (q.rehtori === 1) return { lines: ['Taulu. Pyyhi se. Nyt. Se on tuolla seinällä, ja siinä on päätä.'] };
+      if (q.rehtori === 1) return { lines: ['Taulu. Pyyhi se. Nyt. Se on tuolla seinällä, ja siinä on minun pääni.'] };
       if (q.rehtori === 2) {
         q.rehtori = 3;
         return {
           lines: [
             'Taulu on puhdas. Ei jälkeäkään. Hyvä.',
-            'Tässä ' + GTK.R.rehtori + ' euroa. Unohda koko asia. Muuten saat jälki-istuntoa. Aikuisena. Se on mahdollista.',
+            'Tässä ' + GTK.R.rehtori + ' euroa. Unohda koko juttu. Muuten saat jälki-istuntoa. Aikuisena. Se on mahdollista.',
           ],
           after() { g.pay(GTK.R.rehtori, 'Ijäs maksoi ' + GTK.R.rehtori + ' €.'); },
         };
@@ -363,11 +363,11 @@ GTK.dialogue = {
         q.velka = 1;
         return {
           lines: [
-            'Pirkko. Wanhan Koiran emäntä. Täällä ollaan oltu yhdeksänkymmentäkolmesta.',
-            'Matti on mulle velkaa 3 euroa kermakannusta. Käy kysymässä. Saat ' + GTK.R.velka + ' euroa provisiota.',
+            'Pirkko. Wanhan Koiran emäntä. Täällä on oltu vuodesta 1993.',
+            'Matti on mulle velkaa 3 euroa kermakannusta. Käy perimässä. Saat ' + GTK.R.velka + ' euroa provisiota.',
             'Se on vähän enemmän kuin velka, mutta kuka laskee.',
           ],
-          after() { g.toast('Uusi tehtävä: Perimistä Matilta', 3); },
+          after() { g.toast('Uusi tehtävä: Peri velka Matilta', 3); },
         };
       }
       if (q.velka === 1) return { lines: ['Matti on ulkona terassilla. Sano että Pirkko kysyi. Se tietää jo.'] };
@@ -390,7 +390,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Kauko. Suntio. Zzz... hm? Mitä? Nukuin vain silmiä lepuuttaen.',
-            'Kolmetuhatta nelisataa istumapaikkaa, ja mä oon löytänyt tän yhden. Kellot... joo. Ne soitetaan joskus. Kun Pappi huutaa.',
+            'Kolmetuhatta nelisataa istumapaikkaa, ja mä oon kokeillut kaikkia. Tää on pehmein. Kellot... joo. Ne soitetaan joskus, kun Pappi huutaa.',
           ],
         };
       }
@@ -403,13 +403,13 @@ GTK.dialogue = {
         return {
           lines: [
             'Mauno. Poliisimestari. Tai ainoa poliisi, joka on tällä asemalla. Jari on kentällä.',
-            'Täällä ei tapahdu mitään. Viimeksi tapahtui, kun Pokkarin nalle katosi. Siitä on 1997.',
+            'Täällä ei tapahdu mitään. Viimeksi tapahtui, kun Pokkarin nalle katosi. Se oli vuonna 1997.',
             'Jos ajat humalassa, Jari ottaa sut kiinni. Jos ajat tosi humalassa, Jari ei ota, mutta mä otan.',
           ],
         };
       }
       return { lines: [GTK.util.pick([
-        'Täällä on rauhallista. Se on mun työ. Pitää rauhallista.',
+        'Täällä on rauhallista. Se on mun työ: pitää täällä rauhallista.',
         'Kahvia? Ei, ei ole kahvia. Jari joi sen.',
         'Jos Håykkä kysyy, en ole nähnyt mitään.',
         'Putka on tyhjä. Haluatko vuokrata?',
@@ -425,11 +425,11 @@ GTK.dialogue = {
           'Jos ajat liian kovaa ja osut johonkin, kukaan ei kysy sinulta mitään. Sinut vain tuodaan tänne. Laskutus tulee perässä.',
         ] };
       }
-      if (g.promille > 1) return { lines: ['Sä haisit ennen kuin tulit ovesta. Istu. Ei, ei sinne, siinä on pyörätuolin paikka. Siinä on pyörätuoli.'] };
+      if (g.promille > 1) return { lines: ['Sä haisit jo ennen kuin tulit ovesta. Istu. Ei, ei sinne, siinä on pyörätuolin paikka. Siinä on pyörätuoli.'] };
       return { lines: [GTK.util.pick([
         'Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.',
         'Lääkäri on lounaalla. Hän on ollut lounaalla vuodesta 2009. Hän syö hitaasti.',
-        'Kaikki tilat on varattu. Paitsi sänky kolme. Se on varattu sulle, tulet kuitenkin takaisin.',
+        'Kaikki paikat on varattu. Paitsi sänky kolme. Se on varattu sulle, koska tulet kuitenkin takaisin.',
         'Ei, ei me anneta pitsaa. Mutta jos kaadut kunnolla, saat kahvia. Se on sama asia.',
       ])] };
     },
@@ -445,8 +445,8 @@ GTK.dialogue = {
       const price = GTK.config.pizzaPrice;
       return { lines: [GTK.util.pick([
         'Hyvää päivää. Tai iltaa. Oletko tulossa ostamaan vai vain katsomaan, miten kallista kaikki on?',
-        'Pantti on palautettu. Rahat ovat mulla. Mene.',
-        'Älä kosketa jäätelöaltaaseen. Siellä on Pokkarin salainen varasto.',
+        'Pullot palautetaan tuolla. Pantti jää mulle. Se on periaatekysymys.',
+        'Älä koske jäätelöaltaaseen. Siellä on Pokkarin salainen varasto.',
       ])] };
     },
 
@@ -467,7 +467,7 @@ GTK.dialogue = {
       npc.flags.sold = (npc.flags.sold || 0) + 1;
       const lines = npc.flags.sold >= 5
         ? ['Viides nakki. Sä olet mun parhaita asiakkaita. Ja mun huolestuttavin.']
-        : [GTK.util.pick(['Nakki ja sinappi. Kuten aina.', 'Tuoreena kuumaan. Ei, ei se ole tuore. Se on kuuma.', 'Ota. Syö. Älä kysy lihan alkuperästä.'])];
+        : [GTK.util.pick(['Nakki ja sinappi. Kuten aina.', 'Tuoretta ja kuumaa. Ei, ei se ole tuore. Se on kuuma.', 'Ota. Syö. Älä kysy lihan alkuperästä.'])];
       return { lines, after: sell };
     },
 
@@ -476,9 +476,9 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Lasse. Kerimäen Hiihtoseuran puheenjohtaja. Seuralla on yksi lahja kyläläisille: Harjumajan hiekkakenttä.',
-            'Hiihtoa ei ole ollut sitten 2007. Silloin satoi lunta. Kolme tuntia. Mä pidin puheen.',
-            'Jos haluat liittyä seuraan, jäsenmaksu on 20 euroa. Ei, kaikki on ilmaista. Mutta mä en kerro muille.',
+            'Lasse. Kerimäen Hiihtoseuran puheenjohtaja. Seuran lahja kyläläisille on Harjumajan hiekkakenttä.',
+            'Viimeksi hiihdettiin 2007. Silloin satoi lunta kolme tuntia, ja mä pidin puheen.',
+            'Jos haluat liittyä seuraan, jäsenmaksu on 20 euroa. Ei, kaikki on ilmaista. Mutta älä kerro muille.',
           ],
         };
       }
@@ -525,10 +525,10 @@ GTK.dialogue = {
       if (!npc.flags.met) {
         npc.flags.met = true;
         const lines = {
-          morsian: ['Onnea... ei, kiitos. Tänään on mun päivä. Ole kiltisti.', 'Älä oksenna mun mekkoon. Se on vuokrattu.'],
+          morsian: ['Onnea... ei, ei tarvitse. Tänään on mun päivä. Ole kiltisti.', 'Älä oksenna mun mekkoon. Se on vuokrattu.'],
           sulhanen: ['Mä olen sulhanen. Tai olin. Hetken. Mä en muista, minkä kanssa.', 'Hyvä juttu, että tulit. Meiltä loppui juotavat.'],
         };
-        return { lines: lines[npc.id] || ['Hääjuhla! Mukaan vaan. Mä en tunne ketään.', 'Ota kakkua. Tai älä, se on jo maistanut kaikkia.'] };
+        return { lines: lines[npc.id] || ['Hääjuhla! Mukaan vaan. Mä en tunne ketään.', 'Ota kakkua. Tai älä, kaikki ovat jo maistaneet sitä sormella.'] };
       }
       return { lines: [GTK.util.pick(['Eläköön!', 'Onnea ja iloa!', 'Missä se kuohuviini on?'])] };
     },
@@ -546,8 +546,8 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Tervetuloa Järvikalamuseoon. Meillä on 31 kalalajia, joista neljä on elävinä. Kolme ehkä.',
-            'Tuo hauki on 1,3 metriä pitkä. Pyydetty 1983. Se ei ole kuollut. Se vain lepää, hyvin pitkään.',
+            'Tervetuloa Järvikalamuseoon. Meillä on 31 kalalajia, joista neljä on elossa. Kolme ehkä.',
+            'Tuo hauki on 1,3 metriä pitkä. Pyydetty 1983. Se ei ole kuollut, se vain lepää. Hyvin pitkään.',
             'Älä koske akvaarioon. Siellä asuu yksi kala. Se tietää asioita.',
           ],
         };
@@ -576,9 +576,9 @@ GTK.dialogue = {
             'Mitä sulla on siinä? ...',
             '...',
             'NALLE-PEKKA. Mistä sä...! Kuka on nähnyt tän?! Sä oot nähnyt tän?!',
-            'Pokkari nyyhkii. Iso mies, pieni nalle. Kaksi vihollista kiltisti keskenään.',
-            'Okei. Kuuntele. Tää ei koskaan tapahtunut. Tässä ' + GTK.R.pokkari + ' euroa. Ja ovet on sulle aina auki. Ja jos Matti kertoo jollekin...',
-            'Ei. Matti ei kerro. Mä käyn käymässä Matilla. Pelkästään juttelemassa.',
+            'Pokkari nyyhkii. Iso mies, pieni nalle. Kumpikin näyttää yllättävän lempeältä.',
+            'Okei. Kuuntele. Tää ei koskaan tapahtunut. Tässä ' + GTK.R.pokkari + ' euroa. Ja ovet ovat sulle aina auki. Ja jos Matti kertoo jollekin...',
+            'Ei. Matti ei kerro. Mä käyn Matin luona. Pelkästään juttelemassa.',
           ],
           after() {
             g.pay(GTK.R.pokkari, 'Pokkari maksoi ' + GTK.R.pokkari + ' € vaitiolorahaa.');
@@ -595,7 +595,7 @@ GTK.dialogue = {
       if (g.promille > GTK.config.refuseAbovePromille) {
         return {
           lines: [
-            'Ei. Sä et seiso edes itse. Mä näen sut kahtena, ja molemmat on yhtä surkeita.',
+            'Ei. Sä et pysy edes pystyssä. Mä näen sut kahtena, ja molemmat näyttää yhtä surkeilta.',
             'Kävele kortteli ympäri, juo vettä, tule takaisin.',
           ],
         };
@@ -605,7 +605,7 @@ GTK.dialogue = {
           lines: [
             'Pokkari. Iso. Koulukiusaaja. Ammatiltani nykyään portsari.',
             'Pitsa maksaa ' + price + ' euroa, enkä mä päästä sisään ketään, jolla ei ole varaa.',
-            'Sulla on ' + g.money + '. Käy tekemässä palveluksia kyläläisille. Tai anna mulle välipalarahat. Vitsi. Tai ei.',
+            'Sulla on ' + g.money + ' €. Käy tekemässä palveluksia kyläläisille. Tai anna mulle välipalarahat. Vitsi. Tai ei.',
           ],
         };
       }
@@ -645,9 +645,9 @@ GTK.dialogue = {
         }
         if (g.money >= beer) {
           const extra = [
-            'Odottaessa? Iso olut, ' + beer + ' euroa. En kysy, otat sen joka tapauksessa.',
-            'Toinen. Mä pidän kirjaa. Sepi on kirjassa 4000, joten sä olet vielä kaukana.',
-            'Kolmas. Hyvä. Mä kirjoitin sun nimen seinälle. Pienellä, ei viitsi pelotella.',
+            'Odotellessa? Iso olut, ' + beer + ' euroa. Otat sen kuitenkin, joten en edes kysy.',
+            'Toinen. Mä pidän kirjaa. Sepin tili on 4000, joten sä olet vielä kaukana.',
+            'Kolmas. Hyvä. Mä kirjoitin sun nimen seinälle. Pienellä, ettei pelota.',
           ][n];
           return {
             lines: [wait, extra],
@@ -660,14 +660,14 @@ GTK.dialogue = {
         return {
           lines: [
             'Pesonen. Pitsa ja iso olut: ' + price + ' euroa.',
-            'Sulla on ' + g.money + '. En anna velaksi. Sepille annoin kerran, ja nyt hän asuu tuolla jakkaralla.',
+            'Sulla on ' + g.money + ' €. En anna velaksi. Sepille annoin kerran, ja nyt hän asuu tuolla jakkaralla.',
           ],
         };
       }
       return {
         lines: [
           'No niin. Pesonen. Pitsa ja iso olut: ' + price + ' euroa.',
-          'Maksettu. Uuniin meni. Noin ' + GTK.config.pizzaWaitSec + ' sekuntia. Mene vaikka heittämään biljardia.',
+          'Maksettu. Uuniin meni. Noin ' + GTK.config.pizzaWaitSec + ' sekuntia. Mene vaikka pelaamaan biljardia.',
         ],
         after() {
           g.money -= price;
@@ -705,7 +705,7 @@ GTK.dialogue = {
           after() { g.give('kossu'); },
         };
       }
-      return { lines: ['Mä pelaan yksin, koska kukaan ei voita. Eikä uskalla.'] };
+      return { lines: ['Mä pelaan yksin, koska kukaan ei voita mua. Eikä uskalla yrittää.'] };
     },
   },
 
@@ -787,7 +787,7 @@ GTK.dialogue = {
     hylly_olut(g) { return GTK.dialogue.shelf(g, 'olut', 4, 'Olut. Hylly on puoliksi tyhjä. Joku kävi aiemmin. Se olit sinä, ehkä.'); },
     hylly_vesi(g) { return GTK.dialogue.shelf(g, 'vesi', 1, 'Vesi. Kerimäellä sitä tulee myös hanasta, mutta tämä on pullossa. Se on hienompaa.'); },
     hylly_kahvi(g) { return GTK.dialogue.shelf(g, 'kahvi', 2, 'Kahvi. Pannukahvia termoksessa. Sirkka keitti sen viime viikolla.'); },
-    hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 5, 'Lonkero. Maistuu limsalta, vaikuttaa lekalta. Tiedät sen jo.'); },
+    hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 5, 'Lonkero. Maistuu limsalta, mutta potkii kuin muuli. Tiedät sen jo.'); },
     hylly_kossu(g) { return GTK.dialogue.shelf(g, 'kossu', 8, 'Kossu. Pullo on pienempi kuin se tuntuu. Sen vaikutus on isompi.'); },
     pullokone() {
       return { lines: [
@@ -803,7 +803,7 @@ GTK.dialogue = {
     },
     ilmoitustaulu() {
       return { lines: [
-        'Etsintäkuulutettu: Nalle-Pekka. Epäillään: pyytämättä ja yllättäen vähän lemmikiksi.',
+        'Etsintäkuulutettu: Nalle-Pekka. Epäillään: karkaamisesta ja lemmikiksi ryhtymisestä pyytämättä.',
         'Viimeksi nähty: Pokkarin sängyssä, 1997. Palkkio: ei mitään. Yhteystiedot: älä.',
       ] };
     },
@@ -839,7 +839,7 @@ GTK.dialogue = {
     },
 
     sukset() {
-      return { lines: ['Sukset. Tuoksuvat vahalta ja katkenneilta haaveilta.'] };
+      return { lines: ['Sukset. Tuoksuvat vahalta ja särkyneiltä haaveilta.'] };
     },
   },
 };

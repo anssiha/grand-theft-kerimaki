@@ -76,7 +76,7 @@ GTK.darts = (function () {
       const m = document.createElement('i');
       m.style.left = (50 + st.x * 40) + '%'; m.style.top = (50 + st.y * 40) + '%';
       els().marks.appendChild(m);
-      g.toast(s === 50 ? 'KESKIVÄLI! 50' : s ? '+' + s : 'Ohi!', 1);
+      g.toast(s === 50 ? 'NAPAKYMPPI! 50' : s ? '+' + s : 'Ohi!', 1);
       if (st.thrown >= 3) finish(g);
     }
     if (GTK.input.consume('tab')) { st.on = false; els().root.hidden = true; g.state = 'play'; return; }

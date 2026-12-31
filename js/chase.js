@@ -216,7 +216,7 @@ GTK.chase = (function () {
       remove(g, c);
       const b = W.buildings.find(bb => bb.id === 'koulu');
       g.changeScene('out', b.door.x, b.y + b.h + 12);
-      g.toast('Lattia pesty. -' + cost + ' € ämpäristä.', 3);
+      g.toast('Lattia pesty. Ämpäri ja moppi maksoivat ' + cost + ' €.', 3);
     });
   };
 

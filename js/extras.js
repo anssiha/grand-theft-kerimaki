@@ -13,7 +13,7 @@ GTK.extras = (function () {
     pizza: { title: 'PITSA JA OLUT', tag: 'Perille päästiin. Jotenkin.' },
     nalle: { title: 'PITSA, OLUT JA NALLE', tag: 'Pokkari nyyhkii tiskin vieressä. Nalle-Pekka istuu pöydässä ja syö ananasta. Kukaan ei kysy mitään.' },
     putka: { title: 'VAKITUINEN ASUKAS', tag: 'Mauno antoi sinulle avaimen. Putka on nyt koti. Televisiota ei saa käyttää, mutta sängyn saa.' },
-    jarvi: { title: 'LÄHES KALA', tag: 'Heräsit rannalta, tai niin luulit. Taisto löysi sinut verkostaan ja kutsui sinua ahveneksi. Se tuntui kunnialta.' },
+    jarvi: { title: 'LÄHES KALA', tag: 'Heräsit rannalta, tai niin luulit. Taisto nosti sinut verkostaan ja kutsui sinua ahveneksi. Se tuntui kunnialta.' },
   };
 
   // Which ending to show for a given situation. `kind` can force one.
@@ -33,21 +33,21 @@ GTK.extras = (function () {
   const achievements = [
     { id: 'kolhi5',   name: 'Kyläkolhija',          desc: 'Kolhi 5 kyläläistä.',                   test: () => g.stats.hits >= 5 },
     { id: 'heräsit3', name: 'Maailmanmatkaaja',     desc: 'Herää kolmesta eri paikasta.',          test: () => wakeKinds() >= 3 },
-    { id: 'aikainen', name: 'Aamuvirkku',           desc: 'Sammu ennen kello 11:ttä.',             test: () => g.flags.earlyPassout },
+    { id: 'aikainen', name: 'Aamuvirkku',           desc: 'Sammu ennen kello yhtätoista.',             test: () => g.flags.earlyPassout },
     { id: 'putka',    name: 'Yö putkassa',          desc: 'Päädy poliisiasemalle yöksi.',          test: () => g.flags.jailed > 0 },
     { id: 'kolari',   name: 'Täysillä seinään',     desc: 'Päädy terveyskeskukseen ajettuasi liian lujaa.', test: () => g.flags.crashed > 0 },
     { id: 'mopped',   name: 'Lattianpesijä',        desc: 'Pese koulun lattia Ilpon silmien alla.', test: () => g.flags.mopped > 0 },
     { id: 'nakit',    name: 'Nakkifriikki',         desc: 'Osta 5 nakkia Tuulalta.',               test: () => { const t = g.npcs.find(n => n.id === 'tuula'); return t && t.flags.sold >= 5; } },
     { id: 'paketti',  name: 'Postimies Pat',        desc: 'Vie paketti perille asti.',             test: () => g.q.paketti === 6 },
     { id: 'salaisuus',name: 'Nalle-Pekan ystävä',   desc: 'Opi Pokkarin salaisuus.',               test: () => g.flags.knowsSecret },
-    { id: 'juoru',    name: 'Håykän uskottu',       desc: 'Kuule 4 juoru Håykältä.',               test: () => { const h = g.npcs.find(n => n.id === 'hayka'); return h && h.flags.told && Object.keys(h.flags.told).length >= 4; } },
+    { id: 'juoru',    name: 'Håykän uskottu',       desc: 'Kuule 4 eri juorua Håykältä.',               test: () => { const h = g.npcs.find(n => n.id === 'hayka'); return h && h.flags.told && Object.keys(h.flags.told).length >= 4; } },
     { id: 'pohatta',  name: 'Kylän pohatta',        desc: 'Kanna mukana 50 €.',                    test: () => g.money >= 50 },
     { id: 'kello',    name: 'Kellonsoittaja',       desc: 'Soita kirkonkellot.',                   test: () => g.q.kello === 3 },
     { id: 'yö',       name: 'Yöeläjä',              desc: 'Ole ulkona kello 01:00.',               test: () => g.scene === 'out' && g.state === 'play' && Math.floor(g.min / 60) % 24 === 1 },
     { id: 'päivä2',   name: 'Toinen päivä',         desc: 'Elä yli ensimmäisen yön.',              test: () => g.day >= 2 },
     { id: 'poliisi',  name: 'Poliisin tuttu',       desc: 'Saa sakko Jarilta.',                    test: () => (g.stats.fines || 0) > 0 },
     { id: 'pikaruoka',name: 'Pikaruoka',            desc: 'Voita peli alle 8 minuutissa.',         win: (ctx) => ctx.secs < 480 && ctx.kind !== 'putka' && ctx.kind !== 'jarvi' },
-    { id: 'selvin',   name: 'Selvin päin',          desc: 'Voita peli alle 0.3 promillella.',      win: (ctx) => g.promille < 0.3 && (ctx.kind === 'pizza' || ctx.kind === 'nalle') },
+    { id: 'selvin',   name: 'Selvin päin',          desc: 'Voita peli alle 0,3 promillella.',      win: (ctx) => g.promille < 0.3 && (ctx.kind === 'pizza' || ctx.kind === 'nalle') },
     { id: 'järkky',   name: 'Täysillä perille',     desc: 'Voita peli yli 2 promillella.',         win: (ctx) => g.promille > 2 && (ctx.kind === 'pizza' || ctx.kind === 'nalle') },
     { id: 'loppu2',   name: 'Vaihtoehtoinen loppu', desc: 'Näe jokin muu loppu kuin pitsa.',       win: (ctx) => ctx.kind !== 'pizza' },
   ];

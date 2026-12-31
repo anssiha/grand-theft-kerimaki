@@ -319,7 +319,7 @@ GTK.game = (function () {
     if (blocked && !g.flags.dressed && g.scene === 'out' && pl.moving && g.time - (g.nakedMsgT || -9) > 4 &&
         U.pointInRect(pl.x, pl.y, { x: W.harju.x - 14, y: W.harju.y - 14, w: W.harju.w + 28, h: W.harju.h + 28 })) {
       g.nakedMsgT = g.time;
-      g.toast(g.clothes.kengat || g.clothes.housut || g.clothes.paita ? 'Vielä puuttuu vaatteita. Metsä ei päästä sinua.' : 'Et lähde alasti. Metsä on liian tiheää. Etsi vaatteet.', 3);
+      g.toast(g.clothes.kengat || g.clothes.housut || g.clothes.paita ? 'Vaatteita puuttuu vielä. Metsä ei päästä sinua ulos.' : 'Et lähde alasti. Metsä on liian tiheä. Etsi vaatteet.', 3);
     }
     if (pl.moving) pl.phase += dt * (input.held('run') ? 14 : 9);
   }
@@ -375,7 +375,7 @@ GTK.game = (function () {
         return;
       }
     }
-    g.toast('Ei tilaa poistua.');
+    g.toast('Ei ole tilaa nousta pois.');
   }
 
   // ---- NPCs / pickups ----------------------------------------------------
@@ -675,14 +675,14 @@ GTK.game = (function () {
     if (q.rehtori === 2) return at('Kerro Ijäkselle (koulu)', door('koulu'));
     if (q.kello === 1) return at('Soita kirkonkelloa (kirkko)', door('kirkko'));
     if (q.kello === 2) return at('Kerro Papille (kirkko)', npc('pappi'));
-    if (q.velka === 1) return at('Perimistä Matilta (Wanha Koira)', npc('matti'));
+    if (q.velka === 1) return at('Peri velka Matilta (Wanha Koira)', npc('matti'));
     if (q.velka === 2) return at('Vie kolikot Pirkolle (Wanha Koira)', door('koira'));
     if (q.kissa === 1) return at('Etsi Mauri-kissa stadionin pohjoispuolelta', g.pickups.find(p => p.type === 'kissa'));
     if (q.kissa === 2) return at('Vie Mauri Railille (stadion)', npc('raili'));
     if (q.kalja === 1) {
       const n = g.stats.drinks - q.kaljaBase;
       return n >= 2 ? at('Palaa Matin luo (Wanha Koira)', npc('matti'))
-                    : { text: 'Juo oluita Matin puolesta (' + n + '/2)', x: null };
+                    : { text: 'Juo oluita Matin kanssa (' + n + '/2)', x: null };
     }
     return null;
   }

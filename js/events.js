@@ -34,7 +34,7 @@ GTK.events = (function () {
       run(g) {
         const p = spotNear(g, 80, 150); if (!p) return false;
         g.npcs.push(npc({ id: 'kalamies', name: 'Kalamies', x: p.x, y: p.y, ttl: 55, shirt: '#4a6a3a', pants: '#3a3a2a', hair: '#8a8a8a', cap: '#4a5a2a', stache: true }));
-        g.toast('Joku kalamies huutaa sinua.', 3);
+        g.toast('Kalamies huutaa sinulle.', 3);
         return true;
       },
     },
@@ -48,7 +48,7 @@ GTK.events = (function () {
         const mk = (id, name, dx, look) => npc(Object.assign({ id, name, talk: 'haat', ambient: true, x: x0 + dx, y: y + (dx % 3) * 4, route, once: true, wp: 1, speed: 26, ttl: 120, barks: ['Eläköön!', 'Onnea!', 'Hääpari!', 'Missä se kuohuviini on?'] }, look));
         g.npcs.push(mk('morsian', 'Morsian', 0, { shirt: '#f4f0f0', pants: '#f4f0f0', hair: '#c8a060' }));
         g.npcs.push(mk('sulhanen', 'Sulhanen', 18, { shirt: '#1a1a22', pants: '#1a1a22', hair: '#3a2a1a' }));
-        g.npcs.push(mk('haavieras', 'Hääpäiväkummi', 36, { shirt: '#8a2a5a', pants: '#2a2a3a', hair: '#7a5a2a' }));
+        g.npcs.push(mk('haavieras', 'Kaaso', 36, { shirt: '#8a2a5a', pants: '#2a2a3a', hair: '#7a5a2a' }));
         g.npcs.push(mk('haavieras', 'Vieras Eino', 52, { shirt: '#3a5a8a', pants: '#2a2a2a', hair: '#cccccc', stache: true }));
         g.toast('Hääkulkue ohittaa pääkadulla!', 3.5);
         return true;

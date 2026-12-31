@@ -52,7 +52,7 @@ GTK.wakeSpots = [
     apply(g) { g.hangover = Math.max(0, g.hangover - 5); },
     lines: [
       'Heräät Europubin pöydän alta. Jalkasi on jonkun jakkaralla. Jakkaran omistaja ei ole paikalla.',
-      'Pesonen pyyhkii lasia: "Hyvää huomenta. Maksoit pöydän alla nukkumisesta etukäteen. Sitä ei ole hinnastossa, mutta minä en kysynyt."',
+      'Pesonen pyyhkii lasia: "Hyvää huomenta. Pöydän alla nukkuminen on ilmaista. Ei se hinnastossa ole, mutta kukaan ei kysynyt."',
       'Sepi nukkuu tiskillä. Erkko katsoo biljardipalloa liian pitkään. Normaali päivä.',
     ],
   },
@@ -62,10 +62,10 @@ GTK.wakeSpots = [
     lines(g, fee) {
       return [
         'Piip. Piip. Piip. Katossa on loisteputki, ja se vilkkuu sinulle. Olet sängyssä. Sinulla on ranneke.',
-        'Helmi seisoo jalkopäässä ja lukee papereita: "Mopolla seinään. Taas. Ei murtumia, ei aivotärähdystä. Ihme."',
+        'Helmi seisoo jalkopäässä ja lukee papereita: "Mopolla seinään. Ei murtumia, ei aivotärähdystä. Ihme."',
         fee > 0
-          ? 'Helmi: "Hoito maksoi ' + fee + ' €. Otin ne taskustasi, koska et reagoinut. Kuittia ei tule, koska kuittirulla on mopossa."'
-          : 'Helmi: "Hoito olisi maksanut, mutta taskusi olivat tyhjät. Kirjasin sen ystävällisyytenä. Älä kerro lääkärille."',
+          ? 'Helmi: "Hoito maksoi ' + fee + ' €. Otin ne taskustasi, koska et reagoinut. Kuittia ei tule, kuittirulla on mopossa."'
+          : 'Helmi: "Hoito olisi maksanut, mutta taskusi olivat tyhjät. Kirjasin sen palvelukseksi. Älä kerro lääkärille."',
         g.promille > 0.5
           ? 'Helmi: "Verikoe näytti vähän muutakin kuin verta. Annoin tiputuksen. Nyt olet vähemmän... sinä."'
           : 'Kello on vierähtänyt, mutta pää on selkeämpi. Helmi vilkaisee ovea: "Kävele ulos. Äläkä ota sitä mopoa."',
