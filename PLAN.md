@@ -1,4 +1,4 @@
-# Grand Theft Kerimäki: vaiheistus
+# Kerimäki Noir: vaiheistus
 
 Tämä on työjärjestys. Jokainen vaihe jättää pelin pelattavaan tilaan. Ruksit päivitetään sitä mukaa kuin vaiheet valmistuvat.
 

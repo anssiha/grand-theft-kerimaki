@@ -1,8 +1,8 @@
-# Grand Theft Kerimäki
+# Kerimäki Noir
 
 **[Play the game](https://anssiha.github.io/grand-theft-kerimaki/)**
 
-Browser game prototype. Top-down 2D, drawn entirely with canvas code (no image assets, no build step).
+Browser game prototype (formerly "Grand Theft Kerimäki"; the repository and URL keep the old name). Top-down 2D, drawn entirely with canvas code (no image assets, no build step).
 
 ## Run
 

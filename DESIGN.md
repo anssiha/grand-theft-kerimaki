@@ -1,4 +1,4 @@
-# Grand Theft Kerimäki: suunnitelma
+# Kerimäki Noir: suunnitelma
 
 ## Idea
 
