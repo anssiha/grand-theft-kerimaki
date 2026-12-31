@@ -648,6 +648,7 @@ GTK.game = (function () {
     if (g.player.vehicle) drive(dt); else walk(dt);
     swimUpdate(dt);
     if (GTK.news) GTK.news.update(g, dt);
+    if (GTK.blackout) GTK.blackout.update(g);
     if (g.pendingRead && g.state === 'play') { g.pendingRead = false; if (GTK.news) GTK.news.read(g); }
     if (GTK.clues.showMemories && g.memoryQueue && g.memoryQueue.length && g.state === 'play' && !g.dlg && !g.player.vehicle) {
       const id = g.memoryQueue.shift(), lines = GTK.clues.memoryOf(id);

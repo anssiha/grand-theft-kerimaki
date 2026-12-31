@@ -38,6 +38,8 @@ GTK.extras = (function () {
     { id: 'jänis2',   name: 'Valitettava tapaus',   desc: 'Aja jäniksen yli.',                     test: () => g.stats.roadkill > 0 },
     { id: 'kämppä',   name: 'Nopea lähtijä',        desc: 'Pääse ulos kämpästä alle 90 sekunnissa.', test: () => g.flags.fastExit },
     { id: 'uimahousut', name: 'Uimahousujen pelastaja', desc: 'Pelasta Uolevin uimahousut joesta.', test: () => g.q.uimahousut >= 3 },
+    { id: 'kaappi',    name: 'Kimmon salaisuus',     desc: 'Avaa Kimmon lukittu kaappi.',           test: () => g.flags.kaappi },
+    { id: 'sahkokatko', name: 'Pimeän kylän asukas', desc: 'Selviä sähkökatkosta.',                 test: () => (g.flags.blackouts || 0) >= 1 },
     { id: 'pokkariystava', name: 'Pokkarin kaveri',   desc: 'Pokkari antaa sinulle ystävän piikin.',  test: () => g.q.pokkari >= 3 },
     { id: 'kana',     name: 'Kanankuiskaaja',       desc: 'Saa Maija-kana kiinni kävelemällä.',    test: () => g.q.kana >= 3 },
     { id: 'tynnyri',  name: 'Tynnyrimies',          desc: 'Kanna Pesosen kolme tynnyriä.',         test: () => g.q.tynnyri >= 2 },

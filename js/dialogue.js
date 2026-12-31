@@ -894,6 +894,30 @@ GTK.dialogue = {
         'Myös yksi olut kaapin ovessa. Otat sen. Se on aamu, ja olet itsekin vain ihminen.',
       ], after() { g.flags.handle = true; g.give('olut'); g.toast('Ovenkahva! Ulko-ovi aukeaa nyt.', 3.5); } };
     },
+    kaappi(g) {
+      const f = g.flags;
+      const open = () => ({ lines: [
+        'Kaapin sisällä on Kimmon salainen kansio. Kannessa lukee: "JOS MÄ KADUN: EI PANIIKKIA."',
+        'Sivu 1: "Pesonen lupasi hankkia venelaiturin vuokrasopimuksen. Hauki ei lupaa mitään, mutta se oli silti paras tuttavuuteni."',
+        'Sivu 2: "Jos katoan, olen kalassa. Ei kukaan katoa oikeasti. Se vain näyttää siltä muiden silmissä."',
+        'Sivu 3 (tussilla alareunassa): "Etsi laiturilta soutuvene. Siellä on viimeinen vihje. Ja pyyhe."',
+        'Kansion välissä on 25 euroa ja lappu: "Maksa Sepille takaisin." Sepi ei saa tietää tästä mitään.',
+      ], after() { g.flags.kaappi = true; g.pay(25, 'Kimmon kaapista löytyi 25 €.'); g.toast('Kimmon päiväkirja: laiturin soutuvene on tärkeä.', 4); } });
+      if (f.kaappi) return { lines: ['Kimmon kaappi on tyhjä, paitsi pölyä ja yksi väsynyt hämähäkki. Kansio on mukanasi.'] };
+      if (GTK.blackout && GTK.blackout.active(g)) return Object.assign(open(), { lines: ['Sähkökatko! Kaapin elektroninen lukko ei saa virtaa, ja ovi lipsahtaa auki kuin ei olisi koskaan ollut kiinni.'].concat(open().lines) });
+      return { lines: [
+        'Kimmon lukittu kaappi. Elektroninen lukko, nelinumeroinen koodi.',
+        'Ovessa on tarra Kimmon käsialalla: "Koodi = sen vuosi, kun lempikauppani perustettiin. Älä unohda."',
+        'Mikä se kauppa oli, ja mikä vuosi?',
+      ], after() {
+        const years = ['1952', '1974', '1998', '2004'];
+        g.openMenu({ title: 'KOODI', options: years.map((y) => ({ label: y })).concat([{ label: 'Peruuta' }]), onPick(i) {
+          if (i < 0 || i >= years.length) return;
+          if (years[i] === '1974') { g.state = 'play'; g.openDialog('Kimmon kaappi', open().lines, open().after); }
+          else g.toast('Piip. Väärä koodi. Lukko hymyilee ylimielisesti.', 3);
+        } });
+      } };
+    },
     ovi(g) {
       const f = g.flags;
       if (!f.dressed) return { lines: ['Alasti ulos? Ei. Naapuri soittaa taas poliisille. Etsi vaatteet.'] };

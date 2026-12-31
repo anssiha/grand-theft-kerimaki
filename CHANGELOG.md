@@ -145,3 +145,9 @@
 - New quests: Maija the hen (walk, do not run), Pesonen's three barrels (they slow you down), Hilla's wedding ring (catch it from the lake).
 - Pause menu (M, or ☰ on touch): save now or start over (with confirmation). Autosave still runs every few seconds.
 - Tests: `tests/night.js`.
+
+## Phase 22: power cut and Kimmo's cupboard (uncommitted work)
+- `js/blackout.js`: a power cut every evening (day 1 at 19:30, later 18:00-22:00, about 110 game minutes). The screen goes almost black with a small light around the player; Sirkka's shop, the sausage kiosk and the bottle machine are closed; the radio crackles; the Puruvesi paper reports it. It is a pure function of the clock, so nothing extra is saved.
+- Kimmo's locked cupboard in the flat: an electronic four-digit lock. Pick the year Sairasen kauppa was founded (1974, Sirkka tells it), or visit in a blackout and the lock fails. Contains Kimmo's diary (a pointer to the rowing boat), 25 €, the achievement "Kimmon salaisuus", and a line in the ending. New achievement "Pimeän kylän asukas".
+- The trousers in the flat now hang on the front door (lighter colour so they are not lost against the rug).
+- Tests: `tests/blackout.js`.

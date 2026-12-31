@@ -135,8 +135,8 @@ GTK.items = {
   housut: {
     name: 'Housut',
     shape: 'pants',
-    color: '#34495e',
-    msg: 'Housut! Ne roikkuivat kuusessa. Älä kysy miksi.',
+    color: '#6a8ec0',
+    msg: 'Housut! Ne roikkuivat ulko-oven kahvanreiässä. Älä kysy miksi.',
     apply(g) { g.dress('housut'); },
   },
   paita: {

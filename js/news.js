@@ -74,12 +74,13 @@ GTK.news = (function () {
   // ---- Puruvesi, the paper ----------------------------------------------------
   const delta = (g, k) => s(g, k) - ((g.flags.paperSnap || {})[k] || 0);
   const snapKeys = ['hits', 'bumps', 'drinks', 'scared', 'roadkill', 'fish', 'bottles', 'earned', 'boots', 'pike', 'maxPromille'];
-  const snap = (g) => { const o = {}; snapKeys.forEach((k) => { o[k] = s(g, k); }); o.clues = GTK.clues.count(g); o.opaHits = g.q.opaHits || 0; o.crashed = g.flags.crashed || 0; o.jailed = g.flags.jailed || 0; return o; };
+  const snap = (g) => { const o = {}; snapKeys.forEach((k) => { o[k] = s(g, k); }); o.clues = GTK.clues.count(g); o.opaHits = g.q.opaHits || 0; o.crashed = g.flags.crashed || 0; o.blackouts = g.flags.blackouts || 0; o.jailed = g.flags.jailed || 0; return o; };
   const was = (g, k) => (g.flags.paperSnap || {})[k] || 0;
 
   // pri: higher wins the headline. text(g) returns [headline, body]
   const paperRules = [
     { pri: 100, when: (g) => GTK.clues.knowsKimmo(g), t: () => ['KIMMO LÖYTYY? LAITURILTA KUULUU KUORSAUSTA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
+    { pri: 88, when: (g) => (g.flags.blackouts || 0) > was(g, 'blackouts'), t: () => ['SÄHKÖT KATKESIVAT: KYLÄ PIMEÄNÄ ILLAN AJAN', 'Sähköyhtiö syyttää oravaa. Orava ei kommentoi. Pesonen sanoo, että olut oli joka tapauksessa lämmintä.'] },
     { pri: 90, when: (g) => (g.flags.crashed || 0) > was(g, 'crashed'), t: () => ['MOPOLLA SEINÄÄN: "SE OLI SEINÄN VIKA"', 'Terveyskeskus on tottunut. Helmi pyytää kuljettajia ottamaan huomioon, että seinät eivät väisty.'] },
     { pri: 85, when: (g) => (g.flags.jailed || 0) > was(g, 'jailed'), t: () => ['PUTKA TÄYNNÄ: YKSI VIERAS', 'Mauno kertoo, että yö oli rauhallinen. Vieras nukkui, Mauno nukkui. Selli oli taas auki, kuten aina.'] },
     { pri: 80, when: (g) => delta(g, 'roadkill') > 0, t: (g) => ['SURUUUTISIA JÄNISKUNNALLE', 'Kerimäen jänisyhdistys pitää vainajan muistoa hiljaa. Auto oli ' + (g.q.opa >= 1 ? 'ei Opan' : 'tuntematon') + '. Silminnäkijät puhuvat "hyvin nopeasta aamusta".'] },

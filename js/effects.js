@@ -107,6 +107,8 @@ GTK.effects = (function () {
       if (d > 0.02 && d < 0.6) { sctx.fillStyle = 'rgba(255,140,60,' + (0.16 * Math.sin(Math.min(1, d / 0.6) * Math.PI)).toFixed(3) + ')'; sctx.fillRect(0, 0, W, H); }
     }
 
+    if (GTK.blackout) GTK.blackout.draw(sctx, W, H, g);
+
     // Flashback after finding a clue: warm sepia fading out
     if (g.flashEnd && g.time < g.flashEnd) {
       const k = Math.min(1, (g.flashEnd - g.time) / 2);
