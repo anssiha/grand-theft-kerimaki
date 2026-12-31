@@ -18,11 +18,13 @@ check('main route takes under a third of the day even when walking', walkSecs < 
 // Money: chain rewards + one bottle should cover the pizza, but not by much.
 const chain = R.reijo === undefined ? 0 : R.reijo;
 const favours = R.ilpo + R.pappi + R.raili + R.matti + R.pokkari + R.kissa + R.kalja + R.rehtori + R.kello + R.velka;
-const bottles = g.pickups.filter((p) => p.type === 'pullo').length * R.pullo;
+const bottles = Math.floor(g.pickups.filter((p) => p.type === 'pullo').length / C.bottlesPerEuro);
 const total = C.startMoney + favours + bottles;
 console.log('money available: ' + total + ' € (start ' + C.startMoney + ', favours ' + favours + ', bottles ' + bottles + '), pizza ' + C.pizzaPrice + ' €');
-check('enough money exists to buy the pizza', total >= C.pizzaPrice);
-check('but money is tight (under 2.2x the price)', total < C.pizzaPrice * 2.2, (total / C.pizzaPrice).toFixed(2) + 'x');
+check('enough money exists for the pizza ending too', total >= C.pizzaPrice);
+check('money is not unlimited (under 3x the pizza price)', total < C.pizzaPrice * 3, (total / C.pizzaPrice).toFixed(2) + 'x');
+const mustSpend = C.pubEntry + 2 * C.shotPrice;
+check('the clue path costs little (entry + two shots)', mustSpend <= 8 && mustSpend < total / 4, mustSpend);
 check('the package chain alone is not enough', C.startMoney + R.ilpo + R.pappi + R.raili + R.matti + R.pokkari < C.pizzaPrice);
 // Sobering shop prices vs favours
 check('cheapest cure costs less than a favour', 1 < R.ilpo);

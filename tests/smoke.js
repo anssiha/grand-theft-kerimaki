@@ -39,10 +39,10 @@ check('chain pays exactly the configured rewards', g.money - m === chainTotal, (
 
 // ---- economy balance ----
 const favours = GTK.R.ilpo + GTK.R.pappi + GTK.R.raili + GTK.R.matti + GTK.R.pokkari + GTK.R.kissa + GTK.R.kalja + GTK.R.rehtori + GTK.R.kello + GTK.R.velka;
-const bottles = g.pickups.filter((p) => p.type === 'pullo').length * GTK.R.pullo;
+const bottles = Math.floor(g.pickups.filter((p) => p.type === 'pullo').length / GTK.config.bottlesPerEuro);
 const total = GTK.config.startMoney + favours + bottles;
-check('money available is 1.5x to 2.2x the pizza price', total >= price * 1.5 && total <= price * 2.2, total + ' vs price ' + price);
-check('at most two bottles in the world', g.pickups.filter((p) => p.type === 'pullo').length <= 2);
+check('money available covers the entry fee and a few drinks', total >= GTK.config.pubEntry + 2 * GTK.config.shotPrice + 8, total);
+check('20-30 bottles lie around the village', g.pickups.filter((p) => p.type === 'pullo' && p.scene === 'out').length >= 20 && g.pickups.filter((p) => p.type === 'pullo' && p.scene === 'out').length <= 30);
 
 // ---- side quests ----
 visit('raili'); check('Raili offers cat', g.q.kissa === 1);
@@ -80,6 +80,8 @@ g.money = price + 10; g.flags.pubPass = true;
 const pub = W.buildings.find((b) => b.id === 'europub');
 g.player.x = pub.door.x; g.player.y = pub.y + pub.h + 4; step(2); press('KeyE'); step(5);
 g.player.x = 150; g.player.y = 96; step(2); press('KeyE'); step(2); talkAll();
+check('Pesonen opens a menu', g.state === 'menu', g.state);
+press('KeyS'); step(2); press('KeyS'); step(2); press('KeyE'); step(2); talkAll();
 check('pizza ordered and paid', g.flags.orderedAt != null && g.money === 10, g.money);
 step(60 * (GTK.config.pizzaWaitSec + 1)); check('pizza ready after wait', g.flags.pizzaReady);
 press('KeyE'); step(2); talkAll(); check('game won', g.state === 'ending');

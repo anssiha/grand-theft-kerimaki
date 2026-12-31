@@ -15,7 +15,7 @@ GTK.game = (function () {
   const ctx = scene.getContext('2d');
 
   const el = {
-    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'), valClues: $('valClues'),
+    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'), valClues: $('valClues'), valBottles: $('valBottles'),
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
     title: $('title'), ending: $('ending'), endStats: $('endStats'), endTitle: $('endTitle'), endTag: $('endTag'),
@@ -36,6 +36,7 @@ GTK.game = (function () {
     g.time = 0;
     g.clock = 0;
     g.money = C.startMoney;
+    g.bottles = 0;
     g.promille = C.startPromille;
     g.hangover = C.startHangover;
     g.wake = 0;
@@ -127,7 +128,7 @@ GTK.game = (function () {
   g.give = function (type) {
     const it = ITEMS[type];
     it.apply(g);
-    g.toast(it.msg);
+    g.toast(typeof it.msg === 'function' ? it.msg(g) : it.msg);
   };
 
   g.win = function (kind) {
@@ -762,6 +763,7 @@ GTK.game = (function () {
     el.valMoney.textContent = g.money + ' €';
     el.valClock.textContent = GTK.clock.hhmm(g);
     el.valClues.textContent = GTK.clues.count(g) + '/' + GTK.clues.total;
+    el.valBottles.textContent = String(g.bottles || 0);
     const police = g.chasers.some(c => c.kind === 'poliisi');
     const janitor = g.chasers.some(c => c.kind === 'ilpo');
     const stars = police ? (g.heat >= 60 ? '★★' : '★') : (g.heat >= 30 ? '★' : '');

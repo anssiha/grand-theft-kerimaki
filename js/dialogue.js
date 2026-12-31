@@ -65,6 +65,31 @@ GTK.dialogue = {
     };
   },
 
+  // Opens a buy menu at a bar. items: [{ label, price, type }]; extras:
+  // [{ label, note, run }] are other choices (e.g. ordering pizza).
+  bar(g, who, items, extras) {
+    extras = extras || [];
+    const opts = items.map(i => ({ label: i.label, note: i.price + ' €' }))
+      .concat(extras.map(e => ({ label: e.label, note: e.note })))
+      .concat([{ label: 'Ei mitään' }]);
+    g.openMenu({
+      title: who + ': mitä saisi olla?',
+      options: opts,
+      onPick(i) {
+        if (i < 0 || i >= opts.length - 1) return;
+        if (i < items.length) {
+          const it = items[i];
+          if (g.money < it.price) {
+            g.openDialog(who, ['Se on ' + it.price + ' €. Sulla on ' + g.money + ' €. Matematiikka ei riitä.']);
+            return;
+          }
+          g.money -= it.price;
+          g.give(it.type);
+        } else extras[i - items.length].run();
+      },
+    });
+  },
+
   ilpoCatch(g) {
     return [
       'SINÄ! Kuka oksensi luokkahuoneeseen?! Ei, älä vastaa. Näen sen sinusta.',
@@ -357,7 +382,21 @@ GTK.dialogue = {
       return { lines: ['Koulu on tänään kiinni. Miksi sinä täällä olet? Mene pois. Ja älä mene Ilpon varastoon.'] };
     },
 
+    // Pirkko runs the Wanha Koira bar: after her own lines she takes orders.
     pirkko(g, npc) {
+      const res = GTK.dialogue.npc.pirkkoQuest(g, npc);
+      const quest = res.after;
+      res.after = () => {
+        if (quest) quest();
+        GTK.dialogue.bar(g, 'Pirkko', [
+          { label: 'Olut', price: GTK.config.beerPrice, type: 'olut' },
+          { label: 'Shotti', price: GTK.config.shotPrice, type: 'shotti' },
+        ]);
+      };
+      return res;
+    },
+
+    pirkkoQuest(g, npc) {
       const q = g.q;
       if (q.velka === 0) {
         q.velka = 1;
@@ -567,7 +606,7 @@ GTK.dialogue = {
     // Bouncer. Talking to him, or trying the pub door, runs this. When he is
     // satisfied he sets g.flags.pubPass and the door opens.
     pokkari(g, npc) {
-      const price = GTK.config.pizzaPrice;
+      const price = GTK.config.pubEntry;
       // Plot twist: the circling package is Pokkari's childhood teddy bear.
       if (g.q.paketti === 5) {
         g.q.paketti = 6;
@@ -604,24 +643,24 @@ GTK.dialogue = {
         return {
           lines: [
             'Pokkari. Iso. Koulukiusaaja. Ammatiltani nykyään portsari.',
-            'Pitsa maksaa ' + price + ' euroa, enkä mä päästä sisään ketään, jolla ei ole varaa.',
-            'Sulla on ' + g.money + ' €. Käy tekemässä palveluksia kyläläisille. Tai anna mulle välipalarahat. Vitsi. Tai ei.',
+            'Sisäänpääsy maksaa ' + price + ' €. Narikkamaksu. Ei, sulla ei ole takkia. Narikka on silti pakollinen.',
+            'Sulla on ' + g.money + ' €. Kerää pulloja tai tee palveluksia kyläläisille. Tai anna mulle välipalarahat. Vitsi. Tai ei.',
           ],
         };
       }
       return {
         lines: [
           'Pokkari. Muistatko mut? Mä muistan sut. Kolmas luokka, välitunti, se liukumäki.',
-          'Rahaa on ' + g.money + ' €. No hyvä. Sä olet kasvanut. Vähän.',
+          'Narikkamaksu ' + price + ' €. Ei, sulla ei ole takkia. Ei se ole ongelma. Sä olet kasvanut. Vähän.',
           'Sisään vaan. Pesonen on tiskillä.',
         ],
-        after() { g.flags.pubPass = true; g.toast('Pokkari päästi sinut sisään.'); },
+        after() { g.money -= price; g.flags.pubPass = true; g.toast('Pokkari päästi sinut sisään. -' + price + ' €'); },
       };
     },
 
     // ---- Inside Europub ----
     pesonen(g, npc) {
-      const price = GTK.config.pizzaPrice;
+      const D = GTK.dialogue, price = GTK.config.pizzaPrice, C = GTK.config;
       const f = g.flags;
       if (f.pizzaReady) {
         return {
@@ -633,46 +672,38 @@ GTK.dialogue = {
         };
       }
       if (f.orderedAt != null) {
-        const left = Math.max(1, Math.ceil(GTK.config.pizzaWaitSec - (g.clock - f.orderedAt)));
-        const beer = GTK.config.extraBeerPrice;
-        const n = f.extraBeers || 0;
-        const wait = 'Uunissa. Vielä noin ' + left + ' sekuntia. Istu alas. Älä koske jukeboksiin.';
-        if (n >= 3) {
-          return {
-            lines: [wait, 'Ei enempää. Mä kirjoitin sun nimen seinälle, ja siinä on jo kolme viivaa. Tässä, vettä. Ilmaista.'],
-            after() { if (!f.waterGiven) { f.waterGiven = true; g.give('vesi'); } },
-          };
-        }
-        if (g.money >= beer) {
-          const extra = [
-            'Odotellessa? Iso olut, ' + beer + ' euroa. Otat sen kuitenkin, joten en edes kysy.',
-            'Toinen. Mä pidän kirjaa. Sepin tili on 4000, joten sä olet vielä kaukana.',
-            'Kolmas. Hyvä. Mä kirjoitin sun nimen seinälle. Pienellä, ettei pelota.',
-          ][n];
-          return {
-            lines: [wait, extra],
-            after() { g.money -= beer; f.extraBeers = n + 1; g.give('olut'); },
-          };
-        }
-        return { lines: [wait, 'Olutta ei ole ilmaiseksi. Sulla ei ole ' + beer + ' euroakaan. Surullista.'] };
+        const left = Math.max(1, Math.ceil(C.pizzaWaitSec - (g.clock - f.orderedAt)));
+        return { lines: ['Uunissa. Vielä noin ' + left + ' sekuntia. Istu alas. Älä koske jukeboksiin.'] };
       }
-      if (g.money < price) {
+      if (g.promille > 2.2) {
         return {
-          lines: [
-            'Pesonen. Pitsa ja iso olut: ' + price + ' euroa.',
-            'Sulla on ' + g.money + ' €. En anna velaksi. Sepille annoin kerran, ja nyt hän asuu tuolla jakkaralla.',
-          ],
+          lines: ['Mä en anna sulle enempää. Tässä vettä. Ilmaista. Älä kerro muille.'],
+          after() { if (!f.waterGiven) { f.waterGiven = true; g.give('vesi'); } },
         };
       }
-      return {
-        lines: [
-          'No niin. Pesonen. Pitsa ja iso olut: ' + price + ' euroa.',
-          'Maksettu. Uuniin meni. Noin ' + GTK.config.pizzaWaitSec + ' sekuntia. Mene vaikka pelaamaan biljardia.',
-        ],
-        after() {
+      const first = !npc.flags.met;
+      npc.flags.met = true;
+      const lines = first
+        ? ['Pesonen. Europub. Olutta, shotteja ja pitsaa. Ei kysymyksiä, paitsi jos kysyt Sepistä.']
+        : [GTK.util.pick(['No niin?', 'Mitä saisi olla?', 'Pesonen palvelee. Tai ainakin seisoo tässä.', 'Tiski on auki. Se on aina auki. Se on sen luonne.'])];
+      const order = () => {
+        g.openDialog('Pesonen', [
+          'Pitsa ja iso olut, ' + price + ' euroa.',
+          { who: 'Sinä', text: 'Entä Kimmo?' },
+          'Kimmo? Ketä Kimmo? Kukaan ei ole kysynyt. Uuniin meni, noin ' + C.pizzaWaitSec + ' sekuntia.',
+        ], () => {
+          if (g.money < price) { g.toast('Pitsaan puuttuu ' + (price - g.money) + ' €.', 3); return; }
           g.money -= price;
           f.orderedAt = g.clock;
           g.toast('Pitsa tilattu. -' + price + ' €', 3);
+        });
+      };
+      return {
+        lines,
+        after() {
+          D.bar(g, 'Pesonen',
+            [{ label: 'Olut', price: C.beerPrice, type: 'olut' }, { label: 'Shotti', price: C.shotPrice, type: 'shotti' }],
+            [{ label: 'Pitsa ja olut (lopeta etsintä)', note: price + ' €', run: order }]);
         },
       };
     },
@@ -789,11 +820,21 @@ GTK.dialogue = {
     hylly_kahvi(g) { return GTK.dialogue.shelf(g, 'kahvi', 2, 'Kahvi. Pannukahvia termoksessa. Sirkka keitti sen viime viikolla.'); },
     hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 5, 'Lonkero. Maistuu limsalta, mutta potkii kuin muuli. Tiedät sen jo.'); },
     hylly_kossu(g) { return GTK.dialogue.shelf(g, 'kossu', 8, 'Kossu. Pullo on pienempi kuin se tuntuu. Sen vaikutus on isompi.'); },
-    pullokone() {
-      return { lines: [
-        'Pullonpalautusautomaatti. Näyttö: "Syötä pullo."',
-        'Sulla ei ole yhtään tyhjää pulloa. Kone kuuluttaa: "Kiitos kerimäkeläisestä ympäristötyöstä." Se on vähän pilkallista.',
-      ] };
+    pullokone(g) {
+      const per = GTK.config.bottlesPerEuro, have = g.bottles || 0;
+      if (have < per) {
+        return { lines: [
+          'Pullonpalautusautomaatti. Näyttö: "Syötä pullo."',
+          have
+            ? 'Sulla on ' + have + ' pullo. Pantti maksetaan kahdesta pullosta (1 €). Etsi lisää.'
+            : 'Sulla ei ole yhtään tyhjää pulloa. Kone kuuluttaa: "Kiitos kerimäkeläisestä ympäristötyöstä." Se on vähän pilkallista.',
+        ] };
+      }
+      const euros = Math.floor(have / per), n = euros * per;
+      return {
+        lines: ['Syötät koneeseen ' + n + ' pulloa. Kone rahisee ja kolisee.', 'Pantti: ' + euros + ' €. Kuitti tulee ulos, ja kone nielaisee sen takaisin.'],
+        after() { g.bottles -= n; g.pay(euros, 'Pantti +' + euros + ' €'); },
+      };
     },
     vaaka(g) {
       return { lines: [

@@ -97,12 +97,19 @@ talkTo('tuula'); check('first visit sells a sausage', g.money === 7 && Math.abs(
 talkTo('tuula'); check('repeat visit sells again', g.money === 4 && Math.abs(g.hangover - 20) < 0.5);
 g.money = 1; talkTo('tuula'); check('too poor: no sausage', g.money === 1);
 
-// ---- Pesonen: escalating extra beers, then water ----
-g.scene = 'europub'; g.flags.pubPass = true; g.flags.orderedAt = g.clock; g.flags.extraBeers = 0; g.money = 50; g.promille = 0;
-for (let i = 0; i < 3; i++) { g.flags.orderedAt = g.clock; talkTo('pesonen', 'europub'); }
-check('three extra beers bought', g.flags.extraBeers === 3, g.flags.extraBeers);
-const before = g.money; g.flags.orderedAt = g.clock; g.promille = 0; g.hangover = 50; talkTo('pesonen', 'europub');
-check('fourth: refused, free water instead', g.flags.extraBeers === 3 && g.money === before && Math.abs(g.hangover - 35) < 0.5, g.hangover);
+// ---- Pesonen: bar menu (beer, shot), cut-off with free water ----
+g.scene = 'europub'; g.flags.pubPass = true; g.flags.orderedAt = null; g.flags.waterGiven = false; g.money = 50; g.promille = 0; g.hangover = 50;
+talkTo('pesonen', 'europub');
+check('Pesonen opens the bar menu', g.state === 'menu', g.state);
+press('KeyE'); step(2);
+check('first option is a beer: paid and drunk', g.money === 50 - GTK.config.beerPrice && g.promille > 0.5, g.money + '/' + g.promille);
+g.promille = 0; talkTo('pesonen', 'europub'); press('KeyS'); step(2); press('KeyE'); step(2);
+check('second option is a shot', g.money === 50 - GTK.config.beerPrice - GTK.config.shotPrice && g.promille > 0.3 && g.promille < 0.5, g.money + '/' + g.promille);
+g.promille = 0; g.money = 1; talkTo('pesonen', 'europub'); press('KeyE'); step(2); talkAll();
+check('too poor for a beer: nothing bought', g.money === 1 && g.promille === 0, g.money);
+g.promille = 2.6; g.hangover = 50; const before = g.money; talkTo('pesonen', 'europub', true);
+check('very drunk: no menu, free water instead', g.state === 'play' && g.money === before && Math.abs(g.hangover - 35) < 0.5, g.state + '/' + g.hangover);
+g.state = 'play';
 g.scene = 'out';
 // ---- dialogue never throws in odd states ----
 let errs = 0;

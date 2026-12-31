@@ -10,7 +10,6 @@ window.GTK = window.GTK || {};
 GTK.rewards = {
   ilpo: 2, pappi: 3, raili: 2, matti: 2, pokkari: 5,   // the circling package
   kissa: 4, kalja: 3, rehtori: 4, kello: 3, velka: 3,   // side favours
-  pullo: 1,                                              // bottle deposit
 };
 GTK.R = GTK.rewards;
 
@@ -34,6 +33,10 @@ GTK.config = {
   hospitalFee: 6,           // max money the health centre charges
   crashMinutes: 90,         // game minutes lost to the stay
   extraBeerPrice: 4,
+  beerPrice: 4,             // beer at the bar
+  shotPrice: 2,             // a shot at the bar
+  bottlesPerEuro: 2,        // bottle deposit: 2 bottles = 1 EUR at the K-market
+  pubEntry: 2,              // Pokkari's "cloakroom" fee at the Europub door
   nakkiPrice: 3,
   startHour: 10,            // the game starts at 10:00
   minutesPerSec: 0.8,       // game minutes per real second (1 game hour = 75 s)

@@ -79,8 +79,7 @@ GTK.world = (function () {
   ];
 
   const pickups = [
-    // Only two bottles in the whole game. Real money comes from favours (see quests).
-    { type: 'pullo',   x: 900,  y: 925  },
+    // Bottles are scattered over the village further down (see "Bottles").
     // Booze: gets you drunk early, which is half the game
     { type: 'olut',    x: 360,  y: 1160 }, { type: 'lonkero', x: 500,  y: 1000 },
     { type: 'olut',    x: 560,  y: 895  }, { type: 'olut',    x: 1250, y: 780  },
@@ -392,6 +391,36 @@ GTK.world = (function () {
   buildings.forEach(b => solids.push({ x: b.x, y: b.y, w: b.w, h: b.h }));
   water.forEach(r => solids.push(r));
   harjuWalls.forEach(r => solids.push(r));
+
+  // ---- Bottles ---------------------------------------------------------------
+  // Empty bottles lie around the village. Two of them are worth 1 EUR at the
+  // K-market bottle machine. Spots are drawn from zones, away from walls.
+  const bottleZones = [
+    { x: 520,  y: 850, w: 700,  h: 90,  n: 4 },    // main road, west
+    { x: 1250, y: 850, w: 1000, h: 90,  n: 4 },    // main road, east
+    { x: 1370, y: 300, w: 90,   h: 540, n: 3 },    // village road, north
+    { x: 1370, y: 930, w: 90,   h: 600, n: 3 },    // village road, south
+    { x: 980,  y: 1020, w: 380, h: 300, n: 2 },    // around the stadium
+    { x: 930,  y: 710, w: 340,  h: 80,  n: 2 },    // church yard
+    { x: 560,  y: 700, w: 260,  h: 130, n: 2 },    // school yard
+    { x: 160,  y: 1140, w: 300, h: 240, n: 2 },    // Harjumaja sand field
+    { x: 2170, y: 300, w: 100,  h: 1100, n: 3 },   // lake shore
+    { x: 1450, y: 1130, w: 250, h: 150, n: 1 },    // behind the pub
+  ];
+  const brnd = U.rng(5150);
+  const bottleSpots = [];
+  const clearOfSolids = (x, y) => !solids.some(s => x > s.x - 9 && x < s.x + s.w + 9 && y > s.y - 9 && y < s.y + s.h + 9);
+  bottleZones.forEach(z => {
+    for (let placed = 0, tries = 0; placed < z.n && tries < 200; tries++) {
+      const x = Math.round(z.x + brnd() * z.w), y = Math.round(z.y + brnd() * z.h);
+      if (!clearOfSolids(x, y)) continue;
+      if (bottleSpots.some(b => Math.hypot(b.x - x, b.y - y) < 70)) continue;
+      if (pickups.some(p => Math.hypot(p.x - x, p.y - y) < 20)) continue;
+      bottleSpots.push({ type: 'pullo', x, y });
+      placed++;
+    }
+  });
+  bottleSpots.forEach(b => pickups.push(b));
 
   // ---- Trees (seeded, kept away from anything important) ------------------
   const keep = [];

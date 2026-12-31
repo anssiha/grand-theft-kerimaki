@@ -77,3 +77,10 @@
 - HUD: clue counter. The objective arrow follows the next Kimmo lead; Tab switches to the open favour.
 - New intro text. Clues are saved with the game.
 - Tests: `tests/clues.js`.
+
+## Phase 10: economy
+- Bottles: 26 empty bottles lie around the village (zones in `js/world.js`). Picking one up adds it to your pocket (HUD: PULLOT). The K-market bottle machine pays 1 EUR per 2 bottles (`bottlesPerEuro`).
+- Bars: Pesonen (Europub) and Pirkko (Wanha Koira) open a buy menu after chatting: beer 4 EUR, shot 2 EUR (new `shotti` item). Pesonen cuts you off above 2.2 permille and hands out free water.
+- Pizza is now a menu choice at Pesonen: "Pitsa ja olut (lopeta etsintä)". It still ends the game, as the "gave up on Kimmo" ending.
+- Pokkari charges a one-time 2 EUR door fee instead of checking for pizza money.
+- Balance and smoke tests updated; new `tests/economy.js`.

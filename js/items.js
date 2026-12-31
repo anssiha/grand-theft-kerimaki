@@ -7,8 +7,8 @@ GTK.items = {
     name: 'Pullo',
     shape: 'bottle',
     color: '#3a8f3a',
-    msg: 'Pullo! +' + GTK.R.pullo + ' €',
-    apply(g) { g.money += GTK.R.pullo; g.stats.bottles++; },
+    msg: (g) => 'Pullo! Taskussa ' + g.bottles + ' kpl. Pantti K-marketissa.',
+    apply(g) { g.bottles = (g.bottles || 0) + 1; g.stats.bottles++; },
   },
   olut: {
     name: 'Olut',
@@ -89,6 +89,13 @@ GTK.items = {
     color: '#c8a0d8',
     msg: 'Mummon marjaviini. Maistuu mansikalta ja kuulostaa vaaralta.',
     apply(g) { g.drink(1.0, 20); },
+  },
+  shotti: {
+    name: 'Shotti',
+    shape: 'spirits',
+    color: '#e8d27a',
+    msg: 'Shotti. Kurkku palaa, silmät kostuvat. Hyvä.',
+    apply(g) { g.drink(0.4, 4); },
   },
   kossu: {
     name: 'Kossupullo',

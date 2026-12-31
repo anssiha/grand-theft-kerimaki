@@ -244,6 +244,7 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 
 /* Clues counter in the HUD */
 .stat.clues { font-size: 1.3cqw; letter-spacing: 0.08em; margin-bottom: 0.4cqw; }
+.stat.clues label { display: inline; margin: 0 0 0 1.2cqw; }
 .stat.clues span { color: #ffd84a; font-weight: bold; }
 .stat.clues small { color: #9aa; letter-spacing: 0; margin-left: 0.8cqw; }
 .touch .stat.clues small { display: none; }
