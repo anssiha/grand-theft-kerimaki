@@ -27,7 +27,7 @@ python3 -m http.server 8000
 | M | Mute / unmute (there is also a volume slider in the HUD) |
 | C (title screen) | Continue from the autosave |
 
-On touch devices a floating stick (left thumb) and buttons (E, run, arrow) appear automatically. Tap the dialogue box to advance it. Add `?touch=1` to the URL to force them on a desktop for testing.
+On touch devices a floating stick (left thumb; drag it far past its ring to run) and buttons (E, journal, phone, arrow, menu, map) appear automatically. On screens wider than 16:9 the HUD and the buttons move into the black side bars so they stay off the game; on narrower screens the HUD shrinks and shows only the goal arrow. Tap the dialogue box to advance it. Add `?touch=1` to the URL to force them on a desktop for testing.
 
 The game autosaves every few seconds (and when the tab is hidden) to `localStorage`. It does not save during dialogue or a passout.
 

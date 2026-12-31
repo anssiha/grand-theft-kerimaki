@@ -29,8 +29,8 @@ GTK.journal = (function () {
     ['M', 'äänet pois ja päälle'],
   ];
   const TOUCH = [
-    ['Vasen peukalo', 'liiku'],
-    ['JUOKSE', 'pidä pohjassa'],
+    ['Peukalo ruudulla', 'liiku'],
+    ['Tatti ääriasentoon', 'juokse'],
     ['E', 'puhu, nouse, poistu, jatka'],
     ['📓', 'muistikirja: vihjeet ja palvelukset'],
     ['🗺', 'kartta käymistäsi paikoista'],

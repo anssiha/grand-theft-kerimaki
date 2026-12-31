@@ -75,13 +75,15 @@ body { display: flex; align-items: center; justify-content: center; }
 }
 .touch #audioCtl { top: 1.2cqw; bottom: auto; }
 
-/* Indoors the room fills the whole screen, so on touch devices the HUD shrinks
-   to fit on the top wall instead of hiding furniture and people behind it. */
-.touch.indoor #hud { top: 1cqw; width: 19cqw; font-size: 1.15cqw; opacity: 0.9; }
-.touch.indoor #hud .stat { margin-bottom: 0.3cqw; }
-.touch.indoor #hud .stat label { margin-bottom: 0.1cqw; }
-.touch.indoor #hud .bar { height: 0.8cqw; }
-.touch.indoor #hud .stat.money span { font-size: 1.5cqw; }
+/* On touch the HUD is compact everywhere (indoors the room fills the screen, outdoors
+   the thumbs and buttons already crowd it). The goal shows only its arrow. */
+.touch #hud { top: 1cqw; width: 19cqw; font-size: 1.15cqw; opacity: 0.9; }
+.touch #hud .stat { margin-bottom: 0.3cqw; }
+.touch #hud .stat label { margin-bottom: 0.1cqw; }
+.touch #hud .bar { height: 0.8cqw; }
+.touch #hud .stat.money span { font-size: 1.5cqw; }
+.touch #hud #goal { margin-top: 0.4cqw; padding: 0.1cqw 0.6cqw; display: inline-flex; }
+.touch #hud #goalText { display: none; }
 .touch.indoor #hud #goal { display: none; }
 #audioCtl button {
   background: none;
@@ -223,15 +225,17 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
   border: 2px solid rgba(255, 255, 255, 0.55); background: rgba(20, 24, 50, 0.55); touch-action: none;
 }
 #tbtns button.big { width: 84px; height: 84px; border-radius: 42px; font-size: 28px; background: rgba(176, 58, 46, 0.6); }
+#stick.running { border-color: rgba(255, 107, 90, 0.9); }
+#stick.running #knob { background: rgba(255, 107, 90, 0.7); }
 #tbtns button.small { min-width: 48px; height: 48px; border-radius: 24px; }
 #tbtns button.down { background: rgba(255, 216, 74, 0.55); color: #000; }
 /* The small buttons (journal, phone, arrow) live on the right edge, out of the bottom-right corner. */
-#tbtns button.small { position: fixed; right: max(8px, env(safe-area-inset-right)); width: 44px; min-width: 44px; height: 44px; opacity: 0.8; }
-#tbtns button.small:nth-child(1) { top: 26%; }
-#tbtns button.small:nth-child(2) { top: calc(26% + 52px); }
-#tbtns button.small:nth-child(3) { top: calc(26% + 104px); }
-#tbtns button.small:nth-child(4) { top: calc(26% + 156px); }
-#tbtns button.small:nth-child(5) { top: calc(26% + 208px); }
+#tbtns button.small { position: fixed; right: max(8px, env(safe-area-inset-right)); width: 40px; min-width: 40px; height: 40px; opacity: 0.8; }
+#tbtns button.small:nth-child(1) { top: calc(15% + 0px); }
+#tbtns button.small:nth-child(2) { top: calc(15% + 44px); }
+#tbtns button.small:nth-child(3) { top: calc(15% + 88px); }
+#tbtns button.small:nth-child(4) { top: calc(15% + 132px); }
+#tbtns button.small:nth-child(5) { top: calc(15% + 176px); }
 #tbtns button.big { width: 72px; height: 72px; border-radius: 36px; }
 #tbtns button { min-width: 56px; height: 56px; border-radius: 28px; }
 /* Indoors the rooms fill the whole screen: make the controls smaller and see-through. */
@@ -239,6 +243,31 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 .touch.indoor #tbtns button.big { width: 58px; height: 58px; border-radius: 29px; font-size: 22px; }
 .touch.indoor #tbtns button { min-width: 46px; height: 46px; border-radius: 23px; }
 .touch.indoor #tbtns button.small { width: 38px; min-width: 38px; height: 38px; }
+
+/* Wide screens: HUD in the left black bar, buttons in the right one (classes set by touch.js
+   when the bar, minus the notch inset, is at least 56px wide). Variables: --il/--ir insets,
+   --ul/--ur usable bar widths. */
+.touch.bars-l #hud {
+  position: fixed; left: calc(var(--il, 0px) + 3px); top: 6px; width: calc(var(--ul) - 6px);
+  font-size: 9px; opacity: 1;
+}
+.touch.bars-l #hud .stat { margin-bottom: 4px; }
+.touch.bars-l #hud .stat label { margin-bottom: 1px; letter-spacing: 0; }
+.touch.bars-l #hud .bar { height: 6px; }
+.touch.bars-l #hud #valPromille { float: none; display: block; }
+.touch.bars-l #hud .stat.money span { font-size: 12px; }
+.touch.bars-l #hud .stat.money .clk { margin-left: 0; }
+.touch.bars-l #hud .stat.clues { font-size: 9px; letter-spacing: 0; }
+.touch.bars-l #hud #goal { padding: 1px 4px; }
+.touch.bars-l #hud #arrow { font-size: 16px; }
+.touch.bars-r #tbtns { opacity: 1; right: calc(var(--ir, 0px) + (var(--ur) - 56px) / 2); bottom: 10px; }
+.touch.bars-r #tbtns button.big { width: 56px; height: 56px; border-radius: 28px; font-size: 22px; }
+.touch.bars-r #tbtns button.small { right: calc(var(--ir, 0px) + (var(--ur) - 44px) / 2); width: 44px; min-width: 44px; height: 44px; opacity: 0.9; }
+.touch.bars-r #tbtns button.small:nth-child(1) { top: 6px; }
+.touch.bars-r #tbtns button.small:nth-child(2) { top: 54px; }
+.touch.bars-r #tbtns button.small:nth-child(3) { top: 102px; }
+.touch.bars-r #tbtns button.small:nth-child(4) { top: 150px; }
+.touch.bars-r #tbtns button.small:nth-child(5) { top: 198px; }
 
 /* On touch the dialogue hint is a tap hint. */
 .touch #dlgHint { font-size: 0; }

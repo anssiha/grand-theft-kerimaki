@@ -3,21 +3,31 @@
 // Touch controls: a floating virtual stick on the left, action buttons on the
 // right, tap-to-advance for dialogue and the title screens. Only shown on touch
 // devices (or after GTK.touch.enable()).
+//
+// Running: drag the stick well past its ring (RUN_ON) to run; ease back inside
+// RUN_OFF to walk again. On screens wider than 16:9 the HUD and the buttons move
+// into the black side bars (see layout()) so they do not cover the game.
 GTK.touch = (function () {
   const I = GTK.input;
   let on = false, root = null, knob = null, stickEl = null;
   const stick = { id: null, ox: 0, oy: 0 };
   const R = 46;            // stick radius in CSS px
+  const RUN_ON = R * 1.5, RUN_OFF = R * 1.2;
+  let running = false;
 
   function releaseStick() {
     stick.id = null;
-    ['left', 'right', 'up', 'down'].forEach((a) => I.set(a, false));
-    if (stickEl) stickEl.classList.remove('active');
+    ['left', 'right', 'up', 'down', 'run'].forEach((a) => I.set(a, false));
+    running = false;
+    if (stickEl) stickEl.classList.remove('active', 'running');
   }
 
   function moveStick(x, y) {
     let dx = x - stick.ox, dy = y - stick.oy;
     const d = Math.hypot(dx, dy);
+    if (d > RUN_ON) running = true; else if (d < RUN_OFF) running = false;
+    I.set('run', running);
+    if (stickEl) stickEl.classList.toggle('running', running);
     if (d > R) { dx *= R / d; dy *= R / d; }
     if (knob) knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
     const t = R * 0.3;
@@ -35,7 +45,6 @@ GTK.touch = (function () {
       '<button type="button" data-a="tab" class="small">➤</button>' +
       '<button type="button" data-a="menu" class="small">☰</button>' +
       '<button type="button" data-a="map" class="small">🗺</button>' +
-      '<button type="button" data-a="run">JUOKSE</button>' +
       '<button type="button" data-a="act" class="big">E</button>' +
       '</div>';
     document.body.appendChild(root);
@@ -73,11 +82,36 @@ GTK.touch = (function () {
     });
   }
 
+  // Side bars: when the screen is wider than 16:9 the game leaves black strips on
+  // both sides. If a strip (minus the notch inset) is wide enough, the HUD goes
+  // into the left one and the buttons into the right one.
+  const MIN_BAR = 56;
+  let probe = null;
+  function layout() {
+    if (!on || typeof getComputedStyle !== 'function' || !(window.innerWidth > 0)) return;
+    if (!probe) {
+      probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';
+      document.body.appendChild(probe);
+    }
+    const cs = getComputedStyle(probe);
+    const il = parseFloat(cs.paddingLeft) || 0, ir = parseFloat(cs.paddingRight) || 0;
+    const bar = Math.max(0, (window.innerWidth - window.innerHeight * 16 / 9) / 2);
+    const ul = Math.max(0, bar - il), ur = Math.max(0, bar - ir);
+    const st = document.documentElement.style;
+    st.setProperty('--il', il + 'px'); st.setProperty('--ir', ir + 'px');
+    st.setProperty('--ul', ul + 'px'); st.setProperty('--ur', ur + 'px');
+    document.body.classList.toggle('bars-l', ul >= MIN_BAR);
+    document.body.classList.toggle('bars-r', ur >= MIN_BAR);
+  }
+
   function enable() {
     if (on) return;
     on = true;
     document.body.classList.add('touch');
     build();
+    layout();
+    if (window.addEventListener) { window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); }
     const set = (id, txt) => { const e = document.getElementById(id); if (e) e.innerHTML = txt; };
     set('titleControls', GTK.journal.helpList(true));
     set('jHint', 'Sulje: napauta E tai 📓');
@@ -108,5 +142,5 @@ GTK.touch = (function () {
   }
   initFullscreen();
 
-  return { enable, isOn: () => on, releaseStick };
+  return { enable, isOn: () => on, releaseStick, layout };
 })();

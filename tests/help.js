@@ -5,7 +5,7 @@ const { g, GTK, els, step, press, check } = h;
 step(3);
 const keys = GTK.journal.helpList(false), touch = GTK.journal.helpList(true);
 for (const k of ['WASD / nuolet', 'Shift', 'E / väli', 'J', 'K', 'P', 'Tab', 'Esc', 'M']) check('keyboard list has ' + k, keys.includes('<b>' + k + '</b>'));
-for (const k of ['📓', '🗺', '📱', '➤', '☰', 'JUOKSE']) check('touch list has ' + k, touch.includes(k));
+for (const k of ['📓', '🗺', '📱', '➤', '☰', 'juokse']) check('touch list has ' + k, touch.includes(k));
 check('title screen shows the keyboard list', els.titleControls.innerHTML === keys);
 // help page content
 g.state = 'play'; GTK.journal.openHelp();
