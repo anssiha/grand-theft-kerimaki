@@ -2,7 +2,7 @@
 
 ## Idea
 
-Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista. Sankari herää krapulassa Harjumajalla ja haluaa Europubiin pitsalle ja oluelle. Matkalla tapahtuu kaikenlaista, ja juominen vaikuttaa pelattavuuteen.
+Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista. Sankari herää krapulassa Harjumajalla, eikä ystävä Kimmo ole missään. Peli päättyy, kun Kimmo löytyy. Matkalla tapahtuu kaikenlaista, ja juominen vaikuttaa pelattavuuteen.
 
 ## Nykyinen prototyyppi
 
@@ -11,7 +11,7 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - Humala: kuvan huojunta, tuplakuva, sumennus, ohjauksen harhailu, kompastelu, silmien sulkeutuminen.
 - Krapula: tumma sykkivä reunavinjetti, vihertävä sävy, hitaampi liikkuminen.
 - Ajoneuvot: mopo ja traktori. Humalassa ajoneuvo vetää sivuun. NPC:t lentävät, jos ajat päälle.
-- Tavoite (nykyinen): kerää 20 € palveluksilla, pääse Pokkarin ohi (ei liian humalassa), tilaa pitsa ja olut Pesoselta, odota keittiötä, hae pitsa.
+- Tavoite: löydä Kimmo (ks. alla Kimmo-juoni). Pitsan tilaaminen Europubissa on edelleen mahdollista, mutta se on luovuttamisloppu.
 - Rahaa saa palveluksilla (pulloja on vain kaksi):
   - **Kiertävä paketti:** Reijo → Ilpo → Pappi → Raili → Matti → Pokkari. Jokainen maksaa kuljetuksesta ja ohjaa eteenpäin. Käänne: paketissa on Pokkarin lapsuuden Nalle-Pekka. Pokkari maksaa 5 € vaitiolorahaa ja päästää sisään.
   - **Mauri-kissa:** Raili maksaa 5 €, kun tuot karanneen kissan stadionin takaa.
@@ -32,7 +32,17 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - **Uudet paikat ja hahmot:** K-market (Sirkka, hyllyt), nakkikioski (Tuula), poliisiasema (Mauno), Lasse (hiihtoseura), Viina-Aaro (Wanha Koira), Seppo, Aune ja Tapio kävelevät kylällä.
 - **Vuorokausi:** peli alkaa klo 10, iltaisin pimenee, Europub sulkeutuu klo 02 ja yö päättyy uuteen aamuun (päivälaskuri).
 - **Satunnaiset tapahtumat:** hirvi tiellä, kalamies, hääkulkue.
-- **Muuta:** polkupyörä, sauna (selvittää), neljä loppua (pitsa, nalle, putka, järvi), 18 saavutusta.
+- **Muuta:** polkupyörä, sauna (selvittää), viisi loppua (Kimmo, pitsa, nalle, putka, järvi), 23 saavutusta.
+
+## Kimmo-juoni (vaiheet 9-14)
+
+- **12 vihjettä** (`js/clues.js`): pubi, tikka, haaste, sauna, pokkari, taulu, ilpo, kirkko, nakit, hayka, vene, poliisi. Osa vihjeistä vaatii toisia (sauna avaa nakit, kirkon ja Ilpon; vene vaatii kaksi järvivihjettä). Vihjeet annetaan kyläläisten dialogissa (`GTK.dialogue.clueGivers`).
+- **Päiväkirja (J):** tavoite, seuraava johtolanka, löydetyt vihjeet kokonaan ja löytämättömät vihjeen kera, avoimet palvelukset ja sivutarinat.
+- **Talous:** 26 pulloa kylällä (2 pulloa = 1 € kaupassa), olut 4 €, shotti 2 €, Pokkarin ovimaksu 2 €.
+- **Loppu:** Kimmo nukkuu soutuveneessä laiturin päässä museon takana, täytetty hauki kainalossa. Lopussa valitaan haukensa kohtalo (museoon, järveen, Kimmolle). Lopputeksti riippuu myös siitä, palautuiko Pokkarin nalle.
+- **Sivutarinat:** Sepin kultahammas, hauki-murha (Taisto on unissakävelijä), Matin kukat Pirkolle.
+- **Tunnelma:** järven kimallus, savu piipuista, linnut, tulikärpäset yöllä ja tuulessa huojuvat puut.
+- Terveyskeskus: kolarointi mopolla (nopeus 125+) vie tajuttomana terveyskeskukseen, ja laskun maksat itse.
 
 ## Auki jääneet ideat
 

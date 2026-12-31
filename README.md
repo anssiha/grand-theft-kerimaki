@@ -19,7 +19,8 @@ python3 -m http.server 8000
 | WASD / arrow keys | Move, or throttle and steer in a vehicle |
 | Shift | Run |
 | E / Space / Enter | Talk, enter or exit a vehicle, advance dialogue |
-| Tab | Switch the HUD arrow between the current quest and Europub |
+| J / Esc | Open or close the journal (clues and favours) |
+| Tab | Switch the HUD arrow between the Kimmo lead and the current favour |
 | M | Mute / unmute (there is also a volume slider in the HUD) |
 | C (title screen) | Continue from the autosave |
 
@@ -29,9 +30,13 @@ The game autosaves every few seconds (and when the tab is hidden) to `localStora
 
 ## Goal
 
-You wake up naked in an anthill at Harjumaja at 10:00. The forest is sealed until you find shoes, trousers and a shirt (the shirt is inside the lodge); then the east thicket opens. After that, earn at least 20 EUR by doing favours for villagers (a few bottles help too), then reach Europub before it closes at 02:00. Pokkari guards the door and turns you away if you are broke or too drunk (above 2.5 per mille). Inside, order pizza and a beer from Pesonen, wait for the kitchen (12 s), and collect it.
+You wake up naked in an anthill at Harjumaja at 10:00 with a hangover, and your friend Kimmo is gone. Find him.
 
-Along the way: the police chase you if you drive drunk or run people over, passing out wakes you up in strange places (the school is the worst: Ilpo is not amused), the night is dark and the pub closes. There are four endings and 18 achievements. See `DESIGN.md` for the full feature list (in Finnish).
+Dress yourself first (shoes, trousers, shirt; the forest is sealed until you do). Then ask around: twelve clues are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
+
+Money comes from favours and from returning bottles (two bottles = 1 EUR at the shop); pubs sell beer (4 EUR) and shots (2 EUR). Pokkari guards Europub and turns you away if you are too drunk (above 2.5 per mille). Once the last clue points at the pier behind the fish museum, go there and wake Kimmo. The pizza at Europub is still on the menu, but ordering it ends the game early with the "gave up" ending.
+
+Along the way: three side stories (Sepi's gold tooth, the pike murder, flowers for Pirkko), the police chase you if you drive drunk or run people over, crashing a moped too hard puts you in the health centre, passing out wakes you up in strange places, the night is dark and the pub closes. There are five endings and 23 achievements. See `DESIGN.md` for the full feature list (in Finnish).
 
 ## Project layout
 
@@ -47,6 +52,7 @@ Along the way: the police chase you if you drive drunk or run people over, passi
 | `js/chase.js` | Chase engine: `GTK.chaserTypes` (police, janitor), heat meter, arrest and jail |
 | `js/wake.js` | Passout wake-up spots (`GTK.wakeSpots`, data-driven) |
 | `js/audio.js` | WebAudio synthesis: SFX, engines, dialogue blips, music, drunk filter |
+| `js/clues.js`, `js/journal.js`, `js/finale.js`, `js/sidequests.js` | The Kimmo clue chain, the journal and menu overlays, the pier finale, side stories |
 | `js/clock.js`, `js/events.js`, `js/darts.js`, `js/extras.js`, `js/banter.js` | Time of day and pub closing; random events; darts; endings and achievements; reactive dialogue |
 | `js/touch.js`, `js/save.js` | Touch controls and fullscreen; autosave and continue |
 | `js/input.js`, `js/util.js` | Keyboard and virtual input, helpers |
