@@ -13,6 +13,7 @@ GTK.input = (function () {
     Tab: 'tab',
     KeyJ: 'journal', Escape: 'journal',
     KeyP: 'phone',
+    KeyM: 'menu',
   };
 
   window.addEventListener('keydown', (e) => {

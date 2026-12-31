@@ -631,6 +631,27 @@ GTK.dialogue = {
       return { lines: ['Opa on nyt kiltimpi. Tai vain varovaisempi. Kala on silti maksamatta.'] };
     },
 
+    // ---- Night life ----
+    tapani(g, npc) {
+      g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.tapani = true;
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hss. Hiljaa. Tapani. Yökalastaja. Mä kalastan vain yöllä, koska päivällä kalat ovat nähneet minut.', 'Vinkki ilmaiseksi: yöllä kuha ja hauki ovat liikkeellä, ja joskus tulee kultaruutana. Siitä saa kahdeksan euroa Kostilta.', 'Älä heitä liian lujaa. Kalat säikähtävät ihmisen sydämenlyönneistä.'] }; }
+      return { lines: [GTK.util.pick(['Hss. Koho liikkui. Ei, se oli tuuli.', 'Yöllä vesi on ihan eri vesi. Se kertoo asioita.', 'Mä olen kalastanut tässä kolmekymmentä vuotta. Saalis: yksi saapas ja filosofia.'])] };
+    },
+    raija(g, npc) {
+      g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.raija = true;
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Raija. Yölenkkeilijä. Päivällä on liikaa ihmisiä ja liikaa tervehtimistä.', 'Näin eilen yöllä pitkän miehen kävelevän pyyhkeessä itään päin. Hän hyräili. Mä sanoin "hyvää yötä". Hän sanoi "kala". Siinä kaikki.'] }; }
+      return { lines: [GTK.util.pick(['Kuu on tänään liian iso. Se katsoo mua.', 'Yöllä kylä on hiljainen. Se on ainoa aika, jolloin se puhuu totta.', 'Älä kerro naapureille, että kävelen. Ne luulevat mua kuolleeksi.'])] };
+    },
+    unikalle(g, npc) {
+      g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.unikalle = true;
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Zzz... mmh? Mitä? Joo, mä nukun. Penkki on mun. Se oli mun jo ennen kauppaa.', 'Ota tää. Mä en muista ostaneeni. Se on olut, luulen. Tai sitten se on mun jalka.'], after() { g.give('olut'); } }; }
+      return { lines: [GTK.util.pick(['Zzz... ei... mä en... zzz...', '*kääntyy kyljelleen* Hiljaa. Mä unohdan jotain tärkeää.'])] };
+    },
+    hilla(g, npc) {
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hilla. Morsian. Minun pitäisi mennä naimisiin kirkossa tänään. Ei tänään, mutta pian. Tulevaisuudessa.'] }; }
+      return { lines: [GTK.util.pick(['Mä en tiedä, onko mulla kylmät jalat vai kylmät kengät.', 'Kirkko on iso. Se on hyvä. Isompi on parempi.', 'Joku on sanonut, että häät ovat kaikista päivistä onnellisin. Mä oon sanonut, että se on propagandaa.'])] };
+    },
+
     uolevi(g, npc) {
       return { lines: [npc.flags.met ? 'Uimakausi on aina. Vesi on märkää. Se on kaikki, mitä mä tiedän.' : (npc.flags.met = true, 'Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.')] };
     },
@@ -1069,7 +1090,7 @@ GTK.dialogue.clueGivers = [
     'Ja mun soutuvene oli poissa. Menin laiturille katsomaan, ja siellä se on. Veneessä nukkuu joku, hauki kainalossa. Se kuorsaa niin, että vesi väreilee.',
     'Mä en uskaltanut mennä lähelle. Laituri on museon takana rannalla. Jos haet jotain kadonnutta, katso sieltä. Ja tuo hauki takaisin, kiitos.',
   ], hint: ['Mä huomaan kyllä asiat. Tule takaisin, kun tiedät, mistä kysyä.'] },
-  { npc: 'mauno', clue: 'poliisi', lines: [
+  { npc: 'mauno', clue: 'poliisi', when: (g) => !GTK.schedule || !GTK.schedule.enabled.on || (g.min / 60) % 24 >= 20, hint: ['Mauno: "Mä en puhu virka-aikaan. Käy illalla Wanhassa Koirassa, kun olen vapaalla."'], lines: [
     'Kimmo? Ei ole ilmoitettu kadonneeksi. Eikä ole tarvinnutkaan.',
     'Mä sanoin Jarille: jos Kimmo ilmestyy, ilmoita. Jari sanoi: kuka Kimmo? Mä sanoin: juuri.',
     'Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.',

@@ -62,6 +62,13 @@ GTK.items = {
     msg: 'Uolevin uimahousut. Märät, ruskeat ja kiistattoman hajuiset. Vie ne Uolevelle.',
     apply(g) { g.q.uimahousut = 2; },
   },
+  tynnyri: {
+    name: 'Tynnyri',
+    shape: 'barrel',
+    color: '#8a5a2a',
+    msg: (g) => 'Tynnyri! Selkä valittaa. Tynnyreitä on mukana ' + ((g.q.tynnyriN || 0) + 1) + '/3.',
+    apply(g) { g.q.tynnyriN = (g.q.tynnyriN || 0) + 1; },
+  },
   mato: {
     name: 'Madot',
     shape: 'can',

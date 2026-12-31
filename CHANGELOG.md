@@ -138,3 +138,10 @@
 - The K-market is now "Sairasen kauppa". Sirkka opens a shop menu (beer, water, coffee, sausage, worms, the paper, eggs while the car quest is active); two new shelves. Worms shorten the wait when fishing.
 - Phone fixes: speech bubbles are kept inside the visible area (and below the speaker when there is no room above, shifted away from the HUD); the small touch buttons moved to the right edge, the main buttons are smaller, and see-through indoors, so the bottom-right corner stays visible.
 - Tests: `tests/news.js`.
+
+## Phase 21: night life, Pokkari's arc, new quests, pause menu (uncommitted work)
+- Night life: Tapani (night fisherman), Raija (night walker) and Uni-Kalle (sleeping on a bench) appear only between 22 and 05; Hilla the bride appears in the evening. Night fishing on the lake improves pike and zander and can catch a golden crucian. Mauno's clue now needs the evening (he is off duty at Wanha Koira). Achievement "Yökukkuja".
+- Pokkari's arc: after the package chain, he asks you to deliver an apology letter to Matti, pays you and becomes a friend who gives a free beer each day. He appears in the Kimmo ending.
+- New quests: Maija the hen (walk, do not run), Pesonen's three barrels (they slow you down), Hilla's wedding ring (catch it from the lake).
+- Pause menu (M, or ☰ on touch): save now or start over (with confirmation). Autosave still runs every few seconds.
+- Tests: `tests/night.js`.

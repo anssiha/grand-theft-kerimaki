@@ -228,6 +228,7 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 #tbtns button.small:nth-child(1) { top: 26%; }
 #tbtns button.small:nth-child(2) { top: calc(26% + 52px); }
 #tbtns button.small:nth-child(3) { top: calc(26% + 104px); }
+#tbtns button.small:nth-child(4) { top: calc(26% + 156px); }
 #tbtns button.big { width: 72px; height: 72px; border-radius: 36px; }
 #tbtns button { min-width: 56px; height: 56px; border-radius: 28px; }
 /* Indoors the rooms fill the whole screen: make the controls smaller and see-through. */

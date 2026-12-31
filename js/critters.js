@@ -15,6 +15,10 @@ GTK.critters = (function () {
       if (!spotOk(g, x, y)) continue;
       g.critters.push({ kind: 'rabbit', x, y, hx: x, hy: y, vx: 0, vy: 0, t: rnd() * 4, hop: 0, face: 1, fleeing: 0, shade: rnd() < 0.3 ? 1 : 0 });
     }
+    for (let tries = 0; tries < 800; tries++) {                       // Matti's hen (only visible during her quest)
+      const x = 620 + rnd() * 700, y = 880 + rnd() * 140;
+      if (spotOk(g, x, y)) { g.critters.push({ kind: 'kana', x, y, vx: 0, vy: 0, t: 0, hop: 0, face: 1, fleeing: 0 }); break; }
+    }
     const pond = W.swim.find(s => s.id === 'kirkkolampi');
     for (let i = 0; i < 3; i++) {
       g.critters.push({ kind: 'duck', x: pond.x + 30 + i * 25, y: pond.y + 30 + (i % 2) * 14, vx: 0, vy: 0, t: i * 2, face: i % 2 ? -1 : 1, pond });
@@ -46,6 +50,16 @@ GTK.critters = (function () {
         continue;
       }
       const d = U.dist(pl.x, pl.y, c.x, c.y);
+      if (c.kind === 'kana') {
+        if (g.q.kana !== 1) continue;
+        const running = GTK.input.held('run') || pl.vehicle;
+        if (d < 14 && !running) { g.q.kana = 2; g.toast('Sait kanan kiinni! Se ei pitänyt siitä. Vie se Matille.', 3.5); continue; }
+        if (d < 50 && running) { const a = Math.atan2(c.y - pl.y, c.x - pl.x); c.vx = Math.cos(a) * 85; c.vy = Math.sin(a) * 85; c.fleeing = 0.9; }
+        else if (c.fleeing > 0) c.fleeing -= dt;
+        else { c.t -= dt; if (c.t <= 0) { c.t = 1 + Math.random() * 3; const a = Math.random() * 6.28, mv = Math.random() < 0.5; c.vx = mv ? Math.cos(a) * 12 : 0; c.vy = mv ? Math.sin(a) * 12 : 0; c.fleeing = mv ? 0.4 : 0; } }
+        if (c.fleeing > 0) { const nx = c.x + c.vx * dt, ny = c.y + c.vy * dt; if (spotOk(g, nx, ny)) { c.x = nx; c.y = ny; } else { c.vx = -c.vx; c.vy = -c.vy; } c.hop += dt * 14; c.face = c.vx >= 0 ? 1 : -1; }
+        continue;
+      }
       if (pl.vehicle && d < 11 && Math.abs(pl.vehicle.speed) > 40) {            // roadkill
         g.stats.roadkill = (g.stats.roadkill || 0) + 1;
         g.toast(g.stats.roadkill === 1 ? 'Jänis. Se oli ennen jänis. Anteeksi.' : 'Jänis. Taas. Olet jänisten painajainen.', 3);
@@ -81,7 +95,17 @@ GTK.critters = (function () {
     if (!g.critters) return;
     for (const c of g.critters) {
       if (!vis(c.x, c.y, 16)) continue;
+      if (c.kind === 'kana' && g.q.kana !== 1) continue;
       const x = Math.round(c.x), y = Math.round(c.y), f = c.face;
+      if (c.kind === 'kana') {
+        const hp = c.fleeing > 0 ? Math.abs(Math.sin(c.hop)) * 2 : 0;
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x - 4, y, 8, 1);
+        ctx.fillStyle = '#f4f0e0'; ctx.fillRect(x - 4, y - 6 - hp, 8, 6); ctx.fillRect(x + (f > 0 ? 2 : -5), y - 10 - hp, 3, 4);
+        ctx.fillStyle = '#d84a3a'; ctx.fillRect(x + (f > 0 ? 3 : -4), y - 12 - hp, 2, 2);
+        ctx.fillStyle = '#e0a020'; ctx.fillRect(x + (f > 0 ? 5 : -6), y - 9 - hp, 2, 1); ctx.fillRect(x - 2, y, 1, 2); ctx.fillRect(x + 1, y, 1, 2);
+        ctx.fillStyle = '#111'; ctx.fillRect(x + (f > 0 ? 3 : -3), y - 9 - hp, 1, 1);
+        continue;
+      }
       if (c.kind === 'duck') {
         ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x - 6, y + 1, 12, 1);
         ctx.fillStyle = '#7a5a2a'; ctx.fillRect(x - 4, y - 3, 8, 4);

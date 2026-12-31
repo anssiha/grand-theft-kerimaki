@@ -33,6 +33,7 @@ GTK.touch = (function () {
       '<button type="button" data-a="journal" class="small">📓</button>' +
       '<button type="button" data-a="phone" class="small">📱</button>' +
       '<button type="button" data-a="tab" class="small">➤</button>' +
+      '<button type="button" data-a="menu" class="small">☰</button>' +
       '<button type="button" data-a="run">JUOKSE</button>' +
       '<button type="button" data-a="act" class="big">E</button>' +
       '</div>';

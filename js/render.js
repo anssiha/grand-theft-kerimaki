@@ -1025,6 +1025,11 @@ GTK.render = (function () {
         ctx.fillRect(x - 6, y - 8 + oy, 2, 5);
         ctx.fillStyle = '#222'; ctx.fillRect(x + 3, y - 7 + oy, 1, 1); ctx.fillRect(x + 5, y - 7 + oy, 1, 1);
         break;
+      case 'barrel':
+        ctx.fillStyle = it.color; ctx.fillRect(x - 4, y - 9 + oy, 8, 9);
+        ctx.fillStyle = '#4a3016'; ctx.fillRect(x - 4, y - 7 + oy, 8, 1); ctx.fillRect(x - 4, y - 3 + oy, 8, 1);
+        ctx.fillStyle = '#b08040'; ctx.fillRect(x - 3, y - 9 + oy, 6, 1);
+        break;
       case 'tooth':
         ctx.fillStyle = it.color; ctx.fillRect(x - 2, y - 6 + oy, 5, 4); ctx.fillRect(x - 2, y - 2 + oy, 2, 3); ctx.fillRect(x + 1, y - 2 + oy, 2, 3);
         ctx.fillStyle = '#fff6b0'; ctx.fillRect(x - 1, y - 5 + oy, 1, 2);

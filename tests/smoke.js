@@ -76,7 +76,7 @@ check('Ijas pays', g.q.rehtori === 3 && g.money - m === GTK.R.rehtori);
 g.scene = 'out';
 
 // ---- pub: order, wait, win ----
-g.money = price + 10; g.flags.pubPass = true;
+g.money = price + 10; g.flags.pubPass = true; g.q.tynnyri = 2;
 const pub = W.buildings.find((b) => b.id === 'europub');
 g.player.x = pub.door.x; g.player.y = pub.y + pub.h + 4; step(2); press('KeyE'); step(5);
 g.player.x = 150; g.player.y = 96; step(2); press('KeyE'); step(2); talkAll();

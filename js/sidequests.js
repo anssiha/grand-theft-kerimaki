@@ -211,12 +211,113 @@ GTK.sidequests = (function () {
     }
   }
 
+  // ---- 6. Pokkari's arc: letter, Matti, friendship -------------------------------
+  wrap('pokkari', (g, npc) => {
+    const q = g.q;
+    if (q.paketti < 6) return null;
+    if (q.pokkari === 0) {
+      q.pokkari = 1;
+      return { lines: [
+        'Hei. Sä. Mulla on... asia. Se ei ole uhkaus. Se on pyyntö.',
+        'Kolmannella luokalla mä tein yhden jutun. Matille. Mä en ole koskaan pyytänyt anteeksi, koska kolmannella luokalla ei pyydetty.',
+        'Tässä kirje. Kirjoitin sen tiistaina. Kolme kertaa. Kaksi ensimmäistä meni märäksi. Vie se Matille. Älä lue sitä. Okei, lue, mutta älä sano mitään.',
+      ], after() { g.toast('Uusi tehtävä: Pokkarin kirje', 3); } };
+    }
+    if (q.pokkari === 1) return { lines: ['Kirje Matille. Wanhassa Koirassa tai kadulla. Hän on aina jossakin. Mene.'] };
+    if (q.pokkari === 2) {
+      return { lines: [
+        'No? ...Mitä se sanoi?',
+        { who: 'Sinä', text: 'Matti sanoi, että hän on anteeksi antanut jo vuonna 1998. Mutta kiitti kirjeestä. Ja että kahvit olisivat kivat.' },
+        '...Kahvit. Joo. Mä tuon kahvit. Mä tuon ne niin kuin mä tuon kaiken: liian isosti.',
+        'Tässä kymmenen euroa. Ja kuule, sä olet kaveri. Kaveri saa joka päivä yhden oluen mun piikkiin.',
+      ], after() { g.q.pokkari = 3; g.pay(10, 'Pokkari maksoi 10 €. Pokkari on nyt kaverisi.'); } };
+    }
+    if (g.flags.pokkariBeerDay !== g.day) {
+      return { lines: ['Kaveri! Tässä päivän olut. Se on mun piikkiin. Mun piikki on isompi kuin sun.'], after() { g.flags.pokkariBeerDay = g.day; g.give('olut'); } };
+    }
+    return null;
+  });
+  wrap('matti', (g, npc) => {
+    const q = g.q;
+    if (q.pokkari === 1) {
+      return { lines: [
+        'Mitä? Kirje? Pokkarilta? Hic. Se on... voi herran jestas.',
+        '"Hei Matti. Kolmannella luokalla mä työnsin sut vessaan ja jäin vahtimaan. En tiedä miksi. Pyydän anteeksi. Pokkari."',
+        'Se on kaunein asia, minkä olen koskaan lukenut. Se on myös ainoa. Sano sille, että mä annoin anteeksi jo vuonna 1998. Ja että kahvit olisivat kivat.',
+      ], after() { g.q.pokkari = 2; g.toast('Matti vastasi. Kerro Pokkarille.', 3); } };
+    }
+    if (q.kukat >= 4 && q.kana === 0 && q.paketti !== 4 && q.velka !== 1 && q.kalja !== 1) {
+      q.kana = 1;
+      return { lines: [
+        'Hei, sä, hic. Mulla on uusi ongelma. Mun kana on karannut. Maija. Se on ollut mun kanssa kolme vuotta.',
+        'Se pelkää juoksijoita. Ja Pokkaria. Ja mua, kun olen humalassa. Ei tiedä miksi, mä en ole tehnyt sille mitään. Muuta kuin laulanut.',
+        'Kävele rauhallisesti sen luo. Älä juokse. Se on kylällä jossain, tuolla keskellä tien varrella. Tuo Maija mulle, mä maksan kuusi euroa.',
+      ], after() { g.toast('Uusi tehtävä: Maija-kana', 3); } };
+    }
+    if (q.kana === 1) return { lines: ['Maija on tuolla keskellä kylää. Kävele rauhassa. Älä juokse. Älä laula.'] };
+    if (q.kana === 2) {
+      return { lines: [
+        'MAIJA! Voi sinua, sinä pieni lentävä rouva. Hic. Sä oot kunnon kaveri.',
+        'Tässä kuusi euroa. Ja tämä siipi. Ei, se on sulka. Pidä sitä onnenkalua.',
+      ], after() { g.q.kana = 3; g.pay(6, 'Matti maksoi 6 € kanasta.'); } };
+    }
+    return null;
+  });
+
+  // ---- 7. Pesonen's barrels ---------------------------------------------------
+  wrap('pesonen', (g, npc) => {
+    const q = g.q, f = g.flags;
+    if (f.pizzaReady || f.orderedAt != null) return null;
+    if (q.tynnyri === 0 && q.paketti >= 6 && f.pubPass) {
+      q.tynnyri = 1; q.tynnyriN = 0;
+      return { lines: [
+        'Hei, sä. Mulla on kriisi. Kellari on tyhjä. Tynnyrit ovat kylällä, koska joku... ei kysytä.',
+        'Kolme tynnyriä. Yksi etelässä, yksi tuolla toisella puolella ja yksi koulun suunnalla. Ne ovat raskaita, joten sä hidastut.',
+        'Tuo ne tänne, niin mä maksan kaksitoista euroa. Ei, älä avaa niitä. Ei, älä nuuhki.',
+      ], after() { g.toast('Uusi tehtävä: Pesosen tynnyrit (0/3)', 3); } };
+    }
+    if (q.tynnyri === 1 && q.tynnyriN >= 3) {
+      return { lines: ['Kolme tynnyriä! Ja kaikki täysiä. En kysy kuka täytti. Tässä kaksitoista euroa.', 'Kellari on taas täysi. Elämä on taas elämää. Ota olut. Ei, se on maksullinen. Mutta ota silti.'], after() { g.q.tynnyri = 2; g.q.tynnyriN = 0; g.pay(12, 'Pesonen maksoi 12 € tynnyreistä.'); } };
+    }
+    if (q.tynnyri === 1) return { lines: ['Tynnyrejä ' + q.tynnyriN + '/3. Ne ovat tuolla kylällä. Älä pysähdy välillä juomaan. Sinä, tai tynnyrit.'] };
+    return null;
+  });
+
+  // ---- 8. Hilla's wedding ring ------------------------------------------------
+  wrap('hilla', (g, npc) => {
+    const q = g.q;
+    if (!npc.flags.met) return null;                                   // first meeting stays as it is
+    if (q.sormus === 0) {
+      q.sormus = 1;
+      return { lines: [
+        'Voi sinua. Kuule, mä tarvitsen apua. Vihkisormus on kadonnut. Se putosi järveen, kun mä tein... no, kun mä katsoin kuvaa.',
+        'Laiturin liepeillä. Kala nielaisi sen. Mä tiedän, koska näin sen. Kala katsoi mua. Se oli iloinen.',
+        'Jos onkit sen, mä maksan viisitoista euroa. Ja sä saat tulla häihin. Ei saa juoda altaasta.',
+      ], after() { g.toast('Uusi tehtävä: Hillan sormus (onki, järvi)', 3.5); } };
+    }
+    if (q.sormus === 1) return { lines: ['Sormus on järvessä. Kala nielaisi sen. Käytä onkea laiturilla tai rannalla. Yöllä kalat ovat aktiivisempia.'] };
+    if (q.sormus === 2) {
+      return { lines: [
+        'SORMUS! Se on... se on vähän märkä. Ja vähän kalanhajuinen. Mä rakastan sitä ihan yhtä paljon.',
+        'Tässä viisitoista euroa ja kutsu: häät ovat huomenna. Tai ylihuomenna. Joskus.',
+      ], after() { g.q.sormus = 3; g.pay(15, 'Hilla maksoi 15 € sormuksesta.'); } };
+    }
+    return null;
+  });
+
   // ---- Journal and arrow ----------------------------------------------------
   function open(g) {
     const q = g.q, out = [];
     if (q.hammas === 1) out.push('Sepi: etsi hänen kultahampaansa kylältä.');
     if (q.hammas === 2) out.push('Sepi: vie kultahammas hänelle (Wanha Koira).');
     if (q.murha === 1) out.push('Taisto: selvitä, kuka puri haukea (todistajia ' + witnessCount(g) + '/2: Tuula, Mauno, Aaro).');
+    if (q.pokkari === 1) out.push('Pokkari: vie kirje Matille.');
+    if (q.pokkari === 2) out.push('Pokkari: kerro, mitä Matti vastasi.');
+    if (q.kana === 1) out.push('Matti: tuo Maija-kana kylältä (kävele, älä juokse).');
+    if (q.kana === 2) out.push('Matti: vie Maija hänelle.');
+    if (q.tynnyri === 1) out.push('Pesonen: tuo tynnyrit kylältä Europubiin (' + q.tynnyriN + '/3).');
+    if (q.sormus === 1) out.push('Hilla: onki hänen sormuksensa järvestä.');
+    if (q.sormus === 2) out.push('Hilla: vie sormus hänelle (kirkon luona).');
     if (q.opa === 1) out.push('Kosti: heitä munia Opan autoon Europubin pihalla, kun Opa ei näe (' + q.opaHits + '/5, munia ' + (q.eggs || 0) + ').');
     if (q.opa === 2) out.push('Kosti: kerro, että auto on kokkelia.');
     if (q.uimahousut === 1) out.push('Uolevi: etsi hänen uimahousunsa Jouhenjoesta.');
@@ -233,6 +334,13 @@ GTK.sidequests = (function () {
     if (q.hammas === 1) { const p = g.pickups.find((x) => x.type === 'hammas'); if (p && p.alive) return at('Etsi Sepin kultahammas kylältä', p); }
     if (q.hammas === 2) return at('Vie kultahammas Sepille (Wanha Koira)', door('koira'));
     if (q.murha === 1) return at('Kysele todistajia (Järvikalamuseo, Wanha Koira, poliisi)', door('kalamuseo'));
+    if (q.pokkari === 1) return at('Vie kirje Matille', npc('matti'));
+    if (q.pokkari === 2) return at('Kerro Pokkarille (Europub)', npc('pokkari'));
+    if (q.kana === 1) { const hen = g.critters && g.critters.find((c) => c.kind === 'kana'); if (hen) return at('Etsi Maija-kana kylältä ja kävele sen luo', hen); }
+    if (q.kana === 2) return at('Vie Maija Matille', npc('matti'));
+    if (q.tynnyri === 1) { if (q.tynnyriN >= 3) return at('Vie tynnyrit Pesoselle (Europub)', door('europub')); const p = g.pickups.find((x) => x.type === 'tynnyri' && x.alive); if (p) return at('Hae tynnyrit kylältä (' + q.tynnyriN + '/3)', p); }
+    if (q.sormus === 1) return at('Onki sormus järvestä (laituri tai ranta)', { x: GTK.world.pier.x + 40, y: GTK.world.pier.y + 12 });
+    if (q.sormus === 2) return at('Vie sormus Hillalle (kirkko)', npc('hilla'));
     if (q.opa === 1) return (q.eggs || 0) > 0 ? at('Heitä munia Opan autoon (' + q.opaHits + '/5), kun hän on pubissa', { x: GTK.world.car.x + 30, y: GTK.world.car.y + 40 }) : at('Osta lisää munia Kostilta', npc('kosti'));
     if (q.opa === 2) return at('Kerro Kostille (Europubin piha)', npc('kosti'));
     if (q.uimahousut === 1) { const p = g.pickups.find((x) => x.type === 'uimahousut'); if (p && p.alive) return at('Etsi Uolevin uimahousut Jouhenjoesta', p); }

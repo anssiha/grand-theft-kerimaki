@@ -55,6 +55,31 @@ GTK.save = (function () {
     return true;
   }
 
+  // Pause menu (M, or the ☰ button on touch): save now, or wipe the save and start over.
+  function openMenu() {
+    if (g.state !== 'play') return;
+    g.openMenu({
+      title: 'VALIKKO',
+      options: [
+        { label: 'Tallenna nyt', note: has() ? 'peli tallentuu myös itsestään' : 'ei vielä tallennusta' },
+        { label: 'Aloita alusta', note: 'poistaa tallennuksen' },
+        { label: 'Jatka peliä' },
+      ],
+      onPick(i) {
+        if (i === 0) { g.state = 'play'; g.toast(save() ? 'Peli tallennettu.' : 'Tallennus ei onnistunut (selaimen tila estää).', 2.5); return; }
+        if (i === 1) {
+          g.openMenu({
+            title: 'ALOITETAANKO ALUSTA?',
+            options: [{ label: 'Ei, jatka peliä' }, { label: 'Kyllä, poista tallennus ja aloita alusta', note: 'ei voi perua' }],
+            onPick(j) { if (j === 1) { clear(); g.state = 'title'; g.reinit(); } else g.state = 'play'; },
+          });
+          return;
+        }
+        g.state = 'play';
+      },
+    });
+  }
+
   function update(dt) {
     if (g.state === 'ending') { clear(); return; }
     timer += dt;
@@ -73,5 +98,5 @@ GTK.save = (function () {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
   refreshTitle();
 
-  return { save, load, clear, has, update, refreshTitle, snapshot };
+  return { openMenu, save, load, clear, has, update, refreshTitle, snapshot };
 })();

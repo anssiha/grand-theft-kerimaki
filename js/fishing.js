@@ -45,7 +45,11 @@ GTK.fishing = (function () {
   }
 
   function pickCatch(kind) {
-    const t = TABLES[kind], tot = t.reduce((a, b) => a + b.w, 0);
+    const g = GTK.game.state, night = GTK.clock && GTK.clock.isNight(g);
+    if (kind === 'lake' && g.q.sormus === 1 && Math.random() < 0.18) return { name: 'sormus', val: 0, ring: true, msg: 'Sormus! Se oli kalan suussa. Kala näytti anteeksipyytävältä. Vie sormus Hillalle.' };
+    let t = TABLES[kind];
+    if (night && kind === 'lake') t = t.map(c => (c.name === 'hauki' || c.name === 'kuha') ? Object.assign({}, c, { w: c.w * 2.5 }) : c).concat([{ name: 'kultaruutana', val: 8, w: 1 }]);
+    const tot = t.reduce((a, b) => a + b.w, 0);
     let r = Math.random() * tot;
     for (const c of t) { r -= c.w; if (r <= 0) return c; }
     return t[0];
@@ -71,6 +75,7 @@ GTK.fishing = (function () {
           if (c.val > 0) { q.fishN = (q.fishN || 0) + 1; q.fishVal = (q.fishVal || 0) + c.val; g.stats.fish = (g.stats.fish || 0) + 1; }
           g.toast(c.msg || 'Sait: ' + c.name + '! (' + c.val + ' €)', 3);
         }
+        if (c.ring) g.q.sormus = 2;
         if (c.name === 'saapas') g.stats.boots = (g.stats.boots || 0) + 1;
         if (c.name === 'hauki') g.stats.pike = (g.stats.pike || 0) + 1;
         if (c.smell && !g.smelly) { g.smelly = true; g.toast('Sait ruskean kalan. Se haisi. Nyt sinäkin haiset.', 3.5); }

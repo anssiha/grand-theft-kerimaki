@@ -94,6 +94,11 @@ GTK.world = (function () {
     // Opa (car owner) walks between his car and the Europub bar; Kosti is owed money for fish. See sidequests.js.
     { id: 'opa', name: 'Opa', x: 1660, y: 1078, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
     { id: 'kosti', name: 'Kosti', x: 1700, y: 1140, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
+    // Night life (schedule.js hides them by day) and the bride
+    { id: 'tapani', name: 'Tapani', x: 2300, y: 612, talk: 'tapani', ambient: true, barks: ['Kuha puree yöllä.', 'Hss. Kalat kuulevat.', 'Yöllä vesi on ihan eri vesi.'], shirt: '#2a3a2a', pants: '#2a2a2a', hair: '#8a8a8a', cap: '#3a4a2a', stache: true },
+    { id: 'raija', name: 'Raija', x: 1120, y: 770, talk: 'raija', ambient: true, barks: ['Yölenkki on terveellistä.', 'Kuu on tänään liian iso.', 'Älä katso. Mä en ole täällä.'], shirt: '#6a2a6a', pants: '#2a2a3a', hair: '#c8c0b0' },
+    { id: 'unikalle', name: 'Uni-Kalle', x: 640, y: 1052, talk: 'unikalle', ambient: true, barks: ['Zzz... yksi vielä... zzz...', '*kuorsaa penkillä*', 'Ei... mä en... zzz...'], shirt: '#5a4a3a', pants: '#3a3a2a', hair: '#4a3a2a' },
+    { id: 'hilla', name: 'Hilla', x: 1170, y: 738, talk: 'hilla', ambient: true, barks: ['Vihkimiseen on vielä aikaa.', 'Sormus, sormus, sormus...', 'Mä en itke. Mä vain katson tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
     { id: 'uolevi', name: 'Uolevi', x: 770, y: 520, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
       intro: ['Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.'] },
     { id: 'kimmo', name: 'Kimmo', scene: 'hidden', talk: 'kimmo', ambient: true, barks: ['Zzz...', 'Zzzzz...', '*kuorsaa*', 'Hauki... ei... ei...'], x: 2372, y: 622, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
@@ -115,6 +120,9 @@ GTK.world = (function () {
     { type: 'onki',    x: 775, y: 548 },
     { type: 'hammas',  x: 1460, y: 1090, needs: { q: 'hammas', v: 1 } },
     { type: 'kukat',   x: 300,  y: 1090, needs: { q: 'kukat', v: 1 } },
+    { type: 'tynnyri', x: 930, y: 1195, needs: { q: 'tynnyri', v: 1 } },
+    { type: 'tynnyri', x: 1260, y: 1240, needs: { q: 'tynnyri', v: 1 } },
+    { type: 'tynnyri', x: 520,  y: 760,  needs: { q: 'tynnyri', v: 1 } },
     { type: 'uimahousut', x: 760, y: 1363, needs: { q: 'uimahousut', v: 1 } },
   ];
 
