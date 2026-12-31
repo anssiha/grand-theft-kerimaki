@@ -185,7 +185,7 @@ GTK.dialogue = {
             'Ahaa! Vaatteet päällä. Nyt sie näytät melekeen ihmiseltä. Melekeen.',
             'Mie kannoin sut eilen yöllä Kimmon kämpälle nukkumaan. Sie olit nukahtanu muurahaispesään. Selkä on vieläki kipee.',
             {
-              text: 'Reijo nojaa haravaan ja odottaa.',
+              text: 'Reijo nojaa haravaan ja pitelee kolisevaa pakettia.',
               opts: [
                 { label: 'Missä Kimmo on?', ask: true, lines: ['Se oli täälä eilen saunassa sun kanssa. Pakkas jotain pakettiin ja lähti ennen aamua itään päin, pyyhe päällä.', 'Se sano: "kierrätä kylällä, älä kysy". Mie en kysyny. Mie en kysy koskaan.'] },
                 { label: 'Mitä eilen oikein tapahtu?', ask: true, lines: ['Sie menit saunan jälkeen haukkaamaan happea ja kaavuit pesään. Kimmo peitteli sut lehdillä ja lähti.', 'Sie et muista mitään, ku sie et muista koskaan mitään. Se on ihan normaalia.'] },
@@ -261,7 +261,7 @@ GTK.dialogue = {
             {
               text: 'Pappi odottaa hurskaasti.',
               opts: [
-                { label: 'Anteeksiannosta?', ask: true, lines: ['Jumala antaa anteeksi. Europubin Pokkari ei. Hän ei anna anteeksi mitään.', 'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.'] },
+                { label: 'Voiko täällä saada anteeksi?', ask: true, lines: ['Jumala antaa anteeksi. Europubin Pokkari ei. Hän ei anna anteeksi mitään.', 'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.'] },
                 { label: 'Onko täällä jotain tekemistä?', lines: offer },
               ],
             },
@@ -697,7 +697,7 @@ GTK.dialogue = {
             opts: [
               { label: 'Kuka se on?', ask: true, lines: ['Opa. Sillä on Saab Europubin pihassa. Vuosimallia 1991 ja ylpeä siitä.'] },
               { label: 'Mitä sie aiot tehdä?', ask: true, lines: ['Rahaa mie en saa, ni otan ainaki hyvityksen. Munilla.'] },
-              { label: 'Anna munat, mie hoidan.', lines: ['Tässä kuus munaa. Heitä niitä Opan autoon. Viis osumaa riittää.', 'Mutta tee se ku Opa ei oo näkemässä! Se käy vuoroin pubissa ja vuoroin auton luona.', 'Ku se on sisällä, auto on vapaa. Ku se on ulkona, se näkee kaiken. Ei se oo fiksu, mutta silmät sillä on.'] },
+              { label: 'Mie voin hoitaa sen.', lines: ['Hyvä. Tässä kuus munaa. Heitä niitä Opan autoon. Viis osumaa riittää.', 'Mutta tee se ku Opa ei oo näkemässä! Se käy vuoroin pubissa ja vuoroin auton luona.', 'Ku se on sisällä, auto on vapaa. Ku se on ulkona, se näkee kaiken. Ei se oo fiksu, mutta silmät sillä on.'] },
             ],
           },
         ], after() { g.toast('Uusi tehtävä: Opan Saab. Munia: 6', 3.5); } };
