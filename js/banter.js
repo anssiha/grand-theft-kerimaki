@@ -111,6 +111,10 @@ GTK.banter = (function () {
     { fact: 'puke', test: (g) => Object.keys(g.stats.wakeSpots || {}).length > 0, chance: 0.4, say: {
       hayka: 'Sä olet sammunut jossain! Hoh. Ei haittaa. Kaikki ovat joskus.',
       _: 'Joku sammui ja heräsi väärästä paikasta. Se olit varmaan sä. Tuntuu siltä.' } },
+    { fact: 'crash', test: (g) => g.flags.crashed > 0, chance: 0.6, say: {
+      hayka: 'Hoh! Sä menit mopolla seinään ja päädyit Helmille. Mä tiesin sen jo ennen kuin ambulanssi lähti. Hoh.',
+      helmi: 'Sä olet taas täällä. Sänky kolme on sun. Sille on tulossa nimikyltti.',
+      _: 'Kuulin, että ajoit täysillä seinään ja päädyit terveyskeskukseen. Kylä sanoo, että seinä voitti.' } },
     { fact: 'fined', test: (g) => (g.stats.fines || 0) > 0, chance: 0.5, say: {
       hayka: 'Hoh! Poliisi puhalluttaa taas. Mun veljenpoika kehuu aina, kuinka monta hän saa kiinni. Sulla oli numero kaksi.',
       _: 'Kuulin, että Jari sakotti sut. Se tulee kalliiksi. Hän ottaa sen vakavasti. Hän ottaa kaiken vakavasti.' } },
@@ -194,6 +198,13 @@ GTK.banter = (function () {
       'Mä soitin kelloja 40 vuotta. Nyt joku muu soittaa. En ymmärrä. Mutta hyvä.',
       'Pappi sanoo, että Jumala kuulee kaiken. Silloin Hän kuulee myös mun nimen. En halua sitä.',
       'Penkki on kova. Sitä ei voi ymmärtää muuten kuin istumalla.',
+    ],
+    helmi: [
+      'Mopolla seinään. Kolme kuukaudessa. Se on tilasto, jota ei olla vielä uskallettu julkaista.',
+      'Pyörätuoli on sinne päin. Se on ollut siellä niin kauan, että se on osa rakennetta.',
+      'Hoitajan työ on olla rauhallinen. Sen takia mä en katso mopojen perään.',
+      'Verenpaine, kuume, humala. Kaikki mitataan samalla laitteella. Se on aina oikeassa.',
+      'Jos tuntuu pahalta, tule käymään. Jos tuntuu hyvältä, mene pois. Näin tämä toimii.',
     ],
     mauno: [
       'Täällä ei ole tapahtunut mitään sitten vuoden 1997. Se oli hyvä vuosi.',

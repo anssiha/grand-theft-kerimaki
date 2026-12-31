@@ -608,6 +608,17 @@ GTK.render = (function () {
       g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
       g.fillStyle = '#2f6db0'; g.fillRect(360, 6, 40, 24); g.fillStyle = '#fff'; g.fillRect(374, 6, 6, 24); g.fillRect(360, 15, 40, 6);
     },
+    terveyskeskus(g, I, rng) {
+      wallBase(g, I, '#d9e4e2', false);
+      g.fillStyle = '#2f8a7a'; g.fillRect(0, 0, I.w, 6);
+      g.fillStyle = '#fff'; g.fillRect(222, 8, 36, 26);                             // green cross sign
+      g.fillStyle = '#1f9a4a'; g.fillRect(236, 11, 8, 20); g.fillRect(228, 19, 24, 8);
+      g.fillStyle = '#e8e0a0'; g.beginPath(); g.arc(120, 18, 10, 0, Math.PI * 2); g.fill();   // clock
+      g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
+      g.fillStyle = '#fff'; g.fillRect(310, 8, 70, 24);                             // eye chart
+      g.fillStyle = '#222'; g.font = 'bold 8px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('E', 345, 14); g.font = '5px monospace'; g.fillText('PO HFRZ', 345, 22); g.font = '3px monospace'; g.fillText('KERIMAKI KERIMAKI', 345, 28);
+    },
     harjumaja(g, I, rng) {
       wallBase(g, I, '#8a5a32', true);
       windowPane(g, 330, 6, 40, 24, '#e8f0f8');
@@ -637,7 +648,7 @@ GTK.render = (function () {
     }
 
     // Side walls and bottom wall with door gap
-    g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : (I.id === 'poliisiasema' ? '#8a96a2' : '#4a2f1c')));
+    g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : (I.id === 'poliisiasema' ? '#8a96a2' : (I.id === 'terveyskeskus' ? '#aebfbc' : '#4a2f1c'))));
     I.walls.forEach(w => { if (w.y > 0 || w.w < I.w) g.fillRect(w.x, w.y, w.w, w.h); });
     g.fillStyle = 'rgba(0,0,0,0.3)';
     g.fillRect(10, 40, 4, I.h - 82); g.fillRect(I.w - 14, 40, 4, I.h - 82);
@@ -667,11 +678,31 @@ GTK.render = (function () {
 
     // The anthill you wake up in
     const ah = W.anthill;
-    g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(ah.x + 2, ah.y + 4, 30, 9, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#6a4a2a'; g.beginPath(); g.ellipse(ah.x, ah.y, 28, 10, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#8a6a3c'; g.beginPath(); g.ellipse(ah.x - 3, ah.y - 3, 20, 6, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#111';
-    for (let i = 0; i < 60; i++) g.fillRect((ah.x - 30 + rng() * 60) | 0, (ah.y - 10 + rng() * 20) | 0, 1, 1);
+    // Tall mound: dark shadow, layered dome, needles, entrance holes and ants.
+    g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(ah.x + 4, ah.y + 8, 36, 10, 0, 0, Math.PI * 2); g.fill();
+    const dome = (rx, ry, oy, col) => {
+      g.fillStyle = col; g.beginPath();
+      g.ellipse(ah.x, ah.y + 6 - oy, rx, ry, 0, Math.PI, Math.PI * 2);
+      g.ellipse(ah.x, ah.y + 6 - oy, rx, 9, 0, 0, Math.PI);
+      g.fill();
+    };
+    dome(32, 30, 0, '#4e3320');
+    dome(28, 26, 1, '#6a4a2a');
+    dome(21, 19, 4, '#80603a');
+    dome(12, 10, 9, '#957449');
+    for (let i = 0; i < 160; i++) {
+      const dx = rng() * 2 - 1, dy = rng();
+      if (dx * dx + dy * dy > 0.95) continue;
+      g.fillStyle = rng() < 0.5 ? '#2a1a0c' : (rng() < 0.5 ? '#b08a58' : '#5a3c20');
+      g.fillRect((ah.x + dx * 29) | 0, (ah.y + 6 - dy * 27) | 0, rng() < 0.3 ? 3 : 1, 1);
+    }
+    g.fillStyle = '#1a0f06';
+    g.fillRect(ah.x - 6, ah.y - 4, 5, 3); g.fillRect(ah.x + 8, ah.y, 4, 3); g.fillRect(ah.x - 16, ah.y + 3, 4, 2);
+    g.fillStyle = '#000';
+    for (let i = 0; i < 40; i++) {
+      const dx = rng() * 2 - 1, dy = rng();
+      g.fillRect((ah.x + dx * 36) | 0, (ah.y + 8 - dy * 6) | 0, 1, 1);
+    }
 
     // Roads: dark border, gravel body, wheel tracks
     W.roads.forEach(r => { g.fillStyle = '#7f7765'; g.fillRect(r.x - 1, r.y - 1, r.w + 2, r.h + 2); });

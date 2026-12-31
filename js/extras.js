@@ -35,6 +35,7 @@ GTK.extras = (function () {
     { id: 'heräsit3', name: 'Maailmanmatkaaja',     desc: 'Herää kolmesta eri paikasta.',          test: () => wakeKinds() >= 3 },
     { id: 'aikainen', name: 'Aamuvirkku',           desc: 'Sammu ennen kello 11:ttä.',             test: () => g.flags.earlyPassout },
     { id: 'putka',    name: 'Yö putkassa',          desc: 'Päädy poliisiasemalle yöksi.',          test: () => g.flags.jailed > 0 },
+    { id: 'kolari',   name: 'Täysillä seinään',     desc: 'Päädy terveyskeskukseen ajettuasi liian lujaa.', test: () => g.flags.crashed > 0 },
     { id: 'mopped',   name: 'Lattianpesijä',        desc: 'Pese koulun lattia Ilpon silmien alla.', test: () => g.flags.mopped > 0 },
     { id: 'nakit',    name: 'Nakkifriikki',         desc: 'Osta 5 nakkia Tuulalta.',               test: () => { const t = g.npcs.find(n => n.id === 'tuula'); return t && t.flags.sold >= 5; } },
     { id: 'paketti',  name: 'Postimies Pat',        desc: 'Vie paketti perille asti.',             test: () => g.q.paketti === 6 },

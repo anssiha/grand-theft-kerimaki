@@ -25,7 +25,7 @@ GTK.world = (function () {
 
   // kind: sand | asphalt | track | field  (walkable, drawn under buildings)
   const ground = [
-    { kind: 'sand',    x: 90,   y: 1130, w: 390, h: 260 }, // Harjumaja sand field
+    { kind: 'sand',    x: 150,  y: 1130, w: 330, h: 260 }, // Harjumaja sand field (woods to the west)
     { kind: 'asphalt', x: 580,  y: 700,  w: 200, h: 140 }, // school yard
     { kind: 'track',   x: 1000, y: 1080, w: 340, h: 220 }, // stadium track
     { kind: 'field',   x: 1030, y: 1110, w: 280, h: 160 }, // stadium pitch
@@ -49,10 +49,11 @@ GTK.world = (function () {
     { id: 'kmarket',    name: 'K-market',    style: 'house', x: 610, y: 940, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 695 }, enter: 'kmarket', labelColor: '#ffffff' },
     { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 850, y: 800, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 885 }, labelColor: '#ffd84a' },
     { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 1700, y: 740, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1775 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
+    { id: 'terveyskeskus', name: 'Terveyskeskus', style: 'house', x: 1160, y: 925, w: 150, h: 70, wall: '#eef0ec', roof: '#2f8a7a', door: { x: 1235 }, enter: 'terveyskeskus', labelColor: '#ffffff' },
     { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
   ];
 
-  const start = { x: 290, y: 1255 };
+  const start = { x: 104, y: 1268 };  // on the anthill, in the west woods of Harjumaja
 
   // Where the arrow points and where the game is won (talk to the bouncer).
   const goal = { x: 1555, y: 1124 };
@@ -112,7 +113,7 @@ GTK.world = (function () {
     { x: 50,  y: 1420, w: 430, h: 10 },   // south
   ];
   const gate = { x: 470, y: 1030, w: 10, h: 400 };  // east, opens when dressed
-  const anthill = { x: 290, y: 1262 };
+  const anthill = { x: 100, y: 1262 };
 
   // ---- Interiors ---------------------------------------------------------
   const std = () => ({
@@ -358,6 +359,27 @@ GTK.world = (function () {
         { type: 'kahvi', x: 60, y: 110 },
       ],
     }),
+    terveyskeskus: Object.assign(std(), {
+      id: 'terveyskeskus', name: 'Terveyskeskus', floor: 'tile',
+      goal: { x: 330, y: 92 },
+      furniture: [
+        { kind: 'bed',    x: 40,  y: 56,  w: 64, h: 40 },
+        { kind: 'bed',    x: 40,  y: 112, w: 64, h: 40 },
+        { kind: 'bed',    x: 40,  y: 168, w: 64, h: 40 },
+        { kind: 'desk',   x: 290, y: 90,  w: 110, h: 18 },
+        { kind: 'lockers', x: 410, y: 44, w: 56, h: 32 },
+        { kind: 'plant',  x: 190, y: 56,  w: 18, h: 18 },
+        { kind: 'pew',    x: 300, y: 190, w: 100, h: 12 },
+        { kind: 'plant',  x: 440, y: 220, w: 18, h: 18 },
+      ],
+      props: [
+        { id: 'vaaka', label: 'Vaaka', x: 200, y: 150 },
+      ],
+      npcs: [
+        { id: 'helmi', name: 'Helmi', x: 340, y: 112, reach: 40, shirt: '#e8f2f0', pants: '#2f8a7a', hair: '#8a5a2a' },
+      ],
+      pickups: [],
+    }),
   };
   Object.keys(interiors).forEach(id => {
     const I = interiors[id];
@@ -415,6 +437,15 @@ GTK.world = (function () {
   ring(52, 1034, 478, 1034);
   ring(52, 1424, 478, 1424);
   ring(474, 1034, 474, 1428, true);
+  // Thick grove in the west strip of Harjumaja, with a clearing for the anthill.
+  for (let tries = 0; tries < 900; tries++) {
+    const x = 66 + rnd() * 80, y = 1048 + rnd() * 368;
+    if (Math.hypot(x - anthill.x, (y - anthill.y) * 1.3) < 44) continue;
+    if (pickups.some(p => Math.abs(p.x - x) < 14 && Math.abs(p.y - y) < 14)) continue;
+    if (U.pointInRect(x, y, pad(buildings.find(b => b.id === 'harjumaja'), 16, 30))) continue;
+    if (trees.some(t => Math.abs(t.x - x) < 13 && Math.abs(t.y - y) < 9)) continue;
+    trees.push({ x, y, kind: rnd() < 0.7 ? 'kuusi' : 'koivu', s: 0.9 + rnd() * 0.4 });
+  }
   trees.forEach(t => { if (!t.wall) solids.push({ x: t.x - 3, y: t.y - 4, w: 6, h: 5 }); });
 
   return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill };

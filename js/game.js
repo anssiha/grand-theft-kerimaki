@@ -342,6 +342,7 @@ GTK.game = (function () {
 
     const hit = moveCollide(v, Math.cos(v.h) * v.speed * dt, Math.sin(v.h) * v.speed * dt, T.r);
     if (hit) {
+      if (Math.abs(v.speed) >= C.crashSpeed) { startCrash(); return; }
       if (Math.abs(v.speed) > 60) {
         g.shake = 5;
         g.stats.bumps++;
@@ -542,16 +543,47 @@ GTK.game = (function () {
       if (GTK.extras.nearWater() && Math.random() < 0.5) { g.win('jarvi'); return; }
     }
     g.state = 'passout';
-    g.passT = 4.5;
+    g.passKind = 'passout';
+    g.passTotal = 4.5;
+    g.passT = g.passTotal;
     g.toast('Sammut.', 4);
+  }
+
+  // Hitting something solid at full speed: lights out, and the ambulance
+  // takes you to the health centre.
+  function startCrash() {
+    const pl = g.player;
+    if (pl.vehicle) pl.vehicle.speed = 0;      // the wreck stays where it hit
+    pl.vehicle = null;
+    g.stats.bumps++;
+    g.shake = 12;
+    g.state = 'passout';
+    g.passKind = 'crash';
+    g.passTotal = 3.6;
+    g.passT = g.passTotal;
+    g.toast('KRÄSH!', 3);
+  }
+
+  function finishCrash() {
+    const fee = Math.min(C.hospitalFee, g.money);
+    g.money -= fee;
+    g.promille *= 0.4;                         // a drip and a nap
+    g.hangover = U.clamp(g.hangover - 10, 0, 100);
+    g.visions = [];
+    g.chasers = []; g.heat = 0; g.heatHits = 0; g.heatDrunkDriving = false;
+    g.flags.crashed = (g.flags.crashed || 0) + 1;
+    g.min += C.crashMinutes;
+    g.state = 'play';
+    GTK.wake.run(g, fee, 'terveyskeskus');
   }
 
   function passoutUpdate(dt) {
     g.passT -= dt;
-    g.blackout = U.clamp(Math.min(4.5 - g.passT, g.passT) / 0.8, 0, 1);
+    g.blackout = U.clamp(Math.min(g.passTotal - g.passT, g.passT) / 0.8, 0, 1);
     if (g.passT <= 0) {
       const pl = g.player;
       g.blackout = 0;
+      if (g.passKind === 'crash') { finishCrash(); return; }
       g.promille = 1.4;
       g.hangover = Math.min(100, g.hangover + 25);
       g.visions = [];
@@ -696,6 +728,7 @@ GTK.game = (function () {
   }
 
   function updateHud(dt) {
+    document.body.classList.toggle('indoor', g.scene !== 'out');
     el.barHang.style.width = g.hangover.toFixed(1) + '%';
     el.barProm.style.width = Math.min(100, (g.promille / C.maxPromille) * 100).toFixed(1) + '%';
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';

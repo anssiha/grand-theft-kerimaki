@@ -30,6 +30,9 @@ GTK.config = {
   maxPromille: 3.5,
   refuseAbovePromille: 2.5, // the bouncer will not let you in above this
   passoutLoss: 5,           // max money lost when you pass out
+  crashSpeed: 125,          // hitting a solid at or above this speed sends you to the health centre
+  hospitalFee: 6,           // max money the health centre charges
+  crashMinutes: 90,         // game minutes lost to the stay
   extraBeerPrice: 4,
   nakkiPrice: 3,
   startHour: 10,            // the game starts at 10:00

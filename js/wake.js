@@ -8,7 +8,8 @@
 //   when(g)     optional condition
 //   vomit       leave a puddle where you wake up
 //   apply(g)    side effects (money, items, status)
-//   lines       what you realise (array of strings)
+//   lines       what you realise (array of strings, or fn(g, lost) -> array)
+//   noPockets   skip the generic "pockets checked / hangover is back" lines
 //   after(g)    runs when the dialogue closes (e.g. start a chase)
 GTK.wakeSpots = [
   {
@@ -56,8 +57,24 @@ GTK.wakeSpots = [
     ],
   },
   {
+    // Never picked at random: you get here by crashing a vehicle at speed (see startCrash in game.js).
+    id: 'terveyskeskus', scene: 'terveyskeskus', x: 120, y: 134, weight: 0, when: () => false, noPockets: true,
+    lines(g, fee) {
+      return [
+        'Piip. Piip. Piip. Katossa on loisteputki, ja se vilkkuu sinulle. Olet sängyssä. Sinulla on ranneke.',
+        'Helmi seisoo jalkopäässä ja lukee papereita: "Mopolla seinään. Taas. Ei murtumia, ei aivotärähdystä. Ihme."',
+        fee > 0
+          ? 'Helmi: "Hoito maksoi ' + fee + ' €. Otin ne taskustasi, koska et reagoinut. Kuittia ei tule, koska kuittirulla on mopossa."'
+          : 'Helmi: "Hoito olisi maksanut, mutta taskusi olivat tyhjät. Kirjasin sen ystävällisyytenä. Älä kerro lääkärille."',
+        g.promille > 0.5
+          ? 'Helmi: "Verikoe näytti vähän muutakin kuin verta. Annoin tiputuksen. Nyt olet vähemmän... sinä."'
+          : 'Kello on vierähtänyt, mutta pää on selkeämpi. Helmi vilkaisee ovea: "Kävele ulos. Äläkä ota sitä mopoa."',
+      ];
+    },
+  },
+  {
     id: 'muurahaiskeko', scene: 'out', place(g) {
-      const a = GTK.world.anthill; g.player.x = a.x + 36; g.player.y = a.y + 8;
+      const a = GTK.world.anthill; g.player.x = a.x + 6; g.player.y = a.y + 12;
     }, weight: 0.6,
     apply(g) { g.hangover = Math.min(100, g.hangover + 10); },
     lines: [
@@ -128,10 +145,15 @@ GTK.wake = (function () {
     g.player.vehicle = null;
     if (s.vomit || Math.random() < 0.3) g.vomits.push({ scene: s.scene, x: g.player.x + 6, y: g.player.y + 4 });
     if (s.apply) s.apply(g);
+    const lines = typeof s.lines === 'function' ? s.lines(g, lost) : s.lines;
+    if (s.noPockets) {
+      g.openDialog('Sinä', lines, () => { if (s.after) s.after(g); });
+      return s;
+    }
     const lossLine = lost > 0
       ? 'Taskut on käyty läpi. ' + lost + ' € puuttuu. Ei hätää, joku tarvitsi sitä selvästi enemmän.'
       : 'Taskut on käyty läpi. Löytyi tyhjää. Joku on pettynyt.';
-    g.openDialog('Sinä', s.lines.concat([lossLine, 'Krapula on takaisin. Promillet putosivat. Päässä soi jukeboksi.']), () => { if (s.after) s.after(g); });
+    g.openDialog('Sinä', lines.concat([lossLine, 'Krapula on takaisin. Promillet putosivat. Päässä soi jukeboksi.']), () => { if (s.after) s.after(g); });
     return s;
   }
 

@@ -416,6 +416,24 @@ GTK.dialogue = {
       ])] };
     },
 
+    helmi(g, npc) {
+      if (!npc.flags.met) {
+        npc.flags.met = true;
+        return { lines: [
+          'Helmi. Terveyskeskuksen sairaanhoitaja. Kolmekymmentä vuotta samalla vuorolla.',
+          'Meille tullaan kolmella tavalla: jalan, ambulanssilla tai mopolla seinän läpi. Viimeinen on suosituin.',
+          'Jos ajat liian kovaa ja osut johonkin, kukaan ei kysy sinulta mitään. Sinut vain tuodaan tänne. Laskutus tulee perässä.',
+        ] };
+      }
+      if (g.promille > 1) return { lines: ['Sä haisit ennen kuin tulit ovesta. Istu. Ei, ei sinne, siinä on pyörätuolin paikka. Siinä on pyörätuoli.'] };
+      return { lines: [GTK.util.pick([
+        'Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.',
+        'Lääkäri on lounaalla. Hän on ollut lounaalla vuodesta 2009. Hän syö hitaasti.',
+        'Kaikki tilat on varattu. Paitsi sänky kolme. Se on varattu sulle, tulet kuitenkin takaisin.',
+        'Ei, ei me anneta pitsaa. Mutta jos kaadut kunnolla, saat kahvia. Se on sama asia.',
+      ])] };
+    },
+
     sirkka(g, npc) {
       if (!npc.flags.met) {
         npc.flags.met = true;
@@ -775,6 +793,12 @@ GTK.dialogue = {
       return { lines: [
         'Pullonpalautusautomaatti. Näyttö: "Syötä pullo."',
         'Sulla ei ole yhtään tyhjää pulloa. Kone kuuluttaa: "Kiitos kerimäkeläisestä ympäristötyöstä." Se on vähän pilkallista.',
+      ] };
+    },
+    vaaka(g) {
+      return { lines: [
+        'Vaaka. Astut päälle. Se näyttää: "ERROR". Astut pois. Se näyttää: "Kiitos".',
+        { who: 'Helmi', text: 'Älä kuule välitä siitä. Se on aina ollut tuollainen. Samoin kuin lääkäri.' },
       ] };
     },
     ilmoitustaulu() {

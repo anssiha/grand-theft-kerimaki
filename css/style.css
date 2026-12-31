@@ -32,7 +32,7 @@ body { display: flex; align-items: center; justify-content: center; }
 #hud {
   position: absolute;
   top: 2cqw;
-  left: 2cqw;
+  left: max(2cqw, env(safe-area-inset-left));
   width: 24cqw;
   font-size: 1.6cqw;
   text-shadow: 0 0 3px #000, 1px 1px 0 #000;
@@ -74,6 +74,15 @@ body { display: flex; align-items: center; justify-content: center; }
   z-index: 5;
 }
 .touch #audioCtl { top: 1.2cqw; bottom: auto; }
+
+/* Indoors the room fills the whole screen, so on touch devices the HUD shrinks
+   to fit on the top wall instead of hiding furniture and people behind it. */
+.touch.indoor #hud { top: 1cqw; width: 19cqw; font-size: 1.15cqw; opacity: 0.9; }
+.touch.indoor #hud .stat { margin-bottom: 0.3cqw; }
+.touch.indoor #hud .stat label { margin-bottom: 0.1cqw; }
+.touch.indoor #hud .bar { height: 0.8cqw; }
+.touch.indoor #hud .stat.money span { font-size: 1.5cqw; }
+.touch.indoor #hud #goal { display: none; }
 #audioCtl button {
   background: none;
   border: 0;
@@ -228,3 +237,7 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
     background: #b03a2e; font-size: 13px; pointer-events: none;
   }
 }
+
+/* Indoors on touch: keep the audio buttons beside the HUD, away from wall decor. */
+.touch.indoor #audioCtl { top: 1cqw; left: calc(max(2cqw, env(safe-area-inset-left)) + 20.5cqw); right: auto; padding: 0.2cqw 0.6cqw; opacity: 0.75; }
+.touch.indoor #volRange { display: none; }

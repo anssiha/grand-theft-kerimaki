@@ -64,3 +64,8 @@
 - Logic cost measured at about 0.05 ms per frame.
 - Audio controls moved to the bottom right on desktop so they no longer cover the dartboard.
 - README, DESIGN (Finnish) and PLAN updated.
+
+## Phase 8: playtest fixes
+- The anthill moved from the middle of the Harjumaja sand field into the west woods (the sand field now starts at x=150, with a dense grove around a clearing). The mound is taller and drawn as a dome.
+- Touch devices: inside rooms the HUD shrinks to the top wall, the goal box is hidden, and the audio buttons sit next to it instead of covering wall decor. The HUD respects `safe-area-inset-left` (notches).
+- New place: the health centre (Terveyskeskus, nurse Helmi, beds, eye chart, scale). Hitting a solid object at `crashSpeed` (125) or faster blacks you out and you wake up there: fee up to `hospitalFee`, promille cut to 40 %, `crashMinutes` of game time pass, police heat is cleared, the wreck stays where it hit. New achievement and gossip line. Tests: `tests/crash.js`.
