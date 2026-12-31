@@ -47,7 +47,7 @@
     <div id="journal" hidden>
       <h2 id="jTitle">MUISTIKIRJA</h2>
       <div id="jBody"></div>
-      <p class="warn">[J] tai [E] sulje · ↑↓ selaa</p>
+      <p class="warn" id="jHint">[J], [E] tai [Esc] sulje · ↑↓ selaa</p>
     </div>
 
     <div id="menu" hidden>
@@ -73,11 +73,7 @@
     <div id="title" class="overlay">
       <h1>KERIMÄKI<br>NOIR</h1>
       <p class="tagline">Etsi Kimmo. Juo olutta. Tee huonoja päätöksiä.</p>
-      <ul class="controls" id="titleControls">
-        <li><b>WASD / nuolet</b> liiku</li>
-        <li><b>Shift</b> juokse</li>
-        <li><b>E / väli</b> puhu, nouse ajoneuvoon, poistu ajoneuvosta</li>
-      </ul>
+      <ul class="controls" id="titleControls"><!-- filled in by journal.js --></ul>
       <p class="start" id="titleStart">[E] Aloita</p>
       <p class="cont" id="titleContinue" hidden>[C] Jatka tallennuksesta</p>
       <p class="cont upd" id="titleUpdate" hidden>[U] Uusi versio saatavilla: päivitä (peli jatkuu tallennuksesta)</p>

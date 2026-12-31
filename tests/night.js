@@ -69,9 +69,14 @@ check('achievements defined', ['pokkariystava', 'kana', 'tynnyri', 'sormus', 'y√
 g.state = 'play'; g.scene = 'out'; g.money = 77; GTK.save.clear();
 press('Escape'); step(2);
 check('Esc opens the pause menu', g.state === 'menu');
-press('KeyE'); step(2);
+press('KeyS'); step(1); press('KeyE'); step(2);
 check('Tallenna nyt saves', GTK.save.has() && g.state === 'play');
-press('Escape'); step(2); press('KeyS'); step(1); press('KeyE'); step(2);
+press('Escape'); step(2); press('Escape'); step(2);
+check('Esc inside the pause menu just continues', g.state === 'play');
+press('Escape'); step(2); press('KeyS'); step(1); press('KeyS'); step(1); press('KeyE'); step(2);
+check('Ohjeet opens the help page', g.state === 'journal' && /OHJEET/.test(h.els.jTitle.textContent));
+press('Escape'); step(2); check('Esc closes the help page', g.state === 'play');
+press('Escape'); step(2); press('KeyS'); step(1); press('KeyS'); step(1); press('KeyS'); step(1); press('KeyE'); step(2);
 check('restart asks for confirmation', g.state === 'menu');
 press('KeyS'); step(1); press('KeyE'); step(2);
 check('confirmed restart clears save and shows title', !GTK.save.has() && g.state === 'title', g.state);

@@ -79,7 +79,9 @@ GTK.touch = (function () {
     document.body.classList.add('touch');
     build();
     const set = (id, txt) => { const e = document.getElementById(id); if (e) e.innerHTML = txt; };
-    set('titleControls', '<li><b>Vasen peukalo</b> liiku</li><li><b>JUOKSE</b> pidä pohjassa</li><li><b>E</b> puhu, nouse, poistu, jatka</li><li><b>➤</b> vaihda nuoli</li>');
+    set('titleControls', GTK.journal.helpList(true));
+    set('jHint', 'Sulje: napauta E tai 📓');
+    set('dartHint', '➤ lopeta');
     set('titleStart', 'Napauta aloittaaksesi');
     set('endStart', 'Napauta uudestaan');
   }

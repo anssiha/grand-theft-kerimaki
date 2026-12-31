@@ -192,3 +192,9 @@
 
 ## Phase 31: new name (uncommitted work)
 - The game is now called "Kerimäki Noir" (title screen, page title, app name, README and design docs). The title-screen tagline is "Etsi Kimmo. Juo olutta. Tee huonoja päätöksiä." The repository and Pages URL keep the old name.
+
+## Phase 32: instructions and menus reviewed (uncommitted work)
+- One list of controls (`GTK.journal.helpList`) feeds the title screen (keyboard or touch variant, now complete: J, K, P, Tab, Esc, M and the touch buttons 📓 🗺 📱 ➤ ☰) and a new "Ohjeet" help page with goal, money, drunkenness and saving tips.
+- Pause menu reordered: Jatka peliä (Esc also continues), Tallenna nyt, Ohjeet, Aloita alusta.
+- Menu hints are device-aware ("Napauta valintaa" on touch) and hide "peruuta" for required choices; the journal/map footer mentions Esc (touch: E or 📓); K closes the map; the darts hint says ➤ on touch.
+- Test: `tests/help.js`; `tests/night.js` updated for the new pause menu order.

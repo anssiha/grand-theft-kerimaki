@@ -20,8 +20,8 @@ python3 -m http.server 8000
 | Shift | Run |
 | E / Space / Enter | Talk, enter or exit a vehicle, advance dialogue |
 | J | Open or close the journal (clues and favours) |
-| K | Village map (shows only places you have visited) |
-| Esc | Pause menu: save now or start over (Esc also closes the journal, map and menus) |
+| K | Village map (shows only places you have visited; K again closes it) |
+| Esc | Pause menu: continue, save now, controls help, start over (Esc also closes the journal, map and menus) |
 | P | Phone (call Kimmo and others) |
 | Tab | Switch the HUD arrow between the Kimmo lead and the current favour |
 | M | Mute / unmute (there is also a volume slider in the HUD) |

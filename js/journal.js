@@ -16,6 +16,40 @@ GTK.journal = (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
+  // ---- Help: one list of controls, shared by the title screen and the pause menu --------
+  const KEYS = [
+    ['WASD / nuolet', 'liiku, ajoneuvossa kaasu ja ohjaus'],
+    ['Shift', 'juokse'],
+    ['E / väli', 'puhu, nouse ja poistu ajoneuvosta, jatka'],
+    ['J', 'muistikirja: vihjeet ja palvelukset'],
+    ['K', 'kartta käymistäsi paikoista'],
+    ['P', 'puhelin: soita, lehti, radio, taksi'],
+    ['Tab', 'vaihda ruudun nuolen kohde'],
+    ['Esc', 'valikko: tallenna, ohjeet, alusta'],
+    ['M', 'äänet pois ja päälle'],
+  ];
+  const TOUCH = [
+    ['Vasen peukalo', 'liiku'],
+    ['JUOKSE', 'pidä pohjassa'],
+    ['E', 'puhu, nouse, poistu, jatka'],
+    ['📓', 'muistikirja: vihjeet ja palvelukset'],
+    ['🗺', 'kartta käymistäsi paikoista'],
+    ['📱', 'puhelin: soita, lehti, radio, taksi'],
+    ['➤', 'vaihda ruudun nuolen kohde'],
+    ['☰', 'valikko: tallenna, ohjeet, alusta'],
+  ];
+  const isTouch = () => !!(GTK.touch && GTK.touch.isOn());
+  const helpRows = (touch) => (touch === undefined ? isTouch() : touch) ? TOUCH : KEYS;
+  const helpList = (touch) => helpRows(touch).map(([k, d]) => '<li><b>' + esc(k) + '</b> ' + esc(d) + '</li>').join('');
+  function openHelp() {
+    openHtml('OHJEET',
+      '<ul class="helpKeys">' + helpList() + '</ul>' +
+      '<p><b>Tavoite.</b> Etsi Kimmo. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
+      '<p><b>Raha.</b> Palauta pulloja K-marketin koneeseen, tee palveluksia kyläläisille tai kalasta.</p>' +
+      '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (sänky, punkka tai katsomon alla) tai soittamalla taksin, kun on rahaa.</p>' +
+      '<p><b>Tallennus.</b> Peli tallentuu itsestään. Otsikkoruudusta voi jatkaa tallennuksesta.</p>');
+  }
+
   // ---- Open favours -----------------------------------------------------------
   function openFavours() {
     const q = g.q, out = [];
@@ -85,7 +119,7 @@ GTK.journal = (function () {
   }
 
   function update(dt) {
-    if (input.consume('journal') || input.consume('menu') || input.consume('act')) { close(); return; }
+    if (input.consume('journal') || input.consume('menu') || input.consume('map') || input.consume('act')) { close(); return; }
     const dy = (input.held('down') ? 1 : 0) - (input.held('up') ? 1 : 0);
     if (dy) $('jBody').scrollTop += dy * dt * 260;
   }
@@ -109,7 +143,9 @@ GTK.journal = (function () {
     menu.spec = spec; menu.sel = 0;
     g.state = 'menu';
     $('menuTitle').textContent = spec.title || '';
-    $('menuHint').textContent = spec.required ? '↑↓ valitse · [E] ok' : '↑↓ valitse · [E] ok · [J] tai [Esc] peruuta';
+    $('menuHint').textContent = isTouch()
+      ? (spec.required ? 'Napauta valintaa' : 'Napauta valintaa · 📓 peruuta')
+      : (spec.required ? '↑↓ valitse · [E] ok' : '↑↓ valitse · [E] ok · [J] tai [Esc] peruuta');
     paintMenu();
     $('menu').hidden = false;
   }
@@ -132,5 +168,9 @@ GTK.journal = (function () {
 
   g.openMenu = openMenu;
 
-  return { openHtml, open, close, update, render, openMenu, menuUpdate, openFavours };
+  // The title screen lists the same controls (touch.js swaps in the touch list when needed).
+  const tc = document.getElementById('titleControls');
+  if (tc) tc.innerHTML = helpList(false);
+
+  return { openHtml, openHelp, helpList, open, close, update, render, openMenu, menuUpdate, openFavours };
 })();

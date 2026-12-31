@@ -55,19 +55,21 @@ GTK.save = (function () {
     return true;
   }
 
-  // Pause menu (M, or the ☰ button on touch): save now, or wipe the save and start over.
+  // Pause menu (Esc, or the ☰ button on touch): continue, save now, read the controls, or wipe the save and start over.
   function openMenu() {
     if (g.state !== 'play') return;
     g.openMenu({
       title: 'VALIKKO',
       options: [
-        { label: 'Tallenna nyt', note: has() ? 'peli tallentuu myös itsestään' : 'ei vielä tallennusta' },
-        { label: 'Aloita alusta', note: 'poistaa tallennuksen' },
         { label: 'Jatka peliä' },
+        { label: 'Tallenna nyt', note: has() ? 'peli tallentuu myös itsestään' : 'ei vielä tallennusta' },
+        { label: 'Ohjeet', note: 'näppäimet ja vinkit' },
+        { label: 'Aloita alusta', note: 'poistaa tallennuksen' },
       ],
       onPick(i) {
-        if (i === 0) { g.state = 'play'; g.toast(save() ? 'Peli tallennettu.' : 'Tallennus ei onnistunut (selaimen tila estää).', 2.5); return; }
-        if (i === 1) {
+        if (i === 1) { g.state = 'play'; g.toast(save() ? 'Peli tallennettu.' : 'Tallennus ei onnistunut (selaimen tila estää).', 2.5); return; }
+        if (i === 2) { GTK.journal.openHelp(); return; }
+        if (i === 3) {
           g.openMenu({
             title: 'ALOITETAANKO ALUSTA?',
             options: [{ label: 'Ei, jatka peliä' }, { label: 'Kyllä, poista tallennus ja aloita alusta', note: 'ei voi perua' }],
