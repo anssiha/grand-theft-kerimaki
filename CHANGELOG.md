@@ -101,3 +101,6 @@
 - New `js/sidequests.js` with three side stories wrapped around existing dialogue: Sepi's gold tooth, the pike murder at the museum (two testimonies, then confront Taisto) and flowers from Matti to Pirkko. They appear in the journal and the objective arrow, and are saved in `g.q`.
 - New pickups: gold tooth and flowers (hidden until their quest is active).
 - Tests: `tests/sidequests.js`.
+
+## Phase 13b: ambient graphics
+- Sunlight glints on the lake, chimney smoke from houses, birds by day, fireflies at night, and trees that sway slightly in the wind (all drawn dynamically in `render.js`, outdoors only).

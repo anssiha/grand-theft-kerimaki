@@ -1047,6 +1047,67 @@ GTK.render = (function () {
     ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(x) - 1, by + 11, 3, 2);
   }
 
+  // ---- Ambient life (outdoors only) -----------------------------------------
+
+  // Sunlight glints on the lake.
+  function drawWaterGlints(ctx, g, vis) {
+    const t = g.time;
+    GTK.world.water.forEach((r) => {
+      if (!vis(r.x + r.w / 2, r.y + r.h / 2, Math.max(r.w, r.h))) return;
+      const n = Math.min(70, Math.floor(r.w * r.h / 900));
+      for (let i = 1; i <= n; i++) {
+        const gx = r.x + (i * 131 + (i * i * 17)) % r.w, gy = r.y + (i * 89 + i * i * 7) % r.h;
+        if (!vis(gx, gy, 4)) continue;
+        const a = Math.sin(t * 1.6 + i * 1.7);
+        if (a < 0.55) continue;
+        ctx.fillStyle = 'rgba(255,255,255,' + ((a - 0.55) * 1.2).toFixed(2) + ')';
+        ctx.fillRect(Math.round(gx), Math.round(gy), 3, 1);
+      }
+    });
+  }
+
+  // Chimney smoke from the houses.
+  function drawSmoke(ctx, g, vis) {
+    const t = g.time;
+    GTK.world.buildings.forEach((b) => {
+      if (b.style && b.style !== 'house') return;
+      if (b.w < 60 || !vis(b.x + b.w / 2, b.y, b.w)) return;
+      const cx = Math.round(b.x + b.w * 0.78), cy = b.y + 2;
+      ctx.fillStyle = '#4a3a34'; ctx.fillRect(cx - 2, cy - 4, 5, 7);
+      for (let i = 0; i < 4; i++) {
+        const ph = (t * 0.3 + i * 0.25 + b.x * 0.013) % 1;
+        const x = cx + Math.sin(ph * 6 + b.x) * 2 + ph * 9, y = cy - 4 - ph * 28, rad = 1.5 + ph * 3.5;
+        ctx.fillStyle = 'rgba(210,210,215,' + ((1 - ph) * 0.45).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+  }
+
+  // A few birds high over the village by day, fireflies near the player at night.
+  function drawSky(ctx, g, vis) {
+    const t = g.time, W = GTK.world, dark = GTK.clock ? GTK.clock.darkness(g) : 0;
+    if (dark < 0.35) {
+      for (let i = 0; i < 5; i++) {
+        const x = (t * (14 + i * 3) + i * 560) % (W.w + 200) - 100, y = 260 + i * 240 + Math.sin(t * 0.5 + i) * 18;
+        if (!vis(x, y, 12)) continue;
+        const flap = Math.sin(t * 9 + i * 2) > 0 ? 2 : -1;
+        ctx.fillStyle = 'rgba(20,20,30,0.18)'; ctx.fillRect(Math.round(x) + 3, Math.round(y) + 26, 3, 1);   // shadow on the ground
+        ctx.fillStyle = '#20202a';
+        ctx.fillRect(Math.round(x) - 3, Math.round(y) - flap, 3, 1); ctx.fillRect(Math.round(x), Math.round(y), 1, 1); ctx.fillRect(Math.round(x) + 1, Math.round(y) - flap, 3, 1);
+      }
+    } else {
+      const pl = g.player;
+      for (let i = 0; i < 16; i++) {
+        const bx = pl.x + ((i * 97) % 300) - 150, by = pl.y + ((i * 53) % 190) - 95;
+        const x = bx + Math.sin(t * 0.7 + i * 2.3) * 14, y = by + Math.cos(t * 0.9 + i * 1.3) * 9;
+        const a = Math.max(0, Math.sin(t * 1.3 + i * 4.1)) * Math.min(1, (dark - 0.35) * 2);
+        if (a < 0.05) continue;
+        ctx.fillStyle = 'rgba(210,255,110,' + (a * 0.9).toFixed(2) + ')'; ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+        ctx.fillStyle = 'rgba(210,255,110,' + (a * 0.25).toFixed(2) + ')'; ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 3, 3);
+      }
+    }
+  }
+
   function drawScene(ctx, g) {
     const W = GTK.world, cam = g.cam, vw = GTK.config.viewW, vh = GTK.config.viewH;
     const outside = g.scene === 'out';
@@ -1074,6 +1135,8 @@ GTK.render = (function () {
     }
     for (const p of g.pickups) if (p.alive && p.scene === g.scene && g.pickupVisible(p) && vis(p.x, p.y, 20)) drawPickup(ctx, p, g.time);
 
+    if (outside) { drawWaterGlints(ctx, g, vis); drawSmoke(ctx, g, vis); }
+
     const list = [];
     if (outside) {
       for (const t of W.trees) if (vis(t.x, t.y, 30) && !(t.gate && g.flags.dressed)) list.push({ y: t.y, k: 't', o: t });
@@ -1092,7 +1155,13 @@ GTK.render = (function () {
     };
 
     for (const e of list) {
-      if (e.k === 't') drawTree(ctx, e.o);
+      if (e.k === 't') {
+        // The wind: a slight shear around the trunk, different per tree.
+        const k = Math.sin(g.time * 1.4 + e.o.x * 0.013 + e.o.y * 0.007) * 0.035 * (e.o.s || 1);
+        ctx.save(); ctx.translate(e.o.x, e.o.y); ctx.transform(1, 0, k, 1, 0, 0); ctx.translate(-e.o.x, -e.o.y);
+        drawTree(ctx, e.o);
+        ctx.restore();
+      }
       else if (e.k === 'n') {
         if (e.o.animal === 'hirvi') drawMoose(ctx, e.o);
         else if (e.o.bike) {
@@ -1123,6 +1192,7 @@ GTK.render = (function () {
     for (const c of g.chasers) {
       if (c.scene === g.scene && c.bubble && vis(c.x, c.y, 30)) drawBubble(ctx, c.x, c.y, c.bubble.text);
     }
+    if (outside) drawSky(ctx, g, vis);
     // Hallucinations: translucent things that are not really there.
     for (const v of g.visions) drawVision(ctx, v, g.time);
     for (const n of npcs) {
