@@ -161,4 +161,4 @@ Vihje "vene" paljastaa laiturin ja Kimmon. Kimmo nukkuu veneessä museon takana,
 - [x] **Vaihe 11: vihjeet pelaajalle.** Kaikki 12 vihjettä hahmoihin, repliikit, sivuhahmojen reaktiot, vihjeiden portit.
 - [x] **Vaihe 12: loppu.** Laituri ja soutuvene, Kimmo, hauki pois museosta, Pokkari laiturilla, loppu `kimmo` ja sen variantit, saavutukset.
 - [x] **Vaihe 13: sivutarinat ja grafiikka.** Vähintään kolme sivutarinaa (esim. Hauki-murha, Sepin jakkara, Pirkon ja Matin kukat), grafiikan parannuksia (veden animaatio, savu, linnut, yötaivas, tuuli puissa).
-- [ ] **Vaihe 14: viimeistely.** Testit, tasapainotus, fuzz, README/DESIGN/CHANGELOG, ruutukaappaukset.
+- [x] **Vaihe 14: viimeistely.** Testit, tasapainotus, fuzz, README/DESIGN/CHANGELOG, ruutukaappaukset.
