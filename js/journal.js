@@ -109,6 +109,7 @@ GTK.journal = (function () {
     menu.spec = spec; menu.sel = 0;
     g.state = 'menu';
     $('menuTitle').textContent = spec.title || '';
+    $('menuHint').textContent = spec.required ? '↑↓ valitse · [E] ok' : '↑↓ valitse · [E] ok · [J] tai [Esc] peruuta';
     paintMenu();
     $('menu').hidden = false;
   }

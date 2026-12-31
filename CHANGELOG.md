@@ -172,3 +172,16 @@
 ## Phase 27: taxi home and an angry Opa (uncommitted work)
 - Taxi: from the phone menu you can order a taxi when you are drunk (1.5 per mille or more) and outdoors. The fare is 5-14 € depending on distance and the ride ends in Kimmo's flat with the sleep menu open. Not available when sober, broke or indoors. Pokkari mentions it when he sends you away. Test: `tests/taxi.js`.
 - Opa rages whenever his car has been egged, with more fury the more hits it has taken, and wonders who did it (also on a first meeting). The revenge storyline is dropped.
+
+## Phase 28: sound world and slurred speech (uncommitted work)
+- Audio (still no sound files, all WebAudio synthesis): continuous ambience beds (wind that grows with rain, water near the lake, pond and river, a pub crowd murmur, mains hum in the flat and K-market, a detuned drone in the dream world and during a power cut); random one-shots (birdsong by day, crickets and an owl at night, a distant dog, a far-off church bell on the hour, clinking glasses and laughter in pubs, a dripping tap, hissing sauna stove, hen and duck sounds nearby, a heartbeat when badly hungover).
+- Event sounds for clues, quest progress, egg splats, casting and catching fish, bottle returns, the power going off and on, the journal, menu ticks and dialogue advance; footsteps differ indoors, outdoors and in water.
+- Title screen has its own music, the village goes silent in a power cut, and music sinks at night, in rain and during dialogue.
+- Your own dialogue lines come out slowly and in fits and starts above 1.5 per mille (up to 40 % slower, with pauses at spaces and punctuation). NPC speech is unaffected. Tests: `tests/audio.js` (extended), `tests/slowspeech.js`.
+
+## Phase 29: conversation rhythm and story fix (uncommitted work)
+- Dialogue can now ask the player questions: a line with `opts` opens a menu (`{ text, opts: [{ label, say?, lines, ask?, after? }] }`). The chosen label is spoken by the player, the answer follows, and `ask: true` brings the question back minus the answered option. The answer is required (cancel just asks again). Menu hint hides "peruuta" for these.
+- Long dialogue lines are cut automatically at sentence ends (about 125 characters per box).
+- Reworked as conversations with questions: the intro (help on request), Reijo, Kosti, Aaro's story, Pokkari's teddy scene, the priest's first meeting and Matti's beer request. By convention the last option is the one that moves the story on.
+- Story fix: the hero starts in the flat's bathroom, so Reijo now says he carried the hero to Kimmo's flat after the hero fell asleep in the anthill. The clue text and Kimmo's finale were updated to match.
+- `tests/harness.js` `talkAll` answers dialogue questions with the last option. New test: `tests/choices.js`.

@@ -234,10 +234,58 @@ GTK.game = (function () {
 
   // ---- Dialogue ----------------------------------------------------------
 
+  // Lines may be plain strings (spoken by `name`) or { who, text }. A long line is cut at a
+  // sentence end so that no box holds a wall of text. A line with `opts` is a question to the
+  // player: { text, opts: [{ label, say?, lines, ask?, after? }] }. Picking an option plays its
+  // lines; `ask: true` brings the question back (minus that option) afterwards.
+  const LONG_LINE = 125;
+  function splitLong(who, text) {
+    if (text.length <= LONG_LINE) return [{ who, text }];
+    const parts = text.match(/[^.!?…]+[.!?…]+["”]?\s*|[^.!?…]+$/g) || [text];
+    const out = []; let cur = '';
+    for (const s of parts) {
+      if (cur && (cur + s).length > LONG_LINE) { out.push(cur.trim()); cur = ''; }
+      cur += s;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out.map(t => ({ who, text: t }));
+  }
+  function normLines(name, lines) {
+    const out = [];
+    for (const l of lines) {
+      if (typeof l === 'string') out.push(...splitLong(name, l));
+      else if (l.opts) out.push(Object.assign({ who: name, text: '' }, l));
+      else out.push(...splitLong(l.who, l.text).map(x => Object.assign({}, l, x)));
+    }
+    return out;
+  }
+
+  function askChoice(d) {
+    const ln = d.lines[d.i];
+    g.openMenu({
+      title: ln.title || 'Mitä sanot?', required: true,
+      options: ln.opts.map(o => ({ label: o.label, note: o.note })),
+      onPick(i) {
+        if (i < 0) { askChoice(d); return; }              // an answer is required
+        const o = ln.opts[i];
+        g.state = 'dialog';
+        const ins = [];
+        if (o.say !== null) ins.push({ who: 'Sinä', text: o.say || o.label });
+        ins.push(...normLines(d.name, o.lines || []));
+        const left = ln.opts.filter((_, k) => k !== i);
+        if (o.ask && left.length) ins.push(Object.assign({}, ln, { opts: left }));
+        if (o.after) o.after();
+        d.lines.splice(d.i, 1, ...ins);
+        d.shown = 0; d.stall = 0; d.lastStall = 0;
+        if (d.i >= d.lines.length) closeDialog();
+      },
+    });
+  }
+
   function openDialog(name, lines, after) {
     g.state = 'dialog';
     // Lines may be plain strings (spoken by `name`) or { who, text }.
-    const norm = lines.map(l => (typeof l === 'string' ? { who: name, text: l } : l));
+    const norm = normLines(name, lines);
     g.dlg = { name, lines: norm, i: 0, shown: 0, after };
     el.dialog.hidden = false;
     el.dlgName.textContent = norm[0].who;
@@ -255,13 +303,28 @@ GTK.game = (function () {
   function dialogUpdate(dt) {
     const d = g.dlg;
     const line = d.lines[d.i].text;
-    d.shown = Math.min(line.length, d.shown + dt * 55);
+    if (d.lines[d.i].opts && line === '') { askChoice(d); return; }
+    // Very drunk: your own words come out slowly, in fits and starts.
+    let rate = 55;
+    if (d.lines[d.i].who === 'Sinä' && g.promille > 1.5) {
+      const slow = Math.min(1, (g.promille - 1.5) / 1.5);
+      d.stall = Math.max(0, (d.stall || 0) - dt);
+      const ch = line.charAt(Math.floor(d.shown));
+      if (d.stall <= 0 && Math.floor(d.shown) > (d.lastStall || 0) && /[ ,.!?…]/.test(ch) && Math.random() < 0.35 + slow * 0.4) {
+        d.stall = 0.25 + slow * 0.7 * Math.random();
+        d.lastStall = Math.floor(d.shown);
+      }
+      rate = d.stall > 0 ? 0 : 55 - slow * 33;
+    }
+    d.shown = Math.min(line.length, d.shown + dt * rate);
     if (input.consume('act')) {
       if (d.shown < line.length) {
         d.shown = line.length;
+      } else if (d.lines[d.i].opts) {
+        askChoice(d); return;
       } else {
         d.i++;
-        d.shown = 0;
+        d.shown = 0; d.stall = 0; d.lastStall = 0;
         if (d.i >= d.lines.length) { closeDialog(); return; }
       }
     }

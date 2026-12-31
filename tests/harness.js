@@ -73,7 +73,15 @@ module.exports = function load() {
     key(code, down) { (listeners[down ? 'keydown' : 'keyup'] || []).forEach((f) => f({ code, preventDefault() {} })); },
     step(n) { for (let i = 0; i < n; i++) { t += 16; raf(t); } },
     press(c) { api.key(c, true); api.key(c, false); },
-    talkAll() { let n = 0; while (g.state === 'dialog' && n++ < 80) { api.step(90); api.press('KeyE'); api.step(2); } },
+    // Presses through a conversation. Questions to the player (a menu while a dialogue is open) get
+    // the last option, which by convention is the one that moves the story on.
+    talkAll() {
+      let n = 0;
+      while ((g.state === 'dialog' || (g.state === 'menu' && g.dlg)) && n++ < 120) {
+        if (g.state === 'menu') { api.press('ArrowUp'); api.step(1); api.press('KeyE'); api.step(2); continue; }
+        api.step(90); api.press('KeyE'); api.step(2);
+      }
+    },
     npc(id, scene) { return g.npcs.find((n) => n.id === id && n.scene === (scene || 'out')); },
     visit(id, scene) { const n = api.npc(id, scene); g.player.x = n.x; g.player.y = n.y + 8; api.step(2); api.press('KeyE'); api.step(2); api.talkAll(); },
     // Test bookkeeping

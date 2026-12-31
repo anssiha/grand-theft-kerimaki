@@ -79,11 +79,15 @@ GTK.audio = (function () {
   }
 
   let noiseBuf = null;
-  function noise(o) {
+  function getNoise() {
     if (!noiseBuf) {
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
+    return noiseBuf;
+  }
+  function noise(o) {
+    getNoise();
     const t0 = o.t === undefined ? now() : o.t;
     const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
     const f = ctx.createBiquadFilter(); f.type = o.ftype || 'lowpass';
@@ -102,7 +106,11 @@ GTK.audio = (function () {
   // ---- Sound effects ---------------------------------------------------
 
   const SFX = {
-    step(g) { noise({ f: 700 + Math.random() * 400, d: 0.05, v: 0.05 }); },
+    step(g) {
+      if (g && g.scene !== 'out') { tone({ type: 'sine', f: 140 + Math.random() * 40, f2: 90, d: 0.05, v: 0.07 }); noise({ f: 2200, d: 0.03, v: 0.025 }); }
+      else if (g && g.swimming) noise({ f: 1400, f2: 500, d: 0.12, v: 0.07 });
+      else noise({ f: 500 + Math.random() * 300, d: 0.06, v: 0.045 });
+    },
     pickup() { tone({ type: 'square', f: 660, d: 0.07, v: 0.12 }); tone({ type: 'square', f: 990, t: now() + 0.07, d: 0.1, v: 0.12 }); },
     coin() { tone({ type: 'square', f: 988, d: 0.06, v: 0.12 }); tone({ type: 'square', f: 1319, t: now() + 0.06, d: 0.25, v: 0.12 }); },
     pay() { tone({ type: 'triangle', f: 300, f2: 150, d: 0.18, v: 0.2 }); },
@@ -125,11 +133,32 @@ GTK.audio = (function () {
     alert() { tone({ type: 'square', f: 880, d: 0.1, v: 0.12 }); tone({ type: 'square', f: 660, t: now() + 0.1, d: 0.15, v: 0.12 }); },
     fine() { tone({ type: 'sawtooth', f: 200, f2: 100, d: 0.4, v: 0.2 }); },
     win() { [523, 659, 784, 1047].forEach((f, i) => tone({ type: 'square', f, t: now() + i * 0.14, d: 0.3, v: 0.14 })); },
+    // --- phase 28 ---
+    clue() { [659, 784, 988].forEach((f, i) => { tone({ type: 'triangle', f, t: now() + i * 0.09, d: 0.35, v: 0.14 }); tone({ type: 'sine', f: f * 2, t: now() + i * 0.09, d: 0.5, v: 0.04 }); }); },
+    quest() { [392, 494, 587, 784].forEach((f, i) => tone({ type: 'square', f, t: now() + i * 0.1, d: i === 3 ? 0.5 : 0.14, v: 0.1 })); },
+    splat() { noise({ f: 900, f2: 200, d: 0.25, v: 0.3, a: 0.003 }); tone({ type: 'sine', f: 220, f2: 70, d: 0.18, v: 0.25 }); noise({ f: 3000, d: 0.04, v: 0.08, ftype: 'highpass' }); },
+    cast() { noise({ f: 800, f2: 3500, d: 0.28, v: 0.1, ftype: 'bandpass', a: 0.05 }); },
+    splash() { noise({ f: 1500, f2: 300, d: 0.4, v: 0.2, a: 0.01 }); tone({ type: 'sine', f: 500, f2: 200, d: 0.15, v: 0.12 }); },
+    cluck() { const t = now(); [0, 0.07, 0.2].forEach((o, i) => tone({ type: 'square', f: 520 + i * 90, f2: 380 + i * 60, t: t + o, d: 0.06, v: 0.07 })); },
+    quack() { tone({ type: 'sawtooth', f: 420, f2: 280, d: 0.14, v: 0.06 }); tone({ type: 'square', f: 440, f2: 300, t: now() + 0.17, d: 0.12, v: 0.05 }); },
+    powerdown() { tone({ type: 'sawtooth', f: 180, f2: 30, d: 1.2, v: 0.22, a: 0.01 }); noise({ f: 300, d: 0.5, v: 0.12 }); tone({ type: 'sine', f: 1200, f2: 100, d: 0.5, v: 0.07 }); },
+    powerup() { tone({ type: 'sawtooth', f: 40, f2: 200, d: 0.7, v: 0.16, a: 0.2 }); tone({ type: 'square', f: 1760, t: now() + 0.7, d: 0.08, v: 0.06 }); },
+    rustle() { noise({ f: 5000, d: 0.22, v: 0.07, ftype: 'highpass', a: 0.04 }); noise({ f: 3500, d: 0.18, v: 0.06, ftype: 'highpass', t: now() + 0.12, a: 0.03 }); },
+    rattle() { for (let i = 0; i < 14; i++) tone({ type: 'square', f: 1800 + Math.random() * 1200, t: now() + i * 0.07, d: 0.03, v: 0.05 }); noise({ f: 400, d: 1.0, v: 0.08 }); },
+    hiss() { noise({ f: 6000, d: 1.6, v: 0.14, ftype: 'highpass', a: 0.1 }); },
+    clink() { tone({ type: 'sine', f: 2900 + Math.random() * 600, d: 0.09, v: 0.05 }); tone({ type: 'sine', f: 4400, t: now() + 0.03, d: 0.06, v: 0.03 }); },
+    laugh() { const t = now(), b = 280 + Math.random() * 160; for (let i = 0; i < 5; i++) tone({ type: 'sawtooth', f: b * (1 + (i % 2) * 0.12), f2: b * 0.85, t: t + i * 0.13, d: 0.09, v: 0.035 }); },
+    bark() { const t = now(); [0, 0.32].forEach((o) => { noise({ f: 900, d: 0.09, v: 0.05, ftype: 'bandpass', t: t + o }); tone({ type: 'sawtooth', f: 330, f2: 190, t: t + o, d: 0.1, v: 0.05 }); }); },
+    thump() { tone({ type: 'sine', f: 70, f2: 38, d: 0.14, v: 0.28 }); },
+    tick() { tone({ type: 'square', f: 1400, d: 0.02, v: 0.03 }); },
+    ghost() { const f = 200 + Math.random() * 400; tone({ type: 'sine', f, f2: f * 1.5, d: 1.6, v: 0.05, a: 0.5, detune: 30 }); tone({ type: 'sine', f: f * 1.01, f2: f * 1.52, d: 1.6, v: 0.05, a: 0.5, detune: -30 }); },
+    owl() { tone({ type: 'sine', f: 400, f2: 340, d: 0.4, v: 0.05, a: 0.08 }); tone({ type: 'sine', f: 380, f2: 320, t: now() + 0.55, d: 0.6, v: 0.05, a: 0.08 }); },
+    bellfar() { tone({ type: 'sine', f: 330, d: 2.4, v: 0.04, a: 0.01 }); tone({ type: 'sine', f: 330 * 2.76, d: 1.2, v: 0.012, a: 0.01 }); },
   };
 
   function sfx(name) {
     if (!ctx || muted || ctx.state !== 'running') return;
-    const f = SFX[name]; if (f) f();
+    const f = SFX[name]; if (f) f(GTK.game && GTK.game.state);
   }
 
   // ---- Dialogue voices ---------------------------------------------------
@@ -230,6 +259,16 @@ GTK.audio = (function () {
         }
       },
     },
+    otsikko: {  // title screen: a lonely arpeggio over a drifting pad
+      bpm: 76, beats: 4, prog: [[57, 1], [53, 0], [48, 0], [55, 0]],
+      beat(tr, t, beat, ch, bar, dur) {
+        const root = ch[0], sc = ch[1] ? MIN : MAJ;
+        if (beat === 0) for (const iv of [0, 7]) tone({ type: 'sine', f: midi(root - 12 + iv), t, d: dur * 3.8, v: 0.18, a: 0.3, bus: musicBus });
+        const ar = [0, 4, 7, 12][beat % 4], third = ch[1] ? 3 : 4;
+        tone({ type: 'triangle', f: midi(root + 12 + (ar === 4 ? third : ar)), t, d: dur * 0.9, v: 0.09, bus: musicBus });
+        if (beat === 2 && Math.random() < 0.6) tone({ type: 'sine', f: midi(root + 24 + sc[Math.floor(Math.random() * 5)]), t: t + dur / 2, d: dur * 1.2, v: 0.05, bus: musicBus });
+      },
+    },
     urut: {     // church organ, slow chords
       bpm: 52, beats: 4, prog: [[48, 0], [53, 0], [55, 0], [48, 0]],
       beat(tr, t, beat, ch, bar, dur) {
@@ -243,7 +282,9 @@ GTK.audio = (function () {
   };
 
   function trackFor(g) {
-    if (g.state === 'title' || g.state === 'ending') return null;
+    if (g.state === 'ending') return null;
+    if (g.state === 'title') return 'otsikko';
+    if (g.scene === 'out' && GTK.blackout && GTK.blackout.active(g)) return null;       // the village is silent in a power cut
     if (g.scene === 'out') return 'humppa';
     if (g.scene === 'kirkko') return 'urut';
     if (g.scene === 'europub' || g.scene === 'koira') return 'jukebox';
@@ -252,6 +293,10 @@ GTK.audio = (function () {
 
   function updateMusic(g, dt) {
     const want = muted ? null : trackFor(g);
+    if (musicBus) {                      // the music sinks at night and under dialogue
+      const night = g.scene === 'out' && GTK.clock && GTK.clock.darkness(g) > 0.6;
+      musicBus.gain.setTargetAtTime(0.45 * (night ? 0.5 : 1) * (g.state === 'dialog' ? 0.55 : 1) * (g.rainLevel > 0.3 ? 0.8 : 1), now(), 0.4);
+    }
     if (want !== music.kind) { music.kind = want; music.next = 0; music.beat = 0; music.bar = 0; }
     if (!want || !ctx || ctx.state !== 'running') return;
     const tr = TRACKS[want];
@@ -264,6 +309,139 @@ GTK.audio = (function () {
       music.next += spb * (1 + Math.min(0.25, g.promille * 0.06));
       if (++music.beat >= tr.beats) { music.beat = 0; music.bar++; }
     }
+  }
+
+  // ---- Ambience -----------------------------------------------------------------
+  // Continuous beds (wind, water, pub crowd, mains hum, dream drone) fade in and out with
+  // where you are; random one-shots (birds, crickets, an owl, a distant dog, church bells,
+  // clinking glasses, laughter, a dripping tap, a hen) are scheduled with per-type timers.
+  const amb = { ready: false, t: {}, hour: -1 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function loopNoise(type, f, q) {
+    const src = ctx.createBufferSource(); src.buffer = getNoise(); src.loop = true;
+    const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; if (q && fl.Q) fl.Q.value = q;
+    const gn = ctx.createGain(); gn.gain.value = 0.0001;
+    src.connect(fl); fl.connect(gn); gn.connect(sfxBus); src.start();
+    return { src, fl, gn };
+  }
+  function lfo(target, rate, depth) {
+    const o = ctx.createOscillator(), gn = ctx.createGain();
+    o.frequency.value = rate; gn.gain.value = depth; o.connect(gn); gn.connect(target); o.start();
+  }
+  function ensureAmbient() {
+    if (amb.ready || !ctx) return;
+    amb.wind = loopNoise('lowpass', 500, 0.7); lfo(amb.wind.gn.gain, 0.13, 0.006);
+    amb.water = loopNoise('bandpass', 900, 0.8); lfo(amb.water.fl.frequency, 0.35, 250);
+    amb.crowd = loopNoise('bandpass', 420, 0.6); lfo(amb.crowd.gn.gain, 0.4, 0.012);
+    amb.hum = { o: ctx.createOscillator(), o2: ctx.createOscillator(), gn: ctx.createGain() };
+    amb.hum.o.type = 'sine'; amb.hum.o.frequency.value = 50; amb.hum.o2.type = 'sine'; amb.hum.o2.frequency.value = 100;
+    amb.hum.gn.gain.value = 0.0001; amb.hum.o.connect(amb.hum.gn); amb.hum.o2.connect(amb.hum.gn); amb.hum.gn.connect(sfxBus); amb.hum.o.start(); amb.hum.o2.start();
+    amb.dream = { o: ctx.createOscillator(), o2: ctx.createOscillator(), gn: ctx.createGain() };
+    amb.dream.o.type = 'sawtooth'; amb.dream.o.frequency.value = 55; amb.dream.o2.type = 'sawtooth'; amb.dream.o2.frequency.value = 55.7;
+    amb.dream.gn.gain.value = 0.0001; amb.dream.o.connect(amb.dream.gn); amb.dream.o2.connect(amb.dream.gn); amb.dream.gn.connect(sfxBus); amb.dream.o.start(); amb.dream.o2.start();
+    amb.ready = true;
+  }
+  const rectDist = (r, x, y) => Math.hypot(Math.max(r.x - x, 0, x - (r.x + r.w)), Math.max(r.y - y, 0, y - (r.y + r.h)));
+
+  // fire `name` when its timer runs out, then wait rnd(lo, hi) seconds
+  function every(key, dt, lo, hi, fn) {
+    amb.t[key] = (amb.t[key] === undefined ? rnd(0.5, hi) : amb.t[key]) - dt;
+    if (amb.t[key] <= 0) { amb.t[key] = rnd(lo, hi); fn(); }
+  }
+  function chirp() {
+    const t = now(), f = rnd(2300, 4300), n = 2 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) tone({ type: 'sine', f: f * (1 + i * 0.05), f2: f * (1.25 - i * 0.04), t: t + i * 0.07, d: 0.05, v: 0.022 });
+  }
+
+  function updateAmbient(g, dt) {
+    ensureAmbient();
+    if (!amb.ready) return;
+    const out = g.scene === 'out' && g.state !== 'title';
+    const p = g.promille || 0;
+    const hour = GTK.clock ? (g.min / 60) % 24 : 12;
+    const dark = GTK.clock ? GTK.clock.darkness(g) : 0;
+    const dead = !!(GTK.blackout && GTK.blackout.active(g));
+    const k = now();
+    // beds
+    const rain = g.rainLevel || 0;
+    amb.wind.gn.gain.setTargetAtTime(out ? 0.018 + rain * 0.03 : 0.0001, k, 0.8);
+    amb.wind.fl.frequency.setTargetAtTime(350 + rain * 900, k, 1);
+    let wv = 0;
+    if (out && GTK.world) {
+      const pl = g.player; let best = 999;
+      for (const s of GTK.world.swim) best = Math.min(best, rectDist(s, pl.x, pl.y));
+      for (const w of GTK.world.water) best = Math.min(best, rectDist(w, pl.x, pl.y));
+      wv = best < 140 ? (1 - best / 140) * 0.05 : 0;
+    }
+    amb.water.gn.gain.setTargetAtTime(Math.max(0.0001, wv), k, 0.4);
+    const inPub = g.scene === 'europub' || g.scene === 'koira';
+    amb.crowd.gn.gain.setTargetAtTime(inPub ? 0.04 : 0.0001, k, 0.6);
+    amb.hum.gn.gain.setTargetAtTime((g.scene === 'asunto' || g.scene === 'kmarket') && !dead ? 0.014 : 0.0001, k, 0.5);
+    amb.dream.gn.gain.setTargetAtTime(p > 2 ? Math.min(0.07, (p - 2) * 0.07) : (dead && out ? 0.025 : 0.0001), k, 1.2);
+    amb.dream.o2.frequency.setTargetAtTime(55 + 0.7 + Math.sin(g.time * 0.3) * 3 * Math.max(0, p - 1.5), k, 0.5);
+    // one-shots (only while actually playing)
+    if (g.state !== 'play') return;
+    if (out) {
+      if (dark < 0.3 && rain < 0.3 && hour >= 5 && hour < 21) every('bird', dt, 1.5, 5.5, chirp);
+      if (dark > 0.6 && rain < 0.3) {
+        every('cricket', dt, 0.22, 0.34, () => { const f = 4300 + Math.random() * 200; tone({ type: 'sine', f, d: 0.025, v: 0.012 }); tone({ type: 'sine', f, t: now() + 0.05, d: 0.025, v: 0.012 }); });
+        every('owl', dt, 25, 50, () => sfx('owl'));
+      }
+      every('dog', dt, 35, 80, () => { if (Math.random() < 0.5) sfx('bark'); });
+      // church bell once per game hour, far away
+      const hr = Math.floor(g.min / 60);
+      if (amb.hour >= 0 && hr !== amb.hour) { const n = (hr % 12) || 12; for (let i = 0; i < Math.min(n, 4); i++) setTimeout(() => sfx('bellfar'), i * 1400); }
+      amb.hour = hr;
+      // animals nearby
+      const pl = g.player;
+      for (const c of (g.critters || [])) {
+        const d = Math.hypot(c.x - pl.x, c.y - pl.y);
+        if (c.kind === 'kana' && g.q.kana === 1 && d < 200) every('cluck', dt, 2.5, 5, () => sfx('cluck'));
+        if (c.kind === 'duck' && d < 160) every('quack', dt, 4, 9, () => sfx('quack'));
+      }
+    } else amb.hour = Math.floor(g.min / 60);
+    if (inPub) {
+      every('clink', dt, 3, 8, () => sfx('clink'));
+      every('laugh', dt, 12, 28, () => sfx('laugh'));
+    }
+    if (g.scene === 'harjumaja') every('hiss', dt, 18, 40, () => sfx('hiss'));
+    if (g.scene === 'asunto') every('drip', dt, 4, 9, () => { tone({ type: 'sine', f: 1900, f2: 900, d: 0.06, v: 0.035 }); });
+    if (g.scene === 'harjumaja') every('crackle', dt, 0.3, 1.1, () => noise({ f: 3000 + Math.random() * 3000, d: 0.015, v: 0.05, ftype: 'highpass' }));
+    // far gone: faint heartbeat while hungover, ghosts when hallucinating
+    if (g.hangover > 70) every('heart', dt, 0.9, 0.9, () => { sfx('thump'); setTimeout(() => sfx('thump'), 190); });
+  }
+
+  // Sounds that come from changes in game state (not from the places themselves).
+  function detectEvents(g, dt) {
+    const clues = GTK.clues ? GTK.clues.count(g) : 0;
+    if (st.clues !== undefined && clues > st.clues) sfx('clue');
+    st.clues = clues;
+    const qk = ['paketti', 'kissa', 'kalja', 'rehtori', 'velka', 'kello', 'hammas', 'murha', 'kukat', 'uimahousut', 'opa', 'pokkari', 'kana', 'tynnyri', 'sormus'];
+    const qs = qk.reduce((a, k) => a + (g.q[k] || 0), 0);
+    if (st.qsum !== undefined && qs > st.qsum && g.state === 'play') sfx('quest');
+    st.qsum = qs;
+    if (st.opaHits !== undefined && (g.q.opaHits || 0) > st.opaHits) sfx('splat');
+    st.opaHits = g.q.opaHits || 0;
+    if (st.kana !== undefined && g.q.kana > st.kana) sfx('cluck');
+    st.kana = g.q.kana;
+    const fishing = !!g.fishing;
+    if (fishing && !st.fishing) sfx('cast');
+    st.fishing = fishing;
+    if (st.fishN !== undefined && (g.stats.fish || 0) > st.fishN) sfx('splash');
+    st.fishN = g.stats.fish || 0;
+    if (st.boOn !== undefined && !!g.boOn !== st.boOn) sfx(g.boOn ? 'powerdown' : 'powerup');
+    st.boOn = !!g.boOn;
+    if (st.bottles !== undefined && (g.bottles || 0) < st.bottles) sfx('rattle');
+    st.bottles = g.bottles || 0;
+    if (g.state === 'journal' && st.gstate !== 'journal') sfx('rustle');
+    if (g.state === 'menu' && st.gstate !== 'menu') sfx('tick');
+    st.gstate = g.state;
+    if (g.dlg && g.dlg.i !== st.dlgTick) { if (st.dlgTick !== undefined) sfx('tick'); st.dlgTick = g.dlg.i; } else if (!g.dlg) st.dlgTick = undefined;
+    if (g.visions && g.visions.length > (st.vis || 0)) sfx('ghost');
+    st.vis = g.visions ? g.visions.length : 0;
+    // radio crackle while a bulletin is up
+    if (g.radioMsg) every('static', dt, 0.18, 0.5, () => noise({ f: 2500 + Math.random() * 2500, d: 0.05, v: 0.025, ftype: 'bandpass' }));
   }
 
   // ---- Drunk effect ------------------------------------------------------------
@@ -329,6 +507,8 @@ GTK.audio = (function () {
       updateEngine(g);
       updateSiren(g);
       updateMusic(g, dt);
+      detectEvents(g, dt);
+      updateAmbient(g, dt);
     }
     updateDrunk(g);
   }

@@ -46,5 +46,11 @@ const mopo = g.vehicles[0]; mopo.speed = 120; g.player.vehicle = mopo; step(30);
 check('engine/siren/drunk update without errors', true);
 g.player.vehicle = null; g.siren = false;
 g.state = 'play'; h.visit('reijo'); check('dialogue with blips completes', g.state === 'play');
+// ambience: every scene and condition must run without throwing, and schedule extra sound
+const o0 = stats.osc, n0 = stats.noise;
+for (const sc of ['out', 'europub', 'koira', 'asunto', 'harjumaja', 'kirkko']) { g.state = 'play'; g.scene = sc; g.promille = 0.2; step(400); }
+g.scene = 'out'; g.min = 2 * 60; g.rainLevel = 0.6; step(300); g.rainLevel = 0; g.promille = 2.6; g.hangover = 90; step(300);
+check('ambience schedules sounds in all scenes', stats.osc > o0 + 50 && stats.noise > n0 + 5, (stats.osc - o0) + '/' + (stats.noise - n0));
+g.state = 'title'; step(120); check('title screen has its own track', GTK.audio.TRACKS.otsikko);
 GTK.audio.setVolume(0.3); check('volume stored', Math.abs(GTK.audio.volume() - 0.3) < 1e-9);
 h.done();

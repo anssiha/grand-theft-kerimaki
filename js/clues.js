@@ -39,7 +39,7 @@ GTK.clues = (function () {
     },
     {
       id: 'sauna', main: true, time: '02:00', place: 'Harjumaja', title: 'Saunayö',
-      text: 'Reijon mukaan te olitte saunassa kahdestaan. Kimmo pakkasi jotain pakettiin ja lähti ennen aamua pyyhe päällä itään. Sinä menit "haukkaamaan happea" ja kaaduit muurahaiskekoon.',
+      text: 'Reijon mukaan te olitte saunassa kahdestaan. Kimmo pakkasi jotain pakettiin ja lähti ennen aamua pyyhe päällä itään. Sinä menit "haukkaamaan happea" ja kaaduit muurahaiskekoon. Reijo kantoi sinut sieltä Kimmon kämpälle nukkumaan.',
       hint: 'Reijo oli saunassa. Hän näki, milloin Kimmo lähti.',
       lead: { scene: 'out', npc: 'reijo', text: 'Kysy Reijolta (Harjumaja)' }, pri: 1,
       avail: (g) => !!g.flags.dressed,
