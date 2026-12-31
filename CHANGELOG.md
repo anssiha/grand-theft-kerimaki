@@ -96,3 +96,8 @@
 - Talking to Kimmo ends with a menu: return the pike to the museum, release it, or let Kimmo keep it. The ending text is composed from the choice and from whether Pokkari got his teddy back.
 - New ending `kimmo` ("KIMMO LÖYTYI"); the pizza ending is now the "gave up" ending. New achievements: Löysit Kimmon, Vapaa hauki, Etsivä, Nopea etsivä. The museum shows an empty plinth with a note once the "vene" clue is found.
 - Tests: `tests/finale.js`; `tests/clock.js` no longer flakes when a random wake spot leaves the player at the lake.
+
+## Phase 13a: side stories
+- New `js/sidequests.js` with three side stories wrapped around existing dialogue: Sepi's gold tooth, the pike murder at the museum (two testimonies, then confront Taisto) and flowers from Matti to Pirkko. They appear in the journal and the objective arrow, and are saved in `g.q`.
+- New pickups: gold tooth and flowers (hidden until their quest is active).
+- Tests: `tests/sidequests.js`.

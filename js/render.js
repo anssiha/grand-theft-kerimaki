@@ -926,6 +926,15 @@ GTK.render = (function () {
         ctx.fillRect(x - 6, y - 8 + oy, 2, 5);
         ctx.fillStyle = '#222'; ctx.fillRect(x + 3, y - 7 + oy, 1, 1); ctx.fillRect(x + 5, y - 7 + oy, 1, 1);
         break;
+      case 'tooth':
+        ctx.fillStyle = it.color; ctx.fillRect(x - 2, y - 6 + oy, 5, 4); ctx.fillRect(x - 2, y - 2 + oy, 2, 3); ctx.fillRect(x + 1, y - 2 + oy, 2, 3);
+        ctx.fillStyle = '#fff6b0'; ctx.fillRect(x - 1, y - 5 + oy, 1, 2);
+        break;
+      case 'flower':
+        ctx.fillStyle = '#3a8a3a'; ctx.fillRect(x, y - 6 + oy, 1, 6); ctx.fillRect(x - 3, y - 4 + oy, 2, 1); ctx.fillRect(x + 2, y - 3 + oy, 2, 1);
+        ctx.fillStyle = it.color; ctx.fillRect(x - 2, y - 9 + oy, 5, 3); ctx.fillRect(x - 1, y - 10 + oy, 3, 5);
+        ctx.fillStyle = '#ffe060'; ctx.fillRect(x, y - 8 + oy, 1, 1);
+        break;
       case 'spirits':
         ctx.fillStyle = it.color; ctx.fillRect(x - 2, y - 9 + oy, 5, 9);
         ctx.fillStyle = '#1b4fa0'; ctx.fillRect(x - 2, y - 6 + oy, 5, 4);

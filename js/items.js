@@ -55,6 +55,20 @@ GTK.items = {
     msg: 'Vettä. Hämmästyttävän hyvää. Krapula -15.',
     apply(g) { g.hangover = Math.max(0, g.hangover - 15); g.promille = Math.max(0, g.promille - 0.15); },
   },
+  hammas: {
+    name: 'Kultahammas',
+    shape: 'tooth',
+    color: '#f2c230',
+    msg: 'Kultahammas! Se on vähän tahmainen. Vie se Sepille.',
+    apply(g) { g.q.hammas = 2; },
+  },
+  kukat: {
+    name: 'Kukat',
+    shape: 'flower',
+    color: '#e05a8a',
+    msg: 'Kukkia. Ne ovat vähän lyttyyn, mutta tarkoitus on tärkein. Vie ne Pirkolle.',
+    apply(g) { g.q.kukat = 2; },
+  },
   kissa: {
     name: 'Mauri',
     shape: 'cat',

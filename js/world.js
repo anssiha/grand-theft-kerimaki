@@ -99,6 +99,8 @@ GTK.world = (function () {
     { type: 'housut',  x: 330,  y: 1398 },
     // Quest item: only visible while Raili's cat quest is active
     { type: 'kissa',   x: 1075, y: 1022, needs: { q: 'kissa', v: 1 } },
+    { type: 'hammas',  x: 1460, y: 1090, needs: { q: 'hammas', v: 1 } },
+    { type: 'kukat',   x: 300,  y: 1090, needs: { q: 'kukat', v: 1 } },
   ];
 
   const vehicles = [

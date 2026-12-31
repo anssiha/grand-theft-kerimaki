@@ -47,7 +47,7 @@ GTK.game = (function () {
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
-    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0 };
+    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, hammas: 0, murha: 0, kukat: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
     GTK.clock.init(g);
@@ -688,7 +688,7 @@ GTK.game = (function () {
       return n >= 2 ? at('Palaa Matin luo (Wanha Koira)', npc('matti'))
                     : { text: 'Juo oluita Matin kanssa (' + n + '/2)', x: null };
     }
-    return null;
+    return GTK.sidequests ? GTK.sidequests.objective(g, at, npc, door) : null;
   }
 
   function objective() {

@@ -30,7 +30,7 @@ GTK.journal = (function () {
     if (q.kissa === 1) out.push('Raili: etsi Mauri-kissa stadionin pohjoispuolelta.');
     if (q.kissa === 2) out.push('Raili: vie Mauri hänelle.');
     if (q.kalja === 1) out.push('Matti: juo kaksi olutta hänen kanssaan (' + Math.max(0, g.stats.drinks - q.kaljaBase) + '/2).');
-    if (GTK.sidequests && GTK.sidequests.open) GTK.sidequests.open(g).forEach(t => out.push(t));
+    if (GTK.sidequests) GTK.sidequests.open(g).forEach(t => out.push(t));
     return out;
   }
 
