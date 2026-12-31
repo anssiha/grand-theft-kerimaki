@@ -1,5 +1,7 @@
 # Grand Theft Kerimäki
 
+**[Play the game](https://anssiha.github.io/grand-theft-kerimaki/)**
+
 Browser game prototype. Top-down 2D, drawn entirely with canvas code (no image assets, no build step).
 
 ## Run
