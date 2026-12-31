@@ -39,7 +39,7 @@ GTK.news = (function () {
     { id: 'broke', w: 3, when: (g) => g.money < 2 && g.flags.dressed, text: 'Talousuutiset: kylän pienituloisin on edelleen ihminen, joka kuuntelee tätä. Tilanteen odotetaan jatkuvan.' },
     { id: 'rich', w: 3, when: (g) => g.money >= 40, text: 'Pörssi: yhdellä kyläläisellä on nyt enemmän käteistä kuin kioskilla. Poliisi seuraa tilannetta.' },
     { id: 'clues', w: 4, when: (g) => GTK.clues.count(g) >= 3, text: 'Kysytty: kuka on Kimmo? Kyläläiset eivät tiedä, mutta kaikki ovat nähneet hänet. Se on tavallista.' },
-    { id: 'kimmo', w: 8, when: (g) => GTK.clues.knowsKimmo(g), text: 'Järveltä kantautuu kuorsausta. Kalamiehet ovat tehneet ilmoituksen. Selitys on veneessä.' },
+    { id: 'kimmo', w: 8, when: (g) => GTK.clues.knowsKimmo(g), text: 'Nuotiosaaren suunnalta kantautuu kuorsausta. Kalamiehet ovat tehneet ilmoituksen. Selitys on saaressa.' },
     { id: 'phone', w: 3, when: (g) => (g.q.calls || 0) >= 2, text: 'Teleoperaattori: matkapuhelinverkko kuuluu Kerimäellä hyvin kaikkialla paitsi saunassa. Reijo sanoo, että se on ominaisuus.' },
     { id: 'flat', w: 6, when: (g) => g.clock < 240 && g.flags.dressed, text: 'Kimmo-niminen mies on ilmoitettu kadonneeksi. Perhe ei ole ilmoittanut. Ilmoituksen teki ovenkahva.' },
     { id: 'naked', w: 5, when: (g) => !g.flags.dressed, text: 'Poliisi muistuttaa: alasti ei saa poistua asunnosta. Se on enemmän suositus kuin laki, mutta naapuri on soittanut.' },
@@ -60,7 +60,8 @@ GTK.news = (function () {
   }
 
   function radioUpdate(g, dt) {
-    if (g.state !== 'play') return;
+    // The bulletin is only drawn while playing; keep it alive meanwhile so a dialogue does not swallow it.
+    if (g.state !== 'play') { if (g.radioMsg) g.radioUntil += dt; return; }
     g.radioT = (g.radioT === undefined ? 40 : g.radioT) - dt;
     if (g.radioMsg && g.clock > g.radioUntil) g.radioMsg = null;
     if (g.radioT > 0) return;
@@ -79,7 +80,7 @@ GTK.news = (function () {
 
   // pri: higher wins the headline. text(g) returns [headline, body]
   const paperRules = [
-    { pri: 100, when: (g) => GTK.clues.knowsKimmo(g), t: () => ['KIMMO LÖYTYY? LAITURILTA KUULUU KUORSAUSTA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
+    { pri: 100, when: (g) => GTK.clues.knowsKimmo(g), t: () => ['KIMMO LÖYTYY? SAARELTA KUULUU KUORSAUSTA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
     { pri: 88, when: (g) => (g.flags.blackouts || 0) > was(g, 'blackouts'), t: () => ['SÄHKÖT KATKESIVAT: KYLÄ PIMEÄNÄ ILLAN AJAN', 'Sähköyhtiö syyttää oravaa. Orava ei kommentoi. Pesonen sanoo, että olut oli joka tapauksessa lämmintä.'] },
     { pri: 90, when: (g) => (g.flags.crashed || 0) > was(g, 'crashed'), t: () => ['MOPOLLA SEINÄÄN: "SE OLI SEINÄN VIKA"', 'Terveyskeskus on tottunut. Helmi pyytää kuljettajia ottamaan huomioon, että seinät eivät väisty.'] },
     { pri: 85, when: (g) => (g.flags.jailed || 0) > was(g, 'jailed'), t: () => ['PUTKA TÄYNNÄ: YKSI VIERAS', 'Mauno kertoo, että yö oli rauhallinen. Vieras nukkui, Mauno nukkui. Selli oli taas auki, kuten aina.'] },

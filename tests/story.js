@@ -73,7 +73,7 @@ check('wiping the board reveals the artist', has('taulu') && g.q.rehtori === 2);
 check('the pike prop notices it is gone', (() => { g.scene = 'kalamuseo'; g.state = 'play'; const p = W.interiors.kalamuseo.props.find((q) => q.id === 'hauki'); g.player.x = p.x; g.player.y = p.y + 4; step(2); press('KeyE'); step(2); const t = g.dlg ? g.dlg.lines[0].text : ''; talkAll(); return /Lainassa/.test(t); })());
 
 check('all twelve clues earned', C.count(g) === 12, C.count(g));
-check('journal says where Kimmo is', (() => { g.state = 'play'; g.scene = 'out'; step(2); press('KeyJ'); step(2); const t = els.jBody.innerHTML; press('KeyJ'); return /laiturilla/.test(t); })());
+check('journal says where Kimmo is', (() => { g.state = 'play'; g.scene = 'out'; step(2); press('KeyJ'); step(2); const t = els.jBody.innerHTML; press('KeyJ'); return /Nuotiosaare/.test(t); })());
 // ---- the arrow sends you to the dart board before Erkko ----
 g.clues = {}; g.clueSeq = 0; g.flags.dartsPlayed = false; g.flags.pubPass = true; g.flags.dressed = true;
 ['sauna', 'haaste'].forEach((k) => C.find(g, k, true)); g.flags.aaroShot = true;

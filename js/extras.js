@@ -10,7 +10,7 @@ GTK.extras = (function () {
   const U = GTK.util;
 
   const endings = {
-    kimmo: { title: 'KIMMO LÖYTYI', tag: 'Kimmo löytyi veneestä. Hauki oli mukana.' },
+    kimmo: { title: 'KIMMO LÖYTYI', tag: 'Kimmo löytyi Nuotiosaaresta. Hauki oli mukana.' },
     pizza: { title: 'PITSA JA OLUT', tag: 'Pitsa oli hyvää. Kimmoa ei löytynyt, mutta ei häntä kukaan oikeastaan kaivannut. Paitsi Pokkari.' },
     nalle: { title: 'PITSA, OLUT JA NALLE', tag: 'Pokkari nyyhkii tiskin vieressä. Nalle-Pekka istuu pöydässä ja syö ananasta. Kukaan ei kysy mitään.' },
     putka: { title: 'VAKITUINEN ASUKAS', tag: 'Mauno antoi sinulle avaimen. Putka on nyt koti. Televisiota ei saa käyttää, mutta sängyn saa.' },
@@ -64,7 +64,7 @@ GTK.extras = (function () {
     { id: 'selvin',   name: 'Selvin päin',          desc: 'Voita peli alle 0,3 promillella.',      win: (ctx) => g.promille < 0.3 && (ctx.kind === 'pizza' || ctx.kind === 'nalle' || ctx.kind === 'kimmo') },
     { id: 'järkky',   name: 'Täysillä perille',     desc: 'Voita peli yli 2 promillella.',         win: (ctx) => g.promille > 2 && (ctx.kind === 'pizza' || ctx.kind === 'nalle' || ctx.kind === 'kimmo') },
     { id: 'loppu2',   name: 'Vaihtoehtoinen loppu', desc: 'Näe jokin muu loppu kuin Kimmon löytyminen.', win: (ctx) => ctx.kind !== 'kimmo' },
-    { id: 'kimmo',    name: 'Löysit Kimmon',        desc: 'Löydä Kimmo laiturilta.',               win: (ctx) => ctx.kind === 'kimmo' },
+    { id: 'kimmo',    name: 'Löysit Kimmon',        desc: 'Löydä Kimmo Nuotiosaaresta.',               win: (ctx) => ctx.kind === 'kimmo' },
     { id: 'hauki',    name: 'Vapaa hauki',          desc: 'Vapauta hauki järveen.',                win: (ctx) => ctx.kind === 'kimmo' && g.flags.pike === 'released' },
     { id: 'etsivä',   name: 'Etsivä',               desc: 'Löydä kaikki 12 vihjettä ennen Kimmoa.', win: (ctx) => ctx.kind === 'kimmo' && GTK.clues.count(g) >= GTK.clues.total },
     { id: 'pikalöytö',name: 'Nopea etsivä',         desc: 'Löydä Kimmo alle 12 minuutissa.',       win: (ctx) => ctx.kind === 'kimmo' && ctx.secs < 720 },

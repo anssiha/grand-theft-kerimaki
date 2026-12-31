@@ -78,7 +78,7 @@ GTK.journal = (function () {
     const n = C.count(g);
     const lead = C.nextLead(g);
     let goal;
-    if (C.knowsKimmo(g)) goal = 'Kimmo nukkuu soutuveneessä museon takana olevalla laiturilla. Mene sinne.';
+    if (C.knowsKimmo(g)) goal = 'Kimmo nukkuu Nuotiosaaressa. Korjaa Taiston vanha vene museon takana olevan laiturin päässä ja souda sinne.';
     else if (lead) goal = 'Seuraava johtolanka: ' + lead.text + '.';
     else goal = 'Ei uusia johtolankoja juuri nyt. Puhu kyläläisille uudestaan, tee palveluksia ja kokeile uusia paikkoja.';
     let html = '<p class="jGoal"><b>Tavoite:</b> löydä Kimmo. Vihjeitä ' + n + '/' + C.total + '.</p>';

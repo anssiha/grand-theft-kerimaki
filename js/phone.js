@@ -9,7 +9,7 @@ GTK.phone = (function () {
   function kimmoLines(g) {
     const n = (g.q.calls = (g.q.calls || 0) + 1);
     if (C.knowsKimmo(g)) {
-      return ['Soitat Kimmolle. Puhelin hälyttää kaukaa, veden päältä.', 'Joku vastaa: "Mmh... hauki... ei, mie en... zzz." Taustalla loiskuu ja joku kuorsaa.', 'Tiedät, missä hän on. Laiturille, museon taakse.'];
+      return ['Soitat Kimmolle. Puhelin soi kaukaa, veden päältä.', 'Joku vastaa: "Mmh... hauki... ei, mie en... zzz." Taustalla loiskuu ja joku kuorsaa.', 'Tiedät, missä hän on. Laiturille, museon taakse.'];
     }
     const lead = C.nextLead(g);
     const hint = lead ? 'Vastaajan jälkeen muistat: ' + lead.text + '.' : 'Muuta et muista. Puhu kyläläisille uudestaan.';

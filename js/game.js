@@ -744,7 +744,7 @@ GTK.game = (function () {
       const tr = g.scene === 'out' && GTK.clock.raining(g) ? 1 : 0, was = g.rainLevel || 0;
       g.rainLevel = was + (tr - was) * Math.min(1, dt * 0.6);
       g.puddle = g.rainLevel > (g.puddle || 0) ? g.rainLevel : Math.max(0, (g.puddle || 0) - dt / 150);
-      if (was < 0.3 && g.rainLevel >= 0.3 && tr) g.toast('Alkoi sataa. Hyvä, että haiset jo valmiiksi sateelta.', 3);
+      if (was < 0.3 && g.rainLevel >= 0.3 && tr) g.toast('Alkoi sataa. Sade ei peitä hajua, mutta yrittää.', 3);
     }
     if (GTK.critters) GTK.critters.update(g, dt);
     npcUpdate(dt);
@@ -931,7 +931,7 @@ GTK.game = (function () {
     el.valClues.textContent = GTK.clues.count(g) + '/' + GTK.clues.total;
     {
       const rd = $('radio');
-      if (rd) { const on = !!g.radioMsg && g.state !== 'title' && g.state !== 'ending'; rd.hidden = !on; if (on) $('radioText').textContent = g.radioMsg; }
+      if (rd) { const on = !!g.radioMsg && g.state === 'play'; rd.hidden = !on; if (on) $('radioText').textContent = g.radioMsg; }
     }
     el.valBottles.textContent = String(g.bottles || 0);
     const police = g.chasers.some(c => c.kind === 'poliisi');

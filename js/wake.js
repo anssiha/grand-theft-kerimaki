@@ -51,7 +51,7 @@ GTK.wakeSpots = [
     id: 'pubi', scene: 'europub', x: 130, y: 246, weight: 1.4, when: (g) => g.flags.pubPass,
     apply(g) { g.hangover = Math.max(0, g.hangover - 5); },
     lines: [
-      'Heräät Europubin pöydän alta. Jalkasi on jonkun jakkaralla. Jakkaran omistaja ei ole paikalla.',
+      'Heräät Europubin pöydän alta. Toinen jalkasi on jonkun jakkaralla. Jakkaran omistaja ei ole paikalla.',
       'Pesonen pyyhkii lasia: "Huomenta. Pöydän alla nukkuminen on ilmasta. Ei se hinnastossa oo, mutta ei kukaan kysyny."',
       'Sepi nukkuu tiskillä. Erkko katsoo biljardipalloa liian pitkään. Normaali päivä.',
     ],

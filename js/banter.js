@@ -46,7 +46,7 @@ GTK.banter = (function () {
     ] },
     { key: 'hang', w: 3, when: (g) => g.hangover > 70 && g.promille < 0.4, lines: [
       'Sie näytät siltä, että sut on pesty ja jätetty roikkumaan.',
-      'Kahvia. Heti. Sun silmät ovat kaksi pientä punaista sanaa: "auta".',
+      'Kahvia. Heti. Sun silmät on kaksi pientä punaista sanaa: "auta".',
       'Krapula, vai? Mie tunnistan sen. Kaikki tunnistavat.',
     ] },
     // --- other states
@@ -240,7 +240,7 @@ GTK.banter = (function () {
       'Hauki on 1,3 metriä. Se on suurin koskaan pyydetty. Se oli myös ainoa. Ja se on täytetty.',
       'Minä olen kalastaja. Minä olen kertonut siitä kaikille. Kukaan ei ole kysynyt.',
       'Järvi on elämän lähde. Se on myös paikka, jonne minä pudotan kaiken.',
-      'Joko vesi on matalalla tai korkealla. Se on minun filosofia.',
+      'Joko vesi on matalalla tai korkealla. Se on minun filosofiani.',
       'Syöksykala on minun uusin keksintö. Se ei toimi. Mutta se näyttää hyvältä.',
     ],
     kalle: [
@@ -300,7 +300,7 @@ GTK.banter = (function () {
       'Hiihtoseuralla on 14 jäsentä. Heistä 11 on kuollut. Mutta jäsenmaksut maksetaan silti.',
       'Latuja on 40 kilometriä. Niistä 38 on mutaa. Mutta hiihtäjä näkee lumen, jota ei oo.',
       'Mie oon puheenjohtaja, koska kukaan muu ei halunnut. Se on kunniatehtävä.',
-      'Harjumajan hiekkakenttä on parasta hiihtostadionia. Siinä ei oo lunta, mutta ei myöskään ongelmia.',
+      'Harjumajan hiekkakenttä on paras hiihtostadion. Siinä ei oo lunta, mutta ei myöskään ongelmia.',
       'Kerran mie voitin SM-hopeaa. Veteraanisarjassa. Kolmen hengen kisassa. Kolmas oli kuollut.',
       'Hiihtäjä ei pysähdy. Hiihtäjä vaan hidastaa, kun se on ylämäki. Ja kun se on alamäki.',
     ],
