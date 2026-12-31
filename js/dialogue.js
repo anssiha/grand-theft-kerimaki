@@ -155,16 +155,18 @@ GTK.dialogue = {
         return {
           lines: [
             'Ahaa! Vaatteet päällä. Nyt näytät melkein ihmiseltä. Melkein.',
-            'Europubiin? Pitsalle? Pitsa maksaa ' + GTK.config.pizzaPrice + ' euroa. Sulla on taskussa ' + g.money + ' euroa ja muurahaisia.',
+            'Kimmoa sä varmaan etsit. Se oli täällä eilen yöllä, saunassa, sun kanssa. Sä et muista, koska sä et muista mitään.',
+            'Kimmo pakkasi tän paketin ja lähti ennen aamua pyyhe päällä itään. Sanoi: "kierrätä kylällä, älä kysy". Mä en kysynyt. Mä en kysy koskaan.',
+            'Sä menit haukkaamaan happea ja kaaduit muurahaiskekoon. Mä en jaksanut nostaa. Selkä.',
             'Tee mulle palvelus. Vie tää paketti Ilpolle koululle. Älä avaa. Se kolisee, mutta älä välitä siitä.',
             'Ilpo maksaa kuljetuksesta. Sitten se ohjaa sua eteenpäin. Näin ne asiat täällä toimii.',
             'Mopo on tuossa tien vieressä. En ole nähnyt mitään. Tässä kahvia.',
           ],
-          after() { g.give('kahvi'); g.toast('Uusi tehtävä: Kiertävä paketti', 3); },
+          after() { g.give('kahvi'); GTK.clues.find(g, 'sauna', true); g.toast('Uusi tehtävä: Kiertävä paketti. Uusi vihje: Saunayö [J]', 4); },
         };
       }
       if (g.q.paketti === 1) return { lines: ['Paketti Ilpolle. Koululle. Pohjoiseen tietä pitkin. Mene jo.'] };
-      return { lines: ['Europub on itään. Mene jo. Mulla on latuja hoidettavana, ja yksi mies, joka ei lähde.'] };
+      return { lines: ['Kimmo meni itään. Mene perään. Mulla on latuja hoidettavana, ja yksi mies, joka ei lähde.'] };
     },
 
     ilpo(g, npc) {
@@ -525,17 +527,42 @@ GTK.dialogue = {
     },
 
     aaro(g, npc) {
-      if (!npc.flags.met) {
-        npc.flags.met = true;
-        return {
-          lines: [
-            'Aaro. Viina-Aaro. Kysy mitä vain Wanhasta Koirasta. Mä tiedän kaiken.',
-            'Esimerkiksi: koira on nimeltään Rymy. Se on täytetty. Se oli täytetty ennen kuolemaa. Pitkä tarina.',
-            'Mä en maksa koskaan mitään. Mä olen paikka, ei asiakas.',
-          ],
-        };
+      const C = GTK.clues, price = GTK.config.shotPrice;
+      const story = [
+        'Kimmo! Joo. Se tuli tänne eilen yhdentoista maissa ja oli jo valmiiksi onnellinen.',
+        'Mä sanoin vitsillä: "Mä lyön vetoa, ettet uskalla varastaa Pokkarin nallea." Se ei kysynyt, mikä nalle. Se tiesi.',
+        'Kimmo sanoi "helppo nakki" ja lähti. Sä lähdit perässä. Sä ehdit juoda vielä tuopin seisaaltaan, mikä oli vaikuttavaa.',
+        'Mä en tiennyt, että se oikeasti tekisi sen. Se on koko illan huolestuttavin asia.',
+      ];
+      const first = !npc.flags.met;
+      npc.flags.met = true;
+      const lines = first ? [
+        'Aaro. Viina-Aaro. Kysy mitä vain Wanhasta Koirasta. Mä tiedän kaiken.',
+        'Esimerkiksi: koira on nimeltään Rymy. Se on täytetty. Se oli täytetty ennen kuolemaa. Pitkä tarina.',
+        'Mä en maksa koskaan mitään. Mä olen paikka, ei asiakas.',
+      ] : [GTK.util.pick(['Mitä tiedät Koirasta? Ei mitään. Mä kerron.', 'Istu. Mä kerron sulle kaiken uudestaan.'])];
+      if (C.has(g, 'haaste')) return { lines };
+      if (g.flags.aaroShot) {
+        return { lines: ['No niin. Kurkku on kostea, muisti toimii.'].concat(story), after() { C.find(g, 'haaste'); } };
       }
-      return { lines: [GTK.util.pick(['Mitä tiedät Koirasta? Ei mitään. Mä kerron.', 'Istu. Mä kerron sulle kaiken uudestaan.'])] };
+      lines.push({ who: 'Sinä', text: 'Muistatko Kimmon? Pitkä, hymyilee liikaa. Eilen illalla.' });
+      lines.push('Kimmo... joo, jotain kohtaa muistan. Muistaisin paremmin, jos mun kurkkua kostutettaisiin. Ei pakko. Vain tosi suositeltavaa.');
+      return {
+        lines,
+        after() {
+          g.openMenu({
+            title: 'Viina-Aaro',
+            options: [{ label: 'Tarjoa Aarolle shotti', note: price + ' €' }, { label: 'Ei nyt' }],
+            onPick(i) {
+              if (i !== 0) return;
+              if (g.money < price) { g.toast('Shotti maksaa ' + price + ' €. Sulla on ' + g.money + ' €.', 3); return; }
+              g.money -= price;
+              g.flags.aaroShot = true;
+              g.openDialog('Aaro', ['*kulaus* Aah. Kiitos. Nyt mä muistan.'].concat(story), () => C.find(g, 'haaste'));
+            },
+          });
+        },
+      };
     },
 
     hirvi(g, npc) {
@@ -616,6 +643,8 @@ GTK.dialogue = {
             '...',
             'NALLE-PEKKA. Mistä sä...! Kuka on nähnyt tän?! Sä oot nähnyt tän?!',
             'Pokkari nyyhkii. Iso mies, pieni nalle. Kumpikin näyttää yllättävän lempeältä.',
+            'Kimmo. Se oli Kimmo. Se vei Nalle-Pekan viime yönä ja juoksi järven suuntaan, pyyhe päällä. Mä tapan sen.',
+            'Jos löydät sen ennen mua, sano että Pokkari haluaa vain jutella. Tai älä sano.',
             'Okei. Kuuntele. Tää ei koskaan tapahtunut. Tässä ' + GTK.R.pokkari + ' euroa. Ja ovet ovat sulle aina auki. Ja jos Matti kertoo jollekin...',
             'Ei. Matti ei kerro. Mä käyn Matin luona. Pelkästään juttelemassa.',
           ],
@@ -623,6 +652,7 @@ GTK.dialogue = {
             g.pay(GTK.R.pokkari, 'Pokkari maksoi ' + GTK.R.pokkari + ' € vaitiolorahaa.');
             g.flags.pubPass = true;
             g.flags.knowsSecret = true;
+            GTK.clues.find(g, 'pokkari');
           },
         };
       }
@@ -793,8 +823,8 @@ GTK.dialogue = {
     taulu(g) {
       if (g.q.rehtori === 1) {
         return {
-          lines: ['Pyyhit taulun. Piirros katoaa. Jäljelle jää vain nolo olo ja liituhaju.'],
-          after() { g.q.rehtori = 2; g.toast('Taulu pyyhitty. Kerro Ijäkselle.', 3); },
+          lines: ['Pyyhit taulun. Piirros katoaa. Jäljelle jää vain nolo olo ja liituhaju.', 'Nurkassa oli pieni "K". Taiteilija oli signeerannut työnsä. Joku, jolla on tyyliä ja ehkä pyyhe.'],
+          after() { g.q.rehtori = 2; GTK.clues.find(g, 'taulu', true); g.toast('Taulu pyyhitty. Kerro Ijäkselle. Uusi vihje: Liitutaulun taiteilija [J]', 4); },
         };
       }
       if (g.q.rehtori >= 2) return { lines: ['Taulu on puhdas. Siinä lukee vain "Pyyhitty". Täydellistä.'] };
@@ -811,7 +841,10 @@ GTK.dialogue = {
       };
     },
 
-    hauki() {
+    hauki(g) {
+      if (GTK.clues.has(g, 'vene')) {
+        return { lines: ['Hauen jalusta on tyhjä. Alla on pyyhkeestä revitty lappu: "Lainassa. K."'] };
+      }
       return { lines: ['Täytetty hauki. 1,3 metriä. Silmät seuraavat sinua. Pidät kiinni lompakostasi.'] };
     },
 
@@ -884,3 +917,76 @@ GTK.dialogue = {
     },
   },
 };
+
+// Clue givers. Each entry adds a few lines to an NPC's normal conversation
+// and records the clue once the dialogue closes. `when(g, npc)` may hold the
+// clue back (the clue's own prerequisites are checked by GTK.clues.can).
+// `hint` is said once when the clue is blocked, to nudge the player.
+GTK.dialogue.clueGivers = [
+  { npc: 'pesonen', clue: 'pubi', lines: [
+    { who: 'Sinä', text: 'Pesonen, muistatko eilisen? Mä ja Kimmo?' },
+    'Kimmo? Pitkä, hymyilee liikaa, ei maksa? Joo. Kaksi pitsaa ja yhdeksän olutta. Mulla on se kirjassa. Kimmo sanoi maksavansa myöhemmin.',
+    'Sitten se sanoi hoitavansa Pokkarin asian. Pokkari seisoi oven vieressä ja kuuli kaiken. Siitä asiasta ei ole sen jälkeen puhuttu.',
+  ] },
+  { npc: 'erkko', clue: 'tikka', when: (g) => g.flags.dartsPlayed, lines: [
+    'Sä heitit mun taulua. Okei. Nyt mä puhun.',
+    'Kimmo oli tässä eilen. Se voitti mut kolme kertaa putkeen. Taulu oli vinossa, mutta se voitti silti.',
+    'Sitten se sanoi lähtevänsä "hakemaan jotain Pokkarilta". Mä en kysynyt, mitä. Mä kysyn nyt: mitä?',
+  ], hint: ['Mä puhun vain tikanheittäjille. Taulu on tuolla seinällä. Yritä edes.'] },
+  { npc: 'kauko', clue: 'kirkko', lines: [
+    'Zzz... hm? Joo, joo. Joku istui tähän aamulla. Pyyhe päällä. Märkä tukka.',
+    'Se kysyi, voiko kalat herättää kirkonkelloilla. Mä sanoin, että ei. Se sanoi, että kokeillaan silti.',
+    'Sitten se lähti rannalle päin. Pyyhe liehui. Mä jatkoin nukkumista.',
+  ] },
+  { npc: 'tuula', clue: 'nakit', lines: [
+    'Kimmo? Pitkä, pyyhe, hymyilee? Joo! Se osti kaksitoista nakkia kerralla. Kuudelta aamulla.',
+    'Se kysyi, voiko kalaa syöttää nakilla. Mä sanoin, etten tiedä. Se sanoi, että selvitetään.',
+    'Se lähti järven suuntaan nakit kainalossa. Mä kirjasin sen tilastoihin: paras asiakas koskaan.',
+  ] },
+  { npc: 'ilpo', clue: 'ilpo', lines: [
+    'Aijaa, Kimmo. Se pitkä? Se nukkui mun varastossa kaksi tuntia, kunnes mä löysin sen. Se pyysi, etten kerro kenellekään.',
+    'Mä lupasin. Mä kerroin nyt sulle. Mutta sä et ole kukaan. Sä olet kaveri. Se on eri asia.',
+    'Se sanoi lähtevänsä kirkolle. Se halusi "rukoilla kalojen puolesta".',
+  ] },
+  { npc: 'hayka', clue: 'hayka', lines: [
+    'Hoh! Kimmo! Mä näin sen aamulla, kun polkaisin museon ohi. Se käveli järvelle päin, pyyhe päällä ja kainalossa... täytetty hauki!',
+    'Se huusi mulle: "Mä löysin sen!" Mä en pysähtynyt. Reitti oli kesken. Mutta mä muistan. Mä muistan aina. Hoh.',
+  ] },
+  { npc: 'taisto', clue: 'vene', lines: [
+    'Voi herran jestas! Sä tulit juuri oikeaan aikaan. Mulla on vihdoin joku, jolle kertoa.',
+    'Aamulla huomasin, että museon hauki on poissa. Jalustalla oli pyyhkeestä revitty lappu: "Lainassa. K."',
+    'Ja mun soutuvene oli poissa. Menin laiturille katsomaan, ja siellä se on. Veneessä nukkuu joku, hauki kainalossa. Se kuorsaa niin, että vesi väreilee.',
+    'Mä en uskaltanut mennä lähelle. Laituri on museon takana rannalla. Jos haet jotain kadonnutta, katso sieltä. Ja tuo hauki takaisin, kiitos.',
+  ], hint: ['Mä huomaan kyllä asiat. Tule takaisin, kun tiedät, mistä kysyä.'] },
+  { npc: 'mauno', clue: 'poliisi', lines: [
+    'Kimmo? Ei ole ilmoitettu kadonneeksi. Eikä ole tarvinnutkaan.',
+    'Mä sanoin Jarille: jos Kimmo ilmestyy, ilmoita. Jari sanoi: kuka Kimmo? Mä sanoin: juuri.',
+    'Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.',
+  ] },
+];
+
+(function () {
+  const D = GTK.dialogue;
+  D.clueGivers.forEach((spec) => {
+    const orig = D.npc[spec.npc];
+    if (!orig) return;
+    D.npc[spec.npc] = function (g, npc) {
+      const res = orig.call(this, g, npc);
+      const C = GTK.clues;
+      if (C.has(g, spec.clue)) return res;
+      if (!C.can(g, spec.clue) || (spec.when && !spec.when(g, npc))) {
+        const key = 'hint_' + spec.clue;
+        if (spec.hint && !npc.flags[key]) {
+          npc.flags[key] = true;
+          return Object.assign({}, res, { lines: res.lines.concat(spec.hint) });
+        }
+        return res;
+      }
+      return {
+        lines: res.lines.concat(spec.lines),
+        after() { if (res.after) res.after(); C.find(g, spec.clue); },
+      };
+    };
+  });
+})();
+

@@ -131,7 +131,10 @@ GTK.clues = (function () {
     const cands = list.filter(c => c.lead && !has(g, c.id) && (!c.avail || c.avail(g)) && can(g, c.id));
     if (!cands.length) return null;
     cands.sort((a, b) => a.pri - b.pri);
-    return Object.assign({ id: cands[0].id }, cands[0].lead);
+    const lead = Object.assign({ id: cands[0].id }, cands[0].lead);
+    // Erkko only talks to dart players: send the player to the dart board first.
+    if (lead.id === 'tikka' && !g.flags.dartsPlayed) { lead.prop = 'tikat'; lead.text = 'Heitä tikkaa Europubissa (Erkko puhuu vain tikanheittäjille)'; }
+    return lead;
   }
 
   // World changes that follow from what you know (the pier and Kimmo appear).

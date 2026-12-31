@@ -84,3 +84,9 @@
 - Pizza is now a menu choice at Pesonen: "Pitsa ja olut (lopeta etsintä)". It still ends the game, as the "gave up on Kimmo" ending.
 - Pokkari charges a one-time 2 EUR door fee instead of checking for pizza money.
 - Balance and smoke tests updated; new `tests/economy.js`.
+
+## Phase 11: clues in the villagers
+- All 12 clues can be earned from the right people. `GTK.dialogue.clueGivers` (data at the end of `js/dialogue.js`) adds lines to an NPC's normal talk and records the clue when the dialogue closes; blocked givers say a hint once.
+- Reijo tells about the sauna night (and still hands over the package); Pesonen shows the tab; Erkko only talks to dart players (`flags.dartsPlayed`); Viina-Aaro needs a shot; Pokkari names the thief when the teddy is returned; Kauko, Tuula, Ilpo, Håykkä, Taisto and Mauno each have a clue; wiping the school board reveals the artist.
+- The objective arrow sends you to the dart board first for Erkko's clue.
+- Tests: `tests/story.js` walks through every clue.

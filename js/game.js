@@ -739,7 +739,9 @@ GTK.game = (function () {
       return { text: 'Kimmo nukkuu laiturilla. Mene sinne!', target: g.scene === 'out' ? pt : null };
     }
     if (!lead) return null;
-    const npc = g.npcs.find(n => n.id === lead.npc && n.scene === lead.scene);
+    const npc = lead.prop
+      ? (W.interiors[lead.scene].props.find(p => p.id === lead.prop))
+      : g.npcs.find(n => n.id === lead.npc && n.scene === lead.scene);
     let target = null;
     if (npc) {
       if (g.scene === lead.scene) target = { x: npc.x, y: npc.y };

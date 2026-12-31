@@ -56,6 +56,7 @@ GTK.darts = (function () {
     if (g.flags.dartsPaid >= 2) pay = 0;
     if (pay) { g.flags.dartsPaid++; g.pay(pay, 'Erkko maksoi ' + pay + ' € tikoista.'); }
     g.stats.darts = (g.stats.darts || 0) + 1;
+    g.flags.dartsPlayed = true;
     const lines = total >= 120 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollut tuuria. Tässä rahat."']
       : total >= 70 ? ['Tulos ' + total + '. Erkko tuhahtaa ja kaivaa kolikot.']
       : ['Tulos ' + total + '. Yksi tikka on seinässä. Yksi on Sepin hiuksissa. Sepi ei huomaa.'];
