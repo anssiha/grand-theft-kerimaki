@@ -68,6 +68,7 @@ GTK.journal = (function () {
     $('jBody').innerHTML = html;
     $('jBody').scrollTop = 0;
     $('journal').classList.toggle('paper', cls === 'paper');
+    $('journal').classList.toggle('map', cls === 'map');
     $('journal').hidden = false;
   }
 
@@ -79,12 +80,12 @@ GTK.journal = (function () {
     $('journal').hidden = false;
   }
   function close() {
-    $('journal').hidden = true; $('journal').classList.remove('paper'); $('jTitle').textContent = 'MUISTIKIRJA';
+    $('journal').hidden = true; $('journal').classList.remove('paper'); $('journal').classList.remove('map'); $('jTitle').textContent = 'MUISTIKIRJA';
     g.state = 'play';
   }
 
   function update(dt) {
-    if (input.consume('journal') || input.consume('act')) { close(); return; }
+    if (input.consume('journal') || input.consume('menu') || input.consume('act')) { close(); return; }
     const dy = (input.held('down') ? 1 : 0) - (input.held('up') ? 1 : 0);
     if (dy) $('jBody').scrollTop += dy * dt * 260;
   }
@@ -124,7 +125,7 @@ GTK.journal = (function () {
     const n = menu.spec.options.length;
     if (input.consume('up')) { menu.sel = (menu.sel + n - 1) % n; paintMenu(); }
     if (input.consume('down')) { menu.sel = (menu.sel + 1) % n; paintMenu(); }
-    if (input.consume('journal')) { pick(-1); return; }
+    if (input.consume('journal') || input.consume('menu')) { pick(-1); return; }
     if (input.consume('act')) pick(menu.sel);
   }
 

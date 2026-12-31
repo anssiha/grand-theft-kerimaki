@@ -155,3 +155,16 @@
 ## Phase 23: text review and North Karelian dialect (uncommitted work)
 - Went through the villagers' lines, gossip, idle lines, barks, quest texts, wake-up scenes, phone and shop texts for tone and fit: wrong grammar fixed, odd wording and context slips corrected (for example the "2 euro banknote" in the collection plate, "Auto oli ei Opan" in the paper, repeated explanations).
 - Villagers now speak North Karelian where it suits them: "mie" and "sie" instead of "mä" and "sä", "oon/oot/ei oo", "ku", "myö/työ" and some local words. The priest, nurse (Helmi), principal (Ijäs) and the museum guide (Taisto) keep a formal register, Kimmo and the narrator stay standard Finnish.
+
+## Phase 24: sleeping it off (uncommitted work)
+- Kimmo's bed in the flat now offers a nap (2, 4 or 8 hours) when you are drunk or hungover: promille and hangover drop, the clock moves forward. Not offered when sober. Sleeping past the pub's closing time ends the day as usual. Test: `tests/sleep.js`.
+
+## Phase 25: more places to sleep, village map, pause menu on Esc (uncommitted work)
+- Sleeping it off also works on the Harjumaja bunks and on the mat under the stadium stands (the stadium now has an interior, "Katsomon alla").
+- Village map (K, or the 🗺 button on touch): shows only the places you have visited. Buildings count once you have been inside or near them; the pond, river, pier and anthill once you have walked past. Stored in `g.flags.visited`. Test: `tests/map.js`.
+- The pause menu (save / start over) moved from M to Esc, because M already mutes the sound. Esc still closes the journal, map and menus.
+
+## Phase 26: hallucinations grow with promille (uncommitted work)
+- From 1.0 per mille on, hallucinations appear and become more frequent and more numerous with promille (1 at 1.0, up to 7 at once). Mild ones first (pink elephant, flying fish, Nalle-Pekka, dancing sausage), then fiddling hen, upright pike and a ghostly Kimmo, and above 2.4 absurd ones: a walking church, eyes in the sky, a moon-shaped beer.
+- Above 2.0 the world slides into a dream: a slowly shifting colour wash, drifting bubbles and a breathing vignette (slow, never flashing).
+- When you are far gone, villagers start saying nonsense in conversation and in their speech bubbles ("Kirkko käveli tänne. Se oli pahoillaan."). Test: `tests/hallu.js`.

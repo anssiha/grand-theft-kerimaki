@@ -90,6 +90,28 @@ GTK.dialogue = {
     });
   },
 
+  // A place to sleep it off. Not offered when sober and rested.
+  sleepSpot(g, title, lines) {
+    if (g.promille < 0.3 && g.hangover < 20) return { lines: [title + '. Et ole väsynyt etkä humalassa. Ei nyt.'] };
+    return { lines, after() {
+      g.openMenu({ title: 'Nukutaanko?', options: [
+        { label: 'Nuku 2 tuntia', note: 'promillet -1, krapula -16' },
+        { label: 'Nuku 4 tuntia', note: 'promillet -2, krapula -32' },
+        { label: 'Nuku 8 tuntia', note: 'koko yö pois' },
+        { label: 'Ei nyt' },
+      ], onPick(i) {
+        if (i < 0 || i > 2) return;
+        const h = [2, 4, 8][i];
+        g.min += h * 60;
+        g.promille = Math.max(0, g.promille - h * 0.5);
+        g.hangover = Math.max(0, g.hangover - h * 8);
+        g.fade = 1.2;
+        g.toast('Nukuit ' + h + ' tuntia. Kello on ' + GTK.clock.hhmm(g) + '. Päässä ei enää jyskytä niin kovaa.', 4);
+        GTK.clock.update(g, 0);
+      } });
+    } };
+  },
+
   ilpoCatch(g) {
     return [
       'SINÄ! Kuka oksensi luokkahuoneeseen?! Ei, älä vastaa. Näen sen sinusta.',
@@ -883,7 +905,18 @@ GTK.dialogue = {
       return { lines: ['Pöydällä on tyhjä pizzalaatikko, yksi olut ja lappu: "Takaisin kohta. K." Lapun alareunassa on öljytahra ja ranskalainen piirros kalasta.', 'Kohta voi tarkoittaa mitä tahansa. Se on Kimmon lempisana.'] };
     },
     sanky(g) {
-      return { lines: ['Kimmon sänky. Peitto on lattialla, tyyny on pesualtaassa. Sängyssä ei ole ketään, mutta peiton alla on yksi märkä pyyhe.', 'Märkä pyyhe. Kuka lähtee pyyhe mukanaan mihinkään?'] };
+      const f = g.flags;
+      if (!f.dressed) return { lines: ['Kimmon sänky. Peitto on lattialla, tyyny on pesualtaassa. Sängyssä ei ole ketään, mutta peiton alla on yksi märkä pyyhe.', 'Märkä pyyhe. Kuka lähtee pyyhe mukanaan mihinkään?'] };
+      return GTK.dialogue.sleepSpot(g, 'Kimmon sänky',
+        ['Kimmon sänky. Peitto on lattialla ja peiton alla on märkä pyyhe. Heität pyyhkeen pois. Sänky näyttää yllättävän houkuttelevalta.', 'Voisitko ottaa vähän päiväunia?']);
+    },
+    punkka(g) {
+      return GTK.dialogue.sleepSpot(g, 'Harjumajan punkka',
+        ['Harjumajan punkka. Peitto haisee vahalta. Reijo ei sano mitään, mutta nostaa kulmakarvaa kohti kattoa: nuku vaan.']);
+    },
+    patja(g) {
+      return GTK.dialogue.sleepSpot(g, 'Katsomon alla',
+        ['Katsomon alla on vanha jumppapatja ja kasa lippuja. Täällä on hiljaista ja varjoisaa. Yläpuolelta kuuluu kenkien töminää, mutta ei kukaan tule tänne.', 'Voisit käydä pitkäkseen hetkeksi.']);
     },
     jaakaappi(g) {
       if (g.flags.handle) return { lines: ['Jääkaapissa on enää kaksi ketsuppipulloa ja yksi sinappi. Ei sen enempää hyvää.'] };

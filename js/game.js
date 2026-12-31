@@ -112,7 +112,13 @@ GTK.game = (function () {
     }
   };
 
-  const visionKinds = { norsu: 'vaaleanpunainen norsu', kala: 'lentävä kala', nalle: 'Nalle-Pekka' };
+  const visionKinds = {
+    norsu: 'vaaleanpunainen norsu', kala: 'lentävä kala', nalle: 'Nalle-Pekka',
+    nakki: 'tanssiva nakki', kirkko: 'kävelevä kirkko', hauki: 'pystyssä seisova hauki', kimmo: 'Kimmo pyyhkeessä',
+    silmat: 'taivaan silmät', kana: 'viulua soittava kana', kuu: 'kuun muotoinen olut',
+  };
+  // Which hallucinations can show up at a given promille: ordinary ones first, absurd ones when it gets bad.
+  const visionPool = (p) => p > 2.4 ? Object.keys(visionKinds) : p > 1.6 ? ['norsu', 'kala', 'nalle', 'nakki', 'kimmo', 'kana', 'hauki'] : ['norsu', 'kala', 'nalle', 'nakki'];
   g.spawnVision = function (kind) {
     const S = scn();
     const pl = g.player;
@@ -544,15 +550,16 @@ GTK.game = (function () {
       v.x += v.vx * dt; v.y += v.vy * dt;
       if (U.dist(pl.x, pl.y, v.x, v.y) < 14 && v.t > 1) {
         v.t = v.life;
-        g.toast('Se ei ollut oikea ' + visionKinds[v.kind] + '. Tai oli. Ei ollut.', 2.2);
+        g.toast(U.pick(['Se ei ollut oikea ' + visionKinds[v.kind] + '. Tai oli. Ei ollut.', 'Koskit: ' + visionKinds[v.kind] + '. Se sanoi "kiitos".', 'Se oli ' + visionKinds[v.kind] + '. Se haihtui. Se oli vähän loukkaantunut.']), 2.4);
       }
     }
     g.visions = g.visions.filter(v => v.t < v.life);
-    if (p > 1.8) {
+    if (p > 1.0) {
       g.visionCd -= dt;
-      if (g.visionCd <= 0 && g.visions.length < 3) {
-        g.visionCd = (8 + Math.random() * 8) / Math.min(p, 3);
-        g.spawnVision(U.pick(['norsu', 'kala', 'nalle']));
+      const cap = Math.min(7, 1 + Math.floor((p - 1) * 3));
+      if (g.visionCd <= 0 && g.visions.length < cap) {
+        g.visionCd = (11 + Math.random() * 9) / Math.pow(Math.min(p, 3.2), 1.6);
+        g.spawnVision(U.pick(visionPool(p)));
       }
     }
   }
@@ -649,6 +656,7 @@ GTK.game = (function () {
     swimUpdate(dt);
     if (GTK.news) GTK.news.update(g, dt);
     if (GTK.blackout) GTK.blackout.update(g);
+    if (GTK.map) GTK.map.update();
     if (g.pendingRead && g.state === 'play') { g.pendingRead = false; if (GTK.news) GTK.news.read(g); }
     if (GTK.clues.showMemories && g.memoryQueue && g.memoryQueue.length && g.state === 'play' && !g.dlg && !g.player.vehicle) {
       const id = g.memoryQueue.shift(), lines = GTK.clues.memoryOf(id);
@@ -719,6 +727,7 @@ GTK.game = (function () {
       g.toast(g.arrowQuest ? 'Nuoli: palvelus' : 'Nuoli: Kimmo', 1.2);
     }
     if (input.consume('journal') && GTK.journal) { GTK.journal.open(); return; }
+    if (input.consume('map') && GTK.map) { GTK.map.open(); return; }
     if (input.consume('menu') && GTK.save) { GTK.save.openMenu(); return; }
     if (input.consume('phone') && GTK.phone) { GTK.phone.open(g); return; }
     if (GTK.fishing && GTK.fishing.update(g, dt)) { g.interact = null; return; }

@@ -55,7 +55,7 @@ GTK.world = (function () {
     { id: 'harjumaja', name: 'Harjumaja',   style: 'lodge',  x: 130,  y: 1060, w: 130, h: 70,  wall: '#8a5a32', roof: '#4a3a32', door: { x: 195 }, enter: 'harjumaja' },
     { id: 'kirkko',    name: 'Kerimäen kirkko', style: 'church', x: 950, y: 450, w: 300, h: 260, wall: '#e8dfc0', roof: '#3f6b4a', door: { x: 1100 }, enter: 'kirkko' },
     { id: 'koulu',     name: 'Kerimäen koulu', style: 'school', x: 580, y: 600, w: 200, h: 100, wall: '#d8b24a', roof: '#a8442f', door: { x: 680 }, enter: 'koulu' },
-    { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 } },
+    { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 }, enter: 'katsomo' },
     { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
     { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
     { id: 'kmarket',    name: 'Sairasen kauppa', style: 'house', x: 610, y: 940, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 695 }, enter: 'kmarket', labelColor: '#ffffff' },
@@ -333,6 +333,21 @@ GTK.world = (function () {
       ],
     }),
 
+    katsomo: Object.assign(std(), {
+      id: 'katsomo', name: 'Katsomon alla', floor: 'stone',
+      goal: { x: 240, y: 120 },
+      furniture: [
+        { kind: 'carpet', x: 150, y: 110, w: 90, h: 40, solid: false, color: '#5a6a4a' },
+        { kind: 'pew', x: 330, y: 60, w: 100, h: 12 },
+        { kind: 'pew', x: 330, y: 84, w: 100, h: 12 },
+      ],
+      props: [
+        { id: 'patja', label: 'Jumppapatja', x: 195, y: 138 },
+      ],
+      npcs: [],
+      pickups: [],
+    }),
+
     harjumaja: Object.assign(std(), {
       id: 'harjumaja', name: 'Harjumaja', floor: 'wood',
       goal: { x: 60, y: 100 },
@@ -348,6 +363,8 @@ GTK.world = (function () {
       props: [
         { id: 'sukset', label: 'Sukset', x: 265, y: 72 },
         { id: 'sauna', label: 'Sauna', x: 420, y: 92 },
+        { id: 'punkka', label: 'Punkka', x: 57, y: 92 },
+        { id: 'punkka', label: 'Punkka', x: 147, y: 92 },
       ],
       npcs: [],
       pickups: [

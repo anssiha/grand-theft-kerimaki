@@ -11,9 +11,9 @@ GTK.input = (function () {
     ShiftLeft: 'run', ShiftRight: 'run',
     KeyE: 'act', Space: 'act', Enter: 'act',
     Tab: 'tab',
-    KeyJ: 'journal', Escape: 'journal',
+    KeyJ: 'journal', Escape: 'menu',
     KeyP: 'phone',
-    KeyM: 'menu',
+    KeyK: 'map',
   };
 
   window.addEventListener('keydown', (e) => {

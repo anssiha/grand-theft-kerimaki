@@ -1131,6 +1131,41 @@ GTK.render = (function () {
       ctx.beginPath(); ctx.moveTo(x + 8, y - 14); ctx.lineTo(x + 15, y - 19); ctx.lineTo(x + 15, y - 9); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.fillRect(x - 6, y - 16, 2, 2);
       ctx.fillStyle = '#e8e8ff'; ctx.fillRect(x - 5, y - 22, 4, 2); ctx.fillRect(x + 2, y - 24, 3, 2);   // wings
+    } else if (v.kind === 'nakki') {
+      const dance = Math.sin(time * 9 + v.x) * 2;
+      ctx.fillStyle = '#c8543a'; ctx.fillRect(x - 8 + dance, y - 14, 16, 5);
+      ctx.fillStyle = '#e8c040'; ctx.fillRect(x - 6 + dance, y - 15, 12, 1);
+      ctx.fillStyle = '#c8543a'; ctx.fillRect(x - 4, y - 9, 2, 6 + dance); ctx.fillRect(x + 2, y - 9, 2, 6 - dance);
+      ctx.fillStyle = '#fff'; ctx.fillRect(x + 2 + dance, y - 13, 2, 2);
+    } else if (v.kind === 'kirkko') {
+      const step = Math.sin(time * 5) * 2;
+      ctx.fillStyle = '#e8dfc0'; ctx.fillRect(x - 10, y - 18, 20, 12);
+      ctx.fillStyle = '#3a6a4a'; ctx.beginPath(); ctx.moveTo(x - 12, y - 18); ctx.lineTo(x, y - 30); ctx.lineTo(x + 12, y - 18); ctx.fill();
+      ctx.fillStyle = '#5a3a1a'; ctx.fillRect(x - 2, y - 12, 4, 6);
+      ctx.fillStyle = '#e8dfc0'; ctx.fillRect(x - 8, y - 6, 4, 5 + step); ctx.fillRect(x + 4, y - 6, 4, 5 - step);
+    } else if (v.kind === 'hauki') {
+      ctx.fillStyle = '#6a8a4a'; ctx.fillRect(x - 3, y - 26, 6, 20);
+      ctx.fillStyle = '#4a6a2a'; ctx.fillRect(x - 3, y - 26, 6, 4); ctx.fillRect(x - 2, y - 7, 4, 3);
+      ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, y - 24, 2, 2); ctx.fillStyle = '#111'; ctx.fillRect(x - 1, y - 23, 1, 1);
+      ctx.fillStyle = '#6a8a4a'; ctx.fillRect(x - 8, y - 18 + Math.sin(time * 8) * 2, 5, 2); ctx.fillRect(x + 3, y - 18 - Math.sin(time * 8) * 2, 5, 2);
+    } else if (v.kind === 'kimmo') {
+      ctx.fillStyle = '#e8b78a'; ctx.fillRect(x - 3, y - 22, 6, 6); ctx.fillStyle = '#3a2a1a'; ctx.fillRect(x - 3, y - 23, 6, 2);
+      ctx.fillStyle = '#e8eef6'; ctx.fillRect(x - 4, y - 16, 8, 10); ctx.fillStyle = '#e8b78a'; ctx.fillRect(x - 3, y - 6, 2, 5); ctx.fillRect(x + 1, y - 6, 2, 5);
+      ctx.fillRect(x + 4, y - 20 + Math.sin(time * 7) * 3, 2, 7);   // waving
+    } else if (v.kind === 'silmat') {
+      for (let i = 0; i < 3; i++) {
+        const ex = x - 14 + i * 14, ey = y - 24 + Math.sin(time * 2 + i) * 3;
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 6, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2a4a8a'; ctx.beginPath(); ctx.arc(ex + Math.sin(time * 3 + i) * 2, ey, 2, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (v.kind === 'kana') {
+      ctx.fillStyle = '#f4f0e0'; ctx.fillRect(x - 5, y - 10, 10, 8); ctx.fillRect(x + 3, y - 15, 4, 6);
+      ctx.fillStyle = '#d84a3a'; ctx.fillRect(x + 4, y - 17, 2, 2); ctx.fillStyle = '#e0a020'; ctx.fillRect(x + 7, y - 13, 2, 1);
+      ctx.fillStyle = '#8a5a2a'; ctx.fillRect(x - 9, y - 13 + Math.sin(time * 10) * 2, 8, 2); ctx.fillRect(x - 9, y - 16, 2, 6);   // fiddle
+    } else if (v.kind === 'kuu') {
+      ctx.fillStyle = '#f0d060'; ctx.beginPath(); ctx.arc(x, y - 22, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e8f0ff'; ctx.fillRect(x - 6, y - 28, 12, 3);                       // foam
+      ctx.fillStyle = 'rgba(120,90,20,0.5)'; ctx.fillRect(x - 3, y - 20, 2, 2); ctx.fillRect(x + 2, y - 24, 3, 3);
     } else {
       ctx.fillStyle = '#9a6a3a'; ctx.fillRect(x - 5, y - 10, 10, 9); ctx.fillRect(x - 4, y - 17, 8, 7);
       ctx.fillRect(x - 6, y - 19, 3, 3); ctx.fillRect(x + 3, y - 19, 3, 3);

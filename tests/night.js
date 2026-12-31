@@ -67,11 +67,11 @@ check('achievements defined', ['pokkariystava', 'kana', 'tynnyri', 'sormus', 'yÃ
 
 // ---- pause menu: save and restart ----
 g.state = 'play'; g.scene = 'out'; g.money = 77; GTK.save.clear();
-press('KeyM'); step(2);
-check('M opens the pause menu', g.state === 'menu');
+press('Escape'); step(2);
+check('Esc opens the pause menu', g.state === 'menu');
 press('KeyE'); step(2);
 check('Tallenna nyt saves', GTK.save.has() && g.state === 'play');
-press('KeyM'); step(2); press('KeyS'); step(1); press('KeyE'); step(2);
+press('Escape'); step(2); press('KeyS'); step(1); press('KeyE'); step(2);
 check('restart asks for confirmation', g.state === 'menu');
 press('KeyS'); step(1); press('KeyE'); step(2);
 check('confirmed restart clears save and shows title', !GTK.save.has() && g.state === 'title', g.state);

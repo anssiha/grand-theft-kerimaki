@@ -381,6 +381,25 @@ GTK.banter = (function () {
     ],
   };
 
+  // ---- Surreal talk: what people say to you when you are far gone ---------------
+  const surreal = [
+    'Kirkko käveli tänne. Se oli pahoillaan.',
+    'Sie oot kala. Mie oon myös kala. Kaikki ollaan kaloja.',
+    'Kuu on nakki. Kukaan ei uskonut mua.',
+    'Hauki sano, että sulla on hieno nenä.',
+    'Maanantai on vuosi 1987 kolmen sekunnin ajan.',
+    'Pesonen on iso olut. Iso olut on Pesonen.',
+    'Taivas on lattialla. Katso alas!',
+    'Kaikki kellot soi taaksepäin.',
+    'Mikä sun nimi oli? Se on tiistai.',
+    'Mie nukun. Sie näet unta. Kumpi meistä on pubi?',
+    'Väritkö? Ne tuli takasin. Ne toi kaverit.',
+    'Jänikset pitää kokousta. Sie oot esityslistalla.',
+    'Mun varjo lähti kauppaan. Se ei oo palannu.',
+    'Kuuletko? Järvi laulaa. Se laulaa Kerimäen Kaiho, mutta takaperin.',
+  ];
+  const dreamy = (g) => g.promille > 2.0;
+
   // ---- Logic ---------------------------------------------------------------
 
   // Shuffled bag: every line once before any repeats; never the same line twice in a row.
@@ -444,6 +463,10 @@ GTK.banter = (function () {
       const pool = idle[n.talk || n.id] || idle.ambient;
       out.push({ who: n.name, text: bagPick(n, 'idle', pool) });
     }
+    // 2b. Far gone: people start saying nonsense
+    if (g.promille > 1.5 && Math.random() < Math.min(0.8, (g.promille - 1.2) * 0.35)) {
+      out.splice(Math.min(out.length, 1), 0, { who: n.name, text: U.pick(surreal) });
+    }
     // 3. Gossip about what you did, at the end
     if (!first && !n.animal) {
       const gl = pickGossip(g, n);
@@ -467,10 +490,10 @@ GTK.banter = (function () {
         : (!g.flags.dressed && ['kengat', 'housut', 'paita'].every(k => !g.clothes[k])) ? barks.naked
         : pl.vehicle ? barks.vehicle
         : g.promille > 1.3 ? barks.drunk : barks.normal;
-      n.bubble = { text: U.pick(pool), t: 2.2 };
+      n.bubble = { text: (g.promille > 1.5 && Math.random() < 0.5) ? U.pick(surreal.filter((s) => s.length <= 40)) : U.pick(pool), t: 2.2 };
       n.barkCd = 10 + Math.random() * 8;
     }
   }
 
-  return { wrap, update, reactions, gossip, idle, barks, bagPick };
+  return { surreal, dreamy, wrap, update, reactions, gossip, idle, barks, bagPick };
 })();

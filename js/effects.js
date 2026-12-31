@@ -109,6 +109,35 @@ GTK.effects = (function () {
 
     if (GTK.blackout) GTK.blackout.draw(sctx, W, H, g);
 
+    // Dream world: above two per mille the village slides into a dream (slow, never flashing).
+    {
+      const dream = Math.min(1, Math.max(0, (p - 1.8) / 1.2));
+      if (dream > 0.02) {
+        sctx.save();
+        const h = (t * 14) % 360;
+        sctx.globalCompositeOperation = 'soft-light';
+        const gr = sctx.createLinearGradient(0, 0, W, H);
+        gr.addColorStop(0, 'hsla(' + h + ',90%,60%,' + (0.38 * dream).toFixed(3) + ')');
+        gr.addColorStop(0.5, 'hsla(' + ((h + 120) % 360) + ',90%,60%,' + (0.38 * dream).toFixed(3) + ')');
+        gr.addColorStop(1, 'hsla(' + ((h + 240) % 360) + ',90%,60%,' + (0.38 * dream).toFixed(3) + ')');
+        sctx.fillStyle = gr; sctx.fillRect(0, 0, W, H);
+        sctx.globalCompositeOperation = 'source-over';
+        // drifting bubbles and stars
+        for (let i = 0, n = Math.floor(26 * dream); i < n; i++) {
+          const x = (i * 83.7 + Math.sin(t * 0.4 + i) * 24) % W, y = H - ((t * (8 + (i % 5) * 4) + i * 41) % (H + 20));
+          const r = 2 + (i % 4);
+          sctx.fillStyle = 'hsla(' + ((i * 47 + h) % 360) + ',90%,80%,' + (0.35 * dream).toFixed(3) + ')';
+          sctx.beginPath(); sctx.arc(x, y, r, 0, Math.PI * 2); sctx.fill();
+        }
+        // breathing vignette that pulls the edges inward
+        const br = 0.5 + 0.5 * Math.sin(t * 0.9);
+        const vg = sctx.createRadialGradient(W / 2, H / 2, H * (0.25 + 0.1 * br), W / 2, H / 2, W * 0.62);
+        vg.addColorStop(0, 'rgba(120,60,200,0)'); vg.addColorStop(1, 'rgba(120,60,200,' + (0.4 * dream).toFixed(3) + ')');
+        sctx.fillStyle = vg; sctx.fillRect(0, 0, W, H);
+        sctx.restore();
+      }
+    }
+
     // Flashback after finding a clue: warm sepia fading out
     if (g.flashEnd && g.time < g.flashEnd) {
       const k = Math.min(1, (g.flashEnd - g.time) / 2);

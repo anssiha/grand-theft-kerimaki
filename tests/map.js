@@ -1,0 +1,26 @@
+'use strict';
+// Village map: shows only visited places. Run: node tests/map.js
+const h = require('./harness')();
+const { g, W, GTK, step, press, talkAll, check, els } = h;
+step(3); press('KeyE'); step(2); talkAll();
+g.state = 'play'; g.flags.dressed = true; g.scene = 'out';
+g.flags.visited = {};
+const M = GTK.map;
+check('every building, pond, river, pier and anthill has an entry', M.places.length === W.buildings.length + 4);
+g.player.x = 5; g.player.y = 5; step(2);
+check('nothing is visited far from everything', Object.keys(g.flags.visited).length === 0, JSON.stringify(g.flags.visited));
+const kirkko = W.buildings.find((b) => b.id === 'kirkko');
+g.player.x = kirkko.x + kirkko.w / 2; g.player.y = kirkko.y + kirkko.h + 20; step(2);
+check('walking near a building marks it visited', g.flags.visited.kirkko === true);
+check('but not far-away ones', !g.flags.visited.europub);
+const pub = W.buildings.find((b) => b.id === 'europub');
+g.scene = 'europub'; step(2);
+check('being inside marks it visited', g.flags.visited.europub === true);
+g.scene = 'out'; g.player.x = W.anthill.x; g.player.y = W.anthill.y; step(2);
+check('anthill is a place too', g.flags.visited.muurahaispesa === true);
+press('KeyK'); step(2);
+check('K opens the map', g.state === 'journal' && els.jTitle.textContent === 'KARTTA');
+press('Escape'); step(2);
+check('Esc closes it', g.state === 'play');
+check('visited places are saved in flags', JSON.stringify(g.flags).includes('visited'));
+h.done();
