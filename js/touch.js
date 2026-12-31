@@ -30,6 +30,7 @@ GTK.touch = (function () {
     root.innerHTML =
       '<div id="stickZone"><div id="stick"><i id="knob"></i></div></div>' +
       '<div id="tbtns">' +
+      '<button type="button" data-a="journal" class="small">📓</button>' +
       '<button type="button" data-a="tab" class="small">➤</button>' +
       '<button type="button" data-a="run">JUOKSE</button>' +
       '<button type="button" data-a="act" class="big">E</button>' +

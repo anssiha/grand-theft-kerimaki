@@ -69,3 +69,11 @@
 - The anthill moved from the middle of the Harjumaja sand field into the west woods (the sand field now starts at x=150, with a dense grove around a clearing). The mound is taller and drawn as a dome.
 - Touch devices: inside rooms the HUD shrinks to the top wall, the goal box is hidden, and the audio buttons sit next to it instead of covering wall decor. The HUD respects `safe-area-inset-left` (notches).
 - New place: the health centre (Terveyskeskus, nurse Helmi, beds, eye chart, scale). Hitting a solid object at `crashSpeed` (125) or faster blacks you out and you wake up there: fee up to `hospitalFee`, promille cut to 40 %, `crashMinutes` of game time pass, police heat is cleared, the wreck stays where it hit. New achievement and gossip line. Tests: `tests/crash.js`.
+
+## Phase 9: the search for Kimmo (foundation)
+- The final goal changes: find Kimmo, your friend who disappeared last night. The pizza route stays in the game and will become a "give up" ending.
+- `js/clues.js`: 12 clues (9 on the main path) with timeline, hints, prerequisites and leads (`find`, `can`, `nextLead`).
+- `js/journal.js`: the journal (key J, a button on touch) with goal, next lead, the timeline of last night (found clues in full, missing ones as hints) and open favours. Also a reusable choice menu, `g.openMenu({ title, options, onPick })`.
+- HUD: clue counter. The objective arrow follows the next Kimmo lead; Tab switches to the open favour.
+- New intro text. Clues are saved with the game.
+- Tests: `tests/clues.js`.

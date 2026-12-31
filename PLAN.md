@@ -123,3 +123,42 @@ Ideoita, tehdään tässä järjestyksessä niin pitkälle kuin ehditään.
 | Ääni | Kaikki synteettistä (WebAudio), ei ulkoisia tiedostoja |
 | Kieli | Pelin teksti suomeksi, koodikommentit englanniksi |
 | Mobiili | Selain (Safari/Chrome), ei natiivia sovellusta |
+
+
+# Kimmo-päämäärä (vaiheet 9–14)
+
+Pelin lopullinen tavoite vaihtuu: pitsa ei ole enää päämäärä vaan yksi vaihtoehtoisista lopuista ("luovutit"). Uusi tavoite: **löydä Kimmo**, kaveri joka katosi viime yönä. Vihjeet kerätään kyläläisiltä, ja pelaaja näkee ne muistikirjasta (näppäin J, kosketuksella nappi).
+
+## Tarina (totuus)
+
+Viime yönä sinä ja Kimmo olitte Europubissa. Kimmo voitti Erkon tikassa, ja Viina-Aaro haastoi hänet varastamaan Pokkarin lapsuuden nallen (Nalle-Pekka). Kimmo onnistui, juoksi Pokkarin edeltä Harjumajalle ja pakkasi nallen Reijon paketiksi ("kierrätä tätä kylällä"). Sitten sauna, jossa sinä sammuit ja heräsit muurahaiskekoon. Kimmo lähti pyyhe päällä, vei Taiston soutuveneen ja museon täytetyn hauen ja nukahti veneeseen laiturille. Pokkari etsii häntä yhä.
+
+## Vihjeet (`GTK.clues`, `js/clues.js`)
+
+Pääpolku (9) ja sivuvihjeet (3). Vihje on aina yksi kyläläisen lause, ja muistikirja näyttää löytämättömistä pienen vihjeen siitä, mistä kannattaa kysyä.
+
+| id | Kellonaika | Mistä | Edellytys |
+| --- | --- | --- | --- |
+| sauna | 02:00 | Reijo | puettu |
+| pubi | 18:30 | Pesonen | pääsy pubiin |
+| tikka | 21:00 | Erkko | heitä tikkaa kerran tai tarjoa shotti |
+| haaste | 23:30 | Viina-Aaro | osta hänelle shotti |
+| pokkari | 03:30 | Pokkari | nalle toimitettu (paketti 6) |
+| kirkko | 05:00 | Kauko | sauna-vihje |
+| nakit | 06:00 | Tuula | sauna-vihje, osta nakki |
+| hayka | 06:30 | Håykkä | kaksi vihjettä |
+| vene | 07:00 | Taisto | kaksi näistä: nakit, hayka, pokkari, kirkko |
+| taulu (sivu) | 03:30 | Liitutaulu | Ijäksen tehtävä |
+| ilpo (sivu) | 04:00 | Ilpo | sauna-vihje |
+| poliisi (sivu) | – | Mauno | – |
+
+Vihje "vene" paljastaa laiturin ja Kimmon. Kimmo nukkuu veneessä museon takana, ja loppu (`kimmo`) vaihtelee: nalle palautettu / ei, hauki palautettu / ei, pitsa tuotu / ei.
+
+## Vaiheet
+
+- [x] **Vaihe 9: perusta.** `js/clues.js` (vihjedata, `find`, `nextLead`), `js/journal.js` (muistikirja J + valintavalikko `g.openMenu`), HUD-rivi "VIHJEET n/12", uusi tavoite-nuoli (Tab vaihtaa tehtävä/Kimmo), alkuteksti, tallennus, testit.
+- [ ] **Vaihe 10: talous.** Pulloja ~24 kylälle, pantti K-marketissa (1 € / 2 pulloa), pubien tiski (olut 4 €, shotti 2 €, pitsa = luovutusloppu), Pokkarin sisäänpääsy, tasapainotus.
+- [ ] **Vaihe 11: vihjeet pelaajalle.** Kaikki 12 vihjettä hahmoihin, repliikit, sivuhahmojen reaktiot, vihjeiden portit.
+- [ ] **Vaihe 12: loppu.** Laituri ja soutuvene, Kimmo, hauki pois museosta, Pokkari laiturilla, loppu `kimmo` ja sen variantit, saavutukset.
+- [ ] **Vaihe 13: sivutarinat ja grafiikka.** Vähintään kolme sivutarinaa (esim. Hauki-murha, Sepin jakkara, Pirkon ja Matin kukat), grafiikan parannuksia (veden animaatio, savu, linnut, yötaivas, tuuli puissa).
+- [ ] **Vaihe 14: viimeistely.** Testit, tasapainotus, fuzz, README/DESIGN/CHANGELOG, ruutukaappaukset.

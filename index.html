@@ -29,6 +29,7 @@
         <div class="bar prom"><i id="barProm"></i></div>
       </div>
       <div class="stat money"><label>RAHA</label> <span id="valMoney">0 €</span> <label class="clk">KLO</label> <span id="valClock">10:00</span></div>
+      <div class="stat clues">VIHJEET <span id="valClues">0/12</span> <small>[J] muistikirja</small></div>
       <div id="wanted" hidden><span id="wantedLabel">POLIISI</span> <span id="stars"></span></div>
       <div id="goal"><span id="arrow">➤</span><span id="goalText"></span></div>
     </div>
@@ -41,6 +42,18 @@
 
     <div id="toast"></div>
     <div id="prompt"></div>
+
+    <div id="journal" hidden>
+      <h2>MUISTIKIRJA</h2>
+      <div id="jBody"></div>
+      <p class="warn">[J] tai [E] sulje · ↑↓ selaa</p>
+    </div>
+
+    <div id="menu" hidden>
+      <div id="menuTitle"></div>
+      <ul id="menuList"></ul>
+      <p class="warn">↑↓ valitse · [E] ok · [J] peruuta</p>
+    </div>
 
     <div id="darts" hidden>
       <div id="dartBoard"><div id="dartMarks"></div><i id="dartCross"></i></div>
@@ -89,9 +102,11 @@
   <script src="js/banter.js"></script>
   <script src="js/events.js"></script>
   <script src="js/darts.js"></script>
+  <script src="js/clues.js"></script>
   <script src="js/wake.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/journal.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/touch.js"></script>
   <script src="js/save.js"></script>

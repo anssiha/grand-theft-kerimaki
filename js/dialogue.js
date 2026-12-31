@@ -6,9 +6,9 @@ GTK.dialogue = {
   intro: [
     'Ugh. Aurinko on henkilökohtainen loukkaus.',
     'Jokin kutittaa. Kaikkialla. Avaat silmäsi: makaat muurahaiskeossa. Alasti.',
-    'Muurahaiset pitävät sinua uutena naapurina. Sinulla ei ole housuja, paitaa eikä kenkiä. Ja ihan kaikkialla on muurahaisia.',
-    'Harjumajan metsä on liian tiheä alasti kuljettavaksi. Etsi vaatteet: kengät, housut ja paita. Sitten pubille.',
-    'Pitsa maksaa ' + GTK.config.pizzaPrice + ' €. Taskussa ei ole taskuja, mutta jostain löytyy ' + GTK.config.startMoney + ' €. Rahaa saa tekemällä palveluksia, ja niitä tarvitaan monta.',
+    'Eilisillasta ei ole jäljellä kuin yksi asia: Kimmo. Kimmo oli mukana. Kimmoa ei näy missään.',
+    'Harjumajan metsä on liian tiheä alasti kuljettavaksi. Etsi ensin vaatteet: kengät, housut ja paita.',
+    'Sitten kyläläisten luo. Joku näki jotain. Vihjeet kertyvät muistikirjaan [J]. Rahaa saa palveluksilla ja pulloilla, ja ' + GTK.config.startMoney + ' € löytyy taskusta, vaikka taskuja ei ole.',
   ],
 
   // Slurred speech for a drunk player. k grows with promille.

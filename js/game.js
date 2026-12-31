@@ -15,7 +15,7 @@ GTK.game = (function () {
   const ctx = scene.getContext('2d');
 
   const el = {
-    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'),
+    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'), valClues: $('valClues'),
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
     title: $('title'), ending: $('ending'), endStats: $('endStats'), endTitle: $('endTitle'), endTag: $('endTag'),
@@ -45,6 +45,7 @@ GTK.game = (function () {
     g.scene = 'out';
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
+    g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
     g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
@@ -58,7 +59,7 @@ GTK.game = (function () {
     g.visionCd = 6;
     g.passT = 0;
     g.blackout = 0;
-    g.arrowQuest = true;
+    g.arrowQuest = false;   // false: arrow follows the Kimmo lead, true: the open favour
     g.fade = 0;
     g.player = { x: W.start.x, y: W.start.y, face: 1, phase: 0, moving: false, vehicle: null, stumbleCd: 3, stumbleT: 0, sx: 0, sy: 0 };
     g.npcs = [];
@@ -638,8 +639,9 @@ GTK.game = (function () {
 
     if (input.consume('tab')) {
       g.arrowQuest = !g.arrowQuest;
-      g.toast(g.arrowQuest ? 'Nuoli: tehtävä' : 'Nuoli: Europub', 1.2);
+      g.toast(g.arrowQuest ? 'Nuoli: palvelus' : 'Nuoli: Kimmo', 1.2);
     }
+    if (input.consume('journal') && GTK.journal) { GTK.journal.open(); return; }
     g.interact = findInteraction();
     if (input.consume('act')) interact();
   }
@@ -688,7 +690,7 @@ GTK.game = (function () {
   }
 
   function objective() {
-    const f = g.flags, price = C.pizzaPrice;
+    const f = g.flags;
     if (!f.dressed) {
       const have = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
       const miss = g.pickups.find(p => p.alive && !g.clothes[p.type] && ['kengat', 'housut', 'paita'].indexOf(p.type) >= 0 && p.scene === g.scene);
@@ -696,35 +698,59 @@ GTK.game = (function () {
       if (g.scene === 'out') return { text: 'Etsi vaatteet (' + have + '/3): kengät, housut, paita' + (g.clothes.paita ? '' : ' (paita majalla)'), target: g.clothes.paita ? target : W.buildings.find(b => b.id === 'harjumaja') && { x: 195, y: 1130 } };
       return { text: 'Etsi vaatteet (' + have + '/3)', target };
     }
+    const lead = GTK.clues.nextLead(g);
+    const hint = (lead || g.clues && GTK.clues.knowsKimmo(g)) ? (g.arrowQuest ? '[Tab] Kimmo' : '[Tab] tehtävä') : '';
     if (g.scene === 'out') {
-      const need = Math.max(0, price - g.money);
       const qt = questTarget();
-      if (qt && g.arrowQuest) {
-        return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '[Tab] Europub' };
-      }
-      const hint = qt ? '[Tab] tehtävä' : '';
-      if (f.pubPass) return { text: 'Europub, sisään', target: W.goal, hint };
-      return { text: 'Europub' + (need > 0 ? ' · pitsaan puuttuu ' + need + ' €' : ' · rahaa riittää'), target: W.goal, hint };
+      if (qt && g.arrowQuest) return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '[Tab] Kimmo' };
+      const kt = kimmoObjective(lead);
+      if (kt) return Object.assign(kt, { hint: qt ? '[Tab] tehtävä' : '' });
+      if (qt) return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '' };
+      return { text: 'Kysy kyläläisiltä Kimmosta', target: null, hint: '' };
     }
-    if (g.scene !== 'europub') {
-      const I = W.interiors[g.scene], q = g.q;
-      const npc = (id) => g.npcs.find(n => n.id === id && n.scene === g.scene);
-      const prop = (id) => I.props.find(pr => pr.id === id);
-      let t = null, text = 'Ulos: alareunan ovi';
-      if (g.scene === 'koulu') {
-        if (q.rehtori === 1) { t = prop('taulu'); text = 'Pyyhi liitutaulu'; }
-        else if (q.rehtori === 0 || q.rehtori === 2) { t = npc('ijas'); text = 'Puhu Ijäkselle'; }
-      } else if (g.scene === 'kirkko') {
-        if (q.kello === 1) { t = prop('kello'); text = 'Vedä kellonnuorasta'; }
-      } else if (g.scene === 'koira') {
-        if (q.velka === 0 || q.velka === 2) { t = npc('pirkko'); text = 'Puhu Pirkolle'; }
-      }
-      return { text, target: t ? { x: t.x, y: t.y } : { x: I.exit.x + 20, y: I.exit.y }, hint: '' };
+    const I = W.interiors[g.scene], q = g.q;
+    const npc = (id) => g.npcs.find(n => n.id === id && n.scene === g.scene);
+    const prop = (id) => I.props.find(pr => pr.id === id);
+    let t = null, text = 'Ulos: alareunan ovi';
+    if (g.scene === 'koulu') {
+      if (q.rehtori === 1) { t = prop('taulu'); text = 'Pyyhi liitutaulu'; }
+      else if (q.rehtori === 0 || q.rehtori === 2) { t = npc('ijas'); text = 'Puhu Ijäkselle'; }
+    } else if (g.scene === 'kirkko') {
+      if (q.kello === 1) { t = prop('kello'); text = 'Vedä kellonnuorasta'; }
+    } else if (g.scene === 'koira') {
+      if (q.velka === 0 || q.velka === 2) { t = npc('pirkko'); text = 'Puhu Pirkolle'; }
+    } else if (g.scene === 'europub') {
+      const f = g.flags;
+      if (f.pizzaReady) { t = npc('pesonen'); text = 'Hae pitsa Pesoselta'; }
+      else if (f.orderedAt != null) return { text: 'Pitsa uunissa. Juo, pelaa, odota', target: null, hint: '' };
     }
-    const goal = W.interiors[g.scene].goal;
-    if (f.pizzaReady) return { text: 'Hae pitsa Pesoselta', target: goal };
-    if (f.orderedAt != null) return { text: 'Pitsa uunissa. Juo, pelaa, odota', target: null };
-    return { text: 'Tilaa pitsa Pesoselta', target: goal };
+    if (t && (g.arrowQuest || !lead)) return { text, target: { x: t.x, y: t.y }, hint };
+    const kt = kimmoObjective(lead);
+    if (kt) return Object.assign(kt, { hint });
+    return { text, target: t ? { x: t.x, y: t.y } : { x: I.exit.x + 20, y: I.exit.y }, hint };
+  }
+
+  // Where to point the arrow for the Kimmo search (null if nothing to say).
+  function kimmoObjective(lead) {
+    if (GTK.clues.knowsKimmo(g)) {
+      const pt = GTK.finale && GTK.finale.target ? GTK.finale.target(g) : null;
+      if (!pt) return null;
+      return { text: 'Kimmo nukkuu laiturilla. Mene sinne!', target: g.scene === 'out' ? pt : null };
+    }
+    if (!lead) return null;
+    const npc = g.npcs.find(n => n.id === lead.npc && n.scene === lead.scene);
+    let target = null;
+    if (npc) {
+      if (g.scene === lead.scene) target = { x: npc.x, y: npc.y };
+      else if (g.scene === 'out') {
+        const b = W.buildings.find(bb => bb.enter === lead.scene);
+        target = b ? { x: b.door.x, y: b.y + b.h } : null;
+      } else {
+        const I2 = W.interiors[g.scene];
+        target = { x: I2.exit.x + 20, y: I2.exit.y };
+      }
+    }
+    return { text: lead.text, target };
   }
 
   function updateHud(dt) {
@@ -735,6 +761,7 @@ GTK.game = (function () {
     el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
     el.valMoney.textContent = g.money + ' €';
     el.valClock.textContent = GTK.clock.hhmm(g);
+    el.valClues.textContent = GTK.clues.count(g) + '/' + GTK.clues.total;
     const police = g.chasers.some(c => c.kind === 'poliisi');
     const janitor = g.chasers.some(c => c.kind === 'ilpo');
     const stars = police ? (g.heat >= 60 ? '★★' : '★') : (g.heat >= 30 ? '★' : '');
@@ -774,6 +801,10 @@ GTK.game = (function () {
       npcUpdate(dt);
     } else if (g.state === 'darts') {
       GTK.darts.update(g, dt);
+    } else if (g.state === 'journal') {
+      GTK.journal.update(dt);
+    } else if (g.state === 'menu') {
+      GTK.journal.menuUpdate();
     } else if (g.state === 'passout') {
       passoutUpdate(dt);
     } else if (g.state === 'ending') {
