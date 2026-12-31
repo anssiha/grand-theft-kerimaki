@@ -1,7 +1,7 @@
 {
   "name": "Grand Theft Kerimäki",
   "short_name": "GT Kerimäki",
-  "description": "Krapulainen komediaseikkailu: pitsaa, olutta ja huonoja päätöksiä.",
+  "description": "Krapulainen komediaseikkailu: etsi Kimmo, juo olutta ja tee huonoja päätöksiä.",
   "lang": "fi",
   "start_url": "./index.html",
   "scope": "./",

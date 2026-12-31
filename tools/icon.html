@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0b0e1a}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Draws the app icon: Kerimäki church, the world's largest wooden church, in yellow with a green roof,
+// on a night sky. Usage: icon.html?size=512[&mask=1]   (mask=1 keeps the art inside the maskable safe zone)
+const q = new URLSearchParams(location.search);
+const S = parseInt(q.get('size') || '512', 10), mask = q.get('mask') === '1';
+const cv = document.getElementById('c'); cv.width = cv.height = S;
+const x = cv.getContext('2d');
+const u = S / 100;                                   // art is laid out on a 100 x 100 grid
+const P = (pts, fill, stroke, lw) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0] * u, p[1] * u) : x.moveTo(p[0] * u, p[1] * u)); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = lw * u; x.stroke(); } };
+const R = (a, b, w, h, fill) => { x.fillStyle = fill; x.fillRect(a * u, b * u, w * u, h * u); };
+
+// sky
+let g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, '#0f1330'); g.addColorStop(0.65, '#2b2347'); g.addColorStop(1, '#4a3552');
+x.fillStyle = g; x.fillRect(0, 0, S, S);
+// stars and moon
+x.fillStyle = '#fff6d0';
+[[10, 12, 0.8], [24, 6, 0.6], [38, 15, 0.5], [62, 8, 0.7], [76, 18, 0.6], [90, 9, 0.8], [15, 30, 0.5], [88, 34, 0.5], [6, 46, 0.6], [95, 52, 0.5]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a * u, b * u, r * u, 0, 7); x.fill(); });
+{ // crescent moon: a disc with a bite taken out, drawn on its own layer
+  const m = document.createElement('canvas'); m.width = m.height = S; const mx = m.getContext('2d');
+  mx.fillStyle = '#fbeeb0'; mx.beginPath(); mx.arc(81 * u, 22 * u, 6.5 * u, 0, 7); mx.fill();
+  mx.globalCompositeOperation = 'destination-out'; mx.beginPath(); mx.arc(84.2 * u, 19.6 * u, 5.7 * u, 0, 7); mx.fill();
+  x.drawImage(m, 0, 0);
+}
+
+// everything below is the church; the maskable version is scaled down so no edge is cropped
+x.save();
+if (mask) { x.translate(S / 2, S / 2); x.scale(0.78, 0.78); x.translate(-S / 2, -S / 2 - 1 * u); }
+
+// ground
+const ground = x.createLinearGradient(0, 80 * u, 0, 100 * u); ground.addColorStop(0, '#2f5a3c'); ground.addColorStop(1, '#1b3826');
+x.fillStyle = ground; x.beginPath(); x.moveTo(-80 * u, 200 * u); x.lineTo(-80 * u, 88 * u); x.lineTo(-5 * u, 86 * u); x.quadraticCurveTo(25 * u, 80 * u, 50 * u, 83 * u); x.quadraticCurveTo(78 * u, 80 * u, 105 * u, 86 * u); x.lineTo(180 * u, 88 * u); x.lineTo(180 * u, 200 * u); x.fill();
+// firs
+const fir = (cx, base, h, w) => { P([[cx, base - h], [cx + w / 2, base], [cx - w / 2, base]], '#183a2a'); P([[cx, base - h * 0.75], [cx + w * 0.4, base - h * 0.2], [cx - w * 0.4, base - h * 0.2]], '#1f4a34'); };
+fir(7, 88, 22, 12); fir(15, 90, 16, 9); fir(93, 88, 22, 12); fir(85, 90, 16, 9);
+
+const YEL = '#f0c43c', YELD = '#d79f2c', YELS = '#bf8a24', WHITE = '#fbf3da', GRN = '#3f7a52', GRND = '#2c5a3c', GRNL = '#58966a';
+// side arms of the cross (a little darker: they sit further back)
+R(13, 60, 20, 24, YELD); R(67, 60, 20, 24, YELD);
+P([[11, 61], [23, 49], [35, 61]], GRND); P([[65, 61], [77, 49], [89, 61]], GRND);
+P([[11, 61], [23, 49], [24.5, 51], [13.5, 61]], GRN); P([[89, 61], [77, 49], [75.5, 51], [86.5, 61]], GRN);
+// arm windows
+[[19, 66], [27, 66], [73, 66], [81, 66]].forEach(([a, b]) => { R(a - 1.6, b, 3.2, 8, WHITE); R(a - 1.1, b + 0.5, 2.2, 7, '#27324f'); x.fillStyle = '#27324f'; x.beginPath(); x.arc(a * u, (b + 0.5) * u, 1.1 * u, Math.PI, 0); x.fill(); });
+// central body
+R(30, 52, 40, 32, YEL); R(30, 52, 3, 32, YELS); R(67, 52, 3, 32, YELS);
+R(28, 82, 44, 2.4, WHITE);                                 // plinth
+// big gable with white trim and round window
+P([[27, 54], [50, 33], [73, 54]], GRN); P([[27, 54], [50, 33], [52.4, 33], [30, 54]], GRNL);
+P([[31, 53], [50, 36.5], [69, 53]], YEL, WHITE, 1.4);
+x.fillStyle = WHITE; x.beginPath(); x.arc(50 * u, 46 * u, 4.4 * u, 0, 7); x.fill();
+x.fillStyle = '#27324f'; x.beginPath(); x.arc(50 * u, 46 * u, 3.3 * u, 0, 7); x.fill();
+R(49.6, 42.7, 0.8, 6.6, WHITE); R(46.7, 45.6, 6.6, 0.8, WHITE);
+// door with an arch and steps
+R(44, 68, 12, 16, WHITE); x.fillStyle = WHITE; x.beginPath(); x.arc(50 * u, 68 * u, 6 * u, Math.PI, 0); x.fill();
+R(45.2, 68, 9.6, 16, '#5a3a1e'); x.fillStyle = '#5a3a1e'; x.beginPath(); x.arc(50 * u, 68 * u, 4.8 * u, Math.PI, 0); x.fill();
+R(49.8, 63.6, 0.4, 20.4, '#3b2511'); R(46, 76, 8, 0.4, '#3b2511');
+R(42, 84, 16, 1.6, '#d8cfae'); R(40, 85.6, 20, 1.6, '#c4bb9a');
+// tall windows beside the door
+[37.5, 62.5].forEach((a) => { R(a - 2.4, 58, 4.8, 13, WHITE); R(a - 1.8, 58.6, 3.6, 12, '#27324f'); x.fillStyle = WHITE; x.beginPath(); x.arc(a * u, 58 * u, 2.4 * u, Math.PI, 0); x.fill(); x.fillStyle = '#27324f'; x.beginPath(); x.arc(a * u, 58.6 * u, 1.8 * u, Math.PI, 0); x.fill(); R(a - 0.2, 58, 0.4, 13, WHITE); });
+// the tall central tower: drum, green dome, lantern, cross
+R(42, 21, 16, 15, YEL); R(42, 21, 2.4, 15, YELS); R(55.6, 21, 2.4, 15, YELS);
+R(40.5, 34.5, 19, 2.4, WHITE); R(40.5, 19.4, 19, 2, WHITE);
+R(46.2, 25, 7.6, 7, WHITE); R(46.9, 25.7, 6.2, 6, '#27324f'); R(49.7, 25.7, 0.6, 6, WHITE);
+x.fillStyle = GRN; x.beginPath(); x.moveTo(41 * u, 19.6 * u); x.quadraticCurveTo(41 * u, 6.5 * u, 50 * u, 4.6 * u); x.quadraticCurveTo(59 * u, 6.5 * u, 59 * u, 19.6 * u); x.fill();
+x.fillStyle = GRNL; x.beginPath(); x.moveTo(41 * u, 19.6 * u); x.quadraticCurveTo(41 * u, 7 * u, 49 * u, 4.8 * u); x.quadraticCurveTo(44.5 * u, 8 * u, 44.4 * u, 19.6 * u); x.fill();
+R(48.6, 0.4, 2.8, 5, '#f6d878'); R(47.2, 1.8, 5.6, 1.5, '#f6d878');
+// lamp glow on the steps
+const glow = x.createRadialGradient(50 * u, 84 * u, 0, 50 * u, 84 * u, 14 * u); glow.addColorStop(0, 'rgba(255,214,120,0.35)'); glow.addColorStop(1, 'rgba(255,214,120,0)');
+x.fillStyle = glow; x.fillRect(30 * u, 70 * u, 40 * u, 30 * u);
+x.restore();
+</script></body></html>
