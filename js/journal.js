@@ -55,6 +55,11 @@ GTK.journal = (function () {
     const q = g.q, out = [];
     const stops = { 1: 'Ilpolle (koulu)', 2: 'Pappille (kirkko)', 3: 'Railille (stadion)', 4: 'Matille (Wanha Koira)', 5: 'Pokkarille (Europub)' };
     if (q.paketti >= 1 && q.paketti <= 5) out.push('Kiertävä paketti: vie se ' + stops[q.paketti] + '.');
+    if (q.vene === 1) {
+      const B = GTK.boat;
+      out.push('Taisto: korjaa vanha vene laiturin päässä (' + (B ? B.have(g).length : 0) + '/3: airot, tulppa, terva) ja souda Nuotiosaareen.');
+    }
+    if (q.vene === 2) out.push('Souda veneellä Nuotiosaareen. Kimmo nukkuu siellä.');
     if (q.rehtori === 1) out.push('Ijäs: pyyhi liitutaulu koulussa.');
     if (q.rehtori === 2) out.push('Ijäs: kerro, että taulu on puhdas.');
     if (q.kello === 1) out.push('Pappi: soita kirkonkelloja.');

@@ -529,6 +529,8 @@ GTK.dialogue = {
         { label: 'Puruvesi (päivän lehti)', price: 1, type: 'lehti' },
       ];
       if (g.q.opa === 1) items.push({ label: 'Munat (3 kpl)', price: 2, type: 'munat' });
+      if (g.q.vene === 1 && !g.q.veneTulppa) items.push({ label: 'Tulppa (veneeseen)', price: 2, type: 'tulppa' });
+      if (g.q.vene === 1 && !g.q.veneTerva) items.push({ label: 'Terva (veneeseen)', price: 3, type: 'terva' });
       const lines = first ? [
         'Sirkka Sairanen. Sairasen kauppa, perustettu 1974. Tavaraa on, ja ku ei oo, tilataan. Tilataan ja sitte odotetaan.',
         'Maksa mulle suoraan, ei hyllylle. Ei tää oo itsepalvelu. Se oli vitsi. Hyvä vitsi.',
@@ -623,29 +625,41 @@ GTK.dialogue = {
       };
     },
 
-    // The finale. Kimmo sleeps in the boat; talking to him wakes him up.
+    // The finale. Kimmo sleeps by the campfire on Nuotiosaari; talking to him wakes him up.
     kimmo(g, npc) {
-      const C = GTK.clues;
       const nalle = g.q.paketti === 6;
       const lines = [
-        { who: 'Sinä', text: 'Veneessä nukkuu mies pyyhkeessä. Kainalossa on täytetty hauki, ympärillä kelluu nakinkääreitä.' },
+        { who: 'Sinä', text: 'Vanhan nuotion ääressä nukkuu mies pyyhkeessä. Kainalossa on täytetty hauki, ympärillä lojuu nakinkääreitä.' },
         { who: 'Sinä', text: 'Kimmo.' },
         { who: 'Sinä', text: 'KIMMO.' },
         'Mmh... hauki... ei... mitä? Kuka? Paljonko kello on?',
         'Sie! Sie oot elossa! Mie luulin, että sie kuolit saunassa!',
-        { who: 'Sinä', text: 'Sie jätit mut muurahaispesään.' },
-        'Sie lähit itte! Sanoit "haen happea" ja kaavuit. Mie peittelin sut lehdillä. Se oli suurin ystävyydenosoitus, minkä mie oon ikinä tehny.',
-        'Reijo kai sut sieltä nosti sitte? Hyvä mies. Selkä sillä tosin on.',
-        { who: 'Sinä', text: 'Miks sulla on museon hauki?' },
-        'Sie sanoit eilen, että hauki kuuluu järveen. Mie olin samaa mieltä. Se oli ainoo asia, mistä myö oltiin koko iltana samaa mieltä.',
-        'Mie soudin keskelle järveä, mutta hauki kellui. Yritin työntää sen pohjaan ja sitte nukahin. Se on vieläki tässä. Se kattoo mua.',
-        nalle
-          ? 'Ja se nalle! Pokkari sai sen, eiks? En mie oo kuullu mitään kauheeta. Se on hyvä merkki. Tai sitte se kuuluu vasta kohta.'
-          : 'Ja se nalle... Eiks se oo vielä menny Pokkarille? Voi ei. Se oli ainoo osa suunnitelmasta, minkä mie tiesin menevän pieleen.',
-        'Eikä mulla ollu oikeesti mitää suunnitelmaa. Mie vaan halusin voittaa jonku vedon.',
-        'Hei, vielä yks juttu. Anteeksi, mutta... mikä sun nimi oli? Mie kysyin kolme kertaa eilen, ja sie sanoit joka kerta eri.',
-        { who: 'Sinä', text: '...' },
-        'Okei. Hauki ensin. Mitä myö tehhään sille?',
+        {
+          text: 'Kimmo hieroo silmiään ja hymyilee liikaa.',
+          opts: [
+            { label: 'Sie jätit mut muurahaispesään.', ask: true, lines: [
+              'Sie lähit itte! Sanoit "haen happea" ja kaavuit. Mie peittelin sut lehdillä. Se oli suurin ystävyydenosoitus, minkä mie oon ikinä tehny.',
+              'Reijo kai sut sieltä nosti sitte? Hyvä mies. Selkä sillä tosin on.',
+            ] },
+            { label: 'Miks sulla on museon hauki?', ask: true, lines: [
+              'Sie sanoit eilen, että hauki kuuluu järveen. Mie olin samaa mieltä. Se oli ainoo asia, mistä myö oltiin koko iltana samaa mieltä.',
+              'Mie soudin tänne Nuotiosaareen, tein vanhaan nuotiopaikkaan tulen ja yritin työntää haukea järveen. Mutta hauki kellui. Sitte mie nukahin. Se kattoo mua vieläki.',
+            ] },
+            { label: 'Miten sie edes tänne pääsit?', ask: true, lines: [
+              'Taiston toisella veneellä. Se on semmonen, mikä ei sinänsä uppoo. Se vaan käyttäytyy ku vene joka on aikonu upota.',
+              'Mie jätin sen rantaan. Se on... joo, se ajelehti tuonne. Sie tulit varmaan jollain muulla.',
+            ] },
+            { label: 'No niin. Mitä sie nyt aiot?', lines: [
+              nalle
+                ? 'Ja se nalle! Pokkari sai sen, eiks? En mie oo kuullu mitään kauheeta. Se on hyvä merkki. Tai sitte se kuuluu vasta kohta.'
+                : 'Ja se nalle... Eiks se oo vielä menny Pokkarille? Voi ei. Se oli ainoo osa suunnitelmasta, minkä mie tiesin menevän pieleen.',
+              'Eikä mulla ollu oikeesti mitää suunnitelmaa. Mie vaan halusin voittaa jonku vedon.',
+              'Hei, vielä yks juttu. Anteeksi, mutta... mikä sun nimi oli? Mie kysyin kolme kertaa eilen, ja sie sanoit joka kerta eri.',
+              { who: 'Sinä', text: '...' },
+              'Okei. Hauki ensin. Mitä myö tehhään sille?',
+            ] },
+          ],
+        },
       ];
       return { lines, after() { GTK.finale.chooseAndWin(g); } };
     },
@@ -772,6 +786,7 @@ GTK.dialogue = {
     },
 
     taisto(g, npc) {
+      if (g.q.vene >= 1 && npc.flags.met) return { lines: GTK.boat ? GTK.boat.reminder(g) : ['Vene on laiturin päässä.'] };
       if (!npc.flags.met) {
         npc.flags.met = true;
         return {
@@ -990,9 +1005,9 @@ GTK.dialogue = {
         'Kaapin sisällä on Kimmon salainen kansio. Kannessa lukee: "JOS KATOAN: EI PANIIKKIA."',
         'Sivu 1: "Pesonen lupasi järjestää laituripaikan. Hauki ei lupaa mitään, mutta se on silti paras tuttavuuteni."',
         'Sivu 2: "Jos katoan, olen kalassa. Ei kukaan katoa oikeasti. Se vain näyttää siltä muiden silmissä."',
-        'Sivu 3 (tussilla alareunassa): "Etsi laiturilta soutuvene. Siellä on viimeinen vihje. Ja pyyhe."',
+        'Sivu 3 (tussilla alareunassa): "Jos katoan, mene Nuotiosaareen. Vene on laiturin päässä, Taisto tietää. Siellä on viimeinen vihje. Ja pyyhe."',
         'Kansion välissä on 25 euroa ja lappu: "Maksa Sepille takaisin." Sepi ei saa tietää tästä mitään.',
-      ], after() { g.flags.kaappi = true; g.pay(25, 'Kimmon kaapista löytyi 25 €.'); g.toast('Kimmon päiväkirja: laiturin soutuvene on tärkeä.', 4); } });
+      ], after() { g.flags.kaappi = true; g.pay(25, 'Kimmon kaapista löytyi 25 €.'); g.toast('Kimmon päiväkirja: Nuotiosaari on tärkeä.', 4); } });
       if (f.kaappi) return { lines: ['Kimmon kaappi on tyhjä, paitsi pölyä ja yksi väsynyt hämähäkki. Kansio on mukanasi.'] };
       if (GTK.blackout && GTK.blackout.active(g)) return Object.assign(open(), { lines: ['Sähkökatko! Kaapin elektroninen lukko ei saa virtaa, ja ovi lipsahtaa auki kuin ei olisi koskaan ollut kiinni.'].concat(open().lines) });
       return { lines: [
@@ -1201,8 +1216,9 @@ GTK.dialogue.clueGivers = [
   { npc: 'taisto', clue: 'vene', lines: [
     'Voi herran jestas! Sinä tulit juuri oikeaan aikaan. Minulla on vihdoin joku, jolle kertoa.',
     'Aamulla huomasin, että museon hauki on poissa. Jalustalla oli pyyhkeestä revitty lappu: "Lainassa. K."',
-    'Ja minun soutuveneeni oli poissa. Menin laiturille katsomaan, ja siellä se on. Veneessä nukkuu joku, hauki kainalossa. Hän kuorsaa niin, että vesi väreilee.',
-    'En uskaltanut mennä lähelle. Laituri on museon takana rannalla. Jos etsit jotain kadonnutta, katso sieltä. Ja tuo hauki takaisin, kiitos.',
+    'Ja minun soutuveneeni oli poissa laiturilta. Sumun seasta näin, kun joku souti Nuotiosaarta kohti, hauki kainalossa. Se on se pieni saari lahdella, jossa on vanha kalastajien nuotiopaikka.',
+    'Toinen veneeni on uponnut laiturin päähän jo kymmenen vuotta sitten. Sen saisi kuntoon, jos olisi airot, tulppa reikään ja terva saumoihin.',
+    'Airot unohdin Kirkkolammen rannalle. Tulpan ja tervan saa Sirkalta. Ja tuo hauki takaisin, kiitos.',
   ], hint: ['Minä huomaan kyllä asiat. Tule takaisin, kun tiedät, mistä kysyä.'] },
   { npc: 'mauno', clue: 'poliisi', when: (g) => !GTK.schedule || !GTK.schedule.enabled.on || (g.min / 60) % 24 >= 20, hint: ['Mie en puhu virka-aikaan. Käy illalla Wanhassa Koirassa, ku mie oon vapaalla.'], lines: [
     'Kimmo? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.',

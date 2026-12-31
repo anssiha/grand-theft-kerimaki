@@ -440,6 +440,8 @@ GTK.audio = (function () {
     if (g.dlg && g.dlg.i !== st.dlgTick) { if (st.dlgTick !== undefined) sfx('tick'); st.dlgTick = g.dlg.i; } else if (!g.dlg) st.dlgTick = undefined;
     if (g.visions && g.visions.length > (st.vis || 0)) sfx('ghost');
     st.vis = g.visions ? g.visions.length : 0;
+    // oars dipping while rowing
+    if (g.flags.rowing && g.player.moving && g.state === 'play') every('oar', dt, 0.55, 0.55, () => noise({ f: 1100, f2: 400, d: 0.18, v: 0.07, a: 0.01 }));
     // radio crackle while a bulletin is up
     if (g.radioMsg) every('static', dt, 0.18, 0.5, () => noise({ f: 2500 + Math.random() * 2500, d: 0.05, v: 0.025, ftype: 'bandpass' }));
   }

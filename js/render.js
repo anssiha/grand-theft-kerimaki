@@ -807,6 +807,7 @@ GTK.render = (function () {
       speckle(g, rng, r, ['#4b8cc8', '#2a62a0'], (r.w * r.h) / 120, 6, 1);
     });
 
+    drawIsland(g, rng);
     drawPier(g, rng);
 
     // Swimming spots
@@ -850,7 +851,7 @@ GTK.render = (function () {
     Object.keys(W.interiors).forEach(id => { bakedInt[id] = bakeInterior(W.interiors[id]); });
   }
 
-  // The pier and Taisto's boat behind the museum.
+  // The pier behind the museum (the boat is drawn live, see drawBoats).
   function drawPier(g, rng) {
     const W = GTK.world, p = W.pier, b = W.boat;
     g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(p.x + 3, p.y + 6, p.w, p.h);
@@ -867,16 +868,100 @@ GTK.render = (function () {
       g.fillStyle = i % 2 ? '#f0e8d8' : '#c0392b';
       g.fillRect(b.x - 30 + ((rng() * 62) | 0), b.y - 16 + ((rng() * 32) | 0), 3, 2);
     }
-    // The boat: shadow on the water, hull, planks, oars and a mooring rope
-    g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(b.x + 2, b.y + 4, 21, 9, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#5a3a1c'; g.beginPath(); g.ellipse(b.x, b.y, 21, 9, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#9a6a3a'; g.beginPath(); g.ellipse(b.x, b.y, 17, 6, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#7a5028'; g.fillRect(b.x - 12, b.y - 6, 2, 12); g.fillRect(b.x + 10, b.y - 5, 2, 10);
-    g.fillStyle = '#c8a070'; g.fillRect(b.x - 1, b.y - 5, 3, 10);
-    g.strokeStyle = '#6a4a28'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(b.x - 4, b.y - 8); g.lineTo(b.x - 12, b.y - 14); g.moveTo(b.x - 4, b.y + 8); g.lineTo(b.x - 12, b.y + 14); g.stroke();
-    g.strokeStyle = '#d8cfa0';
-    g.beginPath(); g.moveTo(p.x + p.w - 2, p.y + 12); g.lineTo(b.x - 20, b.y); g.stroke();
+  }
+
+  // Nuotiosaari: sand rim, grass, a ring of stones, log seats and a kettle (baked once).
+  function drawIsland(g, rng) {
+    const I = GTK.world.island, cf = GTK.world.campfire;
+    g.fillStyle = '#d6c08a'; g.fillRect(I.x - 2, I.y - 2, I.w + 4, I.h + 4);
+    g.fillStyle = '#5b9140'; g.fillRect(I.x + 4, I.y + 4, I.w - 8, I.h - 8);
+    speckle(g, rng, { x: I.x + 4, y: I.y + 4, w: I.w - 8, h: I.h - 8 }, ['#528636', '#68a04a', '#4f8233', '#7ab556'], 260, 2, 2);
+    // repaint the four chamfered corners as water with a sandy edge
+    [[I.x, I.y, 1, 1], [I.x + I.w - 16, I.y, -1, 1], [I.x, I.y + I.h - 16, 1, -1], [I.x + I.w - 16, I.y + I.h - 16, -1, -1]].forEach(([x, y, sx, sy]) => {
+      g.fillStyle = '#d6c08a'; g.fillRect(x - (sx < 0 ? 3 : 0), y - (sy < 0 ? 3 : 0), 19, 19);
+      g.fillStyle = '#2d6aa8'; g.fillRect(x, y, 16, 16);
+      speckle(g, rng, { x, y, w: 16, h: 16 }, ['#4b8cc8', '#2a62a0'], 3, 4, 1);
+    });
+    // bare earth around the fire
+    g.fillStyle = '#7a6244'; g.beginPath(); g.ellipse(cf.x, cf.y + 3, 26, 16, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#6a5438'; g.beginPath(); g.ellipse(cf.x, cf.y + 3, 18, 11, 0, 0, Math.PI * 2); g.fill();
+    // ring of stones
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * Math.PI * 2, sx = cf.x + Math.cos(a) * 11, sy = cf.y + 3 + Math.sin(a) * 6;
+      g.fillStyle = '#4a4a4e'; g.fillRect(sx - 2, sy - 1, 5, 4);
+      g.fillStyle = '#8a8a90'; g.fillRect(sx - 2, sy - 2, 5, 2);
+    }
+    g.fillStyle = '#2a2018'; g.beginPath(); g.ellipse(cf.x, cf.y + 3, 8, 4, 0, 0, Math.PI * 2); g.fill();   // old ashes
+    // log seats
+    const log = (x, y, w) => { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 1, y + 5, w, 2); g.fillStyle = '#6a4a28'; g.fillRect(x, y, w, 5); g.fillStyle = '#8a6a3c'; g.fillRect(x, y, w, 2); g.fillStyle = '#c8a070'; g.fillRect(x, y + 1, 2, 3); };
+    log(cf.x - 40, cf.y + 4, 20); log(cf.x + 18, cf.y - 12, 22);
+    // a tin kettle and a pile of sausage wrappers
+    g.fillStyle = '#5a6068'; g.fillRect(cf.x + 14, cf.y + 10, 6, 5); g.fillStyle = '#8a9098'; g.fillRect(cf.x + 14, cf.y + 10, 6, 1); g.fillRect(cf.x + 20, cf.y + 11, 2, 1);
+    for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? '#f0e8d8' : '#c0392b'; g.fillRect(cf.x + 22 + ((rng() * 26) | 0), cf.y + 8 + ((rng() * 12) | 0), 3, 2); }
+    // a rusty fishing rod stuck in the sand
+    g.strokeStyle = '#6a4a28'; g.lineWidth = 1; g.beginPath(); g.moveTo(cf.x - 52, cf.y + 24); g.lineTo(cf.x - 40, cf.y + 4); g.stroke();
+    g.strokeStyle = '#d8cfa0'; g.beginPath(); g.moveTo(cf.x - 40, cf.y + 4); g.lineTo(cf.x - 36, cf.y + 20); g.stroke();
+  }
+
+  // The boat: shadow on the water, hull, planks, oars. `sunk` shows only the bow above water.
+  function drawBoatShape(ctx, x, y, o) {
+    x = Math.round(x); y = Math.round(y);
+    const t = o.t || 0;
+    if (o.sunk) {
+      ctx.fillStyle = 'rgba(10,40,70,0.55)'; ctx.beginPath(); ctx.ellipse(x, y + 1, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3a2a18'; ctx.beginPath(); ctx.ellipse(x - 8, y - 1, 12, 4, 0, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#6a4a28'; ctx.fillRect(x - 19, y - 5, 4, 5); ctx.fillStyle = '#8a6a3c'; ctx.fillRect(x - 19, y - 5, 4, 1);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(x - 2, y + 1, 18 + Math.sin(t * 1.5) * 1.5, 6, 0, 0, Math.PI * 2); ctx.stroke();
+      return;
+    }
+    const bob = Math.round(Math.sin(t * 2 + x * 0.1) * 0.6);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 4, 21, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#5a3a1c'; ctx.beginPath(); ctx.ellipse(x, y + bob, 21, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#9a6a3a'; ctx.beginPath(); ctx.ellipse(x, y + bob, 17, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#7a5028'; ctx.fillRect(x - 12, y - 6 + bob, 2, 12); ctx.fillRect(x + 10, y - 5 + bob, 2, 10);
+    ctx.fillStyle = '#c8a070'; ctx.fillRect(x - 1, y - 5 + bob, 3, 10);
+    if (o.oars !== false) {
+      const sw = o.row ? Math.sin(o.row) * 5 : 0;
+      ctx.strokeStyle = '#6a4a28'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x - 4, y - 7 + bob); ctx.lineTo(x - 12 + sw, y - 14); ctx.moveTo(x - 4, y + 7 + bob); ctx.lineTo(x - 12 - sw, y + 14); ctx.stroke();
+      ctx.fillStyle = '#8a6a3c'; ctx.fillRect(x - 14 + sw, y - 15, 3, 2); ctx.fillRect(x - 14 - sw, y + 13, 3, 2);
+    }
+  }
+
+  // Boats that are not being rowed (the wreck or the mended boat at its mooring), plus the campfire.
+  function drawBoats(ctx, g, vis) {
+    const W = GTK.world, q = g.q, row = !!g.flags.rowing, at = g.flags.boatAt || 'pier';
+    if (vis(W.boat.x, W.boat.y, 40)) {
+      if (!(q.vene >= 2)) drawBoatShape(ctx, W.boat.x, W.boat.y, { sunk: true, t: g.time });
+      else if (!row && at === 'pier') {
+        drawBoatShape(ctx, W.boat.x, W.boat.y, { t: g.time });
+        ctx.strokeStyle = '#d8cfa0'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(W.pier.x + W.pier.w - 2, W.pier.y + 12); ctx.lineTo(W.boat.x - 20, W.boat.y); ctx.stroke();
+      }
+    }
+    if (q.vene >= 2 && !row && at === 'isle' && vis(W.boatIsle.x, W.boatIsle.y, 40)) drawBoatShape(ctx, W.boatIsle.x, W.boatIsle.y, { t: g.time });
+    const cf = W.campfire;
+    if (vis(cf.x, cf.y, 50)) {
+      const t = g.time, f = Math.round(cf.x), y0 = Math.round(cf.y);
+      // glow
+      const gl = ctx.createRadialGradient(f, y0, 2, f, y0, 38 + Math.sin(t * 7) * 3);
+      gl.addColorStop(0, 'rgba(255,170,60,0.32)'); gl.addColorStop(1, 'rgba(255,120,30,0)');
+      ctx.fillStyle = gl; ctx.fillRect(f - 44, y0 - 44, 88, 88);
+      // logs and flames
+      ctx.fillStyle = '#3a2410'; ctx.fillRect(f - 7, y0 + 1, 14, 3); ctx.fillRect(f - 4, y0 - 1, 8, 2);
+      const fl = (dx, h, col) => { ctx.fillStyle = col; ctx.fillRect(f + dx - 2, y0 - h, 4, h + 1); ctx.fillRect(f + dx - 1, y0 - h - 2, 2, 2); };
+      fl(-3, 7 + Math.sin(t * 9) * 2, '#d8402a'); fl(3, 6 + Math.sin(t * 11 + 1) * 2, '#d8402a');
+      fl(0, 10 + Math.sin(t * 8 + 2) * 2.5, '#f0902a'); fl(-1, 5 + Math.sin(t * 10) * 1.5, '#ffd84a');
+      // sparks and smoke
+      for (let i = 0; i < 3; i++) {
+        const ph = (t * 0.6 + i / 3) % 1;
+        ctx.fillStyle = 'rgba(200,200,205,' + (0.45 * (1 - ph)).toFixed(2) + ')';
+        ctx.fillRect(f - 1 + Math.sin(ph * 7 + i) * 4, y0 - 14 - ph * 26, 3, 3);
+        ctx.fillStyle = 'rgba(255,200,80,' + (0.8 * (1 - ph)).toFixed(2) + ')';
+        ctx.fillRect(f + Math.sin(ph * 12 + i * 2) * 6, y0 - 8 - ph * 18, 1, 1);
+      }
+    }
   }
 
   // After the "vene" clue: the museum's pike is gone, only the plinth and a note remain.
@@ -1029,6 +1114,10 @@ GTK.render = (function () {
         ctx.fillStyle = it.color; ctx.fillRect(x - 4, y - 9 + oy, 8, 9);
         ctx.fillStyle = '#4a3016'; ctx.fillRect(x - 4, y - 7 + oy, 8, 1); ctx.fillRect(x - 4, y - 3 + oy, 8, 1);
         ctx.fillStyle = '#b08040'; ctx.fillRect(x - 3, y - 9 + oy, 6, 1);
+        break;
+      case 'oars':
+        ctx.fillStyle = it.color; ctx.fillRect(x - 5, y - 7 + oy, 2, 8); ctx.fillRect(x + 3, y - 7 + oy, 2, 8); ctx.fillRect(x - 6, y - 8 + oy, 4, 2); ctx.fillRect(x + 2, y - 8 + oy, 4, 2);
+        ctx.fillStyle = '#c8a070'; ctx.fillRect(x - 5, y - 3 + oy, 10, 1);
         break;
       case 'tooth':
         ctx.fillStyle = it.color; ctx.fillRect(x - 2, y - 6 + oy, 5, 4); ctx.fillRect(x - 2, y - 2 + oy, 2, 3); ctx.fillRect(x + 1, y - 2 + oy, 2, 3);
@@ -1299,7 +1388,7 @@ GTK.render = (function () {
         }
       });
     }
-    if (outside) { drawWaterGlints(ctx, g, vis); drawSmoke(ctx, g, vis); if (GTK.critters) GTK.critters.draw(ctx, g, vis); if (GTK.sidequests) GTK.sidequests.draw(ctx, g, vis); if (GTK.fishing) GTK.fishing.draw(ctx, g, vis); }
+    if (outside) { drawWaterGlints(ctx, g, vis); drawBoats(ctx, g, vis); drawSmoke(ctx, g, vis); if (GTK.critters) GTK.critters.draw(ctx, g, vis); if (GTK.sidequests) GTK.sidequests.draw(ctx, g, vis); if (GTK.fishing) GTK.fishing.draw(ctx, g, vis); }
 
     const list = [];
     if (outside) {
@@ -1308,7 +1397,7 @@ GTK.render = (function () {
     }
     for (const n of npcs) if (vis(n.x, n.y, 30)) list.push({ y: n.y, k: 'n', o: n });
     for (const c of g.chasers) if (c.scene === g.scene && vis(c.x, c.y, 30)) list.push({ y: c.y, k: 'c', o: c });
-    if (!g.player.vehicle) list.push({ y: g.player.y, k: 'p', o: g.player });
+    if (!g.player.vehicle) list.push({ y: g.player.y, k: g.flags.rowing ? 'r' : 'p', o: g.player });
     list.sort((a, b) => a.y - b.y);
 
     const pl = g.player;
@@ -1348,6 +1437,10 @@ GTK.render = (function () {
           ctx.fillStyle = Math.floor(g.time * 6) % 2 ? '#ff3030' : '#3060ff';
           ctx.fillRect(Math.round(c.x) - 1, Math.round(c.y) - (c.ride ? 20 : 19), 3, 2);
         }
+      }
+      else if (e.k === 'r') {
+        drawBoatShape(ctx, pl.x, pl.y + 2, { t: g.time, row: pl.moving ? pl.phase : 0 });
+        drawPerson(ctx, pl.x, pl.y - 1, Object.assign({}, playerLook, { moving: false }), true);
       }
       else if (e.k === 'v') drawVehicle(ctx, e.o, pl.vehicle === e.o ? playerLook : null);
       else drawPerson(ctx, e.o.x, e.o.y, playerLook);

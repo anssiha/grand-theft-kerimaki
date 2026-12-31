@@ -198,3 +198,11 @@
 - Pause menu reordered: Jatka peliä (Esc also continues), Tallenna nyt, Ohjeet, Aloita alusta.
 - Menu hints are device-aware ("Napauta valintaa" on touch) and hide "peruuta" for required choices; the journal/map footer mentions Esc (touch: E or 📓); K closes the map; the darts hint says ➤ on touch.
 - Test: `tests/help.js`; `tests/night.js` updated for the new pause menu order.
+
+## Phase 33: the boat and Nuotiosaari (uncommitted work)
+- New island **Nuotiosaari** in the north-east bay (walkable land inside the water; the bay is built from rectangles around it) with an old campfire (animated), stone ring, log seats, kettle, sausage wrappers and a few trees. It appears on the map once visited.
+- Kimmo now sleeps by the campfire on the island instead of in a boat at the pier. The finale dialogue became a conversation with questions, and the ending text says you rowed back together.
+- Finding the "vene" clue now starts a boat task (`g.q.vene`): Taisto's old boat has sunk at the end of the pier. Fetch the oars (pickup by the Kirkkolampi beach), buy a plug (2 €) and tar (3 €) at Sairasen kauppa, repair the boat (`g.q.vene = 2`). The goal arrow and journal follow each step; Taisto repeats what is missing.
+- Rowing (`js/boat.js`) is a movement mode saved in `g.flags.rowing`: slow, a little drifty when drunk, only on water; E docks at the pier or the island. The boat stays where you left it. Passing out in the boat sends it back to the pier, and a loaded or glitched game never leaves you standing in the lake.
+- Wreck, mended boat, rowing player with swinging oars and the campfire are drawn live in `render.js`; the oars pickup has its own sprite; oar splashes are in the audio.
+- Tests: new `tests/boat.js`; `tests/finale.js` and `tests/map.js` updated for the island.

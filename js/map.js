@@ -15,6 +15,7 @@ GTK.map = (function () {
   places.push({ id: 'kirkkolampi', name: 'Kirkkolampi', rects: rectsOf('kirkkolampi'), color: '#4a90c8', water: true });
   places.push({ id: 'jouhenjoki', name: 'Jouhenjoki', rects: rectsOf('jouhenjoki'), color: '#7a6a3a', water: true });
   places.push({ id: 'laituri', name: 'Laituri', rects: [W.pier], color: '#8a6a3a' });
+  places.push({ id: 'nuotiosaari', name: 'Nuotiosaari', rects: [{ x: W.island.x, y: W.island.y, w: W.island.w, h: W.island.h }], color: '#6a8a4a' });
   places.push({ id: 'muurahaispesa', name: 'Muurahaispesä', rects: [{ x: W.anthill.x - 14, y: W.anthill.y - 10, w: 28, h: 20 }], color: '#5a3a1a' });
 
   const dist = (r, x, y) => {

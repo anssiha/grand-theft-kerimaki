@@ -90,6 +90,27 @@ GTK.items = {
     msg: 'Kolme kananmunaa. Tuoreita. Tai ainakin tuoreen oloisia.',
     apply(g) { g.q.eggs = (g.q.eggs || 0) + 3; },
   },
+  airot: {
+    name: 'Airot',
+    shape: 'oars',
+    color: '#a0763c',
+    msg: 'Taiston airot! Niissä on hämähäkinseittiä ja yksi hammasjälki. Nyt puuttuu tulppa ja terva, jos ne eivät vielä ole mukana.',
+    apply(g) { g.q.veneAirot = 1; },
+  },
+  tulppa: {
+    name: 'Tulppa',
+    shape: 'can',
+    color: '#c8a070',
+    msg: 'Tulppa. Isompi kuin viinipullon korkki, mutta samaa sukua.',
+    apply(g) { g.q.veneTulppa = 1; },
+  },
+  terva: {
+    name: 'Terva',
+    shape: 'can',
+    color: '#1e1e22',
+    msg: 'Purkillinen tervaa. Haisee veneelle ja huonoille ideoille.',
+    apply(g) { g.q.veneTerva = 1; },
+  },
   puhelin: {
     name: 'Puhelin',
     shape: 'can',

@@ -33,12 +33,24 @@ GTK.world = (function () {
 
   // Solid water. The lake runs along the east edge and the north-east bay.
   // The pier behind the museum (y 604-628) is a gap in the water.
+  // Nuotiosaari ("campfire island") sits in the north-east bay: the bay is built from four
+  // rectangles around the island, so the island itself is walkable land that only a boat reaches.
+  const island = { x: 1970, y: 62, w: 160, h: 88, name: 'Nuotiosaari' };
+  const campfire = { x: 2030, y: 112 };
+  const boatIsle = { x: 2148, y: 108 };      // where the boat waits east of the island
+  const landIsle = { x: 2118, y: 108 };      // where you step ashore
   const water = [
     { x: 2280, y: 0,   w: 120, h: 604 },
     { x: 2280, y: 628, w: 120, h: 972 },
     { x: 2352, y: 604, w: 48,  h: 24 },     // open water at the end of the pier
-    { x: 1700, y: 0, w: 700, h: 230 },
+    { x: 1700, y: 0,   w: 700, h: island.y },                                          // bay, north of the island
+    { x: 1700, y: island.y + island.h, w: 700, h: 230 - island.y - island.h },         // bay, south of the island
+    { x: 1700, y: island.y, w: island.x - 1700, h: island.h },                         // bay, west of the island
+    { x: island.x + island.w, y: island.y, w: 2400 - island.x - island.w, h: island.h }, // bay, east of the island
   ];
+  // Chamfered corners: little water notches make the island look less like a rectangle.
+  [[island.x, island.y], [island.x + island.w - 16, island.y], [island.x, island.y + island.h - 16], [island.x + island.w - 16, island.y + island.h - 16]]
+    .forEach(([x, y]) => water.push({ x, y, w: 16, h: 16 }));
   // Swimming spots: walkable shallow water (not solid). Jouhenjoki is dirty and makes you smell;
   // Kirkkolampi (the beach by the church) washes the smell off.
   const swim = [
@@ -47,7 +59,7 @@ GTK.world = (function () {
     { id: 'kirkkolampi', name: 'Kirkkolampi', dirty: false, x: 790, y: 430,  w: 120, h: 76 },
   ];
   const pier = { x: 2256, y: 604, w: 96, h: 24 };
-  const boat = { x: 2374, y: 616 };          // Taisto's rowing boat, moored at the end of the pier
+  const boat = { x: 2374, y: 616 };          // the old rowing boat that sank at the end of the pier (and floats again once repaired)
 
   // style: lodge | church | school | stands | house | pub | museum
   // door.x is on the south wall; the door's y is b.y + b.h.
@@ -90,7 +102,7 @@ GTK.world = (function () {
       route: [{ x: 1415, y: 320 }, { x: 1415, y: 860 }] },
     { id: 'tapio',    name: 'Tapio',   x: 1600, y: 900,  ambient: true, talk: 'ambient', speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.'],
       route: [{ x: 1600, y: 900 }, { x: 2200, y: 900 }] },
-    // Kimmo sleeps in the boat. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
+    // Kimmo sleeps by the campfire on the island. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
     // Opa (car owner) walks between his car and the Europub bar; Kosti is owed money for fish. See sidequests.js.
     { id: 'opa', name: 'Opa', x: 1660, y: 1078, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
     { id: 'kosti', name: 'Kosti', x: 1700, y: 1140, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
@@ -101,7 +113,7 @@ GTK.world = (function () {
     { id: 'hilla', name: 'Hilla', x: 1170, y: 738, talk: 'hilla', ambient: true, barks: ['Vihkimiseen on vielä aikaa.', 'Sormus, sormus, sormus...', 'Mie en itke. Mie vain katson tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
     { id: 'uolevi', name: 'Uolevi', x: 770, y: 520, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
       intro: ['Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.'] },
-    { id: 'kimmo', name: 'Kimmo', scene: 'hidden', talk: 'kimmo', ambient: true, barks: ['Zzz...', 'Zzzzz...', '*kuorsaa*', 'Hauki... ei... ei...'], x: 2372, y: 622, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
+    { id: 'kimmo', name: 'Kimmo', scene: 'hidden', talk: 'kimmo', ambient: true, barks: ['Zzz...', 'Zzzzz...', '*kuorsaa*', 'Hauki... ei... ei...'], x: 2056, y: 118, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
     { id: 'pokkari',  name: 'Pokkari', x: 1532, y: 1126, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
   ];
 
@@ -118,6 +130,7 @@ GTK.world = (function () {
     // Quest item: only visible while Raili's cat quest is active
     { type: 'kissa',   x: 1075, y: 1022, needs: { q: 'kissa', v: 1 } },
     { type: 'onki',    x: 775, y: 548 },
+    { type: 'airot',   x: 935, y: 498, needs: { q: 'vene', v: 1 } },       // Taisto's oars, left by the Kirkkolampi beach
     { type: 'hammas',  x: 1460, y: 1090, needs: { q: 'hammas', v: 1 } },
     { type: 'kukat',   x: 300,  y: 1090, needs: { q: 'kukat', v: 1 } },
     { type: 'tynnyri', x: 930, y: 1195, needs: { q: 'tynnyri', v: 1 } },
@@ -553,6 +566,7 @@ GTK.world = (function () {
   roads.forEach(r => keep.push(pad(r, 14)));
   ground.forEach(z => keep.push(pad(z, 8)));
   water.forEach(r => keep.push(pad(r, 14)));
+  keep.push(pad(island, 0));
   swim.forEach(r => keep.push(pad(r, 18)));
   const around = (o, r) => keep.push({ x: o.x - r, y: o.y - r, w: 2 * r, h: 2 * r });
   around(start, 50);
@@ -600,7 +614,10 @@ GTK.world = (function () {
     if (trees.some(t => Math.abs(t.x - x) < 13 && Math.abs(t.y - y) < 9)) continue;
     trees.push({ x, y, kind: rnd() < 0.7 ? 'kuusi' : 'koivu', s: 0.9 + rnd() * 0.4 });
   }
+  // A few trees on Nuotiosaari, around the edges so the campfire clearing stays open.
+  [[1992, 84, 'kuusi', 1.1], [2010, 74, 'koivu', 1.0], [2040, 72, 'kuusi', 1.2], [2070, 78, 'manty', 1.0], [1990, 128, 'koivu', 1.1], [2012, 140, 'kuusi', 1.0], [2096, 76, 'kuusi', 1.1], [2100, 138, 'koivu', 1.0]]
+    .forEach(([x, y, kind, s]) => trees.push({ x, y, kind, s }));
   trees.forEach(t => { if (!t.wall) solids.push({ x: t.x - 3, y: t.y - 4, w: 6, h: 5 }); });
 
-  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, swim, car };
+  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, island, campfire, boatIsle, landIsle, swim, car };
 })();

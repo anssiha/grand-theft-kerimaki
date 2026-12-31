@@ -47,7 +47,7 @@ GTK.game = (function () {
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
-    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, bait: 0, pokkari: 0, kana: 0, tynnyri: 0, tynnyriN: 0, sormus: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0 };
+    g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, bait: 0, pokkari: 0, kana: 0, tynnyri: 0, tynnyriN: 0, sormus: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0, vene: 0, veneAirot: 0, veneTulppa: 0, veneTerva: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
     GTK.clock.init(g);
@@ -513,6 +513,7 @@ GTK.game = (function () {
   function findInteraction() {
     const pl = g.player;
     if (pl.vehicle) return { kind: 'exit', label: 'Poistu: ' + pl.vehicle.type.name };
+    if (g.flags.rowing) return GTK.boat ? GTK.boat.interaction(g) : null;
     let best = null, bd = C.interactRange;
     const consider = (d, it) => { if (d < bd) { bd = d; best = it; } };
     for (const n of g.npcs) {
@@ -526,6 +527,8 @@ GTK.game = (function () {
       }
       const fs = GTK.fishing && GTK.fishing.spot(g);
       if (fs && !g.fishing) consider(12, { kind: 'fish', spot: fs, label: 'Onki: kalasta' });
+      const bt = GTK.boat && GTK.boat.interaction(g);
+      if (bt) consider(bt.dist, bt);
       if (g.q.opa === 1 && g.q.eggs > 0) {
         const car = W.car;
         consider(U.dist(pl.x, pl.y, car.x + car.w / 2, car.y + car.h / 2) - 22, { kind: 'car', label: 'Heitä muna autoon (' + g.q.eggs + ')' });
@@ -594,6 +597,7 @@ GTK.game = (function () {
     if (it.kind === 'exit') exitVehicle();
     else if (it.kind === 'car') GTK.sidequests.throwEgg(g);
     else if (it.kind === 'fish') GTK.fishing.start(g, it.spot);
+    else if (it.kind === 'boat') GTK.boat.act(g, it);
     else if (it.kind === 'vehicle') enterVehicle(it.v);
     else if (it.kind === 'door') enterBuilding(it.b);
     else if (it.kind === 'prop') {
@@ -629,6 +633,7 @@ GTK.game = (function () {
 
   function startPassout() {
     const pl = g.player;
+    if (g.flags.rowing && GTK.boat) GTK.boat.abandon(g);
     if (pl.vehicle) { pl.vehicle.speed = 0; pl.vehicle = null; }
     if (GTK.extras && !g.dayEnd) {
       if (g.min < 11 * 60) g.flags.earlyPassout = true;
@@ -715,11 +720,13 @@ GTK.game = (function () {
     g.clock += dt;
     if (g.scene === 'out') { g.lastOut.x = g.player.x; g.lastOut.y = g.player.y; }
     if (g.wetT > 0) g.wetT -= dt;
-    if (g.player.vehicle) drive(dt); else walk(dt);
+    if (g.flags.rowing && GTK.boat) GTK.boat.row(g, dt);
+    else if (g.player.vehicle) drive(dt); else walk(dt);
     swimUpdate(dt);
     if (GTK.news) GTK.news.update(g, dt);
     if (GTK.blackout) GTK.blackout.update(g);
     if (GTK.map) GTK.map.update();
+    if (GTK.boat) GTK.boat.update(g);
     if (g.pendingRead && g.state === 'play') { g.pendingRead = false; if (GTK.news) GTK.news.read(g); }
     if (GTK.clues.showMemories && g.memoryQueue && g.memoryQueue.length && g.state === 'play' && !g.dlg && !g.player.vehicle) {
       const id = g.memoryQueue.shift(), lines = GTK.clues.memoryOf(id);
@@ -889,9 +896,9 @@ GTK.game = (function () {
   // Where to point the arrow for the Kimmo search (null if nothing to say).
   function kimmoObjective(lead) {
     if (GTK.clues.knowsKimmo(g)) {
-      const pt = GTK.finale && GTK.finale.target ? GTK.finale.target(g) : null;
-      if (!pt) return null;
-      return { text: 'Kimmo nukkuu laiturilla. Mene sinne!', target: g.scene === 'out' ? pt : null };
+      const o = GTK.finale && GTK.finale.target ? GTK.finale.target(g) : null;
+      if (!o) return null;
+      return { text: o.text, target: g.scene === 'out' ? o.target : null };
     }
     if (!lead) return null;
     const npc = lead.prop

@@ -1,19 +1,21 @@
 'use strict';
 
-// The end of the search: Kimmo sleeps in Taisto's boat at the end of the pier
-// behind the museum. He is hidden (scene 'hidden') until the player has the
-// "vene" clue; `sync` flips that, also after loading a save.
+// The end of the search: Kimmo sleeps by the old campfire on Nuotiosaari, which only a boat
+// reaches (see boat.js). He is hidden (scene 'hidden') until the player has the "vene" clue;
+// `sync` flips that, starts the boat repair task, and also runs after loading a save.
 GTK.finale = (function () {
   const W = GTK.world;
 
   function sync(g) {
     const k = g.npcs.find(n => n.id === 'kimmo');
     if (!k) return;
-    k.scene = GTK.clues.knowsKimmo(g) ? 'out' : 'hidden';
+    const known = GTK.clues.knowsKimmo(g);
+    k.scene = known ? 'out' : 'hidden';
+    if (known && !g.q.vene) g.q.vene = 1;
   }
 
-  // Where the objective arrow points once Kimmo is known to be at the pier.
-  const target = () => ({ x: W.pier.x + W.pier.w - 8, y: W.pier.y + 12 });
+  // Where the objective arrow points once Kimmo's whereabouts are known (the next boat step).
+  const target = (g) => (GTK.boat ? GTK.boat.objective(g) : null);
 
   const pikeText = {
     returned: 'Hauki palasi museoon, ja Taisto itki ilosta. Se oli ensimmäinen kerta, kun museoon tuotiin jotain sisään.',
@@ -23,10 +25,10 @@ GTK.finale = (function () {
 
   // The text under the ending title, put together from what the player did.
   function endingText(g, pike) {
-    const parts = ['Kimmo löytyi: pyyhe päällä, soutuveneessä, täytetty hauki kainalossa.'];
+    const parts = ['Kimmo löytyi Nuotiosaaresta: pyyhe päällä, nuotion ääressä, täytetty hauki kainalossa. Souditte yhdessä takaisin.'];
     parts.push(g.q.paketti === 6
-      ? 'Pokkari odotti rannassa. Hän ei ollut vihainen vaan liikuttunut, ja halasi Kimmoa niin, että luut naksuivat.'
-      : 'Pokkari odotti laiturin päässä rystyset valkoisina. Kimmo hyppäsi järveen ja ui Savonlinnaan.');
+      ? 'Pokkari odotti laiturilla. Hän ei ollut vihainen vaan liikuttunut, ja halasi Kimmoa niin, että luut naksuivat.'
+      : 'Pokkari odotti laiturin päässä rystyset valkoisina. Kimmo hyppäsi veneestä järveen ja ui Savonlinnaan.');
     parts.push(pikeText[pike]);
     const extra = [];
     if (g.q.hammas >= 3) extra.push('Sepi hymyili kultahampaallaan rannalla');

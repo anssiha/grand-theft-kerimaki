@@ -85,7 +85,7 @@ GTK.clues = (function () {
     },
     {
       id: 'vene', main: true, time: '07:00', place: 'Järvikalamuseo', title: 'Taiston vene',
-      text: 'Taisto huomasi aamulla, että museon hauki ja hänen soutuveneensä olivat kadonneet. Vene on laiturilla museon takana. Kimmo on varmasti siellä.',
+      text: 'Taisto huomasi aamulla, että museon hauki ja hänen soutuveneensä olivat kadonneet. Sumussa joku souti hauki kainalossa Nuotiosaarta kohti. Saareen pääsee vain veneellä, ja Taiston vanha vene on uponnut laiturin päähän.',
       hint: 'Taisto huomaa asioita vasta, kun joku tulee kysymään oikeaa asiaa.',
       lead: { scene: 'kalamuseo', npc: 'taisto', text: 'Kysy Taistolta (Järvikalamuseo)' }, pri: 8,
       need: { of: ['nakit', 'hayka', 'pokkari', 'kirkko'], n: 2 },
@@ -126,7 +126,7 @@ GTK.clues = (function () {
     kirkko: ['Kirkko. Kimmo istuu etupenkissä ja kuiskaa: "Kalat kuulevat kellot, jos ne soivat tarpeeksi lujaa."', 'Kauko kuorsaa kaksi penkkiä edempänä. Kimmo nyökkää hänelle kunnioittavasti.'],
     nakit: ['Nakkikioski, kuuden aikaan. Kimmo ostaa kaksitoista nakkia ja kysyy, voiko kalaa syöttää nakilla.', 'Tuula sanoo "en tiedä". Kimmo sanoo "selvitetään". Tuula kirjaa tapauksen ennätykseksi.'],
     hayka: ['Aamun ensimmäinen valo. Håykkä ohittaa polkupyörällä. Kimmo kävelee järvelle päin pyyhe lanteilla ja hauki kainalossa.', 'Hän huutaa: "Mie löysin sen!" Håykkä ei pysähdy. Reitti on kesken. Reitti on aina kesken.'],
-    vene: ['Laituri, aamu. Kimmo laskee hauen veneeseen kuin kuninkaan arkkuun ja istuu viereen.', 'Kimmo: "Mie lepään vaan hetken." Vene keinuu. Vesi kimaltaa. Joku kuorsaa. Se olet sinä, mutta myös Kimmo.'],
+    vene: ['Laituri, aamu. Kimmo laskee hauen veneeseen kuin kuninkaan arkkuun ja työntää veneen vesille.', 'Kimmo: "Mie vien sen saareen. Hauki kuuluu järveen." Vene katoaa sumuun. Rannalta kuuluu huuto "älä". Se olet sinä, mutta myös kaiku.'],
     poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo teitä ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Kimmo kuiskaa: "Se tietää kaiken." Sinä: "Se ei tiedä mitään." Kimmo: "Siks se on vaarallinen."'],
   };
 
