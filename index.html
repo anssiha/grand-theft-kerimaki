@@ -34,12 +34,6 @@
       <div id="goal"><span id="arrow">➤</span><span id="goalText"></span></div>
     </div>
 
-    <div id="audioCtl">
-      <button id="fsBtn" type="button" title="Koko näyttö">⛶</button>
-      <button id="muteBtn" type="button" title="Mykistä (M)">🔊</button>
-      <input id="volRange" type="range" min="0" max="100" value="70" title="Äänenvoimakkuus">
-    </div>
-
     <div id="toast"></div>
     <div id="radio" hidden><b>📻 Radio Kerimäki</b> <span id="radioText"></span></div>
     <div id="prompt"></div>
@@ -81,6 +75,7 @@
       <p class="start" id="titleStart">[E] Aloita</p>
       <p class="cont" id="titleContinue" hidden>[C] Jatka tallennuksesta</p>
       <p class="cont upd" id="titleUpdate" hidden>[U] Uusi versio saatavilla: päivitä (peli jatkuu tallennuksesta)</p>
+      <button type="button" id="fsBtn">⛶ Koko näyttö</button>
       <p class="warn">K-18: alkoholia, kirosanoja ja huonoa käytöstä. Prototyyppi.</p>
     </div>
 
@@ -126,6 +121,7 @@
   <script src="js/map.js"></script>
   <script src="js/boat.js"></script>
   <script src="js/save.js"></script>
+  <script src="js/settings.js"></script>
   <script src="js/update.js"></script>
 </body>
 </html>

@@ -174,13 +174,13 @@ Pappi: Jos löydät Ramin, sano hänelle, että kaikki on anteeksi annettu. Sano
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pappi: Minä olen harkinnut verhorenkaita. Ne ovat pyöreitä. Jumala katsoisi niitä pitkään.
+Pappi: Hilla on jo pukeutunut. Hän kysyi, missä sulhanen on. Minä kysyin, missä suntio on. Kumpikaan ei tiennyt.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pappi: Hilla on jo pukeutunut. Hän kysyi, missä sulhanen on. Minä kysyin, missä suntio on. Kumpikaan ei tiennyt.
+Pappi: Minä olen harkinnut verhorenkaita. Ne ovat pyöreitä. Jumala katsoisi niitä pitkään.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -192,7 +192,7 @@ Pappi: Kirkko on auki. Ramilla on siihen kyllä 40 avainta, mutta ovi ei ole men
 **Vihje: Sormuksia ei kuulu**
 
 ```
-Pappi: Minä olen harkinnut verhorenkaita. Ne ovat pyöreitä. Jumala katsoisi niitä pitkään.
+Pappi: Hilla on jo pukeutunut. Hän kysyi, missä sulhanen on. Minä kysyin, missä suntio on. Kumpikaan ei tiennyt.
 Pappi: Rami lupasi tuoda sormukset alttarille kello kuusi. Hän ei tullut. Bestman oli kuulemma antanut ne hänelle säilöön. Millainen bestman tekee niin?
 Sinä: ...Sanopa se.
 Pappi: Hän jätti yöllä viestin. "Sormukset on tallessa. Niillä on nyt maailman paras vartija. Se ei puhu eikä nuku." Olen rukoillut sen puolesta, että hän tarkoitti Jumalaa.
@@ -349,19 +349,7 @@ Häykkä: Ota marjaviiniä. Ite tehty. Poliisi ei tiiä, ja jos tietää, se on 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Häykkä: Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen norsun, se on mun viinan syytä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Häykkä: Älä aja traktorilla mun yli. Viimeksi se oli Sepi. Se istuu yhä siinä jakkaralla.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Häykkä: Pirkko ja Matti. Siitä ei sanota mitään. Hoh hoh. Siitä sanotaan kaikki.
+Häykkä: Hoh! Pyörä tarttee öljyä. Ja mie tarttisin lisää viiniä.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -373,7 +361,19 @@ Häykkä: Ijäs ei oo se, mitä se luulee olevansa. Ei kukaan meistä. Hoh.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Häykkä: Hoh! Pyörä tarttee öljyä. Ja mie tarttisin lisää viiniä.
+Häykkä: Älä aja traktorilla mun yli. Viimeksi se oli Sepi. Se istuu yhä siinä jakkaralla.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Häykkä: Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen norsun, se on mun viinan syytä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Häykkä: Pirkko ja Matti. Siitä ei sanota mitään. Hoh hoh. Siitä sanotaan kaikki.
 ```
 
 **Vihje: Vene sumussa**
@@ -395,14 +395,14 @@ Häykkä: Hoh! Pyörä tarttee öljyä. Ja mie tarttisin lisää viiniä.
 
 ```
 Häykkä: Hoh, sie näytät kahtena. Ota vettä. Tai viinaa. Sama.
-Häykkä: Ijäs ei oo se, mitä se luulee olevansa. Ei kukaan meistä. Hoh.
+Häykkä: Pirkko ja Matti. Siitä ei sanota mitään. Hoh hoh. Siitä sanotaan kaikki.
 ```
 
 **Humalassa (1,8 ‰)**
 
 ```
 Häykkä: Hoh, sie näytät kahtena. Ota vettä. Tai viinaa. Sama.
-Häykkä: Älä aja traktorilla mun yli. Viimeksi se oli Sepi. Se istuu yhä siinä jakkaralla.
+Häykkä: Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen norsun, se on mun viinan syytä.
 ```
 
 **Liian selvänä (alle 0,5 ‰)**
@@ -518,13 +518,13 @@ Tuula: Ota. Syö. Älä kysy mistä liha on.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tuula: Tuoretta ja kuumaa. No, kuumaa ainaki.
+Tuula: Nakki ja sinappi. Kuten aina.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tuula: Nakki ja sinappi. Kuten aina.
+Tuula: Tuoretta ja kuumaa. No, kuumaa ainaki.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -658,7 +658,7 @@ Seppo: Sie näytät mieheltä, joka on syöttäny verkkoon.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Seppo: Mitä nyt?
+Seppo: Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -670,19 +670,25 @@ Seppo: Hyvä torjunta alkaa jaloista. Huono ilta kans.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Seppo: Verkko on aina samalla korkeudella. Myö ei olla.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Seppo: Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Seppo: Mitä nyt?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Seppo: Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Seppo: Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Seppo: No?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -694,19 +700,13 @@ Seppo: Niin?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Seppo: Verkko on aina samalla korkeudella. Myö ei olla.
+Seppo: No?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Seppo: Hm.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Seppo: Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.
 ```
 
 ## Malinen (`malinen`)
@@ -724,13 +724,37 @@ Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Malinen: Eestä sisään, takaa ulos. Siinä on koko elämänohje.
+Malinen: Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Malinen: Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Malinen: Savonlinnaan on puol tuntia. Takasin pitempi, ku ei haluttas.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Malinen: Eestä sisään, takaa ulos. Siinä on koko elämänohje.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Malinen: Hm.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Malinen: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -748,37 +772,13 @@ Malinen: Niin?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Malinen: Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Malinen: Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Malinen: Mitä nyt?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Malinen: Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Malinen: Hm.
 ```
 
 **Vihje: Hauki lastenlipulla**
 
 ```
-Malinen: Mitä nyt?
+Malinen: Savonlinnaan on puol tuntia. Takasin pitempi, ku ei haluttas.
 Sinä: Nousiko suntio Rami eilen yöbussiin?
 Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
 Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
@@ -794,7 +794,27 @@ Malinen: Malinen. Mie ajan bussia. Nyt on tauko. Tauko on aikataulussa, bussi ei
 **Tehtävä paketti = 1**
 
 ```
-Malinen: Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.
+Malinen: Niin?
+Sinä: Nousiko suntio Rami eilen yöbussiin?
+Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
+Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
+Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.
+```
+
+**Tehtävä paketti = 1**
+
+```
+Malinen: Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.
+Sinä: Nousiko suntio Rami eilen yöbussiin?
+Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
+Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
+Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.
+```
+
+**Tehtävä paketti = 1**
+
+```
+Malinen: Mitä nyt?
 Sinä: Nousiko suntio Rami eilen yöbussiin?
 Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
 Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
@@ -811,30 +831,10 @@ Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on 
 Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.
 ```
 
-**Tehtävä paketti = 1**
-
-```
-Malinen: Savonlinnaan on puol tuntia. Takasin pitempi, ku ei haluttas.
-Sinä: Nousiko suntio Rami eilen yöbussiin?
-Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
-Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
-Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.
-```
-
-**Tehtävä paketti = 1**
-
-```
-Malinen: Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.
-Sinä: Nousiko suntio Rami eilen yöbussiin?
-Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
-Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
-Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.
-```
-
 **Tehtävä paketti = 2**
 
 ```
-Malinen: Niin?
+Malinen: No?
 Sinä: Nousiko suntio Rami eilen yöbussiin?
 Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
 Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
@@ -854,7 +854,7 @@ Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te 
 **Tehtävä paketti = 2**
 
 ```
-Malinen: Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.
+Malinen: Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.
 Sinä: Nousiko suntio Rami eilen yöbussiin?
 Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
 Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
@@ -864,7 +864,7 @@ Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te 
 **Tehtävä kaljaBase = 3**
 
 ```
-Malinen: No?
+Malinen: Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.
 Sinä: Nousiko suntio Rami eilen yöbussiin?
 Malinen: Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.
 Malinen: Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.
@@ -897,25 +897,7 @@ Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olema
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Kauppinen: Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Kauppinen: Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Kauppinen: Mitä nyt?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Kauppinen: Hm.
+Kauppinen: Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -933,7 +915,13 @@ Kauppinen: Niin?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Kauppinen: Lepo on osa treeniä. Sie oot siis treenannu kovaa.
+Kauppinen: Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Kauppinen: Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -945,13 +933,25 @@ Kauppinen: No?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Kauppinen: Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.
+Kauppinen: Hm.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Kauppinen: Lepo on osa treeniä. Sie oot siis treenannu kovaa.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Kauppinen: Mitä nyt?
 ```
 
 **Vihje: Hyvä nostotekniikka**
 
 ```
-Kauppinen: Mitä nyt?
+Kauppinen: Ootko saanu protskut? Nakki on protskua. Melkein.
 Sinä: Näitkö sie mua viime yönä?
 Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
 Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
@@ -967,36 +967,6 @@ Kauppinen: Kauppinen. Penkistä nousee sataneljäkymmentä. Sie et kysyny, mutta
 **Tehtävä paketti = 1**
 
 ```
-Kauppinen: Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.
-Sinä: Näitkö sie mua viime yönä?
-Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
-Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
-Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
-```
-
-**Tehtävä paketti = 1**
-
-```
-Kauppinen: Niin?
-Sinä: Näitkö sie mua viime yönä?
-Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
-Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
-Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
-```
-
-**Tehtävä paketti = 1**
-
-```
-Kauppinen: Ootko saanu protskut? Nakki on protskua. Melkein.
-Sinä: Näitkö sie mua viime yönä?
-Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
-Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
-Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
-```
-
-**Tehtävä paketti = 2**
-
-```
 Kauppinen: Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.
 Sinä: Näitkö sie mua viime yönä?
 Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
@@ -1004,27 +974,17 @@ Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yht
 Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
 ```
 
-**Tehtävä paketti = 2**
+**Tehtävä paketti = 1**
 
 ```
-Kauppinen: No?
+Kauppinen: Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.
 Sinä: Näitkö sie mua viime yönä?
 Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
 Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
 Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
 ```
 
-**Tehtävä paketti = 2**
-
-```
-Kauppinen: Hm.
-Sinä: Näitkö sie mua viime yönä?
-Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
-Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
-Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
-```
-
-**Tehtävä paketti = 3**
+**Tehtävä paketti = 1**
 
 ```
 Kauppinen: Lepo on osa treeniä. Sie oot siis treenannu kovaa.
@@ -1034,10 +994,50 @@ Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yht
 Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
 ```
 
+**Tehtävä paketti = 1**
+
+```
+Kauppinen: No?
+Sinä: Näitkö sie mua viime yönä?
+Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
+Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
+Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
+```
+
 **Tehtävä paketti = 3**
 
 ```
-Kauppinen: Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.
+Kauppinen: Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.
+Sinä: Näitkö sie mua viime yönä?
+Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
+Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
+Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
+```
+
+**Tehtävä paketti = 3**
+
+```
+Kauppinen: Mitä nyt?
+Sinä: Näitkö sie mua viime yönä?
+Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
+Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
+Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
+```
+
+**Tehtävä paketti = 3**
+
+```
+Kauppinen: Niin?
+Sinä: Näitkö sie mua viime yönä?
+Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
+Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
+Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.
+```
+
+**Tehtävä kaljaBase = 1**
+
+```
+Kauppinen: Hm.
 Sinä: Näitkö sie mua viime yönä?
 Kauppinen: Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.
 Kauppinen: Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.
@@ -1066,25 +1066,7 @@ Aune: Aune. Mie käyn kaupassa. Kauppa on kiinni. Mie käyn silti.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aune: Niin?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Aune: Sirkka varmaan vitsailee taas. Pitää odottaa.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Aune: Ovi ei auennu tänäänkään. Ehkä huomenna.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Aune: No? Ootko menossa sisään? Yritä sieki.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1096,19 +1078,37 @@ Aune: Onneks en tarvinnu mitään. Paitsi maitoa.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aune: No?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Aune: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Aune: Niin?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Aune: Hm.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Aune: No? Ootko menossa sisään? Yritä sieki.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Aune: No?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Aune: Sirkka varmaan vitsailee taas. Pitää odottaa.
 ```
 
 ## Tapio (`tapio`)
@@ -1122,31 +1122,13 @@ Tapio: Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapio: Mitä nyt?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Tapio: Niin?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Tapio: Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Tapio: Jos näet suomuja, ilmota.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapio: Päivällä ne piilottelee. Ihan varmasti.
+Tapio: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1158,13 +1140,31 @@ Tapio: Hm.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Tapio: Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Tapio: Näkykö evää?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Tapio: Päivällä ne piilottelee. Ihan varmasti.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Tapio: No?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Tapio: Niin?
 ```
 
 ## Opa (`opa`)
@@ -1211,15 +1211,8 @@ Opa: Mie epäilen kanaa. Tai naapuria. Tai kanan naapuria.
 **Tehtävä opaHits = 3**
 
 ```
-Opa: Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!
-Opa: Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.
-```
-
-**Tehtävä opaHits = 3**
-
-```
-Opa: Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!
-Opa: Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.
+Opa: Mun auto on täynnä munaa! MUNAA! Kuka heittää munia autoon?!
+Opa: Sie et varmaan oo nähny ketään? Joku pitkä tai lyhyt tai... joku? Kana?
 ```
 
 **Tehtävä opaHits = 3**
@@ -1227,6 +1220,13 @@ Opa: Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.
 ```
 Opa: Mun auto on täynnä munaa! MUNAA! Kuka heittää munia autoon?!
 Opa: Sie et varmaan oo nähny ketään? Joku pitkä tai lyhyt tai... joku? Kana?
+```
+
+**Tehtävä opaHits = 3**
+
+```
+Opa: Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!
+Opa: Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.
 ```
 
 **Jutustelu**
@@ -1411,13 +1411,13 @@ Tapani: Älä heitä liian lujaa. Kalat säikkyy ihmisen sydämenlyöntejä.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapani: Hss. Koho liikkui. Ei, se oli tuuli.
+Tapani: Kolmekymmentä vuotta tässä. Saalis: yks saapas ja elämänviisaus.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapani: Kolmekymmentä vuotta tässä. Saalis: yks saapas ja elämänviisaus.
+Tapani: Hss. Koho liikkui. Ei, se oli tuuli.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1456,12 +1456,6 @@ Raija: Näin viime yönä kaks miestä kävelevän rantaan päin. Toisella oli p
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Raija: Kuu on tänään liian iso. Se kattoo mua.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Raija: Älä sano naapureille, että mie kävelen. Ne luulee mua kuolleeks.
 ```
 
@@ -1469,6 +1463,12 @@ Raija: Älä sano naapureille, että mie kävelen. Ne luulee mua kuolleeks.
 
 ```
 Raija: Yöllä kylä on hiljaa. Silloin se ei valehtele.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Raija: Kuu on tänään liian iso. Se kattoo mua.
 ```
 
 **Ohi kulkiessa**
@@ -1501,13 +1501,13 @@ Uni-Kalle: Ota tää. En mie muista ostaneeni. Taitaa olla olut. Tai sitte se on
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Uni-Kalle: *kääntyy kyljelleen* Hiljaa. Mie unohdan jotain tärkeää.
+Uni-Kalle: Zzz... ei... mie en... zzz...
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Uni-Kalle: Zzz... ei... mie en... zzz...
+Uni-Kalle: *kääntyy kyljelleen* Hiljaa. Mie unohdan jotain tärkeää.
 ```
 
 **Ohi kulkiessa**
@@ -1553,18 +1553,6 @@ Hilla: Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Hilla: Maailman suurin puukirkko, ja mie seison pihalla.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hilla: Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Hilla: Väittävät että häät on elämän onnellisin päivä. Propagandaa.
 ```
 
@@ -1572,6 +1560,18 @@ Hilla: Väittävät että häät on elämän onnellisin päivä. Propagandaa.
 
 ```
 Hilla: En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hilla: Maailman suurin puukirkko, ja mie seison pihalla.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hilla: Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.
 ```
 
 **Ohi kulkiessa**
@@ -1791,13 +1791,13 @@ Pesonen: Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami s
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pesonen: Pesonen palvelee. Tai ainaki seisoo tässä.
+Pesonen: No niin?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pesonen: Tiski on auki. Se on aina auki. Sellanen se on.
+Pesonen: Pesonen palvelee. Tai ainaki seisoo tässä.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1809,7 +1809,7 @@ Pesonen: Mitä saisi olla?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pesonen: No niin?
+Pesonen: Tiski on auki. Se on aina auki. Sellanen se on.
 ```
 
 **Vihje: Europubin ilta**
@@ -1841,7 +1841,7 @@ Pesonen: Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami s
 **Tehtävä paketti = 1**
 
 ```
-Pesonen: Mitä saisi olla?
+Pesonen: Tiski on auki. Se on aina auki. Sellanen se on.
 Sinä: Pesonen, muistatko eilisen? Mie ja Rami?
 Pesonen: Rami? Suntio? Joo. Istuitte tossa kahestaan. Sie annoit sille sormusrasian. Sie sanoit, että sie hukkaat ne kuitenki. Rami vanno, ettei ne ikinä huku.
 Pesonen: Lasku hoidettiin "MobilePay-heittona". Mie en oo vielä nähny sitä heittoa. Mutta mie luotan teihin. Vähän.
@@ -1851,7 +1851,7 @@ Pesonen: Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami s
 **Tehtävä paketti = 1**
 
 ```
-Pesonen: Tiski on auki. Se on aina auki. Sellanen se on.
+Pesonen: Mitä saisi olla?
 Sinä: Pesonen, muistatko eilisen? Mie ja Rami?
 Pesonen: Rami? Suntio? Joo. Istuitte tossa kahestaan. Sie annoit sille sormusrasian. Sie sanoit, että sie hukkaat ne kuitenki. Rami vanno, ettei ne ikinä huku.
 Pesonen: Lasku hoidettiin "MobilePay-heittona". Mie en oo vielä nähny sitä heittoa. Mutta mie luotan teihin. Vähän.
@@ -2054,24 +2054,6 @@ Jorma: Jorma. Mie pelaan korttia itteeni vastaan. Voitan aina. Häviän aina. Ta
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Jorma: Tää on sentään pelkkää urheilua.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Jorma: Hm.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Jorma: Kukaan ei huijaa, ku on yksin. Paitsi mie.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Jorma: No?
 ```
 
@@ -2084,13 +2066,31 @@ Jorma: Hmm. Ässä.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Jorma: Niin?
+Jorma: Kukaan ei huijaa, ku on yksin. Paitsi mie.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Jorma: Mitä nyt?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Jorma: Hm.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Jorma: Tää on sentään pelkkää urheilua.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Jorma: Niin?
 ```
 
 ## Marketta (`marketta`)
@@ -2104,37 +2104,13 @@ Marketta: Marketta. Käyn täällä joka päivä neljältä terapiassa. Pesonen 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Marketta: Yks pieni vielä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Marketta: Pesonen, sie oot ihmisen paras ystävä.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Marketta: No?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Marketta: Hm.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Marketta: Tänään on ollu vaikee päivä. No ei oikeesti, mutta siltä tuntuu.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Marketta: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2149,6 +2125,30 @@ Marketta: Mie en oo humalassa. Mie oon vaan ilmava.
 Marketta: Niin?
 ```
 
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Marketta: Hm.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Marketta: No?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Marketta: Mitä nyt?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Marketta: Yks pieni vielä.
+```
+
 ## Ridge (`ridge`)
 
 **Ensimmäinen kohtaaminen**
@@ -2158,6 +2158,15 @@ Ridge: Ridge. Ja tässä on Brooke. Me ollaan oltu yhessä kakskymmentä vuotta,
 Brooke: Yheksäntoista. Yks vuos oltiin erossa.
 Ridge: Se oli viikonloppu, Brooke.
 Brooke: Se TUNTU vuodelta, Ridge.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
+Brooke: Se oli pesukoneen korjaaja, Ridge.
+Ridge: Ja korjasko se?
+Brooke: Ei. Siinä se tragedia onkin.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2177,15 +2186,6 @@ Ridge: Tiiän. Mie oon aina tienny.
 Brooke: Maito on loppu.
 Ridge: ...Kuinka kauan sie oot tienny?
 Brooke: Aamusta asti.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
-Brooke: Se oli pesukoneen korjaaja, Ridge.
-Ridge: Ja korjasko se?
-Brooke: Ei. Siinä se tragedia onkin.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2231,25 +2231,6 @@ Ridge: Kenen tuoppi tää on, Brooke?
 **Ensimmäinen kohtaaminen**
 
 ```
-Brooke: Ridge. Meijän pitää puhua.
-Ridge: Tiiän. Mie oon aina tienny.
-Brooke: Maito on loppu.
-Ridge: ...Kuinka kauan sie oot tienny?
-Brooke: Aamusta asti.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Ridge: Katso mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.
-Brooke: Mie en voi, Ridge.
-Ridge: Et voi katsoa vai et voi sanoa?
-Brooke: Mulla on suu täynnä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
 Brooke: Se oli pesukoneen korjaaja, Ridge.
 Ridge: Ja korjasko se?
@@ -2269,11 +2250,30 @@ Brooke: Sie kerrot aina liian hitaasti.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Brooke: Ridge. Meijän pitää puhua.
+Ridge: Tiiän. Mie oon aina tienny.
+Brooke: Maito on loppu.
+Ridge: ...Kuinka kauan sie oot tienny?
+Brooke: Aamusta asti.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Brooke: Kuka tuo on?
 Ridge: Se on se bestman.
 Brooke: Onko se sun veli?
 Ridge: Kaikki ei oo mun veljiä, Brooke.
 Brooke: Niin sie sanoit viimeksiki.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Ridge: Katso mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.
+Brooke: Mie en voi, Ridge.
+Ridge: Et voi katsoa vai et voi sanoa?
+Brooke: Mulla on suu täynnä.
 ```
 
 **Ohi kulkiessa**
@@ -2305,13 +2305,19 @@ Veijo: Veijo. Mie ootan biljardivuoroa. Erkko pelaa yksin. Se on pelannu samaa p
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Veijo: Erkko, sie et voi pelata mustalla ja valkosella.
+Veijo: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Veijo: Seuraava vuoro. Tai ylihuomenna.
+Veijo: Keppi on jo lämmin.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Veijo: Erkko, sie et voi pelata mustalla ja valkosella.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2329,25 +2335,19 @@ Veijo: No?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Veijo: Hm.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Veijo: Keppi on jo lämmin.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Veijo: Niin?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Veijo: Mitä nyt?
+Veijo: Seuraava vuoro. Tai ylihuomenna.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Veijo: Hm.
 ```
 
 ## Aino (`aino`)
@@ -2361,19 +2361,7 @@ Aino: Aino. Mie oon kyläkirjailija. Kirjotan kirjaa kylän asukkaista. Sie oot 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aino: Niin?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Aino: Mitä nyt?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Aino: Tää menee kirjaan.
+Aino: Hm.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2385,7 +2373,7 @@ Aino: Hmm. Hyvä repliikki. Kirjotan sen muistiin.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aino: Hm.
+Aino: No?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2397,13 +2385,25 @@ Aino: Älä liiku, mie luonnostelen sua.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Aino: Tää menee kirjaan.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Aino: Luku kaheksan alkaa olla valmis.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aino: No?
+Aino: Mitä nyt?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Aino: Niin?
 ```
 
 ## Pirkko (`pirkko`)
@@ -2466,13 +2466,13 @@ Viina-Aaro: Rami... joo, jotaki muistan. Muistaisin paremmin, jos mun kurkkua ko
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Viina-Aaro: Mitä sie tiiät Koirasta? Et mitään. Mie kerron.
+Viina-Aaro: Istu. Mie kerron sulle kaiken uuestaan.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Viina-Aaro: Istu. Mie kerron sulle kaiken uuestaan.
+Viina-Aaro: Mitä sie tiiät Koirasta? Et mitään. Mie kerron.
 ```
 
 **Vihje: Hauen koko**
@@ -2578,7 +2578,7 @@ Toivo: Toivo. Mie oon koiran vartija. Koira on täytetty. Se ei karkaa. Mutta mi
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Toivo: Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.
+Toivo: Hyvä poika. Ei, et sie. Koira.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2590,13 +2590,7 @@ Toivo: Rymy ei syö mitään. Siksi se on niin pitkäikäinen.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Toivo: Hyvä poika. Ei, et sie. Koira.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Toivo: Niin?
+Toivo: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2608,7 +2602,13 @@ Toivo: Hm.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Toivo: Mitä nyt?
+Toivo: Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Toivo: Niin?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2628,7 +2628,25 @@ Hilkka: Hilkka. Mie tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täällä
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Hilkka: Kerro sitte ku jotain oikeesti tapahtuu.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hilkka: Se Pokkarin kasetti... no, ei mitään.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Hilkka: Hiljaa. Kuuntelen.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hilkka: Niin?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2646,31 +2664,13 @@ Hilkka: Mitä nyt?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Hilkka: Kerro sitte ku jotain oikeesti tapahtuu.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hilkka: Niin?
+Hilkka: No?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Hilkka: Hm.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hilkka: Se Pokkarin kasetti... no, ei mitään.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hilkka: No?
 ```
 
 ## Osmo (`osmo`)
@@ -2684,13 +2684,7 @@ Osmo: Osmo. Istun tässä ku tuolit on ilmasia. Kaljasta pitäis heittää Mobil
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Osmo: Joku pyöräilee ulkona. Häiritsevää.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Osmo: Ei kukaan nouse ylös ilman syytä.
+Osmo: No?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2702,7 +2696,13 @@ Osmo: Hm.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Osmo: Mitä nyt?
+Osmo: Ei kukaan nouse ylös ilman syytä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Osmo: Istua on hienoa.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2714,13 +2714,13 @@ Osmo: Niin?
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Osmo: No?
+Osmo: Joku pyöräilee ulkona. Häiritsevää.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Osmo: Istua on hienoa.
+Osmo: Mitä nyt?
 ```
 
 ## Hillan mummo (`mummo`)
@@ -2735,13 +2735,31 @@ Hillan mummo: Sie oot se bestman. Mie sanoin Hillalle, että ota joku muu.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Hillan mummo: Niin?
+Hillan mummo: Hm.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Hillan mummo: Onko tää vitsi?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Niin?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Piirakkaa? En anna. Häihin.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Mitä nyt?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2754,24 +2772,6 @@ Hillan mummo: Omissa häissä mie en myöhästyny.
 
 ```
 Hillan mummo: No?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hillan mummo: Piirakkaa? En anna. Häihin.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hillan mummo: Hm.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hillan mummo: Mitä nyt?
 ```
 
 ## Ijäs (`ijas`)
@@ -2937,13 +2937,13 @@ Sirkka: Maksa MobilePayllä, heitä vaan. Ei tää oo mikään itsepalvelu. No, 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Sirkka: Älä koske pakastealtaaseen. Siellä on Pokkarin salainen varasto.
+Sirkka: Lehti tuli tänä aamuna. Tai ei tullu. Se on aina sama lehti.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Sirkka: Lehti tuli tänä aamuna. Tai ei tullu. Se on aina sama lehti.
+Sirkka: Älä koske pakastealtaaseen. Siellä on Pokkarin salainen varasto.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3004,7 +3004,7 @@ Mauno: Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Mauno: Jos Häykkä kysyy, en mie oo nähny mitään.
+Mauno: Kahvia? Ei oo kahvia. Jari joi sen.
 Mauno: "Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn."
 Mauno: Todistajia: 1/2.
 ```
@@ -3012,7 +3012,7 @@ Mauno: Todistajia: 1/2.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Mauno: Jos Häykkä kysyy, en mie oo nähny mitään.
+Mauno: Kahvia? Ei oo kahvia. Jari joi sen.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3024,7 +3024,7 @@ Mauno: Täälä on rauhallista. Se on mun työ, pitää täälä rauhallista.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Mauno: Kahvia? Ei oo kahvia. Jari joi sen.
+Mauno: Jos Häykkä kysyy, en mie oo nähny mitään.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3068,15 +3068,6 @@ Mauno: Todistajia: 1/2.
 **Tehtävä paketti = 1**
 
 ```
-Mauno: Putka on tyhjä. Haluutko vuokrata?
-Mauno: Rami? Suntio? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.
-Mauno: Mie sanoin Jarille: jos Rami ilmestyy, ilmota. Jari sano: kuka Rami? Mie sanoin: just se.
-Mauno: Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.
-```
-
-**Tehtävä paketti = 1**
-
-```
 Mauno: Kahvia? Ei oo kahvia. Jari joi sen.
 Mauno: Rami? Suntio? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.
 Mauno: Mie sanoin Jarille: jos Rami ilmestyy, ilmota. Jari sano: kuka Rami? Mie sanoin: just se.
@@ -3087,6 +3078,15 @@ Mauno: Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.
 
 ```
 Mauno: Täälä on rauhallista. Se on mun työ, pitää täälä rauhallista.
+Mauno: Rami? Suntio? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.
+Mauno: Mie sanoin Jarille: jos Rami ilmestyy, ilmota. Jari sano: kuka Rami? Mie sanoin: just se.
+Mauno: Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.
+```
+
+**Tehtävä paketti = 1**
+
+```
+Mauno: Putka on tyhjä. Haluutko vuokrata?
 Mauno: Rami? Suntio? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.
 Mauno: Mie sanoin Jarille: jos Rami ilmestyy, ilmota. Jari sano: kuka Rami? Mie sanoin: just se.
 Mauno: Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.
@@ -3141,6 +3141,12 @@ Helmi: Ei, pitsaa me ei anneta. Mutta jos kaadut kunnolla, saat kahvia. Se on me
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Helmi: Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Helmi: Kaikki paikat on varattu. Paitsi sänky kolme. Se on varattu sinulle, koska tulet kuitenkin takaisin.
 ```
 
@@ -3148,12 +3154,6 @@ Helmi: Kaikki paikat on varattu. Paitsi sänky kolme. Se on varattu sinulle, kos
 
 ```
 Helmi: Lääkäri on lounaalla. Hän on ollut lounaalla vuodesta 2009. Hän syö hitaasti.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Helmi: Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.
 ```
 
 **Humalassa (1,8 ‰)**
@@ -3262,11 +3262,11 @@ Sinä: Jukeboksi soittaa: "Puruveden pohjamutaa" kuusi kertaa putkeen.
 ```
 
 ```
-Sinä: Jukeboksi soittaa: "Savonlinnan sumussa". Pokkari laulaa mukana väärin.
+Sinä: Jukeboksi soittaa: "Kerimäen Kaiho" (humppaversio).
 ```
 
 ```
-Sinä: Jukeboksi soittaa: "Kerimäen Kaiho" (humppaversio).
+Sinä: Jukeboksi soittaa: jotain, mikä kuulostaa ananaspitsalta.
 ```
 
 ### kermakannu
@@ -3279,15 +3279,15 @@ Sinä: Maistat. Se on kermaa. Tai jotain kermaa muistuttavaa. Vatsa kiittää, s
 ### dog
 
 ```
+Sinä: Koiran kaulassa roikkuu kyltti: "ÄLÄ ANNA KALJAA". Joku on antanut. Sen kuonossa on vaahtoa.
+```
+
+```
 Sinä: Wanha koira. Täytetty vuonna 1987. Se oli pubin ensimmäinen asiakas.
 ```
 
 ```
 Sinä: Täytetty koira katsoo sinua. Sillä on parempi ilme kuin useimmilla asiakkailla.
-```
-
-```
-Sinä: Koiran kaulassa roikkuu kyltti: "ÄLÄ ANNA KALJAA". Joku on antanut. Sen kuonossa on vaahtoa.
 ```
 
 ### kello
@@ -3441,20 +3441,11 @@ Rami: Kauheen hyvä ilta. Mitäs sie ajattelit?  [VALINTA]
 ## Alkuteksti
 
 ```
-Sinä: Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet tyhjässä kylpyammeessa.
-Sinä: Olet alasti. Vessan peilistä tuijottaa takaisin jotain, mikä muistuttaa etäisesti sinua.
+Sinä: Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet alasti tyhjässä kylpyammeessa.
 Sinä: Kämppä on hiljainen. Pöydällä lojuu tuore Puruvesi-lehti.
 Puruvesi: KRIISI KERIMÄELLÄ! Suntio Rami kateissa. Maailman suurin puukirkko on auki, mutta häitä ei kuulu!
-Sinä: ...Ei helvetti. Mie oon bestman.
-Sinä: Eilisillasta on jäljellä yksi asia: istuit Ramin kanssa Europubissa ja annoit vihkisormukset hänelle. Ettei ne huku.
-Sinä: Ensin vaatteet: kengät, housut ja paita. Sitten ulos ja selvittämään, mitä eilen oikein tapahtui.
-Sinä: Päätä särkee, ja on yhtä aikaa hiki ja kylmä. Olisiko aika miettiä, mistä aloittaa?  [VALINTA]
-  ▸ Sinä: "Mitä mun pitää tehdä?"  (jää valikkoon)
-    Sinä: Etsi Rami ja sormukset. Ilman niitä ei ole häitä. Puhu kyläläisille, joku näki jotain. Tutki kaikki, mikä näyttää epäilyttävältä.
-    Sinä: Vihjeet kertyvät muistikirjaan [J], ja kylän kartan näet [K]:lla.
-  ▸ Sinä: "Onko tässä jotain varottavaa?"  (jää valikkoon)
-    Sinä: Humalassa kannattaa varoa: promillet pyörittävät päätä, ja kovasta kännistä selviää nukkumalla.
-  ▸ Sinä: "Ei, nyt liikkeelle."  (jatkaa eteenpäin)
+Sinä: ...Ei helvetti. Mie oon bestman. Ja sormukset on Ramilla.
+Sinä: Mitä eilen oikein tapahtu? Pitää ettiä Rami! ...Mutta ensin vaatteet.
 ```
 
 ## Yhteiset reaktiot pelaajan tilaan

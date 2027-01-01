@@ -3,8 +3,7 @@
 const h = require('./harness')();
 const { g, GTK, step, press, talkAll, check, npc } = h;
 step(3); press('KeyE'); step(2);
-// intro now ends with a question
-check('intro contains a question', GTK.dialogue.intro.some((l) => l && l.opts));
+check('the intro is short and asks nothing', GTK.dialogue.intro.length <= 6 && !GTK.dialogue.intro.some((l) => l && l.opts));
 // split of long lines
 g.state = 'play';
 g.openDialog('X', ['Tämä on ensimmäinen lause, joka on aika pitkä ja jatkuu vielä. Tämä on toinen lause, joka on myös pitkä ja kiertelee. Kolmas lause on lyhyt.']);

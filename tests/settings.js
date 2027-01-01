@@ -1,0 +1,20 @@
+'use strict';
+// Settings in the pause menu. Run: node tests/settings.js
+const h = require('./harness')();
+const { g, GTK, els, step, press, talkAll, check } = h;
+step(3); press('KeyE'); step(2); talkAll();
+g.state = 'play'; g.flags.dressed = true;
+check('sound is on by default', GTK.audio.isMuted() === false);
+const down = (n) => { for (let i = 0; i < n; i++) { press('ArrowDown'); step(1); } };
+press('Escape'); step(2); check('pause menu opens', g.state === 'menu' && els.menuTitle.textContent === 'VALIKKO');
+down(2); press('KeyE'); step(2);
+check('settings open from it', g.state === 'menu' && els.menuTitle.textContent === 'ASETUKSET', els.menuTitle.textContent);
+press('KeyE'); step(2); check('sound can be turned off, the page stays open', GTK.audio.isMuted() && els.menuTitle.textContent === 'ASETUKSET' && g.state === 'menu');
+press('KeyE'); step(2); check('and on again', !GTK.audio.isMuted());
+const v = GTK.audio.volume();
+down(1); press('KeyE'); step(2); check('the volume changes', GTK.audio.volume() !== v, v + ' -> ' + GTK.audio.volume());
+press('KeyE'); step(2); press('KeyE'); step(2); check('and comes back round after three steps', GTK.audio.volume() === v, GTK.audio.volume());
+press('ArrowDown'); step(1); press('KeyE'); step(2);
+check('back returns to the pause menu', g.state === 'menu' && els.menuTitle.textContent === 'VALIKKO', g.state + ' ' + els.menuTitle.textContent);
+press('Escape'); step(2); check('Esc returns to the game', g.state === 'play');
+h.done();

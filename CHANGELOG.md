@@ -269,3 +269,8 @@
 - **Slower move from the prologue to the morning** (`js/night.js`): the pub gets blurry and goes dark, five scraps with the time of night (21.10 to 10.00) pass by on a black screen, and the eyes open slowly in the flat. It takes about 26 seconds without any input; once seen in this browser, E or a tap skips it.
 - The HUD is hidden during the prologue, where it used to show ten in the morning, and the evening picture is sharp because the hangover starts only in the morning.
 - The title screen no longer has a tagline. New suite `tests/night-start.js`.
+
+## Phase 44: settings and a shorter morning
+- **Settings** in the pause menu (`js/settings.js`): sound on/off (on by default), volume in three steps and full screen. The small sound and full-screen buttons are gone from the game view; M still mutes on a keyboard, and the title screen has a full-screen button.
+- The morning text is shorter and no longer explains the game: what happened last night, find Rami, but clothes first. The controls are still on the title and help pages.
+- New suite `tests/settings.js`.

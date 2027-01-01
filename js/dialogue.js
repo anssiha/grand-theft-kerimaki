@@ -39,21 +39,11 @@ GTK.dialogue = {
   ],
 
   intro: [
-    'Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet tyhjässä kylpyammeessa.',
-    'Olet alasti. Vessan peilistä tuijottaa takaisin jotain, mikä muistuttaa etäisesti sinua.',
+    'Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet alasti tyhjässä kylpyammeessa.',
     'Kämppä on hiljainen. Pöydällä lojuu tuore Puruvesi-lehti.',
     { who: 'Puruvesi', text: 'KRIISI KERIMÄELLÄ! Suntio Rami kateissa. Maailman suurin puukirkko on auki, mutta häitä ei kuulu!' },
-    '...Ei helvetti. Mie oon bestman.',
-    'Eilisillasta on jäljellä yksi asia: istuit Ramin kanssa Europubissa ja annoit vihkisormukset hänelle. Ettei ne huku.',
-    'Ensin vaatteet: kengät, housut ja paita. Sitten ulos ja selvittämään, mitä eilen oikein tapahtui.',
-    {
-      text: 'Päätä särkee, ja on yhtä aikaa hiki ja kylmä. Olisiko aika miettiä, mistä aloittaa?',
-      opts: [
-        { label: 'Mitä mun pitää tehdä?', say: null, ask: true, lines: ['Etsi Rami ja sormukset. Ilman niitä ei ole häitä. Puhu kyläläisille, joku näki jotain. Tutki kaikki, mikä näyttää epäilyttävältä.', 'Vihjeet kertyvät muistikirjaan [J], ja kylän kartan näet [K]:lla.'] },
-        { label: 'Onko tässä jotain varottavaa?', say: null, ask: true, lines: ['Humalassa kannattaa varoa: promillet pyörittävät päätä, ja kovasta kännistä selviää nukkumalla.'] },
-        { label: 'Ei, nyt liikkeelle.', say: null, lines: [] },
-      ],
-    },
+    '...Ei helvetti. Mie oon bestman. Ja sormukset on Ramilla.',
+    'Mitä eilen oikein tapahtu? Pitää ettiä Rami! ...Mutta ensin vaatteet.',
   ],
 
   // Slurred speech for a drunk player. k grows with promille.

@@ -25,7 +25,7 @@ GTK.journal = (function () {
     ['K', 'kartta käymistäsi paikoista'],
     ['P', 'puhelin: soita, lehti, radio, taksi'],
     ['Tab', 'vaihda ruudun nuolen kohde'],
-    ['Esc', 'valikko: tallenna, ohjeet, alusta'],
+    ['Esc', 'valikko: tallenna, asetukset, ohjeet'],
     ['M', 'äänet pois ja päälle'],
   ];
   const TOUCH = [
@@ -37,7 +37,7 @@ GTK.journal = (function () {
     ['🗺', 'kartta käymistäsi paikoista'],
     ['📱', 'puhelin: soita, lehti, radio, taksi'],
     ['➤', 'vaihda ruudun nuolen kohde'],
-    ['⚙', 'valikko: tallenna, ohjeet, alusta'],
+    ['⚙', 'valikko: tallenna, asetukset, ohjeet'],
   ];
   const isTouch = () => !!(GTK.touch && GTK.touch.isOn());
   const helpRows = (touch) => (touch === undefined ? isTouch() : touch) ? TOUCH : KEYS;
@@ -145,7 +145,7 @@ GTK.journal = (function () {
   }
 
   function openMenu(spec) {
-    menu.spec = spec; menu.sel = 0;
+    menu.spec = spec; menu.sel = spec.sel || 0;
     g.state = 'menu';
     $('menuTitle').textContent = spec.title || '';
     $('menuHint').textContent = isTouch()

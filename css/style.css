@@ -62,20 +62,6 @@ body { display: flex; align-items: center; justify-content: center; }
 }
 #arrow { display: inline-block; font-size: 2.4cqw; color: #ffd84a; transform-origin: center; }
 
-#audioCtl {
-  position: absolute;
-  bottom: 1.2cqw;
-  right: 1.2cqw;
-  display: flex;
-  align-items: center;
-  gap: 0.6cqw;
-  padding: 0.4cqw 0.8cqw;
-  background: rgba(10, 10, 14, 0.6);
-  border: 1px solid #555;
-  z-index: 5;
-}
-.touch #audioCtl { top: 1.2cqw; bottom: auto; }
-
 /* On touch the HUD is compact everywhere (indoors the room fills the screen, outdoors
    the thumbs and buttons already crowd it). The goal shows only its arrow. */
 .touch #hud { top: 1cqw; width: 19cqw; font-size: 1.15cqw; opacity: 0.9; }
@@ -86,15 +72,6 @@ body { display: flex; align-items: center; justify-content: center; }
 .touch #hud #goal { margin-top: 0.4cqw; padding: 0.1cqw 0.6cqw; display: inline-flex; }
 .touch #hud #goalText { display: none; }
 .touch.indoor #hud #goal { display: none; }
-#audioCtl button {
-  background: none;
-  border: 0;
-  font-size: 2cqw;
-  cursor: pointer;
-  color: inherit;
-  padding: 0;
-}
-#audioCtl input { width: 8cqw; accent-color: #ffd84a; }
 
 #wanted {
   margin-top: 1cqw;
@@ -205,7 +182,8 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 @supports (height: 100dvh) {
   #app { width: min(100vw, calc(100dvh * 16 / 9)); }
 }
-#fsBtn { background: none; border: 0; color: inherit; font-size: 2cqw; cursor: pointer; padding: 0; }
+#fsBtn { background: rgba(20, 24, 50, 0.7); border: 1px solid #777; border-radius: 6px; color: inherit; font: max(12px, 1.5cqw) "Courier New", monospace; cursor: pointer; padding: 0.5em 1em; margin: 0 0 1.5cqw; }
+#fsBtn[hidden] { display: none; }
 .cont { font-size: 2cqw; margin: 0 0 2cqw; color: #ffd84a; cursor: pointer; }
 
 #touch { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
@@ -285,9 +263,6 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
   }
 }
 
-/* Indoors on touch: keep the audio buttons beside the HUD, away from wall decor. */
-.touch.indoor #audioCtl { top: 1cqw; left: calc(max(2cqw, env(safe-area-inset-left)) + 20.5cqw); right: auto; padding: 0.2cqw 0.6cqw; opacity: 0.75; }
-.touch.indoor #volRange { display: none; }
 
 /* Clues counter in the HUD */
 .stat.clues { font-size: 1.3cqw; letter-spacing: 0.08em; margin-bottom: 0.4cqw; }

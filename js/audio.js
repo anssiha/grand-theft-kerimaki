@@ -47,8 +47,6 @@ GTK.audio = (function () {
   function applyVolume() {
     if (master) master.gain.value = muted ? 0 : vol * vol;
     try { localStorage.setItem('gtk.vol', String(vol)); localStorage.setItem('gtk.muted', muted ? '1' : '0'); } catch (e) { /* ignore */ }
-    const b = document.getElementById('muteBtn');
-    if (b) b.textContent = muted || vol === 0 ? '🔇' : '🔊';
   }
 
   // Browsers only allow audio after a user gesture.
@@ -521,17 +519,7 @@ GTK.audio = (function () {
   window.addEventListener('pointerdown', unlock);
   window.addEventListener('touchstart', unlock);
 
-  function bindUi() {
-    const b = document.getElementById('muteBtn'), r = document.getElementById('volRange');
-    if (b) b.addEventListener('click', (e) => { unlock(); setMuted(!muted); e.target.blur(); });
-    if (r) {
-      r.value = String(Math.round(vol * 100));
-      r.addEventListener('input', (e) => { unlock(); setVolume(parseInt(e.target.value, 10) / 100); if (muted && vol > 0) setMuted(false); });
-      r.addEventListener('change', (e) => e.target.blur());
-    }
-    applyVolume();
-  }
-  bindUi();
+  applyVolume();
 
   return { update, sfx, unlock, setMuted, setVolume, isMuted: () => muted, volume: () => vol, SFX, TRACKS };
 })();

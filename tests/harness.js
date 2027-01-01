@@ -12,7 +12,7 @@ const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'sidequests', 'in
 // Optional files, loaded in this order when present (added in later phases).
 const OPTIONAL = ['clock', 'chase', 'banter', 'events', 'darts', 'clues', 'finale', 'critters', 'schedule', 'mood', 'news', 'blackout', 'night', 'phone', 'fishing', 'wake', 'audio'];
 // Optional files that need GTK.game, so they load after it.
-const AFTER_GAME = ['journal', 'touch', 'save', 'extras', 'map', 'boat'];
+const AFTER_GAME = ['journal', 'touch', 'save', 'settings', 'extras', 'map', 'boat'];
 
 function ctxStub() {
   const h = {

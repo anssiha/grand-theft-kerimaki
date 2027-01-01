@@ -146,24 +146,26 @@ GTK.touch = (function () {
   const detect = () => ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (typeof location !== 'undefined' && /[?&]touch=1/.test(location.search || ''));
   if (detect()) enable();
 
-  // Fullscreen button (not on iOS Safari, which lacks the API for non-video).
-  function initFullscreen() {
-    const b = document.getElementById('fsBtn');
-    const el = document.documentElement;
-    if (!b) return;
-    if (!(el.requestFullscreen || el.webkitRequestFullscreen)) { b.hidden = true; return; }
-    b.addEventListener('click', (e) => {
-      e.target.blur();
-      const fs = document.fullscreenElement || document.webkitFullscreenElement;
-      if (fs) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
-      else {
-        const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-        if (p && p.catch) p.catch(() => {});
-        try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (err) { /* ignore */ }
-      }
-    });
+  // Full screen (not on iOS Safari, which lacks the API for non-video): a button on the title
+  // screen and a row in the settings.
+  const docEl = document.documentElement;
+  const canFullscreen = () => !!(docEl.requestFullscreen || docEl.webkitRequestFullscreen);
+  function enterFullscreen() {
+    const p = (docEl.requestFullscreen || docEl.webkitRequestFullscreen).call(docEl);
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (err) { /* ignore */ }
+    return p && p.catch ? p : Promise.resolve();
   }
-  initFullscreen();
+  function toggleFullscreen() {
+    if (!canFullscreen()) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    // A browser may accept the request only once the finger lifts, so try again then.
+    enterFullscreen().catch(() => window.addEventListener('pointerup', () => enterFullscreen().catch(() => {}), { once: true }));
+  }
+  const fsBtn = document.getElementById('fsBtn');
+  if (fsBtn) {
+    fsBtn.hidden = !canFullscreen();
+    fsBtn.addEventListener('click', (e) => { e.target.blur(); toggleFullscreen(); });
+  }
 
   // Called every frame: ☰ or ✕, and no open button list outside normal play.
   function sync(state) {
@@ -172,5 +174,5 @@ GTK.touch = (function () {
     if (menuOpen && state !== 'play') showMenu(false);
   }
 
-  return { enable, isOn: () => on, releaseStick, layout, sync, isMenuOpen: () => menuOpen };
+  return { enable, isOn: () => on, releaseStick, layout, sync, isMenuOpen: () => menuOpen, canFullscreen, toggleFullscreen };
 })();

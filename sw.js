@@ -10,7 +10,7 @@ const FILES = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'js/config.js', 'js/util.js', 'js/items.js', 'js/world.js', 'js/dialogue.js', 'js/input.js',
   'js/render.js', 'js/effects.js', 'js/clock.js', 'js/chase.js', 'js/banter.js', 'js/events.js', 'js/darts.js', 'js/clues.js', 'js/finale.js', 'js/critters.js', 'js/schedule.js', 'js/news.js', 'js/blackout.js', 'js/night.js', 'js/map.js', 'js/boat.js', 'js/phone.js', 'js/fishing.js', 'js/sidequests.js', 'js/wake.js', 'js/audio.js', 'js/game.js',
-  'js/journal.js', 'js/extras.js', 'js/touch.js', 'js/save.js', 'js/update.js',
+  'js/journal.js', 'js/extras.js', 'js/touch.js', 'js/save.js', 'js/settings.js', 'js/update.js',
 ];
 
 self.addEventListener('install', (e) => {

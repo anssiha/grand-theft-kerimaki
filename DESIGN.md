@@ -26,7 +26,7 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 
 - **Poliisi (Jari)** jahtaa, kun ajat humalassa tai ajat ihmisten päälle. Karkaa etäisyydellä tai piiloutumalla sisälle. Kiinnijäänti: puhallus, sakko, ajoneuvo takavarikkoon, rahattomana yö putkassa. Yöllä poliisi on innokkaampi.
 - **Sammuminen:** herää eri paikoista (koulu oksennettuna ja Ilpo jahtaa, kirkko, ranta, stadionin maali, pubi, muurahaiskeko, traktorin lava, Harjumaja). Sammuminen maksaa kaksi tuntia.
-- **Äänet:** kaikki WebAudiolla syntetisoitu. Askeleet, moottorit, kellot, sireeni, hahmokohtaiset puheäänet, humppa/iskelmä/urut. Humala tukahduttaa ja kaikuttaa äänen. M mykistää.
+- **Äänet:** kaikki WebAudiolla syntetisoitu. Askeleet, moottorit, kellot, sireeni, hahmokohtaiset puheäänet, humppa/iskelmä/urut. Humala tukahduttaa ja kaikuttaa äänen. M mykistää, ja asetukset ovat valikossa.
 - **Mobiili ja GitHub Pages:** kosketusohjaus, automaattitallennus ja Jatka-painike, PWA (offline), valmis Actions-työnkulku.
 - **Dialogi:** reaktiot pelaajan tilaan (alasti, humalassa, märkä, etsintäkuulutettu, ajoneuvo vieressä), juorut tekemisistäsi (Häykkä tietää kaiken), 4-8 toistolinjaa hahmoa kohden, ohikulkijoiden huudot.
 - **Uudet paikat ja hahmot:** Sairasen kauppa (Sirkka, hyllyt), nakkikioski (Tuula), poliisiasema (Mauno), Lasse (hiihtoseura), Viina-Aaro (Wanha Koira), Seppo, Aune ja Tapio kävelevät kylällä.
