@@ -167,10 +167,16 @@ GTK.touch = (function () {
     fsBtn.addEventListener('click', (e) => { e.target.blur(); toggleFullscreen(); });
   }
 
+  // The ☰ / ✕ button is hidden when it has nothing to do: during dialogue, its questions (which
+  // must be answered), the title and so on.
+  const usable = (state) => state === 'play' || (!!CLOSE[state] && !(state === 'menu' && GTK.game.state.dlg));
+
   // Called every frame: ☰ or ✕, and no open button list outside normal play.
   function sync(state) {
     if (!on) return;
     document.body.classList.toggle('page-open', !!CLOSE[state]);
+    const more = document.getElementById('tmore');
+    if (more) more.hidden = !usable(state);
     if (menuOpen && state !== 'play') showMenu(false);
   }
 

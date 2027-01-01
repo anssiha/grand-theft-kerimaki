@@ -64,6 +64,15 @@ els.tmore.fire('pointerdown', {}); item('menu'); step(2); check('pause menu open
 els.tmore.fire('pointerdown', {}); step(2); check('and closes', g.state === 'play');
 els.tmore.fire('pointerdown', {}); els.stickZone.fire('pointerdown', { pointerId: 1, clientX: 100, clientY: 200 });
 check('moving closes the list', !GTK.touch.isMenuOpen()); els.stickZone.fire('pointerup', { pointerId: 1 });
+// The button is hidden when it has nothing to do
+g.state = 'play'; step(1); check('☰ is shown in play', els.tmore.hidden === false);
+g.openDialog('Test', ['a', { text: 'b', opts: [{ label: 'x', lines: [] }, { label: 'y', lines: [] }] }]); step(2);
+check('☰ is hidden during dialogue', els.tmore.hidden === true);
+step(90); press('KeyE'); step(90); press('KeyE'); step(2);
+check('and during its questions', g.state === 'menu' && els.tmore.hidden === true, g.state);
+talkAll(); g.state = 'play'; step(1); check('and comes back afterwards', els.tmore.hidden === false);
+g.openMenu({ title: 't', options: [{ label: 'a' }], onPick() {} }); step(1);
+check('✕ is shown in an ordinary menu', els.tmore.hidden === false); press('Escape'); step(2); g.state = 'play';
 // Tapping the dialogue box advances
 g.openDialog('Test', ['a', 'b']); step(90);
 els.dialog.fire('pointerdown', {}); step(2);

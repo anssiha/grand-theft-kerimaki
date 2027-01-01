@@ -236,6 +236,7 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 
 /* ☰ in the top right corner opens the list of other buttons; ✕ while a page is open. */
 #tbtns #tmore, .touch.indoor #tbtns #tmore { position: fixed; top: 6px; right: max(8px, env(safe-area-inset-right)); width: 44px; min-width: 0; height: 44px; border-radius: 22px; font-size: 20px; padding: 0; }
+#tbtns #tmore[hidden] { display: none; }
 #tmore::before { content: "☰"; }
 .touch.page-open #tmore::before { content: "✕"; }
 .touch.bars-r #tbtns #tmore { right: calc(var(--ir, 0px) + (var(--ur) - 44px) / 2); }
