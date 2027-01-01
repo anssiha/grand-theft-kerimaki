@@ -56,9 +56,9 @@ GTK.clues = (function () {
     },
     {
       id: 'hayka', main: true, time: '04:30', place: 'Pääkatu', title: 'Vene sumussa',
-      text: 'Håykkä näki sumussa soutuveneen ja kaksi hahmoa. Toisella oli kainalossaan jotain pitkää ja kalamaista. Håykkä ei pysähtynyt, koska reitti oli kesken.',
-      hint: 'Håykkä kertoo vain sen, minkä hän on itse nähnyt reitillään.',
-      lead: { scene: 'out', npc: 'hayka', text: 'Etsi Håykkä (hän polkee pääkatua)' }, pri: 7,
+      text: 'Häykkä näki sumussa soutuveneen ja kaksi hahmoa. Toisella oli kainalossaan jotain pitkää ja kalamaista. Häykkä ei pysähtynyt, koska reitti oli kesken.',
+      hint: 'Häykkä kertoo vain sen, minkä hän on itse nähnyt reitillään.',
+      lead: { scene: 'out', npc: 'hayka', text: 'Etsi Häykkä (hän polkee pääkatua)' }, pri: 7,
       need: { of: ['sauna', 'pubi', 'tikka', 'haaste', 'pokkari', 'nakit', 'kirkko'], n: 2 },
     },
     {
@@ -124,7 +124,7 @@ GTK.clues = (function () {
     pokkari: ['Aamu. Pokkari seisoo Europubin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
     kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Vieraat alkavat tulla, ovi ei aukea.', 'Pappi: "Suntiolla on ne kaikki avaimet." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
     nakit: ['Nakkikioski. Sinä tilaat nakin ja pyydät sinappia. Tuula kaivaa purkkia: se on tyhjä.', 'Sinä: "Mie käyn hakemassa." Tuula: "Mistä?" Sinä et tiedä. Kävelet pois ja jätät nakin tiskille.'],
-    hayka: ['Sumu. Håykkä ohittaa polkupyörällä rannan. Soutuvene liukuu järvelle kaksi hahmoa sisällä.', 'Toisella on kainalossa jotain kalamaista. Håykkä ei pysähdy. Reitti on aina kesken.'],
+    hayka: ['Sumu. Häykkä ohittaa polkupyörällä rannan. Soutuvene liukuu järvelle kaksi hahmoa sisällä.', 'Toisella on kainalossa jotain kalamaista. Häykkä ei pysähdy. Reitti on aina kesken.'],
     vene: ['Laituri, aamuyö. Hauki makaa veneen pohjalla kuin kuningas. Rami istuu keulaan ja pitää avaimia kaulassaan.', 'Sinä soudat. Sumu sulkeutuu. Rannalta kuuluu huuto "älä". Et muista, kuka huusi.'],
     poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo sinua ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Mauno: "Kukaan ei oo kateissa." Sinä: "Rami on." Mauno: "Kuka Rami?" Sinä et osaa sanoa.'],
   };

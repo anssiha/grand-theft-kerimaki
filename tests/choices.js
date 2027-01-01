@@ -40,6 +40,6 @@ for (let i = 0; i < 40 && (g.state === 'dialog' || g.state === 'menu'); i++) {
 }
 check('Reijo asks questions before the task', g.q.paketti === 1 && seen.length >= 1);
 const src = require('fs').readFileSync(__dirname + '/../js/dialogue.js', 'utf8');
-check('Reijo tells about the pike in the night', /kannoitte haukea kuin vauvaa/.test(src));
+check('Reijo tells about the pike in the night', /kannoit haukea ku vauvaa/.test(src));
 check('no more "en mie jaksanu nostaa"', !/jaksanu nostaa/.test(src));
 h.done();

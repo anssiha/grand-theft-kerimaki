@@ -6,7 +6,11 @@
 // sampled repeatedly so that most variants appear. Side effects (`after` callbacks) are not run.
 const fs = require('fs');
 const path = require('path');
-const load = require('../tests/harness');
+const load0 = require('../tests/harness');
+// Only what the shipped game shows: the switched-off side stories (config.sideQuests) are left out.
+// Set GTK_EXPORT_SIDE=1 to export with them on.
+const SIDE = process.env.GTK_EXPORT_SIDE === '1';
+const load = () => { const h = load0(); h.GTK.config.sideQuests = SIDE; return h; };
 
 const OUT = process.argv[2] || path.join(__dirname, '..', 'tests', 'out', 'dialogit.md');
 
@@ -80,15 +84,25 @@ function record(info, label, blocks) {
 {
   const h = fresh();
   npcList.forEach((i) => record(i, 'Ensimmäinen kohtaaminen', sample(h, i, 1)));
-  npcList.forEach((i) => record(i, 'Myöhemmät kerrat (satunnaiset repliikit)', sample(h, i, 25)));
+  allClues(h);      // so that a clue story is not repeated under every random line
+  npcList.forEach((i) => record(i, 'Myöhemmät kerrat (satunnaiset repliikit)', sample(h, i, 40)));
 }
+// 1b. Clue stories: everything a clue needs is known, but not the clue itself.
+base.GTK.dialogue.clueGivers.concat([{ npc: 'aaro', clue: 'haaste' }]).forEach((spec) => {
+  const h = fresh((hh) => { hh.g.flags.dartsPlayed = true; hh.g.flags.aaroShot = true; hh.g.min = 21 * 60; allClues(hh); delete hh.g.clues[spec.clue]; });
+  const i = npcList.find((x) => x.id === spec.npc);
+  const n = i && h.g.npcs.find((x) => x.id === i.id); if (!n) return;
+  n.flags.met = true;
+  record(i, 'Vihje: ' + h.GTK.clues.list.find((c) => c.id === spec.clue).title, sample(h, i, 1));
+});
 // 2. Every clue found: unlocks clue-giver and follow-up lines.
 {
   const h = fresh(allClues);
   npcList.forEach((i) => record(i, 'Kun kaikki vihjeet on löydetty', sample(h, i, 1).concat(sample(h, i, 8))));
 }
 // 3. Each sidequest stage, one game per (key, value), shared by all NPCs.
-Object.keys(base.g.q).forEach((k) => [1, 2, 3].forEach((v) => {
+const SIDE_KEYS = ['kissa', 'kalja', 'rehtori', 'velka', 'kello', 'pokkari', 'kana', 'tynnyri', 'sormus', 'hammas', 'kukat', 'uimahousut'];
+Object.keys(base.g.q).filter((k) => SIDE || SIDE_KEYS.indexOf(k) < 0).forEach((k) => [1, 2, 3].forEach((v) => {
   const h = fresh((hh) => { hh.g.q[k] = v; if (k === 'eggs') hh.g.q.eggs = 3; });
   npcList.forEach((i) => record(i, 'Tehtävä ' + k + ' = ' + v, sample(h, i, 1).concat(sample(h, i, 6))));
 }));
@@ -102,8 +116,13 @@ Object.keys(base.g.q).forEach((k) => [1, 2, 3].forEach((v) => {
   const h2 = fresh((hh) => { hh.g.flags.dressed = false; }); npcList.forEach((i) => record(i, 'Alasti', sample(h2, i, 6)));
 }
 
+const idle = base.GTK.banter.idle;
 npcList.forEach((info) => {
   const blocks = results[info.id];
+  // Small talk added after short repeat conversations (banter.js), one line per block
+  (idle[info.id] || []).forEach((t) => blocks.push({ label: 'Jutustelu', blocks: [info.name + ': ' + t] }));
+  const n = base.g.npcs.find((x) => x.id === info.id);
+  (n.barks || []).forEach((t) => { const b = info.name + ': ' + t; if (!seenBlock[info.id].has(b)) blocks.push({ label: 'Ohi kulkiessa', blocks: [b] }); });
   if (!blocks.length) return;
   out.push('## ' + info.name + ' (`' + info.id + '`)', '');
   blocks.forEach((r) => r.blocks.forEach((b) => out.push('**' + r.label + '**', '', '```', b, '```', '')));
@@ -125,6 +144,12 @@ npcList.forEach((info) => {
   const h = fresh(); const D = h.GTK.dialogue; const B = h.GTK.banter;
   out.push('## Prologi (Europub)', '', '```\n' + flatten(D.prologue, 'Rami', 0).join('\n') + '\n```', '');
   out.push('## Alkuteksti', '', '```\n' + flatten(D.intro, 'Sinä', 0).join('\n') + '\n```', '');
+  if (B && B.reactions) {
+    out.push('## Yhteiset reaktiot pelaajan tilaan', '');
+    B.reactions.forEach((r) => r.lines.forEach((t) => out.push('**' + r.key + (r.to ? ' (' + r.to.join(', ') + ')' : '') + '**', '', '```', 'Joku: ' + t, '```', '')));
+    out.push('## Juorut', '');
+    B.gossip.forEach((x) => Object.keys(x.say).forEach((who) => out.push('**' + x.fact + (who === '_' ? '' : ' (' + who + ')') + '**', '', '```', 'Joku: ' + x.say[who], '```', '')));
+  }
   if (B && B.barks) {
     out.push('## Ohikulkijoiden huudot', '');
     Object.keys(B.barks).forEach((k) => out.push('**' + k + '**', '', B.barks[k].map((s) => '- ' + s).join('\n'), ''));

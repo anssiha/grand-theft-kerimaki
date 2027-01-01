@@ -13,7 +13,7 @@ GTK.sidequests = (function () {
   const WITNESSES = {
     tuula: '"Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!"',
     mauno: '"Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn."',
-    aaro: '"Mie tiiän kaiken. Hauki täytettiin vuonna 1987. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
+    aaro: '"Mie tiiän kaiken. Hauki täytettiin vuonna 1983. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
   };
   const witnessCount = (g) => Object.keys(WITNESSES).filter((k) => g.flags['sq_w_' + k]).length;
 
@@ -56,7 +56,7 @@ GTK.sidequests = (function () {
       q.murha = 1;
       return { lines: [
         'Voi herran jestas. Tulit hyvään aikaan. Minulla on murhamysteeri.',
-        'Akvaarion ahven Kalle löytyi aamulla kyljellään, ja hauen pyrstössä on hampaanjälkiä. Joku on purrut haukea. YÖLLÄ. Täällä.',
+        'Akvaarion ahven Kalle löytyi aamulla kyljellään. Ja hauen jalustalle jäi pala pyrstöä, jossa on hampaanjälkiä. Joku on purrut haukea ennen kuin se vietiin. YÖLLÄ. Täällä.',
         'Kysele kylällä. Tuula, Mauno ja Viina-Aaro tietävät aina kaiken. Kaksi todistajaa riittää. En nuku enää. Tai nukun, mutta pelokkaana.',
       ], after() { g.toast('Uusi tehtävä: Hauki-murha', 3); } };
     }
@@ -68,7 +68,7 @@ GTK.sidequests = (function () {
         { who: 'Sinä', text: 'Taisto. Tuula näki sinut ostamassa haarukkaa. Mauno näki sinut kävelemässä museolle pyjamassa. Hammasjäljet ovat sinun leuastasi.' },
         '...',
         'Minä en... ei. Minä en... joo. Joo, se olen minä. Minä olen unissakävelijä. Heräsin aamulla ja suussa oli kalaa.',
-        'Luulin sitä uneksi, kunnes näin hauen pyrstön. En voi kertoa tätä edes museon omistajalle.',
+        'Luulin sitä uneksi, kunnes näin sen palan. En voi kertoa tätä edes museon omistajalle.',
         'Tässä veneen tulppa. Se oli jo valmiina, mutta halusin antaa sen jollekulle, joka ei kerro. Älä kerro kenellekään, että tiedät. Äläkä muistuta minua itseäni.',
       ], after() { g.q.murha = 3; g.give('tulppa'); g.toast('Tulppa saatu! Vene tarvitsee vielä airot ja tervan.', 3.5); } };
     }

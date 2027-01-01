@@ -17,6 +17,7 @@ for (const ev of GTK.events.list) {
   // talk to each
   for (const n of temps) { g.scene = 'out'; g.player.x = n.x; g.player.y = n.y + 8; g.state = 'play'; step(1); press('KeyE'); step(2); talkAll(); }
   check('event ' + ev.id + ': talking works', g.state === 'play');
+  g.player.vehicle = null;   // an NPC may spawn by the tractor, and E then climbs in
   Object.assign(g.player, W.spots.far); step(60 * 130);
   check('event ' + ev.id + ': NPCs expire', g.npcs.length === base, g.npcs.length - base);
 }

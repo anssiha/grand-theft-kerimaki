@@ -245,3 +245,11 @@
 - **New characters**: Malinen the bus driver (at a new bus stop on the main street) and Kauppinen the gym man (by the stadium), each with a new side clue (`bussi`, `sali`; twelve clues in all). Seppo is now the volleyball man. Ridge and Brooke replace Reino and Lea and talk over each other.
 - **Standard Finnish** for the vicar, Ijäs, Helmi and Taisto also in the shared reactions, gossip and drunk nonsense (`banter.js`). Characters with `chat` lines no longer get generic idle lines on top.
 - The dialogue export now includes the prologue, the sober refusals and the golden lines. New suite `tests/mood.js`.
+
+## Phase 40: dialogue polish
+- **Consistent dialect**: small talk, passer-by lines and shared reactions were rewritten so that dialect speakers no longer slip into written Finnish. The vicar, Ijäs, Helmi and Taisto keep standard Finnish.
+- **Leftovers of the old plot removed**: the teddy bear (now the 1997 karaoke tape, also on the police notice board), Raija's old sighting, Hilla's "not today" lines (the wedding is today) and most remaining mentions of prices. The pike dates from 1983 everywhere.
+- **The pike is gone from the start**: the museum shows an empty plinth with Taisto's "under maintenance" note. A bitten piece of tail left on the plinth starts the pike-bite quest.
+- Håykkä is now spelled Häykkä.
+- The dialogue export covers only what is in the shipped game (`GTK_EXPORT_SIDE=1` adds the side stories) and now includes clue texts, small talk, passer-by lines, shared reactions and gossip.
+- `TARINA.md` rewritten to match the current story. Fixed a randomly failing check in `tests/events.js`.

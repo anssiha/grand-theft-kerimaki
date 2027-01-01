@@ -69,7 +69,7 @@ g.stats.hits = 2; g.stats.fines = 5; g.flags.jailed = 1; g.flags.mopped = 1; g.f
 const hn = h.npc('hayka'); hn.flags = { met: true };
 const told = new Set();
 for (let i = 0; i < 6; i++) talkTo('hayka').forEach((t) => told.add(t));
-check('Håykkä knows everything and tells it', [...told].some((t) => /päälle/.test(t)) && [...told].some((t) => /putkassa/.test(t)) && [...told].some((t) => /karaokekasetista/.test(t)), told.size);
+check('Häykkä knows everything and tells it', [...told].some((t) => /päälle/.test(t)) && [...told].some((t) => /putkassa/.test(t)) && [...told].some((t) => /karaokekasetista/.test(t)), told.size);
 const firstTold = Object.keys(hn.flags.told).length;
 for (let i = 0; i < 6; i++) talkTo('hayka');
 check('gossip is told once per fact', Object.keys(hn.flags.told).length === firstTold);

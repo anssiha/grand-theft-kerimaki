@@ -81,7 +81,7 @@ GTK.dialogue = {
   // Police arrest scene. info: { warning, promille, drunkDriving, hits }. Fines are paid "by MobilePay" and never arrive.
   arrest(g, info) {
     const L = [
-      'Jari. Konstaapeli. Håykän veljenpoika. Älä kerro äidille, että mie tein tämän.',
+      'Jari. Konstaapeli. Häykän veljenpoika. Älä kerro äidille, että mie tein tämän.',
       'Pysähdy. Puhalla.',
     ];
     const p = info.promille;
@@ -209,12 +209,12 @@ GTK.dialogue = {
         return {
           lines: [
             'Ahaa! Vaatteet päällä. Nyt sie näytät melekeen ihmiseltä. Melekeen.',
-            'Mie näin sut eilen yöllä kävelemässä ohi. Sie kannoit täytettyä haukea ja sen suntion kans. Menitte alas järvelle päin.',
+            'Mie näin teijät viime yönä, sut ja sen suntion. Sie kannoit täytettyä haukea. Menitte alas järvelle päin.',
             {
               text: 'Reijo nojaa haravaan ja pitelee kolisevaa pakettia.',
               opts: [
-                { label: 'Missä Rami on?', ask: true, lines: ['En tiiä. Se oli sun mukana, kun menitte. Mie en nähny, kun tulit takasin. Mie menin nukkumaan.', 'Sie tulit varmaan omin jaloin. Tai jonkun kantamana. Mie en kysy koskaan.'] },
-                { label: 'Mitä eilen oikein tapahtu?', ask: true, lines: ['Sie ja se suntio kannoitte haukea kuin vauvaa. Rami sano, että hauki tarvitsee happea.', 'Mie en kysyny mitään. Mie en kysy koskaan. Ihan normaalia.'] },
+                { label: 'Missä Rami on?', ask: true, lines: ['En tiiä. Se oli sun mukana, ku menitte. En mie nähny, ku tulit takasin. Mie menin nukkumaan.', 'Sie tulit varmaan omin jaloin. Tai jonkun kantamana. Mie en kysy koskaan.'] },
+                { label: 'Mitä eilen oikein tapahtu?', ask: true, lines: ['Sie kannoit haukea ku vauvaa. Rami kulki vieressä ja sano, että hauki tarttee happea.', 'Mie en kysyny mitään. Mie en kysy koskaan. Ihan normaalia.'] },
                 { label: 'Mikä se paketti on?', ask: true, lines: ['En mie tiiä. Se kolisee. Se tuli eilen postissa, eikä kukaan oo sitä tilannu. Älä availe.'] },
                 { label: 'Mitä mun pitäis tehdä?', lines: ['Tee mulle palvelus. Vie tää paketti Ilpolle koululle.', 'Ilpo ohjaa sua eteenpäin. Näin täälä asiat hoituu.', 'Mopo on tien vieressä. En mie oo nähny mitään. Ota kahvia.'] },
               ],
@@ -394,7 +394,7 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Hoh hoh! Håykkä täälä, poika! Mie oon polkenu kylältä kylälle joka päivä vuodesta -71.',
+            'Hoh hoh! Häykkä täälä, poika! Mie oon polkenu kylältä kylälle joka päivä vuodesta -71.',
             'Mie tiiän kaiken. Pappi maistaa kirkkoviinit etukäteen, Ilpo vie siivousainetta ja Pokkari itkee yksin kylppärissä.',
             'Ota marjaviiniä. Ite tehty. Poliisi ei tiiä, ja jos tietää, se on mun veljenpoika.',
           ],
@@ -498,7 +498,7 @@ GTK.dialogue = {
       return { lines: [GTK.util.pick([
         'Täälä on rauhallista. Se on mun työ, pitää täälä rauhallista.',
         'Kahvia? Ei oo kahvia. Jari joi sen.',
-        'Jos Håykkä kysyy, en mie oo nähny mitään.',
+        'Jos Häykkä kysyy, en mie oo nähny mitään.',
         'Putka on tyhjä. Haluutko vuokrata?',
       ])] };
     },
@@ -585,7 +585,7 @@ GTK.dialogue = {
         {
           text: 'Aaro pyörittää tyhjää lasia.',
           opts: [
-            { label: 'Mikä hauki?', ask: true, lines: ['Järvikalamuseon hauki. 1,3 metriä, täytetty vuonna 1987. Taisto rakastaa sitä enemmän kuin ihmisiä.'] },
+            { label: 'Mikä hauki?', ask: true, lines: ['Järvikalamuseon hauki. 1,3 metriä, täytetty vuonna 1983. Taisto rakastaa sitä enemmän ku ihmisiä.'] },
             { label: 'Ja sitten?', lines: [
               'Suntio sano "helppo nakki" ja nosti avaimet pöydälle. Sitte te lähditte. Sie ehit juua vielä tuopin seisaaltaan, mikä oli vaikuttavaa.',
               'En mie tienny, että te oikeesti tekisitte sen. Se on koko illan huolestuttavin asia.',
@@ -708,12 +708,12 @@ GTK.dialogue = {
     // ---- Night life ----
     tapani(g, npc) {
       g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.tapani = true;
-      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hss. Hiljaa. Tapani. Yökalastaja. Mie kalastan vaan yöllä, ku päivällä kalat on nähny mut.', 'Vinkki ilmaseks: yöllä kuha ja hauki liikkuu, ja joskus tulee kultaruutana. Siitä saa kahdeksan euroa Kostilta.', 'Älä heitä liian lujaa. Kalat säikkyy ihmisen sydämenlyöntejä.'] }; }
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hss. Hiljaa. Tapani. Yökalastaja. Mie kalastan vaan yöllä, ku päivällä kalat on nähny mut.', 'Vinkki ilmaseks: yöllä kuha ja hauki liikkuu, ja joskus tulee kultaruutana. Siitä ei hyödy mitään, mutta se on kaunis.', 'Älä heitä liian lujaa. Kalat säikkyy ihmisen sydämenlyöntejä.'] }; }
       return { lines: [GTK.util.pick(['Hss. Koho liikkui. Ei, se oli tuuli.', 'Yöllä järvi on ihan eri paikka. Se kertoo asioita.', 'Kolmekymmentä vuotta tässä. Saalis: yks saapas ja elämänviisaus.'])] };
     },
     raija(g, npc) {
       g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.raija = true;
-      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Raija. Yölenkkeilijä. Päivällä on liikaa väkeä ja liikaa tervehtimistä.', 'Näin eilen yöllä pitkän miehen kävelevän pyyhkeessä itään päin. Se hyräili. Mie sanoin "hyvää yötä". Se sano "kala". Siinä kaikki.'] }; }
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Raija. Yölenkkeilijä. Päivällä on liikaa väkeä ja liikaa tervehtimistä.', 'Näin viime yönä kaks miestä kävelevän rantaan päin. Toisella kilisi avaimet, toisella oli kala. Mie sanoin "hyvää yötä". Ne sano "hys". Siinä kaikki.'] }; }
       return { lines: [GTK.util.pick(['Kuu on tänään liian iso. Se kattoo mua.', 'Yöllä kylä on hiljaa. Silloin se ei valehtele.', 'Älä sano naapureille, että mie kävelen. Ne luulee mua kuolleeks.'])] };
     },
     unikalle(g, npc) {
@@ -722,8 +722,8 @@ GTK.dialogue = {
       return { lines: [GTK.util.pick(['Zzz... ei... mie en... zzz...', '*kääntyy kyljelleen* Hiljaa. Mie unohdan jotain tärkeää.'])] };
     },
     hilla(g, npc) {
-      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hilla. Morsian. Mun pitäis mennä naimisiin kirkossa. Ei tänään, mutta pian. Joskus.'] }; }
-      return { lines: [GTK.util.pick(['En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.', 'Kirkko on iso. Se on hyvä. Isompi on parempi.', 'Väittävät että häät on elämän onnellisin päivä. Propagandaa.'])] };
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hilla. Morsian. Häät on tänään, kirkko on lukossa ja sie tuut tänne noin. Ja sie oot bestman.', 'Sano, että tiiät missä Rami on. ...Et tiiä. Mie näen sun naamasta. Mene ettimään. Mie seison tässä, koska tää mekko ei taivu istumaan.'] }; }
+      return { lines: [GTK.util.pick(['En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.', 'Maailman suurin puukirkko, ja myö seisotaan pihalla.', 'Väittävät että häät on elämän onnellisin päivä. Propagandaa.', 'Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.', 'Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?'])] };
     },
 
     uolevi(g, npc) {
@@ -807,7 +807,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Tervetuloa Järvikalamuseoon. Meillä on 31 kalalajia, joista neljä on elossa. Kolme ehkä.',
-            'Tuo hauki on 1,3 metriä pitkä. Pyydetty 1983. Se ei ole kuollut, se vain lepää. Hyvin pitkään.',
+            'Ylpeytemme on hauki. 1,3 metriä, pyydetty 1983. Se ei ole juuri nyt paikalla. Se on... huollossa. Älkäämme puhuko siitä.',
             'Älä koske akvaarioon. Siellä asuu yksi kala. Se tietää asioita.',
           ],
         };
@@ -1103,9 +1103,9 @@ GTK.dialogue = {
 
     hauki(g) {
       if (GTK.clues.has(g, 'vene')) {
-        return { lines: ['Hauen jalusta on tyhjä. Alla on pyyhkeestä revitty lappu: "Lainassa. K."'] };
+        return { lines: ['Hauen jalusta on tyhjä. Kyltin alla on pyyhkeestä revitty lappu: "Lainassa. R."'] };
       }
-      return { lines: ['Täytetty hauki. 1,3 metriä. Silmät seuraavat sinua. Pidät kiinni lompakostasi.'] };
+      return { lines: ['Jalusta. Kyltissä lukee: "KERIMÄEN YLPEYS. Hauki, 1,3 m, 1983." Haukea ei ole.', 'Kyltin viereen on teipattu lappu siistillä käsialalla: "Huollossa. T." Jalustalla on pyyhkeen nukkaa.'] };
     },
 
     hylly_olut(g) { return GTK.dialogue.shelf(g, 'olut', 'Olut. Hylly on puoliksi tyhjä. Joku kävi aiemmin. Se olit sinä, ehkä.'); },
@@ -1175,9 +1175,9 @@ GTK.dialogue.clueGivers = [
     { who: 'Sinä', text: 'Pesonen, muistatko eilisen? Mie ja Rami?' },
     'Rami? Suntio? Joo. Istuitte tossa kahestaan. Rami heilutti avaimia ja vannotti, etteivät ne ikinä huku.',
     'Lasku hoidettiin "MobilePay-heittona". Mie en oo vielä nähny sitä heittoa. Mutta mie luotan teihin. Vähän.',
-    'Sitte sie ehdotit, että käytäis katsomassa museon hauen kokoa. Rami sano ettei hänellä ole mitään sitä vastaan. Se oli se huono hetki.',
+    'Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami sano, että vaan pikasesti. Se oli se huono hetki.',
   ], sober: ['Eilisestäkö? Mie en puhu piikeistä noin selvälle ihmiselle. Se on ku kertois vitsin tilintarkastajalle.', 'Ota eka yks. Kysy sitte uuestaan.'],
-  golden: ['No ku sie noin mukavasti kysyt: te ette menny suoraan museolle. Työ menitte ensin Koiraan. Aaro oli siellä. Aaro on aina siellä.'] },
+  golden: ['No ku sie noin mukavasti kysyt: työ ette menny suoraan museolle. Ensin työ menitte Koiraan. Aaro oli siellä. Aaro on aina siellä.'] },
   { npc: 'erkko', clue: 'tikka', when: (g) => g.flags.dartsPlayed || GTK.mood.golden(g), lines: [
     'Okei. Sulla on tikanheittäjän katse. Nyt mie puhun.',
     'Rami oli tässä eilen. Se hävisi mulle kolme kertaa putkeen. Taulu oli vinossa, mutta se hävisi silti.',
@@ -1206,7 +1206,7 @@ GTK.dialogue.clueGivers = [
     'Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.',
   ], golden: ['Sulla on nyt semmonen matkustajan naama, että kerron: sie vilkutit bussille. Koko matkan mutkaan asti. Mie vilkutin takasin.'] },
   { npc: 'hayka', clue: 'hayka', lines: [
-    'Hoh! Mie näin sen! Sumussa rannalla kulki soutuvene. Siinä oli kaksi miestä ja jotain pitkää ja kalamaista.',
+    'Hoh! Mie näin sen! Sumussa meni soutuvene. Siinä oli kaks miestä ja jotain pitkää ja kalamaista.',
     'En mie pysähtyny. Reitti oli kesken. Mutta mie muistan. Mie muistan aina. Hoh.',
   ], sober: ['Hoh! Sie oot noin selvä ja kyselet öisistä asioista. Poliisilta näytät. Ota yks ja tule sitte juttelemaan.'],
   golden: ['Hoh! Sulla on rohkeutta silmissä. No, kuule tää: takasin tuli vaan yks. Eikä sillä ollu kalaa.'] },
@@ -1215,7 +1215,7 @@ GTK.dialogue.clueGivers = [
     'Aamulla huomasin, että museon hauki on poissa. Jalustalla oli pyyhkeestä revitty lappu: "Lainassa. R."',
     'Ja minun soutuveneeni oli poissa laiturilta. Sumun seasta näin, kun joku souti Nuotiosaarta kohti, hauki kainalossa. Se on se pieni saari lahdella, jossa on vanha kalastajien nuotiopaikka.',
     'Toinen veneeni on uponnut laiturin päähän jo kymmenen vuotta sitten. Sen saisi kuntoon, jos olisi airot, tulppa reikään ja terva saumoihin.',
-    'Airot otti Pokkari talteen, Håykkä kertoi sen minulle. Tervaa kalakauppias Kosti lupaili, mutta hän ei anna sitä ennen kuin Opan Saab-riita on selvitetty. Ja tulppa on hukassa. Siitä myöhemmin.',
+    'Airot otti Pokkari talteen, Häykkä kertoi sen minulle. Tervaa kalakauppias Kosti lupaili, mutta hän ei anna sitä ennen kuin Opan Saab-riita on selvitetty. Ja tulppa on hukassa. Siitä myöhemmin.',
   ], hint: ['Minä huomaan kyllä asiat. Tule takaisin, kun tiedät, mistä kysyä.'] },
   { npc: 'mauno', clue: 'poliisi', when: (g) => !GTK.schedule || !GTK.schedule.enabled.on || (g.min / 60) % 24 >= 20 || GTK.mood.golden(g), hint: ['Mie en puhu virka-aikaan. Käy illalla Wanhassa Koirassa, ku mie oon vapaalla.'], lines: [
     'Rami? Suntio? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.',

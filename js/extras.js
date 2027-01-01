@@ -54,7 +54,7 @@ GTK.extras = (function () {
     { id: 'nakit',    name: 'Nakkifriikki',         desc: 'Osta 5 nakkia Tuulalta.',               test: () => { const t = g.npcs.find(n => n.id === 'tuula'); return t && t.flags.sold >= 5; } },
     { id: 'paketti',  name: 'Postimies Pat',        desc: 'Vie paketti perille asti.',             test: () => g.q.paketti === 6 },
     { id: 'salaisuus',name: 'Autiotalon ystävä',     desc: 'Opi Pokkarin salaisuus.',               test: () => g.flags.knowsSecret },
-    { id: 'juoru',    name: 'Håykän uskottu',       desc: 'Kuule 4 eri juorua Håykältä.',               test: () => { const h = g.npcs.find(n => n.id === 'hayka'); return h && h.flags.told && Object.keys(h.flags.told).length >= 4; } },
+    { id: 'juoru',    name: 'Häykän uskottu',       desc: 'Kuule 4 eri juorua Häykältä.',               test: () => { const h = g.npcs.find(n => n.id === 'hayka'); return h && h.flags.told && Object.keys(h.flags.told).length >= 4; } },
     { id: 'kello',    name: 'Kellonsoittaja',       desc: 'Soita kirkonkellot.',                   test: () => g.q.kello === 3 },
     { id: 'yö',       name: 'Yöeläjä',              desc: 'Ole ulkona kello 01:00.',               test: () => g.scene === 'out' && g.state === 'play' && Math.floor(g.min / 60) % 24 === 1 },
     { id: 'päivä2',   name: 'Toinen päivä',         desc: 'Elä yli ensimmäisen yön.',              test: () => g.day >= 2 },

@@ -110,7 +110,7 @@ GTK.game = (function () {
   };
 
   const visionKinds = {
-    norsu: 'vaaleanpunainen norsu', kala: 'lentävä kala', nalle: 'Nalle-Pekka',
+    norsu: 'vaaleanpunainen norsu', kala: 'lentävä kala', nalle: 'laulava nalle',
     nakki: 'tanssiva nakki', kirkko: 'kävelevä kirkko', hauki: 'pystyssä seisova hauki', rami: 'Rami pyyhkeessä',
     silmat: 'taivaan silmät', kana: 'viulua soittava kana', kuu: 'kuun muotoinen olut',
   };
@@ -827,10 +827,10 @@ GTK.game = (function () {
     const at = (text, o) => (o ? { text, x: o.x, y: o.y } : { text: text + ' (poissa, odota aamua)', x: null, y: null });
     const stops = {
       1: ['ilpo', 'Vie paketti Ilpolle (koulu)'],
-      2: ['pappi', 'Vie paketti Pappille (kirkko)'],
+      2: ['pappi', 'Vie paketti Papille (kirkko)'],
       3: ['raili', 'Vie paketti Railille (stadion)'],
       4: ['matti', 'Vie paketti Matille (Wanha Koira)'],
-      5: ['pokkari', 'Vie Nalle-Pekka Pokkarille (Europub)'],
+      5: ['pokkari', 'Vie kasetti Pokkarille (Europub)'],
     };
     const door = (id) => { const b = W.buildings.find(bb => bb.id === id); return { x: b.door.x, y: b.y + b.h }; };
     if (q.paketti >= 1 && q.paketti <= 5) return at(stops[q.paketti][1], npc(stops[q.paketti][0]));

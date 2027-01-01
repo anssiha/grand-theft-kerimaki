@@ -620,9 +620,9 @@ GTK.render = (function () {
       g.strokeStyle = '#6a4a2a'; g.strokeRect(190.5, 6.5, 99, 25);
       g.fillStyle = '#2a2a2a'; g.font = 'bold 7px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('ETSINTAKUULUTETTU', 240, 12);
-      g.fillStyle = '#9a6a3a'; g.fillRect(228, 16, 10, 10); g.fillRect(226, 14, 4, 4); g.fillRect(236, 14, 4, 4);  // teddy
-      g.fillStyle = '#111'; g.fillRect(231, 19, 1, 1); g.fillRect(235, 19, 1, 1);
-      g.fillStyle = '#2a2a2a'; g.fillText('NALLE-PEKKA', 262, 22);
+      g.fillStyle = '#1a1a1a'; g.fillRect(198, 17, 20, 12); g.fillStyle = '#e8e8e8'; g.fillRect(201, 19, 14, 4);   // VHS tape
+      g.fillStyle = '#8a8a8a'; g.fillRect(202, 25, 4, 2); g.fillRect(210, 25, 4, 2);
+      g.fillStyle = '#2a2a2a'; g.fillText('KASETTI -97', 253, 23);
       g.fillStyle = '#e8e0a0'; g.beginPath(); g.arc(120, 18, 10, 0, Math.PI * 2); g.fill();   // clock
       g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
       g.fillStyle = '#2f6db0'; g.fillRect(360, 6, 40, 24); g.fillStyle = '#fff'; g.fillRect(374, 6, 6, 24); g.fillRect(360, 15, 40, 6);
@@ -992,7 +992,7 @@ GTK.render = (function () {
     }
   }
 
-  // After the "vene" clue: the museum's pike is gone, only the plinth and a note remain.
+  // The museum's pike was taken last night: only the plinth and a note remain.
   function drawEmptyPlinth(ctx) {
     ctx.fillStyle = '#8fa3aa'; ctx.fillRect(166, 96, 148, 58);
     ctx.fillStyle = 'rgba(0,0,0,0.12)';
@@ -1396,7 +1396,7 @@ GTK.render = (function () {
     if (outside) ctx.drawImage(baked, cam.x, cam.y, vw, vh, 0, 0, vw, vh);
     else {
       ctx.drawImage(bakedInt[g.scene], 0, 0);
-      if (g.scene === 'kalamuseo' && g.clues && g.clues.vene) drawEmptyPlinth(ctx);
+      if (g.scene === 'kalamuseo') drawEmptyPlinth(ctx);
       if (g.scene === 'asunto' && g.flags.handle) { ctx.fillStyle = '#d8d8d8'; ctx.fillRect(226, 207, 5, 2); ctx.fillRect(226, 206, 2, 4); }
       if (g.scene === 'koulu' && g.q.rehtori >= 2) {
         ctx.fillStyle = '#2f4f3f'; ctx.fillRect(148, 7, 184, 24);

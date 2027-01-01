@@ -28,7 +28,7 @@ Törkeähuumoriinen (K-18) ylhäältä kuvattu seikkailupeli Kerimäen paikoista
 - **Sammuminen:** herää eri paikoista (koulu oksennettuna ja Ilpo jahtaa, kirkko, ranta, stadionin maali, pubi, muurahaiskeko, traktorin lava, Harjumaja). Sammuminen maksaa kaksi tuntia.
 - **Äänet:** kaikki WebAudiolla syntetisoitu. Askeleet, moottorit, kellot, sireeni, hahmokohtaiset puheäänet, humppa/iskelmä/urut. Humala tukahduttaa ja kaikuttaa äänen. M mykistää.
 - **Mobiili ja GitHub Pages:** kosketusohjaus, automaattitallennus ja Jatka-painike, PWA (offline), valmis Actions-työnkulku.
-- **Dialogi:** reaktiot pelaajan tilaan (alasti, humalassa, märkä, etsintäkuulutettu, ajoneuvo vieressä), juorut tekemisistäsi (Håykkä tietää kaiken), 4-8 toistolinjaa hahmoa kohden, ohikulkijoiden huudot.
+- **Dialogi:** reaktiot pelaajan tilaan (alasti, humalassa, märkä, etsintäkuulutettu, ajoneuvo vieressä), juorut tekemisistäsi (Häykkä tietää kaiken), 4-8 toistolinjaa hahmoa kohden, ohikulkijoiden huudot.
 - **Uudet paikat ja hahmot:** Sairasen kauppa (Sirkka, hyllyt), nakkikioski (Tuula), poliisiasema (Mauno), Lasse (hiihtoseura), Viina-Aaro (Wanha Koira), Seppo, Aune ja Tapio kävelevät kylällä.
 - **Vuorokausi:** peli alkaa klo 10, iltaisin pimenee, Europub sulkeutuu klo 02 ja yö päättyy uuteen aamuun (päivälaskuri).
 - **Satunnaiset tapahtumat:** hirvi tiellä, kalamies, hääkulkue.
@@ -61,7 +61,7 @@ Varasto-ikkuna, soutuvene ja potkukelkka, biljardi Erkon kanssa, kalastusminipel
 | Erkko | Paikallinen juoppo, iso mies, pelaa biljardia |
 | Ilpo | Koulun talkkari |
 | Ijäs | Kalju iso mies, koulun rehtori. Maksaa taulun pyyhkimisestä |
-| Håykkä | Mummeli, joka polkee polkupyörällä kylältä kylälle. Tarjoaa marjaviiniä |
+| Häykkä | Mummeli, joka polkee polkupyörällä kylältä kylälle. Tarjoaa marjaviiniä |
 | Pirkko | Wanhan Koiran emäntä. Perii Matin velkaa |
 | Kauko, Taisto | Kirkon suntio (nukkuu) ja kalamuseon opas |
 | Reijo, Pappi, Raili, Matti, Kalle | Sivuhahmot ulkona |

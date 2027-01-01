@@ -166,7 +166,7 @@ GTK.audio = (function () {
   const VOICES = {
     'Sinä': { f: 220, w: 'square' }, Pokkari: { f: 90, w: 'sawtooth' }, Pesonen: { f: 130, w: 'triangle' },
     Sepi: { f: 300, w: 'square', wob: 0.25 }, Erkko: { f: 70, w: 'sawtooth' }, Ilpo: { f: 160, w: 'square' },
-    Ijäs: { f: 85, w: 'triangle' }, 'Håykkä': { f: 420, w: 'sine', wob: 0.15 }, Jari: { f: 190, w: 'square' },
+    Ijäs: { f: 85, w: 'triangle' }, 'Häykkä': { f: 420, w: 'sine', wob: 0.15 }, Jari: { f: 190, w: 'square' },
     Mauno: { f: 110, w: 'triangle' }, Pappi: { f: 150, w: 'sine' }, Raili: { f: 330, w: 'triangle', wob: 0.1 },
     Reijo: { f: 140, w: 'square' }, Matti: { f: 175, w: 'square' }, Rami: { f: 100, w: 'sine' },
   };

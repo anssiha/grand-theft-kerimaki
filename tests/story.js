@@ -59,7 +59,7 @@ check('Pokkari hands over the oars once the tape is returned', has('pokkari') &&
 delete g.clues.hayka;
 const hay = h.npc('hayka'); g.player.x = hay.x; g.player.y = hay.y + 8;
 talk('hayka');
-check('Håykkä saw Rami with a pike', has('hayka'));
+check('Häykkä saw Rami with a pike', has('hayka'));
 
 // ---- Taisto reveals the boat ----
 talk('taisto', 'kalamuseo');

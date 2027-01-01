@@ -94,7 +94,7 @@ Bump `CACHE` in `sw.js` if you ever want to force clients to drop their offline 
 - **New interior:** add an entry to `interiors` in `js/world.js` (one 480x270 screen: walls, furniture, props, NPCs, pickups, spawn, exit zone), put `enter: '<id>'` on the building, and add art for any new furniture `kind` in `drawFurniture` in `js/render.js`.
 - **Interactable object:** add to an interior's `props` and a function with the same `id` in `D.props` in `js/dialogue.js`.
 - **Drunk mechanics:** slurred speech (`D.slur`, `D.prelude` in `js/dialogue.js`), hallucinations (`updateVisions`) and passing out (`startPassout`) are in `js/game.js`; screen effects in `js/effects.js`.
-- **Moving NPC:** give an NPC `route: [{x, y}, ...]`, `speed` and optionally `bike: true` (see Håykkä in `js/world.js`).
+- **Moving NPC:** give an NPC `route: [{x, y}, ...]`, `speed` and optionally `bike: true` (see Häykkä in `js/world.js`).
 - **Quests:** state lives in `g.q` (see `init()` in `js/game.js`); NPC dialogue functions in `js/dialogue.js` advance it and pay with `g.pay(amount)`. Add the next-stop hint to `questTarget()` in `js/game.js`. Pickups with `needs: { q, v }` stay hidden until `g.q[q] === v`.
 - **New pickup:** add a type to `js/items.js` (`apply(g)` changes game state), then place it in `pickups`.
 - **New pursuer:** add a type to `GTK.chaserTypes` in `js/chase.js` (speed, sight, `onCatch`) and spawn it with `GTK.chase.spawn(g, kind)`.
