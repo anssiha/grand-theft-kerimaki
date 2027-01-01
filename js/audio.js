@@ -186,7 +186,7 @@ GTK.audio = (function () {
     return { f: 100 + (Math.abs(h) % 250), w: ['square', 'triangle', 'sawtooth'][Math.abs(h) % 3] };
   }
   function blip(who, drunk) {
-    if (!ctx || muted || ctx.state !== 'running') return;
+    if (!who || !ctx || muted || ctx.state !== 'running') return;     // narration is silent
     const v = voiceFor(who);
     const f = v.f * (0.85 + Math.random() * 0.3) * (1 + (v.wob || 0) * (Math.random() - 0.5));
     tone({ type: v.w, f, f2: f * (drunk ? 0.8 : 1.05), d: 0.05, v: 0.045, detune: drunk ? (Math.random() - 0.5) * 300 : 0 });
@@ -332,7 +332,7 @@ GTK.audio = (function () {
     f5/1 e5/1 d5/1 f5/1  e5/1.5 c5/.5 a4/2  g#4/1 b4/1 e5/1 d5/1  a4/3 r/1` };
   Object.assign(TRACKS, {
     sumu: song({ name: 'Savonlinnan sumussa', bpm: 116, beats: 4, lead: 'accordion', comp: 'tango', ...SUMU }),
-    kaiho: song({ name: 'Kerimäen Kaiho', bpm: 138, beats: 2, lead: 'accordion', comp: 'humppa',
+    kaiho: song({ name: 'Kerimäen Kaiho', bpm: 156, beats: 2, lead: 'accordion', comp: 'humppa',
       chords: 'Dm Dm A A A A Dm Dm Gm Gm Dm Dm A A Dm Dm', mel: `
       d5/.5 e5/.5 f5/.5 a5/.5  a5/1 f5/1  g5/.5 f5/.5 e5/.5 c#5/.5  e5/1.5 r/.5
       a4/.5 c#5/.5 e5/.5 g5/.5  g5/1 e5/1  f5/.5 e5/.5 d5/.5 e5/.5  d5/1.5 r/.5
@@ -350,6 +350,12 @@ GTK.audio = (function () {
       chords: 'Gm Gm Cm Gm Cm Gm D Gm Bb Bb F F Cm Gm D Gm', mel: `
       d5/2 g5/1  f#5/1 g5/1 bb5/1  a5/1 g5/1 eb5/1  d5/3  c5/2 eb5/1  d5/1 bb4/1 g4/1  a4/1 c5/1 f#4/1  g4/3
       f5/2 d5/1  bb5/3  a5/1 g5/1 f5/1  c5/3  eb5/1 g5/1 c5/1  bb4/1 d5/1 g5/1  f#5/1 eb5/1 c5/1  bb4/1 g4/2` }),
+    polkka: song({ name: 'Rymyn polkka', bpm: 196, beats: 2, lead: 'accordion', comp: 'humppa', rounds: 3,
+      chords: 'Em Em B Em Am Em B Em G G D D Am Em B Em', mel: `
+      e5/.5 b4/.5 e5/.5 g5/.5  f#5/.5 g5/.5 b5/1  a5/.5 f#5/.5 d#5/.5 f#5/.5  g5/.5 e5/.5 b4/1
+      c6/.5 b5/.5 a5/.5 c6/.5  b5/.5 g5/.5 e5/1  f#5/.5 a5/.5 f#5/.5 d#5/.5  e5/1 e5/.5 r/.5
+      g5/.5 g5/.5 b5/.5 d6/.5  b5/1 g5/1  f#5/.5 f#5/.5 a5/.5 c6/.5  a5/1 f#5/1
+      e5/.5 a5/.5 c6/.5 b5/.5  g5/.5 b5/.5 e5/1  d#5/.5 f#5/.5 b5/.5 a5/.5  g5/.5 f#5/.5 e5/1` }),
     // Only in the lost night: tiptoeing in the museum, the tango as a broken music box on the lake, the tap.
     hiipi: song({ bpm: 120, beats: 4, lead: 'marimba', comp: 'sneak', chords: 'Cm Cm Fm G', mel: `
       c5/.5 r/.5 eb5/.5 r/.5 g5/.5 r/.5 f#5/.5 r/.5  c6/.5 r/1.5 f#5/.5 r/.5 g5/.5 r/.5
@@ -358,7 +364,7 @@ GTK.audio = (function () {
     hana: { bpm: 46, beats: 1, prog: [[0, 0]], beat(tr, t) { tone({ type: 'sine', f: 1900, f2: 900, t, d: 0.07, v: 0.16, bus: musicBus }); } },
   });
   // What the Europub jukebox has; it moves on by itself after `rounds` times through a song.
-  const JUKEBOX = ['sumu', 'kaiho', 'muta', 'ananas'];
+  const JUKEBOX = ['sumu', 'kaiho', 'muta', 'ananas', 'polkka'];
   let juke = 0;
   function play(id) { juke = Math.max(0, JUKEBOX.indexOf(id)); music.kind = null; }
 

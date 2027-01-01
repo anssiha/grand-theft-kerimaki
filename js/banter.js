@@ -481,7 +481,8 @@ GTK.banter = (function () {
       }
     }
     // 2. Short repeat conversation: add a varied idle line
-    if (!first && !small && own <= 2 && pool.length) {
+    const menu = () => out.findIndex((l) => l.opts);          // nothing is added after a question to the player
+    if (!first && !small && own <= 2 && pool.length && menu() < 0) {
       out.push({ who: n.name, text: bagPick(n, 'idle', pool) });
     }
     // 2b. Far gone: people start saying nonsense
@@ -491,7 +492,7 @@ GTK.banter = (function () {
     // 3. Gossip about what you did, at the end
     if (!first && !n.animal) {
       const gl = pickGossip(g, n);
-      if (gl) out.push({ who: n.name, text: gl });
+      if (gl) out.splice(menu() < 0 ? out.length : menu(), 0, { who: n.name, text: gl });
     }
     return out;
   }

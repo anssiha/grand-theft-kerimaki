@@ -293,13 +293,20 @@ GTK.game = (function () {
     });
   }
 
+  // The speaker's name; your own lines have their own colour and narration (who: '') has no name.
+  function showWho(who) {
+    el.dlgName.textContent = who || '\u00a0';
+    el.dialog.classList.toggle('me', who === 'Sinä');
+    el.dialog.classList.toggle('narration', !who);
+  }
+
   function openDialog(name, lines, after) {
     g.state = 'dialog';
     // Lines may be plain strings (spoken by `name`) or { who, text }.
     const norm = normLines(name, lines);
     g.dlg = { name, lines: norm, i: 0, shown: 0, after };
     el.dialog.hidden = false;
-    el.dlgName.textContent = norm[0].who;
+    showWho(norm[0].who);
     el.dlgText.textContent = '';
   }
 
@@ -339,7 +346,7 @@ GTK.game = (function () {
         if (d.i >= d.lines.length) { closeDialog(); return; }
       }
     }
-    el.dlgName.textContent = d.lines[d.i].who;
+    showWho(d.lines[d.i].who);
     el.dlgText.textContent = d.lines[d.i].text.slice(0, Math.floor(d.shown));
   }
 

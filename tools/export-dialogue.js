@@ -16,7 +16,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'tests', 'out', 'dialo
 
 function fmtLine(l, who) {
   if (typeof l === 'string') return who + ': ' + l;
-  const w = l.who || who;
+  const w = l.who === '' ? '(kertoja)' : l.who || who;
   return w + ': ' + l.text;
 }
 

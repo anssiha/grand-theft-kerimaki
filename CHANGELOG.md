@@ -290,3 +290,9 @@
 - Written-out tunes replace the random pub waltz (`song()` in `js/audio.js`): the Europub jukebox has "Savonlinnan sumussa" (tango), "Kerimäen Kaiho" (humppa), "Puruveden pohjamutaa" (guitar instrumental, six times in a row) and "Ananaspitsa". Use the jukebox to choose one; otherwise it moves on by itself. Wanha Koira has its own waltz.
 - **The lost night has music**: the tango sinks away with the pub, then each scrap has its own track (humppa 21.10, waltz 23.40, tiptoeing 02.15, the tango as a slow music box 04.40, a dripping tap 10.00). Each time of night has two scraps of 6 seconds over the same song, so the night takes about 70 seconds.
 - The service worker always asks the server for fresh files; right after a release the browser could mix files up to ten minutes old with new ones.
+
+## Phase 48: who says what
+- **Tuula's kiosk is a conversation**: she greets, and the player orders a sausage or a beer, asks about the morning (the clue) or the village, or leaves.
+- Nobody introduces themselves with the name that is already on the box. The player's name has its own colour, and narration is shown without a name, in italics.
+- The player asks out loud before someone tells a clue or a witness statement. Reijo, the first person outside, gets to the questions after one line.
+- Two scraps of the lost night have a fast polka ("Rymyn polkka", also in the jukebox), and "Kerimäen Kaiho" is faster.

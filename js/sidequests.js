@@ -11,9 +11,9 @@ GTK.sidequests = (function () {
   const D = GTK.dialogue, C = GTK.config;
 
   const WITNESSES = {
-    tuula: '"Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!"',
-    mauno: '"Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn."',
-    aaro: '"Hauki täytettiin vuonna 1983. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
+    tuula: 'En, mutta Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!',
+    mauno: 'Mie näin yöllä miehen kävelevän pyjamassa museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn.',
+    aaro: 'Hammasjäljet on suoraan Taiston leuasta. Mie tunnen kylän hampaat. Mie oon kattonu niitä tuopin läpi viistoista vuotta.',
   };
   const witnessCount = (g) => Object.keys(WITNESSES).filter((k) => g.flags['sq_w_' + k]).length;
 
@@ -80,7 +80,10 @@ GTK.sidequests = (function () {
       if (g.q.murha !== 1 || g.flags['sq_w_' + id]) return null;
       const res = orig.call(D.npc, g, npc);
       g.flags['sq_w_' + id] = true;
-      return { lines: (res.small ? [] : res.lines || []).concat([WITNESSES[id], { who: 'Sinä', text: 'Todistajia: ' + witnessCount(g) + '/2.' }]), after: res.after };
+      const said = [{ who: 'Sinä', text: 'Tiiätkö sie, kuka on purru museon haukea?' }, WITNESSES[id], { who: '', text: 'Todistajia: ' + witnessCount(g) + '/2.' }];
+      const lines = (res.small ? [] : res.lines || []).slice(), menu = lines.findIndex((l) => l.opts);
+      lines.splice(menu < 0 ? lines.length : menu, 0, ...said);      // before the order menu, if there is one
+      return { lines, after: res.after };
     });
   });
 
@@ -122,7 +125,7 @@ GTK.sidequests = (function () {
     if (C.sideQuests && q.uimahousut === 0) {
       npc.flags.met = true; q.uimahousut = 1;
       return { lines: [
-        'Hei, sie. Mie oon Uolevi. Kirkkolammen uimamestari. Ja mie oon tässä pyyhkeessä, ku mun uimahousut karkas.',
+        'Hei, sie. Mie oon Kirkkolammen uimamestari. Ja mie oon tässä pyyhkeessä, ku mun uimahousut karkas.',
         'Ne lähti Jouhenjokeen. Kukaan ei uskalla perään, enkä varsinkaan mie.',
         'Jos haet ne, mie maksan viis euroa. Ne on sinisiä. Vähän ruskeita ne on nyt.',
       ], after() { g.toast('Uusi tehtävä: Uolevin uimahousut', 3); } };

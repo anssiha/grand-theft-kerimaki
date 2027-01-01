@@ -78,10 +78,15 @@ module.exports = function load() {
     press(c) { api.key(c, true); api.key(c, false); },
     // Presses through a conversation. Questions to the player (a menu while a dialogue is open) get
     // the last option, which by convention is the one that moves the story on.
+    prefer: /^(Nakki, kiitos|Kävinkö mie täälä)/,
     talkAll() {
       let n = 0;
       while ((g.state === 'dialog' || (g.state === 'menu' && g.dlg)) && n++ < 120) {
-        if (g.state === 'menu') { api.press('ArrowUp'); api.step(1); api.press('KeyE'); api.step(2); continue; }
+        if (g.state === 'menu') {
+          // Some answers are always worth hearing (Tuula's kiosk); otherwise take the last one.
+          const ln = g.dlg.lines[g.dlg.i], want = ln && ln.opts ? ln.opts.findIndex((o) => api.prefer.test(o.label)) : -1;
+          if (want >= 0) { for (let i = 0; i < want; i++) { api.press('ArrowDown'); api.step(1); } api.press('KeyE'); api.step(2); continue; }
+          api.press('ArrowUp'); api.step(1); api.press('KeyE'); api.step(2); continue; }
         api.step(90); api.press('KeyE'); api.step(2);
       }
     },

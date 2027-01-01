@@ -145,6 +145,8 @@ body { display: flex; align-items: center; justify-content: center; }
   box-shadow: 0 0 0 2px #000;
 }
 #dlgName { font-size: 1.7cqw; color: #ffd84a; margin-bottom: 0.8cqw; font-weight: bold; }
+#dialog.me #dlgName { color: #8fd0ff; }
+#dialog.narration #dlgText { color: #b8b8b8; font-style: italic; }
 #dlgText { font-size: 2cqw; line-height: 1.4; min-height: 5.6cqw; }
 #dlgHint { position: absolute; right: 1.6cqw; bottom: 0.8cqw; font-size: 1.3cqw; color: #aaa; }
 
