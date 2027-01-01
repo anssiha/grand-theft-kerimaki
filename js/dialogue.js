@@ -699,7 +699,7 @@ GTK.dialogue = {
           ['Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!', 'Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.'],
         ] : [
           ['Joku on heittäny munia mun Saabiin! Kuka tekee tommosta?!', 'Mie epäilen kanaa. Tai naapuria. Tai kanan naapuria.'],
-          ['Mun Saabin katolla on keltuainen! Ei se sinne ite kiivenny!', 'Mie soitin Jarille. Jari kysy, onko se paistettu vai keitetty.'],
+          ['Mun Saabin katolla on muna! Ei se sinne ite kiivenny!', 'Mie soitin Jarille. Jari kysy, onko se paistettu vai keitetty.'],
         ];
         return { lines: GTK.util.pick(pool) };
       }
