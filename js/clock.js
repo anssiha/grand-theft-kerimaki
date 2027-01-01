@@ -53,17 +53,19 @@ GTK.clock = (function () {
   // The wedding pressure: the guests wait at the church, and the bride Hilla gets less patient each
   // hour. Nothing is lost when the time runs out; the wedding just slips to the next day.
   const WEDDING_CALLS = [
-    [12, 'Hääväki on kokoontunut kirkon portaille. Kukaan ei uskalla koputtaa.'],
-    [14, 'Hilla (viesti): "Onko kirkko jo auki? Vieraat alkaa kysellä. Mummo kysyy, onko tää vitsi."'],
+    [12, 'Hääväki on kokoontunut kirkolle. Kaikki kyselevät suntiota. Kukaan ei kysy sormuksista. Vielä.'],
+    [14, (g) => g.flags.ringsLie
+      ? 'Hilla (viesti): "Mummo haluaa nähdä sormukset. Mie sanoin, että ne on sulla. Onhan ne?"'
+      : 'Hilla (viesti): "Löytykö Rami? Vieraat alkaa kysellä. Mummo kysyy, onko tää vitsi."'],
     [16, 'Hilla (viesti): "Kaksi tuntia. KAKSI. Kerro nyt edes, että sie elät."'],
-    [18, 'Hilla lähtee kirkolta itkien ja hääpuku perässä. Häät siirtyvät. Kirkko pitää silti saada auki.'],
+    [18, 'Hilla lähtee kirkolta itkien ja hääpuku perässä. Häät siirtyvät. Sormukset pitää silti löytää.'],
   ];
   function weddingWatch(g) {
     if (g.day !== 1 || g.flags.won || g.state !== 'play') return;
     const i = g.flags.weddingCall || 0, c = WEDDING_CALLS[i];
     if (!c || g.min < c[0] * 60) return;
     g.flags.weddingCall = i + 1;
-    g.toast(c[1], 6);
+    g.toast(typeof c[1] === 'function' ? c[1](g) : c[1], 6);
     if (c[0] === 18) g.flags.weddingSlipped = true;
   }
 

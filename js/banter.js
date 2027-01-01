@@ -158,7 +158,7 @@ GTK.banter = (function () {
     ],
     pappi: [
       'Jumala näkee kaiken. Myös sen, että sinä olet taas kirkon edessä. Taas.',
-      'Kerimäen kirkko on maailman suurin puukirkko. Juuri nyt se on myös maailman suurin lukittu puukirkko.',
+      'Kerimäen kirkko on maailman suurin puukirkko. Juuri nyt se on myös maailman suurin puukirkko, jossa ei vihitä ketään.',
       'Minä julistan evankeliumia kolmelletuhannelle. Tuoleja siis. Ihmisiä tulee yleensä kuusi.',
       'Ehtoollisviiniä on kuulemma vähemmän kuin eilen. Tutkin asiaa. Tutkin sitä huolellisesti. Joka ilta.',
       'Anteeksi. Minä olin ajatuksissani. Siellä oli rauhallisempaa.',

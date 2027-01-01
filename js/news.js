@@ -39,7 +39,7 @@ GTK.news = (function () {
     { id: 'clues', w: 4, when: (g) => GTK.clues.count(g) >= 3, text: 'Kysytty: missä on suntio Rami? Kyläläiset eivät tiedä, mutta kaikki ovat nähneet hänet. Se on tavallista.' },
     { id: 'rami', w: 8, when: (g) => GTK.clues.knowsRami(g), text: 'Nuotiosaaren suunnalta kuuluu huutoa, jossa on sana "sinappi". Kalamiehet ovat tehneet ilmoituksen. Selitys on saaressa.' },
     { id: 'phone', w: 3, when: (g) => (g.q.calls || 0) >= 2, text: 'Teleoperaattori: matkapuhelinverkko kuuluu Kerimäellä hyvin kaikkialla paitsi saunassa. Reijo sanoo, että se on ominaisuus.' },
-    { id: 'flat', w: 6, when: (g) => g.clock < 240 && g.flags.dressed, text: 'Suntio on ilmoitettu kadonneeksi. Poliisi ei ole huolissaan. Ilmoituksen teki kirkon ovi.' },
+    { id: 'flat', w: 6, when: (g) => g.clock < 240 && g.flags.dressed, text: 'Suntio on ilmoitettu kadonneeksi. Poliisi ei ole huolissaan. Ilmoituksen teki Pappi, kahdesti.' },
     { id: 'naked', w: 5, when: (g) => !g.flags.dressed, text: 'Poliisi muistuttaa: alasti ei saa poistua asunnosta. Se on enemmän suositus kuin laki, mutta naapuri on soittanut.' },
     { id: 'filler1', w: 1, once: false, when: () => true, text: 'Kerimäki, maailman suurin puinen kirkko. Edelleen. Kukaan ei ole yrittänyt isompaa.' },
     { id: 'filler2', w: 1, once: false, when: () => true, text: 'Kuntaliitosta: päätöstä lykätään. Syy: kukaan ei muista, mistä oli kysymys.' },
@@ -78,7 +78,7 @@ GTK.news = (function () {
 
   // pri: higher wins the headline. text(g) returns [headline, body]
   const paperRules = [
-    { pri: 101, when: (g) => g.day === 1 && GTK.clues.count(g) === 0 && !g.flags.dressed, t: () => ['KRIISI KERIMÄELLÄ! SUNTIO RAMI KATEISSA', 'Maailman suurimman puukirkon ovet ovat säpissä, ja hääväki odottaa. Morsian Hilla "ei ole huolissaan". Silminnäkijöiden mukaan hän on.'] },
+    { pri: 101, when: (g) => g.day === 1 && GTK.clues.count(g) === 0 && !g.flags.dressed, t: () => ['KRIISI KERIMÄELLÄ! SUNTIO RAMI KATEISSA', 'Maailman suurin puukirkko on auki, mutta häitä ei kuulu. Bestmania ei ole tavoitettu kommentoimaan. Morsian Hilla "ei ole huolissaan". Silminnäkijöiden mukaan hän on.'] },
     { pri: 100, when: (g) => GTK.clues.knowsRami(g), t: () => ['RAMI LÖYTYY? SAARELTA KUULUU HUUTOA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
     { pri: 88, when: (g) => (g.flags.blackouts || 0) > was(g, 'blackouts'), t: () => ['SÄHKÖT KATKESIVAT: KYLÄ PIMEÄNÄ ILLAN AJAN', 'Sähköyhtiö syyttää oravaa. Orava ei kommentoi. Pesonen sanoo, että olut oli joka tapauksessa lämmintä.'] },
     { pri: 90, when: (g) => (g.flags.crashed || 0) > was(g, 'crashed'), t: () => ['MOPOLLA SEINÄÄN: "SE OLI SEINÄN VIKA"', 'Terveyskeskus on tottunut. Helmi pyytää kuljettajia ottamaan huomioon, että seinät eivät väisty.'] },

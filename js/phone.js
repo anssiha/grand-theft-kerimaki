@@ -14,7 +14,7 @@ GTK.phone = (function () {
     const lead = C.nextLead(g);
     const hint = lead ? 'Vastaajan jälkeen muistat: ' + lead.text + '.' : 'Muuta et muista. Puhu kyläläisille uudestaan.';
     const mails = [
-      'Vastaaja: "Moi, tässä Rami, suntio. En ole tavoitettavissa. Jätä viesti. Tai älä, kirkko on aina auki. Paitsi ovet." Piip.',
+      'Vastaaja: "Moi, tässä Rami, suntio. En ole tavoitettavissa. Jätä viesti. Tai tule kirkolle. Se on aina auki. Mie en." Piip.',
       'Vastaaja: "Tässä Rami. Jos soitat, koska olen kadonnut: en oo. Olen vain ajoittain muualla." Taustalla loiskahdus. Piip.',
       'Vastaaja: "Rami tässä. Älä soita Pokkarille. Se on neuvo. Ei käsky." Piip.',
       'Puhelin soi pitkään. Joku vastaa, hengittää ja sulkee. Hengityksessä oli kalaa.',

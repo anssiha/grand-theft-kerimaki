@@ -45,7 +45,7 @@ GTK.journal = (function () {
   function openHelp() {
     openHtml('OHJEET',
       '<ul class="helpKeys">' + helpList() + '</ul>' +
-      '<p><b>Tavoite.</b> Etsi suntio Rami, jolla on kirkon avaimet. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
+      '<p><b>Tavoite.</b> Etsi suntio Rami, jolle annoit vihkisormukset. Ilman niitä ei ole häitä. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
       '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (sänky, punkka tai katsomon alla). Taksin saa puhelimella.</p>' +
       '<p><b>Tallennus.</b> Peli tallentuu itsestään. Otsikkoruudusta voi jatkaa tallennuksesta.</p>');
   }
@@ -81,7 +81,7 @@ GTK.journal = (function () {
     if (C.knowsRami(g)) goal = 'Rami on Nuotiosaaressa. Hanki veneen osat (airot, tulppa, terva), korjaa Taiston vanha vene museon takana olevan laiturin päässä ja souda sinne.';
     else if (lead) goal = 'Seuraava johtolanka: ' + lead.text + '.';
     else goal = 'Ei uusia johtolankoja juuri nyt. Puhu kyläläisille uudestaan, tee palveluksia ja kokeile uusia paikkoja.';
-    let html = '<p class="jGoal"><b>Tavoite:</b> löydä Rami ja avaa kirkko. Vihjeitä ' + n + '/' + C.total + '.</p>';
+    let html = '<p class="jGoal"><b>Tavoite:</b> löydä Rami ja vihkisormukset. Vihjeitä ' + n + '/' + C.total + '.</p>';
     html += '<p class="jLead">' + esc(goal) + '</p>';
     html += '<h3>Viime yö</h3><ol class="jClues">';
     // Timeline order, found and unfound mixed, so the gaps are visible.

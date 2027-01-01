@@ -11,8 +11,8 @@ GTK.extras = (function () {
 
   const endings = {
     rami: { title: 'RAMI LÖYTYI', tag: 'Rami löytyi Nuotiosaaresta. Hauki oli mukana.' },
-    pizza: { title: 'PITSA JA OLUT', tag: 'Pitsa oli hyvää. Ramia ei löytynyt, kirkon ovet jäivät kiinni ja häät pidettiin pihalla. Morsian ei puhu sinulle enää.' },
-    nalle: { title: 'PITSA, OLUT JA KARAOKE', tag: 'Pokkari nyyhkii tiskin vieressä. Autiotalon karaokekasetti pyörii jukeboksissa. Kirkon ovet ovat yhä kiinni, mutta kukaan ei kysy mitään.' },
+    pizza: { title: 'PITSA JA OLUT', tag: 'Pitsa oli hyvää. Ramia ja sormuksia ei löytynyt, ja pari vihittiin kahdella mutterilla. Morsian ei puhu sinulle enää.' },
+    nalle: { title: 'PITSA, OLUT JA KARAOKE', tag: 'Pokkari nyyhkii tiskin vieressä. Autiotalon karaokekasetti pyörii jukeboksissa. Kirkossa vihitään kahdella mutterilla, mutta kukaan ei kysy mitään.' },
     putka: { title: 'VAKITUINEN ASUKAS', tag: 'Mauno antoi sinulle avaimen. Putka on nyt koti. Televisiota ei saa käyttää, mutta sängyn saa.' },
     jarvi: { title: 'LÄHES KALA', tag: 'Heräsit rannalta, tai niin luulit. Taisto nosti sinut verkostaan ja kutsui sinua ahveneksi. Se tuntui kunnialta.' },
   };

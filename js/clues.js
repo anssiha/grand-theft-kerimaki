@@ -18,7 +18,7 @@ GTK.clues = (function () {
   const list = [
     {
       id: 'pubi', main: true, time: '19:00', place: 'Europub', title: 'Europubin ilta',
-      text: 'Pesosen kirjanpidon mukaan istuit Europubissa suntio Ramin kanssa. Rami näytti kaikille kirkon avaimia kaulassaan ja kehui, etteivät ne ikinä huku. Lasku meni "MobilePay-heittona", jota kukaan ei ole vielä nähnyt. Sinä ehdotit, että käytäisiin katsomassa museon hauen kokoa.',
+      text: 'Pesosen kirjanpidon mukaan istuit Europubissa suntio Ramin kanssa. Annoit vihkisormukset Ramille säilöön, ja Rami vannoi, etteivät ne ikinä huku. Lasku meni "MobilePay-heittona", jota kukaan ei ole vielä nähnyt. Sinä ehdotit, että käytäisiin katsomassa museon hauen kokoa.',
       hint: 'Pesonen kirjaa kaiken ylös. Melkein kaiken.',
       lead: { scene: 'europub', npc: 'pesonen', text: 'Kysy Pesoselta (Europub)' }, pri: 2,
       avail: (g) => !!g.flags.pubPass,
@@ -32,14 +32,14 @@ GTK.clues = (function () {
     },
     {
       id: 'haaste', main: true, time: '23:30', place: 'Wanha Koira', title: 'Hauen koko',
-      text: 'Viina-Aaron mukaan lupasit Ramille näyttää museon hauen kokoa, ja Aaro löi vetoa, ettette saa sitä pois museosta. Rami sanoi "helppo nakki" ja nosti avainnippunsa pöydälle. Lähditte yhdessä.',
+      text: 'Viina-Aaron mukaan lupasit Ramille näyttää museon hauen kokoa, ja Aaro löi vetoa, ettette saa sitä pois museosta. Rami sanoi "helppo nakki" ja löi vihkisormukset pöytään panokseksi. Aaro käski pitää ne. Lähditte yhdessä.',
       hint: 'Joku Wanhassa Koirassa löi eilen vetoa. Se oli huono veto.',
       lead: { scene: 'koira', npc: 'aaro', text: 'Kysy Viina-Aarolta (Wanha Koira)' }, pri: 4,
       avail: (g) => !!g.flags.dressed,
     },
     {
       id: 'sali', time: '01:00', place: 'Stadion', title: 'Hyvä nostotekniikka',
-      text: 'Kauppinen teki yöpunttia ja näki teidän tulevan museolta päin. Sinä kannoit hauen, selkä suorana. Rami kantoi vain avaimia.',
+      text: 'Kauppinen teki yöpunttia ja näki teidän tulevan museolta päin. Sinä kannoit hauen, selkä suorana. Rami kantoi vain pientä rasiaa.',
       hint: 'Joku stadionin kulmalla arvioi aina, kuka jaksaa kantaa ja mitä.',
     },
     {
@@ -75,8 +75,8 @@ GTK.clues = (function () {
       hint: 'Pokkari tietää jotain airoista. Hänelle pitää ensin antaa jotain takaisin.',
     },
     {
-      id: 'kirkko', main: true, time: '06:00', place: 'Kirkon portaat', title: 'Lukitut ovet',
-      text: 'Pappi kertoo, että Rami ei tullut avaamaan kirkon ovia. Kirkko on lukossa, koska kaikki avaimet ovat Ramilla. Häävieraat alkavat kerääntyä.',
+      id: 'kirkko', main: true, time: '06:00', place: 'Kirkon portaat', title: 'Sormuksia ei kuulu',
+      text: 'Ramin piti tuoda vihkisormukset alttarille kello kuusi, mutta hän ei tullut. Papille hän oli jättänyt viestin: sormuksilla on "maailman paras vartija", joka ei puhu eikä nuku. Häävieraat alkavat kerääntyä.',
       hint: 'Pappi on ollut kirkon portailla jo tunnin. Hän haluaisi puhua jollekulle.',
       lead: { scene: 'out', npc: 'pappi', text: 'Puhu Papille (kirkko)' }, pri: 6,
       need: { of: ['sauna'], n: 1 },
@@ -115,17 +115,17 @@ GTK.clues = (function () {
   // Record a clue. Returns true only the first time (and only if allowed).
   // Flashbacks: a few lines of last night, shown (sepia) after a clue is found.
   const memory = {
-    pubi: ['Europub, klo 19. Rami nojaa tiskiin ja heiluttaa avaimia kaulassaan: "Ei nää ikinä huku."', 'Sinä sanot: "Otetaan vielä yhdet ja mennään katsomaan sitä hauen kokoa." Rami nyökkää. Se on päivän huonoin päätös.'],
+    pubi: ['Europub, klo 19. Ojennat Ramille pienen rasian. Rami taputtaa taskuaan: "Ei nää ikinä huku."', 'Sinä sanot: "Otetaan vielä yhdet ja mennään katsomaan sitä hauen kokoa." Rami nyökkää. Se on päivän huonoin päätös.'],
     tikka: ['Tikkataulu. Rami heittää silmät kiinni ja osuu seinään. Kolmesti. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Rami: "Kirkko ei häviä koskaan." Erkko: "Tää ei oo kirkko." Rami ei vastaa.'],
     haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Lyön vetoa, ettette saa sitä haukea pois museosta."', 'Rami nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Rami, älä". Lause jää kesken.'],
     sauna: ['Harjumajan piha, yö. Sinä kannat täytettyä haukea kuin vauvaa. Reijo haravoi pimeässä ja ihmettelee.', 'Rami: "Hauki tarvitsee happea." Sinä: "Järvi on tuolla." Rami: "Siis juuri." Kävelette alas rantaan.'],
     sali: ['Stadionin kulma, yö. Kauppinen nostaa tankoa katulampun alla ja laskee ääneen. Sinä kävelet ohi hauki sylissä.', 'Kauppinen: "Hyvä linja!" Rami: "Se on suntion koulutus." Rami ei kanna mitään.'],
     bussi: ['Pysäkki, kello kolme. Bussin ovi aukeaa. Rami: "Kaks aikuista ja yks hauki. Hauki on alle seitsemän."', 'Malinen sulkee oven. Sinä vilkutat bussille, kunnes se katoaa mutkaan.'],
     pokkari: ['Aamu. Pokkari seisoo Europubin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
-    kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Vieraat alkavat tulla, ovi ei aukea.', 'Pappi: "Suntiolla on ne kaikki avaimet." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
+    kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Alttarilla on tyhjä tyyny.', 'Pappi: "Suntiolla on sormukset." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
     nakit: ['Nakkikioski. Sinä tilaat nakin ja pyydät sinappia. Tuula kaivaa purkkia: se on tyhjä.', 'Sinä: "Mie käyn hakemassa." Tuula: "Mistä?" Sinä et tiedä. Kävelet pois ja jätät nakin tiskille.'],
     hayka: ['Sumu. Häykkä ohittaa polkupyörällä rannan. Soutuvene liukuu järvelle kaksi hahmoa sisällä.', 'Toisella on kainalossa jotain kalamaista. Häykkä ei pysähdy. Reitti on aina kesken.'],
-    vene: ['Laituri, aamuyö. Hauki makaa veneen pohjalla kuin kuningas. Rami istuu keulaan ja pitää avaimia kaulassaan.', 'Sinä soudat. Sumu sulkeutuu. Rannalta kuuluu huuto "älä". Et muista, kuka huusi.'],
+    vene: ['Laituri, aamuyö. Hauki makaa veneen pohjalla kuin kuningas. Rami istuu keulassa ja taputtaa sen leukaa: "Siellä ne on tallessa."', 'Sinä soudat. Sumu sulkeutuu. Rannalta kuuluu huuto "älä". Et muista, kuka huusi.'],
     poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo sinua ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Mauno: "Kukaan ei oo kateissa." Sinä: "Rami on." Mauno: "Kuka Rami?" Sinä et osaa sanoa.'],
   };
 

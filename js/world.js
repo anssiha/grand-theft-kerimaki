@@ -150,7 +150,7 @@ GTK.world = (function () {
     { id: 'tapani', name: 'Tapani', x: 1306, y: 642, talk: 'tapani', ambient: true, barks: ['Kuha puree yöllä.', 'Hss. Kalat kuulee.', 'Yöllä vesi on ihan eri vesi.'], shirt: '#2a3a2a', pants: '#2a2a2a', hair: '#8a8a8a', cap: '#3a4a2a', stache: true },
     { id: 'raija', name: 'Raija', x: 740, y: 430, talk: 'raija', ambient: true, barks: ['Yölenkki on terveellistä.', 'Kuu on tänään liian iso.', 'Älä kato. En mie oo täälä.'], shirt: '#6a2a6a', pants: '#2a2a3a', hair: '#c8c0b0' },
     { id: 'unikalle', name: 'Uni-Kalle', x: 320, y: 692, talk: 'unikalle', ambient: true, barks: ['Zzz... yksi vielä... zzz...', '*kuorsaa penkillä*', 'Ei... mie en... zzz...'], shirt: '#5a4a3a', pants: '#3a3a2a', hair: '#4a3a2a' },
-    { id: 'hilla', name: 'Hilla', x: 750, y: 418, talk: 'hilla', ambient: true, barks: ['Onko se ovi jo auki?', 'Kaikki on hyvin. Kaikki on HYVIN.', 'En mie itke. Mie vaan katon tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
+    { id: 'hilla', name: 'Hilla', x: 750, y: 418, talk: 'hilla', ambient: true, barks: ['Näkykö Ramia?', 'Kaikki on hyvin. Kaikki on HYVIN.', 'En mie itke. Mie vaan katon tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
     { id: 'uolevi', name: 'Uolevi', x: 1170, y: 300, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
       intro: ['Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.'] },
     { id: 'rami', name: 'Rami', scene: 'hidden', talk: 'rami', ambient: true, barks: ['Kuus tuntia...', 'Sinappia...', 'Hauki ei puhu takasin.'], x: 1411, y: 276, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
@@ -329,7 +329,11 @@ GTK.world = (function () {
       props: [
         { id: 'kello', label: 'Kellonnuora', x: 82, y: 240 },
       ],
-      npcs: [],
+      npcs: [
+        { id: 'mummo', name: 'Hillan mummo', x: 180, y: 188, reach: 46, seated: true, ambient: true, talk: 'ambient', shirt: '#7a6a9a', pants: '#3a3a4a', hair: '#e8e4dc',
+          chat: ['Bestman on se, jolla on sormukset. Niin se on aina ollu. Niin se on nytki. Eikö?', 'Mulla on eväät. Häät voi mennä vaikka yöhön.', 'Mie ehotin Nakkikioskia. Siellä on katos.', 'Onko tää vitsi? Saa sanoa. Mie osaan nauraa.'],
+          intro: ['Mie oon Hillan mummo. Tulin kuudelta, että saan hyvän paikan. Kolmetuhatta paikkaa. Tää on hyvä.', 'Sie oot se bestman. Mie sanoin Hillalle, että ota joku muu.'], barks: ['Onko tää vitsi?', 'Omissa häissä mie en myöhästyny.', 'Piirakkaa? En anna. Häihin.'] },
+      ],
       pickups: [
         { type: 'kahvi', x: 100, y: 228 },
         { type: 'kossu', x: 240, y: 90 },

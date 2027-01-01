@@ -25,11 +25,13 @@ GTK.finale = (function () {
 
   // The text under the ending title, put together from what the player did.
   function endingText(g, pike) {
-    const parts = ['Rami löytyi Nuotiosaaresta: pyyhe päällä, nuotion ääressä, avainnippu kaulassa ja täytetty hauki kainalossa. Sinä olit jättänyt hänet sinne hakemaan sinappia. Souditte yhdessä takaisin.'];
+    const parts = ['Rami löytyi Nuotiosaaresta: pyyhe päällä, nuotion ääressä, täytetty hauki kainalossa. Olit jättänyt hänet sinne, kun lähdit hakemaan sinappia. Vihkisormukset löytyivät hauen kurkusta. Souditte yhdessä takaisin.'];
     parts.push('Pokkari odotti laiturilla. Hän ei sanonut mitään, mutta silmät olivat kosteat. Kasetti oli yhä turvassa.');
     parts.push(g.flags.weddingSlipped
-      ? 'Kirkon ovet aukesivat ja kellot soivat. Hilla oli ehtinyt lähteä kotiin itkemään, joten häät pidettiin vasta seuraavana päivänä. Hän antoi anteeksi. Melkein.'
-      : 'Kirkon ovet aukesivat, kellot soivat ja häät alkoivat vain muutaman tunnin myöhässä.');
+      ? 'Sormukset olivat perillä ja kellot soivat. Hilla oli ehtinyt lähteä kotiin itkemään, joten häät pidettiin vasta seuraavana päivänä. Hän antoi anteeksi. Melkein.'
+      : 'Kellot soivat, ja häät alkoivat vain muutaman tunnin myöhässä. Sormukset tuoksuivat hauelta. Pappi kutsui sitä vertauskuvaksi.');
+    if (g.flags.ringsLie) parts.push('Hilla sai kuulla valheestasi hääpuheessa. Sinä pidit sen puheen.');
+    else if (g.flags.ringsTold) parts.push('Hilla oli ehtinyt laskea kymmeneen neljäsataa kertaa.');
     parts.push(pikeText[pike]);
     const extra = [];
     if (g.q.hammas >= 3) extra.push('Sepi hymyili kultahampaallaan rannalla');

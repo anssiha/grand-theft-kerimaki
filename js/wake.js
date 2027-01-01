@@ -22,7 +22,7 @@ GTK.wakeSpots = [
     after(g) { GTK.chase.spawn(g, 'ilpo', { x: 300, y: 110, scene: 'koulu' }); },
   },
   {
-    id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, when: () => GTK.config.sideQuests, near: { x: 680, y: 400, r: 250 },   // otherwise the church is locked
+    id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 680, y: 400, r: 250 },
     lines: [
       'Heräät kirkon penkin alta. Katossa kaikuu jotain. Se on sinun kuorsauksesi.',
       'Joku on peitellyt sinut hymnikirjoilla. Se on ainoa ystävällinen teko koko aamuna.',

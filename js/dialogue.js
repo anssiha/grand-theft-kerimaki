@@ -7,8 +7,11 @@ GTK.dialogue = {
   prologue: [
     { who: 'Pesonen', text: 'Tiski on auki. Niinku aina.' },
     { who: 'Pokkari', text: '(ovelta, ei kysytty) Sisällä saa olla, jos pysyy pystyssä.' },
-    { who: 'Rami', text: 'Kato nää avaimet. Maailman suurin puukirkko, ja kaikki on tässä ketjussa kaulassa. Ei nää ikinä huku.' },
-    { who: 'Rami', text: 'Huomenna on häät, ja mie oon se mies, joka avaa ovet. Siksi mie juon vain tän yhen.' },
+    { who: 'Sinä', text: 'Rami, pie sie nää sormukset. Mie hukkaan ne kuitenki.' },
+    { who: 'Rami', text: 'Sie oot bestman. Eikö ne oo niinku sun ainoo homma?' },
+    { who: 'Sinä', text: 'Just siks.' },
+    { who: 'Rami', text: 'No anna tänne. Suntion taskusta ei oo ikinä hukkunu mitään. Ei nää ikinä huku.' },
+    { who: 'Rami', text: 'Huomenna on häät. Siks mie juon vaan tän yhen.' },
     {
       who: 'Rami',
       text: 'Kauheen hyvä ilta. Mitäs sie ajattelit?',
@@ -30,14 +33,14 @@ GTK.dialogue = {
     'Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet tyhjässä kylpyammeessa.',
     'Olet alasti. Vessan peilistä tuijottaa takaisin jotain, mikä muistuttaa etäisesti sinua.',
     'Kämppä on hiljainen. Pöydällä lojuu tuore Puruvesi-lehti.',
-    { who: 'Puruvesi', text: 'KRIISI KERIMÄELLÄ! Suntio Rami kateissa. Maailman suurimman puukirkon ovet säpissä ja hääväki odottaa!' },
+    { who: 'Puruvesi', text: 'KRIISI KERIMÄELLÄ! Suntio Rami kateissa. Maailman suurin puukirkko on auki, mutta häitä ei kuulu!' },
     '...Ei helvetti. Mie oon bestman.',
-    'Eilisillasta on jäljellä yksi asia: Rami oli mukana Europubissa. Avaimet olivat hänen kaulassaan.',
+    'Eilisillasta on jäljellä yksi asia: istuit Ramin kanssa Europubissa ja annoit vihkisormukset hänelle. Ettei ne huku.',
     'Ensin vaatteet: kengät, housut ja paita. Sitten ulos ja selvittämään, mitä eilen oikein tapahtui.',
     {
       text: 'Päätä särkee, ja on yhtä aikaa hiki ja kylmä. Olisiko aika miettiä, mistä aloittaa?',
       opts: [
-        { label: 'Mitä mun pitää tehdä?', say: null, ask: true, lines: ['Etsi Rami. Puhu kyläläisille, joku näki jotain. Tutki kaikki, mikä näyttää epäilyttävältä.', 'Vihjeet kertyvät muistikirjaan [J], ja kylän kartan näet [K]:lla.'] },
+        { label: 'Mitä mun pitää tehdä?', say: null, ask: true, lines: ['Etsi Rami ja sormukset. Ilman niitä ei ole häitä. Puhu kyläläisille, joku näki jotain. Tutki kaikki, mikä näyttää epäilyttävältä.', 'Vihjeet kertyvät muistikirjaan [J], ja kylän kartan näet [K]:lla.'] },
         { label: 'Onko tässä jotain varottavaa?', say: null, ask: true, lines: ['Humalassa kannattaa varoa: promillet pyörittävät päätä, ja kovasta kännistä selviää nukkumalla.'] },
         { label: 'Ei, nyt liikkeelle.', say: null, lines: [] },
       ],
@@ -269,7 +272,7 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Poikani. Tämä on maailman suurin puukirkko, ja sen ovet ovat lukossa. Suntio Rami on kadonnut avaimineen.',
+            'Poikani. Tämä on maailman suurin puukirkko. Ovet ovat auki, urut on viritetty ja kukat ovat paikoillaan. Vain suntio Rami puuttuu. Ja vihkisormukset, mutta puhutaan siitä hiljaa. Hilla ei tiedä.',
             'Häät alkavat kohta. Morsian on jo matkalla, ja minulla on ainoastaan kirkkoherran rukous ja huono omatunto.',
             {
               text: 'Pappi katsoo sinua hädissään ja hurskaasti.',
@@ -282,7 +285,8 @@ GTK.dialogue = {
         };
       }
       return { lines: [GTK.util.pick([
-        'Ovet ovat yhä lukossa. Minä olen harkinnut ikkunaa. Jumala ei hyväksyisi ikkunaa.',
+        'Kirkko on auki. Ramilla on siihen kyllä 40 avainta, mutta ovi ei ole mennyt lukkoon vuosiin. Sormuksia meillä sen sijaan oli vain kaksi.',
+        'Minä olen harkinnut verhorenkaita. Ne ovat pyöreitä. Jumala katsoisi niitä pitkään.',
         'Hilla on jo pukeutunut. Hän kysyi, missä sulhanen on. Minä kysyin, missä suntio on. Kumpikaan ei tiennyt.',
         'Jos löydät Ramin, sano hänelle, että kaikki on anteeksi annettu. Sano se ennen kuin hän kuulee, mitä oikeasti tapahtui.',
       ])] };
@@ -580,14 +584,14 @@ GTK.dialogue = {
     aaro(g, npc) {
       const C = GTK.clues;
       const story = [
-        'Eilen illalla te istuitte tossa, sie ja se suntio. Se näytti avaimiaan koko pubille.',
+        'Eilen illalla te istuitte tossa, sie ja se suntio. Se näytti sormusrasiaa koko pubille.',
         'Mie löin vetoa, ettette saa sitä haukea pois museosta. Mie en koskaan häviä vetoja.',
         {
           text: 'Aaro pyörittää tyhjää lasia.',
           opts: [
             { label: 'Mikä hauki?', ask: true, lines: ['Järvikalamuseon hauki. 1,3 metriä, täytetty vuonna 1983. Taisto rakastaa sitä enemmän ku ihmisiä.'] },
             { label: 'Ja sitten?', lines: [
-              'Suntio sano "helppo nakki" ja nosti avaimet pöydälle. Sitte te lähditte. Sie ehit juua vielä tuopin seisaaltaan, mikä oli vaikuttavaa.',
+              'Suntio sano "helppo nakki" ja löi sormusrasian pöytään panokseks. Vihkisormukset! Mie sanoin, että pie ne. Sitte te lähditte.',
               'En mie tienny, että te oikeesti tekisitte sen. Se on koko illan huolestuttavin asia.',
             ] },
           ],
@@ -625,7 +629,7 @@ GTK.dialogue = {
     // The finale. Rami sits by the campfire on Nuotiosaari, left there by the player; talking to him wakes the memory.
     rami(g, npc) {
       const lines = [
-        { who: 'Sinä', text: 'Vanhan nuotion ääressä istuu mies pyyhkeessä. Kaulassa roikkuu iso avainnippu, kainalossa täytetty hauki, ympärillä lojuu nakinkääreitä.' },
+        { who: 'Sinä', text: 'Vanhan nuotion ääressä istuu mies pyyhkeessä. Kainalossa on täytetty hauki. Taskuja ei ole. Sormusrasiaa ei näy. Ja ympärillä lojuu nakinkääreitä.' },
         { who: 'Sinä', text: 'Rami!' },
         'SIE! Sie tulit takasin!',
         { who: 'Sinä', text: 'Mitä sie täällä teet? Koko kylä ettii sua!' },
@@ -645,8 +649,12 @@ GTK.dialogue = {
               'Kuus tuntia. Mie oon ollu täällä kuus tuntia hauen kanssa. Ja se ei ees puhu takasin.',
               { who: 'Sinä', text: '...Sinappia.' },
               'Joo. Sinappia. Mie en kysyny, miksi. Mie en oo koskaan kysyny sulta mitään, ja tässä ollaan.',
-              'Hei, vielä yks juttu. Anteeksi, mutta... onko tänään häät? Mulla on avaimet. Kirkko on lukossa. Pappi on varmaan sekaisin.',
-              'Okei. Hauki ensin. Mitä myö tehhään sille?',
+              { who: 'Sinä', text: 'Rami. Sormukset. Missä sormukset on?' },
+              'Tallessa. Sie et luottanu itteesi, nii annoit ne mulle. Mie en luottanu itteeni, nii annoin ne hauelle.',
+              { who: 'Sinä', text: 'Rami kallistaa haukea. Kita on auki. Syvällä kurkussa kiiltää jotain.' },
+              'Työnnä käsi sinne. Ei se pure. Se on täytetty. ...Mie pidän kiinni, varmuuden vuoks.',
+              { who: 'Sinä', text: 'Työnnät kätesi haukeen kyynärpäätä myöten ja mietit hetken elämääsi. Sitten kädessä on kaksi sormusta ja vähän sahanpurua.' },
+              'No niin. Häät on pelastettu. Nyt hauki. Mitä myö tehhään sille?',
             ] },
           ],
         },
@@ -713,7 +721,7 @@ GTK.dialogue = {
     },
     raija(g, npc) {
       g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.raija = true;
-      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Raija. Yölenkkeilijä. Päivällä on liikaa väkeä ja liikaa tervehtimistä.', 'Näin viime yönä kaks miestä kävelevän rantaan päin. Toisella kilisi avaimet, toisella oli kala. Mie sanoin "hyvää yötä". Ne sano "hys". Siinä kaikki.'] }; }
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Raija. Yölenkkeilijä. Päivällä on liikaa väkeä ja liikaa tervehtimistä.', 'Näin viime yönä kaks miestä kävelevän rantaan päin. Toisella oli pikkunen rasia, toisella iso kala. Mie sanoin "hyvää yötä". Ne sano "hys". Siinä kaikki.'] }; }
       return { lines: [GTK.util.pick(['Kuu on tänään liian iso. Se kattoo mua.', 'Yöllä kylä on hiljaa. Silloin se ei valehtele.', 'Älä sano naapureille, että mie kävelen. Ne luulee mua kuolleeks.'])] };
     },
     unikalle(g, npc) {
@@ -722,8 +730,16 @@ GTK.dialogue = {
       return { lines: [GTK.util.pick(['Zzz... ei... mie en... zzz...', '*kääntyy kyljelleen* Hiljaa. Mie unohdan jotain tärkeää.'])] };
     },
     hilla(g, npc) {
-      if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hilla. Morsian. Häät on tänään, kirkko on lukossa ja sie tuut tänne noin. Ja sie oot bestman.', 'Sano, että tiiät missä Rami on. ...Et tiiä. Mie näen sun naamasta. Mene ettimään. Mie seison tässä, koska tää mekko ei taivu istumaan.'] }; }
-      return { lines: [GTK.util.pick(['En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.', 'Maailman suurin puukirkko, ja myö seisotaan pihalla.', 'Väittävät että häät on elämän onnellisin päivä. Propagandaa.', 'Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.', 'Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?'])] };
+      if (!npc.flags.met) { npc.flags.met = true; return { lines: [
+        'Hilla. Morsian. Häät on tänään, Rami on kateissa ja sie tuut tänne noin. Ja sie oot bestman.',
+        { text: 'No, ainaki sormukset on sulla tallessa. Eikö niin?', opts: [
+          { label: 'Tunnusta: ne on Ramilla', say: 'Ne on... Ramilla.', after() { g.flags.ringsTold = true; }, lines: ['Ramilla. Joka on kateissa.', 'En mie suutu. Mie lasken kymmeneen. Mie oon nyt seittemässä. Sie voisit lähtä.'] },
+          { label: 'Valehtele: tietysti on', say: 'On. Tietysti. Tosi tallessa.', after() { g.flags.ringsLie = true; }, lines: ['Hyvä. Mummo sano, ettei suhun voi luottaa. Mie sanoin, että voi.', 'Miks sie hikoilet?'] },
+        ] },
+        'Mene ettimään Rami. Mie seison tässä, koska tää mekko ei taivu istumaan.',
+      ] }; }
+      if (g.flags.ringsLie && !npc.flags.asked) { npc.flags.asked = true; return { lines: ['Voinko mie nähä ne sormukset? Vaan nopeesti?', { who: 'Sinä', text: 'Se tuo huonoa onnea.' }, 'Ai niinku huonompaa ku tää?'] }; }
+      return { lines: [GTK.util.pick(['En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.', 'Maailman suurin puukirkko, ja mie seison pihalla.', 'Väittävät että häät on elämän onnellisin päivä. Propagandaa.', 'Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.', 'Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?'])] };
     },
 
     uolevi(g, npc) {
@@ -784,7 +800,7 @@ GTK.dialogue = {
       return { lines: GTK.util.pick([
         [B('Ridge. Meijän pitää puhua.'), R('Tiiän. Mie oon aina tienny.'), B('Maito on loppu.'), R('...Kuinka kauan sie oot tienny?'), B('Aamusta asti.')],
         [R('Mie näin sut eilen, Brooke. Sen toisen kanssa.'), B('Se oli pesukoneen korjaaja, Ridge.'), R('Ja korjasko se?'), B('Ei. Siinä se tragedia onkin.')],
-        [B('Kerro sille, Ridge. Kerro se suntiosta.'), R('Se istu tuossa eilen ja...'), B('...heilutti avaimia ja...'), R('...mie olin kertomassa, Brooke.'), B('Sie kerrot aina liian hitaasti.')],
+        [B('Kerro sille, Ridge. Kerro se suntiosta.'), R('Se istu tuossa eilen ja...'), B('...heilutti sormusrasiaa ja...'), R('...mie olin kertomassa, Brooke.'), B('Sie kerrot aina liian hitaasti.')],
         [R('Katso mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.'), B('Mie en voi, Ridge.'), R('Et voi katsoa vai et voi sanoa?'), B('Mulla on suu täynnä.')],
         [B('Kuka tuo on?'), R('Se on se bestman.'), B('Onko se sun veli?'), R('Kaikki ei oo mun veljiä, Brooke.'), B('Niin sie sanoit viimeksiki.')],
       ]) };
@@ -977,7 +993,7 @@ GTK.dialogue = {
         : ['Peilissä on alaston mies, jonka poskessa on laatan kuvio ja otsassa teksti "RAMI" tussilla. Ei, tämä on peilikuva. Se on "IMAR". Joku on kirjoittanut sen väärinpäin.'] };
     },
     poyta(g) {
-      return { lines: ['Pöydällä on tyhjä pizzalaatikko, yksi olut ja lappu omalla käsialallasi: "BESTMAN: ÄLÄ UNOHDA MITÄÄN." Alla on eri kynällä: "RAMI. AVAIMET."', 'Lappu on kuin muistilista, jota kirjoittaja ei itse uskonut.'] };
+      return { lines: ['Pöydällä on tyhjä pizzalaatikko, yksi olut ja lappu omalla käsialallasi: "BESTMAN: ÄLÄ UNOHDA MITÄÄN." Alla on eri kynällä: "RAMI. SORMUKSET."', 'Lappu on kuin muistilista, jota kirjoittaja ei itse uskonut.'] };
     },
     sanky(g) {
       const f = g.flags;
@@ -1006,7 +1022,7 @@ GTK.dialogue = {
       const f = g.flags;
       const open = () => ({ lines: [
         'Kaapin sisällä on bestmanin salainen kansio. Kannessa lukee: "PUHE HÄISSÄ: EI PANIIKKIA."',
-        'Sivu 1: "Tärkeintä: Rami avaa kirkon ovet kello kaksitoista. Pappi ei saa panikoida. Hauki pysyy museossa."',
+        'Sivu 1: "Tärkeintä: sormukset pysyvät bestmanilla. Niitä ei anneta kenellekään. Varsinkaan Ramille. Hauki pysyy museossa."',
         'Sivu 2: "Jos Rami katoaa, hän on varmaan kalassa. Ei kukaan katoa oikeasti. Se vain näyttää siltä muiden silmissä."',
         'Sivu 3 (tussilla alareunassa): "Jos kaikki menee pieleen: älä juo enempää. Tee lista. Muista sinappi."',
         'Sinappi? Et muista, miksi kirjoitit sen. Luultavasti tärkeä asia.',
@@ -1067,21 +1083,12 @@ GTK.dialogue = {
       ])] };
     },
 
-    kirkonovi(g) {
-      if (GTK.clues.knowsRami(g)) return { lines: ['Lukossa. Avaimet ovat Nuotiosaaressa, Ramin kaulassa. Rami on hauen kainalossa. Tai toisin päin.'] };
-      return { lines: [GTK.util.pick([
-        'Vedät ovesta. Lukossa. Vedät uudestaan. Maailman suurin puukirkko ei hätkähdä.',
-        'Ovi on lukossa. Kaikki avaimet ovat Ramin kaulassa, eikä kukaan tiedä, missä se kaula on.',
-        'Koputat. Sisällä kaikuu pitkään. Kolmetuhatta istumapaikkaa, eikä kukaan tule avaamaan.',
-      ])] };
-    },
-
     kello(g) {
       if (g.q.kello === 1) {
         return {
           lines: [
             'Vedät nuorasta. Kerimäen kirkonkellot soivat. Kolmetuhatta nelisataa istumapaikkaa värähtää.',
-            'Kirkon ovet ovat lukossa, mutta köysi on sisäpuolella. Tämä on vain ääni.',
+            'Ulkona joku alkaa itkeä ilosta. Liian aikaisin.',
           ],
           after() { g.q.kello = 2; g.toast('Kellot soivat! Kerro Papille.', 3); },
         };
@@ -1182,7 +1189,7 @@ GTK.dialogue = {
 GTK.dialogue.clueGivers = [
   { npc: 'pesonen', clue: 'pubi', lines: [
     { who: 'Sinä', text: 'Pesonen, muistatko eilisen? Mie ja Rami?' },
-    'Rami? Suntio? Joo. Istuitte tossa kahestaan. Rami heilutti avaimia ja vannotti, etteivät ne ikinä huku.',
+    'Rami? Suntio? Joo. Istuitte tossa kahestaan. Sie annoit sille sormusrasian. Sie sanoit, että sie hukkaat ne kuitenki. Rami vanno, ettei ne ikinä huku.',
     'Lasku hoidettiin "MobilePay-heittona". Mie en oo vielä nähny sitä heittoa. Mutta mie luotan teihin. Vähän.',
     'Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami sano, että vaan pikasesti. Se oli se huono hetki.',
   ], sober: ['Eilisestäkö? Mie en puhu piikeistä noin selvälle ihmiselle. Se on ku kertois vitsin tilintarkastajalle.', 'Ota eka yks. Kysy sitte uuestaan.'],
@@ -1193,8 +1200,10 @@ GTK.dialogue.clueGivers = [
     'Se sano, että kirkko ei häviä koskaan. Mie sanoin, että tää ei oo kirkko. Se ei vastannu. Hyvä, että tuli sanottua.',
   ], hint: ['Mie puhun vaan tikanheittäjille. Taulu on tuolla seinällä. Yritä edes.'] },
   { npc: 'pappi', clue: 'kirkko', lines: [
-    'Suntio Rami ei tullut avaamaan ovia. Hänellä on kaikki avaimet. Kaikki. Ne roikkuvat hänen kaulassaan. Ne ovat aina roikkuneet.',
-    'Häät alkavat aivan kohta. Morsian on jo tulossa. Jos ovet eivät aukea, minä en tiedä, mitä teen. En ehkä mitään. Se on minun vahvuuteni.',
+    'Rami lupasi tuoda sormukset alttarille kello kuusi. Hän ei tullut. Bestman oli kuulemma antanut ne hänelle säilöön. Millainen bestman tekee niin?',
+    { who: 'Sinä', text: '...Sanopa se.' },
+    'Hän jätti yöllä viestin. "Sormukset on tallessa. Niillä on nyt maailman paras vartija. Se ei puhu eikä nuku." Olen rukoillut sen puolesta, että hän tarkoitti Jumalaa.',
+    'Häät alkavat aivan kohta. Morsian on jo tulossa. Jos sormuksia ei löydy, minä en tiedä, mitä teen. En ehkä mitään. Se on minun vahvuuteni.',
     'Sinä olit hänen kanssaan eilen. Tiedän sen, koska Hilla kertoi. Hän sanoi, että sinusta on tullut bestman. Se oli erehdys, mutta se on tehty.',
   ], golden: ['Sinussa on tänään jotakin lohdullista. Se saattaa olla olut. Kerron siis senkin: Rami tuoksui eilen hauelta jo iltamessussa. Pidin sitä vertauskuvana.'] },
   { npc: 'tuula', clue: 'nakit', lines: [
@@ -1206,7 +1215,7 @@ GTK.dialogue.clueGivers = [
     { who: 'Sinä', text: 'Näitkö sie mua viime yönä?' },
     'Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.',
     'Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.',
-    'Suntio ei kantanu mitään. Paitsi avaimia. Ne on kans hyvä ote-treeni.',
+    'Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olematon kuorma.',
   ], golden: ['Nyt ku sie oot noin rento, nii sanon suoraan: sie pitelit sitä haukea hellemmin ku mie oon koskaan pidelly ketään.'] },
   { npc: 'malinen', clue: 'bussi', lines: [
     { who: 'Sinä', text: 'Nousiko suntio Rami eilen yöbussiin?' },

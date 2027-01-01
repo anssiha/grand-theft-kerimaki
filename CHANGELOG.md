@@ -258,3 +258,9 @@
 - On touch only E and one ☰ button are visible. ☰ opens a labelled list (notebook, phone, map, switch arrow, menu) and turns into ✕ while a page is open. Before this the map button covered E on low screens.
 - The church door is locked, because Rami has the keys, and nobody wakes up inside the church after passing out. Both still work when side quests are on, since the bell quest needs the interior. New suite `tests/church.js`.
 - The help page no longer tells the player to collect money.
+
+## Phase 42: the wedding rings
+- **Plot change**: Rami no longer has the church keys but the wedding rings. The player hands them over in the prologue, and they turn up in the pike's throat on Nuotiosaari. Goal, headline, clues, dialogue, phone, endings and `TARINA.md` follow.
+- **Hilla asks about the rings**: the player can confess or lie. It changes her 14:00 message and the ending text.
+- The church is open again (this undoes the lock from phase 41). Hilla's grandmother waits in a pew.
+- `tests/church.js` now covers the church, Hilla's question and the rings.

@@ -26,5 +26,6 @@ g.min = 18 * 60 + 1; step(2); step(2); step(2);
 check('at 18:00 the wedding slips', g.flags.weddingSlipped === true, g.flags.weddingCall);
 check('the ending text reflects a slipped wedding', /seuraavana päivänä/.test(GTK.finale.endingText(g, 'kept')));
 g.flags.weddingSlipped = false;
+check('the player gives the rings to Rami in the prologue', GTK.dialogue.prologue.some((l) => l.who === 'Sinä' && /sormukset/.test(l.text)));
 check('otherwise the wedding is only a few hours late', /muutaman tunnin/.test(GTK.finale.endingText(g, 'kept')));
 h.done();

@@ -4,7 +4,7 @@ Tämä on pelin käsikirjoituksen tiivistelmä. Se kuvaa sen, miten peli nyt toi
 
 ## Lähtötilanne
 
-Kerimäki, pieni kylä järven rannalla. Edellisenä iltana pelaaja istui Europubissa suntio Ramin kanssa. Aamulla hän herää alasti tyhjästä kylpyammeesta. Tänään on häät, pelaaja on bestman, kirkko on lukossa ja kaikki avaimet ovat Ramilla, joka on kateissa. **Tavoite: löydä Rami ja avaa kirkko.**
+Kerimäki, pieni kylä järven rannalla. Edellisenä iltana pelaaja istui Europubissa suntio Ramin kanssa. Aamulla hän herää alasti tyhjästä kylpyammeesta. Tänään on häät ja pelaaja on bestman. Vihkisormukset hän antoi illalla Ramille säilöön, ja Rami on kateissa. Ilman sormuksia ei ole häitä. **Tavoite: löydä Rami ja sormukset.**
 
 Sävy: K-18-komedia, kuivaa itämurteista huumoria. Kukaan ei valehtele, mutta kukaan ei kerro kaikkea. Useimmat puhuvat kevyttä murretta (mie, sie, ku, ei oo). Pappi, Ijäs, Helmi ja Taisto puhuvat kirjakieltä.
 
@@ -12,12 +12,12 @@ Rahaa ei ole. Kaikki maksut heitetään MobilePayllä, eikä yksikään tule per
 
 ## Juoni lyhyesti
 
-1. **Prologi, Europub.** Rami esittelee avaimiaan ("Ei nää ikinä huku"). Pelaaja ehdottaa, että käydään katsomassa museon haukea. Pimenee.
+1. **Prologi, Europub.** Pelaaja antaa sormukset Ramille, koska hukkaisi ne itse ("Ei nää ikinä huku"). Pelaaja ehdottaa, että käydään katsomassa museon haukea. Pimenee.
 2. **Kylpyamme.** Lehdessä on lööppi kadonneesta suntiosta. Vaatteet löytyvät kämpästä ja ovenkahva jääkaapista.
 3. **Yön kulku selviää vihjeistä.** Kyläläiset muistavat palasia. Vihjeet kertyvät muistikirjaan aikajärjestykseen.
 4. **Vene kuntoon.** Rami on Nuotiosaaressa, ja sinne pääsee vain Taiston uponneella veneellä. Airot, tulppa ja terva saadaan kolmesta tehtävästä.
-5. **Käänne.** Rami ei ole karannut. Pelaaja itse souti hänet saareen, lähti hakemaan sinappia ja unohti hänet sinne kuudeksi tunniksi hauen kanssa.
-6. **Loppu.** Kirkko aukeaa ja kellot soivat. Pelaaja päättää hauen kohtalon: museoon, järveen tai Ramille. Jos kello on yli 18, häät siirtyvät seuraavaan päivään.
+5. **Käänne.** Rami ei ole karannut. Pelaaja itse souti hänet saareen, lähti hakemaan sinappia ja unohti hänet sinne kuudeksi tunniksi hauen kanssa. Sormukset ovat hauen kurkussa: pelaaja ei luottanut itseensä, joten antoi ne Ramille, ja Rami ei luottanut itseensä, joten antoi ne hauelle.
+6. **Loppu.** Sormukset saadaan perille ja kellot soivat. Pelaaja päättää hauen kohtalon: museoon, järveen tai Ramille. Jos kello on yli 18, häät siirtyvät seuraavaan päivään.
 
 Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 
@@ -25,7 +25,7 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 
 | Aika | Paikka | Tapahtuma | Kertoja | Päävihje |
 |---|---|---|---|---|
-| 19:00 | Europub | Rami heiluttaa avaimia, pelaaja ehdottaa hauen katsomista | Pesonen | kyllä |
+| 19:00 | Europub | Rami saa sormukset, pelaaja ehdottaa hauen katsomista | Pesonen | kyllä |
 | 21:00 | Europub | Rami häviää tikassa kolme kertaa | Erkko | |
 | 23:30 | Wanha Koira | Veto: haukea ei saa pois museosta. "Helppo nakki" | Viina-Aaro | kyllä |
 | 01:00 | Stadion | Pelaaja kantaa haukea hyvällä tekniikalla | Kauppinen | |
@@ -34,7 +34,7 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 | 04:30 | Ranta | Soutuvene sumussa, kaksi miestä ja jotain kalamaista | Häykkä | kyllä |
 | 05:30 | Nakkikioski | Pelaaja tulee yksin ja kysyy sinappia, joka on loppu | Tuula | kyllä |
 | 06:00 | Europubin ovi | Pokkari takavarikoi airot | Pokkari | kyllä |
-| 06:00 | Kirkko | Ovet pysyvät lukossa | Pappi | kyllä |
+| 06:00 | Kirkko | Rami ei tuo sormuksia. Hänen viestinsä: niillä on "maailman paras vartija" | Pappi | kyllä |
 | 07:00 | Järvikalamuseo | Hauki ja vene ovat poissa, joku souti kohti Nuotiosaarta | Taisto | kyllä |
 | – | Poliisiasema | Ketään ei ole ilmoitettu kadonneeksi | Mauno | |
 
@@ -56,8 +56,9 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 ## Henkilöhahmot
 
 **Keskeiset**
-- **Rami.** Suntio, kirkon avainten haltija. Ei ole vihainen, on kypsä.
-- **Hilla.** Morsian kirkon edessä hääpuvussa. Viestit kello 12, 14, 16 ja 18 tuovat aikapaineen.
+- **Rami.** Suntio, jolle bestman antoi sormukset. Ei ole vihainen, on kypsä.
+- **Hilla.** Morsian kirkon edessä hääpuvussa. Kysyy heti sormuksista: pelaaja voi valehdella tai tunnustaa, ja se näkyy viestissä ja lopussa. Viestit kello 12, 14, 16 ja 18 tuovat aikapaineen.
+- **Hillan mummo.** Istuu kirkossa kello kuudesta. Ei luota bestmaniin.
 - **Pappi.** Hädissään ja hieman närkästynyt. Kirjakieli.
 - **Pokkari.** Europubin ovimies ja entinen koulukiusaaja. Herkkä Dingolle.
 - **Pesonen.** Europubin baarimikko. Kirjaa kaiken ylös, melkein kaiken.
@@ -81,7 +82,7 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 
 ## Pois päältä
 
-Vanhat sivutarinat (kissa, kultahammas, kukat, velka, kirje, kana, tynnyrit, sormus, uimahousut, liitutaulu, kellot) ovat koodissa mutta eivät pelissä (`sideQuests: false` tiedostossa `js/config.js`). Niiden teksteissä on vielä euroja, joten ne pitää kirjoittaa uusiksi ennen paluuta.
+Vanhat sivutarinat (kissa, kultahammas, kukat, velka, kirje, kana, tynnyrit, sormus, uimahousut, liitutaulu, kellot) ovat koodissa mutta eivät pelissä (`sideQuests: false` tiedostossa `js/config.js`). Niiden teksteissä on vielä euroja, joten ne pitää kirjoittaa uusiksi ennen paluuta. Sormustarina (Hillan sormus järvessä) on ristiriidassa nykyisen juonen kanssa, joten sitä ei palauteta sellaisenaan.
 
 ## Avoimet ideat
 
