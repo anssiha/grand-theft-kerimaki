@@ -170,8 +170,17 @@ GTK.game = (function () {
   function start() {
     if (GTK.save) GTK.save.clear();
     el.title.hidden = true;
-    g.wake = 3;
-    openDialog('Sinä', D.intro);
+    // Prologue: the evening before, at the Europub bar. Then the morning in the bathtub.
+    const home = { x: g.player.x, y: g.player.y };
+    g.clothes = { kengat: 1, housut: 1, paita: 1 };   // dressed for the evening
+    changeScene('europub', 150, 104);
+    g.fade = 0;
+    openDialog('Rami', D.prologue, () => {
+      g.clothes = {};
+      changeScene('asunto', home.x, home.y);
+      g.wake = 3;
+      openDialog('Sinä', D.intro);
+    });
   }
 
   // ---- Collision ---------------------------------------------------------

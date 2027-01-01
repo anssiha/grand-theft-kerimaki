@@ -78,6 +78,7 @@ GTK.news = (function () {
 
   // pri: higher wins the headline. text(g) returns [headline, body]
   const paperRules = [
+    { pri: 101, when: (g) => g.day === 1 && GTK.clues.count(g) === 0 && !g.flags.dressed, t: () => ['KRIISI KERIMÄELLÄ! SUNTIO RAMI KATEISSA', 'Maailman suurimman puukirkon ovet ovat säpissä, ja hääväki odottaa. Morsian Hilla "ei ole huolissaan". Silminnäkijöiden mukaan hän on.'] },
     { pri: 100, when: (g) => GTK.clues.knowsRami(g), t: () => ['RAMI LÖYTYY? SAARELTA KUULUU HUUTOA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
     { pri: 88, when: (g) => (g.flags.blackouts || 0) > was(g, 'blackouts'), t: () => ['SÄHKÖT KATKESIVAT: KYLÄ PIMEÄNÄ ILLAN AJAN', 'Sähköyhtiö syyttää oravaa. Orava ei kommentoi. Pesonen sanoo, että olut oli joka tapauksessa lämmintä.'] },
     { pri: 90, when: (g) => (g.flags.crashed || 0) > was(g, 'crashed'), t: () => ['MOPOLLA SEINÄÄN: "SE OLI SEINÄN VIKA"', 'Terveyskeskus on tottunut. Helmi pyytää kuljettajia ottamaan huomioon, että seinät eivät väisty.'] },
@@ -94,7 +95,7 @@ GTK.news = (function () {
     { pri: 45, when: (g) => g.q.uimahousut >= 3, t: () => ['UOLEVIN UIMAHOUSUT LÖYTYIVÄT JOESTA', 'Löytäjä on tuntematon, mutta haisee. Uimamestari ei tutki asiaa tämän pidemmälle.'] },
     { pri: 40, when: (g) => delta(g, 'drinks') >= 8, t: (g) => ['KULUTUSENNÄTYS: ' + delta(g, 'drinks') + ' JUOMAA YHDESSÄ PÄIVÄSSÄ', 'Pesonen ei kommentoi, koska kirjaa vain. Tilastokeskus pitää lukua "outona mutta uskottavana".'] },
     { pri: 35, when: (g) => g.stats.maxPromille > 2.5, t: () => ['KERIMÄKI HUMALASSA: KUKAAN EI MUISTA MITÄÄN', 'Silminnäkijät eivät kerro mitään. Tai kertovat, mutta toistavat itseään.'] },
-    { pri: 30, when: (g) => GTK.clues.count(g) >= 6, t: () => ['KYSELIJÄ KYLÄLLÄ: ETSITÄÄN KIMMOA', 'Kyläläiset kertovat nähneensä "pitkän, hymyilevän miehen pyyhkeessä". Poliisi ei ole nähnyt ketään, mutta on kuullut kaikesta.'] },
+    { pri: 30, when: (g) => GTK.clues.count(g) >= 6, t: () => ['KYSELIJÄ KYLÄLLÄ: ETSITÄÄN RAMIA', 'Kyläläiset kertovat nähneensä "pitkän, hymyilevän miehen pyyhkeessä". Poliisi ei ole nähnyt ketään, mutta on kuullut kaikesta.'] },
     { pri: 25, when: (g) => g.flags.dressed && g.day === 1, t: () => ['ALASTON MIES KÄVELI KYLÄLLÄ: "NAAPURI SOITTI"', 'Naapurin mukaan mies kulki ulos kämpästä kengät jalassa mutta housut kädessä. Asia on käsitelty.'] },
     { pri: 20, when: (g) => raining(g), t: () => ['SADE JATKUU KERIMÄELLÄ', 'Viikon sääennuste: sadetta, sumua, kalan hajua. Sateenvarjoja saa Sairasen kaupasta, mutta niitä ei ole.'] },
     { pri: 0, when: () => true, t: () => [U.pick(['RAUHALLINEN YÖ KERIMÄELLÄ: KALA NOUSI PINTAAN, EI KUKAAN MUU', 'KUNTALIITOSKESKUSTELU JATKUU: PÄÄTÖSTÄ EI TEHTY', 'KIRKKO SEISOO EDELLEEN: "SE ON ISO"', 'UUTISTYHJIÖ: KIRJOITETTU YHDEN KALAN HISTORIA']), 'Toimitus pahoittelee, ettei tapahtunut mitään. Tämä on kylän suurin uutinen kuukauteen.'] },

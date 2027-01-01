@@ -233,3 +233,9 @@
 - The package chain no longer pays. Erkko's darts prize is free beers (1 for 60 points, 2 for 100, at most two games). Pokkari's door is free, but he refuses above 1.8 per mille (was 2.5).
 - Police: no fine. A minor stop gives a warning; drunk driving or running someone over ends in the cell. Passing out no longer costs anything.
 - The switched-off side stories still mention euros in their text and call a no-op `g.pay`; they need a rewrite before they return.
+
+## Phase 38: prologue, bathtub morning and the wedding clock
+- **Prologue** (`GTK.dialogue.prologue`, played from `start()` in `game.js`): the game opens at the Europub bar the evening before, with Rami and his church keys, Pesonen and Pokkari. The bad decision is a choice ("Yksi vielä?" loops, the museum pike moves on), then the screen goes dark to "Savonlinnan sumussa" and the player wakes up.
+- **Morning**: the intro now starts in the empty bathtub, with the mirror line and the *Puruvesi* headline "KRIISI KERIMÄELLÄ". The first paper is fixed to the same story until the first clue is found or the player is dressed (`news.js`, priority 101).
+- **Wedding clock** (`clock.js`): the guests wait at the church. Messages at 12:00, 14:00, 16:00 and 18:00, when Hilla leaves in tears and the wedding slips a day. Nothing is lost; the ending text tells which way it went (`finale.js`).
+- New suite `tests/prologue.js`.

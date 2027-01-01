@@ -27,7 +27,9 @@ GTK.finale = (function () {
   function endingText(g, pike) {
     const parts = ['Rami löytyi Nuotiosaaresta: pyyhe päällä, nuotion ääressä, avainnippu kaulassa ja täytetty hauki kainalossa. Sinä olit jättänyt hänet sinne hakemaan sinappia. Souditte yhdessä takaisin.'];
     parts.push('Pokkari odotti laiturilla. Hän ei sanonut mitään, mutta silmät olivat kosteat. Kasetti oli yhä turvassa.');
-    parts.push('Kirkon ovet aukesivat, kellot soivat ja häät alkoivat vain muutaman tunnin myöhässä.');
+    parts.push(g.flags.weddingSlipped
+      ? 'Kirkon ovet aukesivat ja kellot soivat. Hilla oli ehtinyt lähteä kotiin itkemään, joten häät pidettiin vasta seuraavana päivänä. Hän antoi anteeksi. Melkein.'
+      : 'Kirkon ovet aukesivat, kellot soivat ja häät alkoivat vain muutaman tunnin myöhässä.');
     parts.push(pikeText[pike]);
     const extra = [];
     if (g.q.hammas >= 3) extra.push('Sepi hymyili kultahampaallaan rannalla');

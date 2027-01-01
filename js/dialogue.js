@@ -3,12 +3,37 @@
 // Dialogue. Each NPC id maps to a function (g, npc) -> { lines: [...], after?: fn }.
 // `g` is the game state; npc.flags is per-NPC memory for "already talked" logic.
 GTK.dialogue = {
+  // The evening before: a short scene at the Europub bar, played before the game proper.
+  prologue: [
+    { who: 'Pesonen', text: 'Tiski on auki. Niinku aina.' },
+    { who: 'Pokkari', text: '(ovelta, ei kysytty) Sisällä saa olla, jos pysyy pystyssä.' },
+    { who: 'Rami', text: 'Kato nää avaimet. Maailman suurin puukirkko, ja kaikki on tässä ketjussa kaulassa. Ei nää ikinä huku.' },
+    { who: 'Rami', text: 'Huomenna on häät, ja mie oon se mies, joka avaa ovet. Siksi mie juon vain tän yhen.' },
+    {
+      who: 'Rami',
+      text: 'Kauheen hyvä ilta. Mitäs sie ajattelit?',
+      opts: [
+        { label: 'Yksi vielä?', say: 'Yksi vielä?', ask: true, lines: [
+          { who: 'Rami', text: 'Yksi on aina hyvä idea. Varsinki ku huomenna on häät.' },
+          { who: 'Pesonen', text: 'Mie kirjaan sen piikkiin.' },
+        ] },
+        { label: 'Mitäs jos käydään vielä kattomassa se museon hauki?', say: 'Mitäs jos käydään vielä kattomassa se museon hauki?', lines: [
+          { who: 'Rami', text: '...Okei. Mutta vaan pikaisesti.' },
+          { who: 'Pokkari', text: '(takaa) Älkää tehkö mitään tyhmää.' },
+          'Jukeboksista soi Savonlinnan sumussa. Valot sumenevat. Sitten pimenee.',
+        ] },
+      ],
+    },
+  ],
+
   intro: [
-    'Ugh. Kylpyhuoneen lattia on kylmä ja poskessa on ruudun kuvio.',
-    'Olet alasti. Vessanpytty on nähnyt sinut kaikkein huonoimmassa jamassa, mutta se ei kerro kenellekään.',
-    'Eilisillasta on jäljellä yksi asia: suntio Rami. Rami oli mukana. Ramia ei näy missään. Kämppä on hiljainen.',
-    'Tänään on häät, ja sinä olet bestman. Kirkon ovet ovat lukossa, ja kaikki avaimet ovat Ramilla.',
-    'Ensin vaatteet: kengät, housut ja paita. Sitten ulos.',
+    'Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet tyhjässä kylpyammeessa.',
+    'Olet alasti. Vessan peilistä tuijottaa takaisin jotain, mikä muistuttaa etäisesti sinua.',
+    'Kämppä on hiljainen. Pöydällä lojuu tuore Puruvesi-lehti.',
+    { who: 'Puruvesi', text: 'KRIISI KERIMÄELLÄ! Suntio Rami kateissa. Maailman suurimman puukirkon ovet säpissä ja hääväki odottaa!' },
+    '...Ei helvetti. Mie oon bestman.',
+    'Eilisillasta on jäljellä yksi asia: Rami oli mukana Europubissa. Avaimet olivat hänen kaulassaan.',
+    'Ensin vaatteet: kengät, housut ja paita. Sitten ulos ja selvittämään, mitä eilen oikein tapahtui.',
     {
       text: 'Päätä särkee, ja on yhtä aikaa hiki ja kylmä. Olisiko aika miettiä, mistä aloittaa?',
       opts: [
