@@ -8,7 +8,7 @@
 // It sets g.haze (0..1, see effects.js) and g.blackout (0..1).
 GTK.night = (function () {
   const U = GTK.util;
-  const EVENING = 6, SCRAP = 4, MORNING = 7.5;
+  const EVENING = 8, SCRAP = 6, MORNING = 7.5;
   const KEY = 'gtk.nightSeen';
   const enabled = { on: true };
   // Eyelids in the morning: [share of the phase, blackout]. Two blinks before they stay open.
@@ -72,12 +72,12 @@ GTK.night = (function () {
   }
 
   // The song of the moment (a track of GTK.audio): the pub's tango sinks away, each scrap has its own
-  // with a short silence in between, and the last one goes on until the eyes are open.
+  // with a short silence when it changes (two scraps in a row may share a song), and the last one goes on until the eyes are open.
   function song() {
     const list = scraps(), k = t - EVENING, i = Math.floor(k / SCRAP);
     if (k < 0) return 'sumu';
     if (i >= list.length - 1) return list[list.length - 1].song;
-    return k - i * SCRAP < SCRAP - 0.4 ? list[i].song : null;
+    return k - i * SCRAP < SCRAP - 0.4 || list[i + 1].song === list[i].song ? list[i].song : null;
   }
 
   // The HUD belongs to the morning; the evening has neither a clock nor buttons to show.

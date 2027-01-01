@@ -12,10 +12,10 @@ step(3 * SEC); check('the pub gets blurry', g.haze > 0.2 && g.haze < 1, g.haze);
 const x = g.player.x; h.key('KeyD', true); step(SEC); h.key('KeyD', false);
 check('the player cannot move', g.player.x === x);
 press('KeyE'); step(2); check('E does not skip it the first time', g.state === 'night');
-step(4 * SEC);
+step(6 * SEC);
 check('black screen, already in the flat, undressed', g.blackout === 1 && g.scene === 'asunto' && !g.clothes.housut);
 const seen = new Set(); let n = 0;
-while (g.state === 'night' && n++ < 60 * SEC) { step(1); if (els.nightTime.textContent) seen.add(els.nightTime.textContent); }
+while (g.state === 'night' && n++ < (GTK.night.seconds() + 5) * SEC) { step(1); if (els.nightTime.textContent) seen.add(els.nightTime.textContent); }
 check('every scrap of the night is shown', GTK.dialogue.night.every((s) => seen.has(s.who)), [...seen].join());
 check('then the morning dialogue starts with a clear picture', g.state === 'dialog' && g.haze === 0 && g.blackout === 0 && g.evening === false);
 check('the clock still says ten', Math.floor(g.min / 60) === 10, g.min);

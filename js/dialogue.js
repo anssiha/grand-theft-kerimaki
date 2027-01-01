@@ -44,9 +44,13 @@ GTK.dialogue = {
   // `song` the track that plays (js/audio.js).
   night: [
     { who: '21.10', text: 'Vielä yhdet.', song: 'kaiho' },
+    { who: '21.10', text: 'Rami laulaa mukana. Kukaan ei pyytänyt.', song: 'kaiho' },
     { who: '23.40', text: 'Vielä yhdet. Jossain muualla.', song: 'koira' },
+    { who: '23.40', text: 'Joku lyö vetoa. Joku sanoo: "Helppo nakki."', song: 'koira' },
     { who: '02.15', text: 'Jokin painaa. Se on liukas. Et päästä irti.', song: 'hiipi' },
+    { who: '02.15', text: '"Hys", sanoo joku. Sinä hihität.', song: 'hiipi' },
     { who: '04.40', text: 'Kylmä. Märkä. Joku nauraa. Ehkä sinä.', song: 'jarvi' },
+    { who: '04.40', text: 'Sumua joka puolella. Jonkun piti hakea sinappia.', song: 'jarvi' },
     { who: '10.00', text: 'Hana tippuu.', song: 'hana' },
   ],
 
