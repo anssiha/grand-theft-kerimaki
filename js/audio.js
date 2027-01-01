@@ -452,7 +452,7 @@ GTK.audio = (function () {
     const cutoff = 20000 / (1 + p * p * 5);
     lowpass.frequency.setTargetAtTime(Math.max(500, cutoff), now(), 0.3);
     reverbSend.gain.setTargetAtTime(p > 1.6 ? Math.min(0.6, (p - 1.6) * 0.5) : 0, now(), 0.5);
-    if (g.state === 'passout') lowpass.frequency.setTargetAtTime(300, now(), 0.2);
+    if (g.state === 'passout' || g.state === 'night') lowpass.frequency.setTargetAtTime(300, now(), 0.2);
   }
 
   // ---- Per-frame: detect changes, play sounds ---------------------------------
@@ -477,7 +477,7 @@ GTK.audio = (function () {
       if (g.q.kello > st.kello && g.q.kello >= 2) sfx('bell'); st.kello = g.q.kello;
       if (g.state !== st.state) {
         if (g.state === 'passout') sfx('passout');
-        else if (st.state === 'passout') sfx('wake');
+        else if (st.state === 'passout' || st.state === 'night') sfx('wake');
         else if (g.state === 'ending') sfx('win');
       }
       st.state = g.state;

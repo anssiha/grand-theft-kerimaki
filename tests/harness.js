@@ -10,7 +10,7 @@ const path = require('path');
 const JS = path.join(__dirname, '..', 'js');
 const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'sidequests', 'input', 'render', 'effects', 'game'];
 // Optional files, loaded in this order when present (added in later phases).
-const OPTIONAL = ['clock', 'chase', 'banter', 'events', 'darts', 'clues', 'finale', 'critters', 'schedule', 'mood', 'news', 'blackout', 'phone', 'fishing', 'wake', 'audio'];
+const OPTIONAL = ['clock', 'chase', 'banter', 'events', 'darts', 'clues', 'finale', 'critters', 'schedule', 'mood', 'news', 'blackout', 'night', 'phone', 'fishing', 'wake', 'audio'];
 // Optional files that need GTK.game, so they load after it.
 const AFTER_GAME = ['journal', 'touch', 'save', 'extras', 'map', 'boat'];
 
@@ -64,6 +64,7 @@ module.exports = function load() {
   if (GTK.schedule && !process.env.GTK_SCHEDULE) GTK.schedule.enabled.on = false;   // tests walk to NPCs at any hour; tests/schedule.js turns it on
   if (GTK.mood && !process.env.GTK_MOOD) GTK.mood.enabled.on = false;                 // sober villagers keep quiet; tested in tests/mood.js
   if (GTK.blackout && !process.env.GTK_BLACKOUT) GTK.blackout.enabled.on = false;       // tested in tests/blackout.js
+  if (GTK.night && !process.env.GTK_NIGHT) GTK.night.enabled.on = false;             // half a minute without input; tested in tests/night-start.js
   if (GTK.news && !process.env.GTK_NEWS) GTK.news.enabled.on = false;                 // radio and morning paper are tested in tests/news.js
   if (GTK.clues && !process.env.GTK_MEMORIES) GTK.clues.showMemories = false;     // flashbacks interrupt scripted tests; tests/clues.js turns them on
   GTK.config.sideQuests = process.env.GTK_SIDEQUESTS !== '0';   // the game ships with them off; most suites cover them, tests/rami.js runs without

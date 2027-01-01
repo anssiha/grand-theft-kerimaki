@@ -264,3 +264,8 @@
 - **Hilla asks about the rings**: the player can confess or lie. It changes her 14:00 message and the ending text.
 - The church is open again (this undoes the lock from phase 41). Hilla's grandmother waits in a pew.
 - `tests/church.js` now covers the church, Hilla's question and the rings.
+
+## Phase 43: the lost night
+- **Slower move from the prologue to the morning** (`js/night.js`): the pub gets blurry and goes dark, five scraps with the time of night (21.10 to 10.00) pass by on a black screen, and the eyes open slowly in the flat. It takes about 26 seconds without any input; once seen in this browser, E or a tap skips it.
+- The HUD is hidden during the prologue, where it used to show ten in the morning, and the evening picture is sharp because the hangover starts only in the morning.
+- The title screen no longer has a tagline. New suite `tests/night-start.js`.

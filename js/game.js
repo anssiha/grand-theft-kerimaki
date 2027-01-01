@@ -39,6 +39,8 @@ GTK.game = (function () {
     g.promille = C.startPromille;
     g.hangover = C.startHangover;
     g.wake = 0;
+    g.haze = 0;          // 0..1, the lost night (night.js)
+    g.evening = false;   // true from the prologue until the morning
     g.shake = 0;
     g.stats = { drinks: 0, hits: 0, bumps: 0, maxPromille: 0, earned: 0 };
     g.crossed = 0;
@@ -176,11 +178,15 @@ GTK.game = (function () {
     g.clothes = { kengat: 1, housut: 1, paita: 1 };   // dressed for the evening
     changeScene('europub', 150, 104);
     g.fade = 0;
+    g.evening = true;
     openDialog('Rami', D.prologue, () => {
-      g.clothes = {};
-      changeScene('asunto', home.x, home.y);
-      g.wake = 3;
-      openDialog('Sinä', D.intro);
+      GTK.night.start(g, () => {
+        g.clothes = {};
+        changeScene('asunto', home.x, home.y);
+      }, () => {
+        g.evening = false;
+        openDialog('Sinä', D.intro);
+      });
     });
   }
 
@@ -925,6 +931,7 @@ GTK.game = (function () {
   function updateHud(dt) {
     document.body.classList.toggle('indoor', g.scene !== 'out');
     if (GTK.touch) GTK.touch.sync(g.state);
+    GTK.night.sync(g);
     el.barHang.style.width = g.hangover.toFixed(1) + '%';
     el.barProm.style.width = Math.min(100, (g.promille / C.maxPromille) * 100).toFixed(1) + '%';
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
@@ -973,6 +980,9 @@ GTK.game = (function () {
     } else if (g.state === 'dialog') {
       dialogUpdate(dt);
       npcUpdate(dt);
+    } else if (g.state === 'night') {
+      npcUpdate(dt);
+      GTK.night.update(g, dt);
     } else if (g.state === 'darts') {
       GTK.darts.update(g, dt);
     } else if (g.state === 'journal') {

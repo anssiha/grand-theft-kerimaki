@@ -30,8 +30,9 @@ GTK.effects = (function () {
 
   function apply(sctx, scene, g) {
     const W = C.viewW, H = C.viewH, t = g.time;
-    const p = Math.min(g.promille, C.maxPromille);
-    const hang = g.hangover / 100;
+    const haze = g.haze || 0;                       // the lost night: nothing but blur and sway
+    const p = Math.min(Math.max(g.promille, haze * 3), C.maxPromille);
+    const hang = g.evening ? 0 : g.hangover / 100;  // the hangover starts in the morning
     const wake = g.wake / 3;
 
     sctx.save();
@@ -50,7 +51,7 @@ GTK.effects = (function () {
 
     // Light drinking keeps the picture sharp: sway starts early, but blur, ghosting and
     // wobble fade in only above roughly 0.6 promille. Hangover blur needs a real hangover.
-    const blur = Math.max(0, p - 0.6) * 0.55 + Math.max(0, hang - 0.35) * 1.1 + wake * 2.5;
+    const blur = Math.max(0, p - 0.6) * 0.55 + Math.max(0, hang - 0.35) * 1.1 + wake * 2.5 + haze * 5;
     let src = scene;
     if (!canFilter && blur > 0.35) {
       src = softened(scene, blur);

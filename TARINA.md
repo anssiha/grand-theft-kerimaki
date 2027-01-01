@@ -12,7 +12,7 @@ Rahaa ei ole. Kaikki maksut heitetään MobilePayllä, eikä yksikään tule per
 
 ## Juoni lyhyesti
 
-1. **Prologi, Europub.** Pelaaja antaa sormukset Ramille, koska hukkaisi ne itse ("Ei nää ikinä huku"). Pelaaja ehdottaa, että käydään katsomassa museon haukea. Pimenee.
+1. **Prologi, Europub.** Pelaaja antaa sormukset Ramille, koska hukkaisi ne itse ("Ei nää ikinä huku"). Pelaaja ehdottaa, että käydään katsomassa museon haukea. Kuva sumenee ja pimenee, ja yöstä näkyy vain muutama kellonaika ja muistikuva.
 2. **Kylpyamme.** Lehdessä on lööppi kadonneesta suntiosta. Vaatteet löytyvät kämpästä ja ovenkahva jääkaapista.
 3. **Yön kulku selviää vihjeistä.** Kyläläiset muistavat palasia. Vihjeet kertyvät muistikirjaan aikajärjestykseen.
 4. **Vene kuntoon.** Rami on Nuotiosaaressa, ja sinne pääsee vain Taiston uponneella veneellä. Airot, tulppa ja terva saadaan kolmesta tehtävästä.

@@ -23,10 +23,19 @@ GTK.dialogue = {
         { label: 'Mitäs jos käydään vielä kattomassa se museon hauki?', say: 'Mitäs jos käydään vielä kattomassa se museon hauki?', lines: [
           { who: 'Rami', text: '...Okei. Mutta vaan pikaisesti.' },
           { who: 'Pokkari', text: '(takaa) Älkää tehkö mitään tyhmää.' },
-          'Jukeboksista soi Savonlinnan sumussa. Valot sumenevat. Sitten pimenee.',
+          'Jukeboksista soi Savonlinnan sumussa. Valot alkavat sumeta.',
         ] },
       ],
     },
+  ],
+
+  // Scraps of the lost night, shown one by one on a black screen (js/night.js). `who` is the time.
+  night: [
+    { who: '21.10', text: 'Vielä yhdet.' },
+    { who: '23.40', text: 'Vielä yhdet. Jossain muualla.' },
+    { who: '02.15', text: 'Jokin painaa. Se on liukas. Et päästä irti.' },
+    { who: '04.40', text: 'Kylmä. Märkä. Joku nauraa. Ehkä sinä.' },
+    { who: '10.00', text: 'Hana tippuu.' },
   ],
 
   intro: [

@@ -366,3 +366,13 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 #journal.map #jBody { text-align: center; }
 #journal.map canvas { max-width: 100%; max-height: 68vh; width: auto; height: auto; border: 3px solid #5a4a2a; background: #d9c9a0; }
 #journal.map .mapNote { font-size: 1.3cqw; text-align: center; margin: 0.6cqw 0 0; color: #cdbb90; }
+
+/* The lost night between the prologue and the morning (js/night.js). */
+#night { position: absolute; inset: 0; z-index: 7; }
+#night[hidden], #nightHint[hidden] { display: none; }
+#nightText { position: absolute; left: 10%; right: 10%; top: 50%; transform: translateY(-50%); text-align: center; opacity: 0; transition: opacity 0.5s; }
+#nightText.on { opacity: 1; }
+#nightTime { display: block; font-size: 4.4cqw; color: #ffd84a; margin-bottom: 1.2cqw; }
+#nightLine { font-size: 2.4cqw; color: #d8d8d8; }
+#nightHint { position: absolute; left: 0; right: 0; bottom: 2cqw; text-align: center; font-size: 1.4cqw; color: #777; }
+.evening #hud, .evening #prompt, .night #touch { display: none; }
