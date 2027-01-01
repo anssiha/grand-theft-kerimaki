@@ -70,7 +70,7 @@ GTK.audio = (function () {
 
   function now() { return ctx.currentTime; }
 
-  // One enveloped oscillator. opts: type, f, f2 (glide target), t (start), d (duration), v (volume), bus
+  // One enveloped oscillator. opts: type, f, f2 (glide target), t (start), d (duration), v (volume), hold (sustain), bus
   function tone(o) {
     const t0 = o.t === undefined ? now() : o.t;
     const osc = ctx.createOscillator(), gn = ctx.createGain();
@@ -81,6 +81,7 @@ GTK.audio = (function () {
     const v = o.v === undefined ? 0.2 : o.v, a = o.a === undefined ? 0.005 : o.a;
     gn.gain.setValueAtTime(0.0001, t0);
     gn.gain.linearRampToValueAtTime(v, t0 + a);
+    if (o.hold) gn.gain.setValueAtTime(v, t0 + o.d * 0.75);     // sustained, like an accordion
     gn.gain.exponentialRampToValueAtTime(0.0001, t0 + o.d);
     osc.connect(gn); gn.connect(o.bus || sfxBus);
     osc.start(t0); osc.stop(t0 + o.d + 0.05);
@@ -256,18 +257,6 @@ GTK.audio = (function () {
         }
       },
     },
-    jukebox: {  // slow schlager waltz, in the pubs
-      bpm: 96, beats: 3, prog: [[57, 1], [62, 1], [64, 0], [57, 1], [60, 0], [62, 1], [64, 0], [57, 1]],
-      beat(tr, t, beat, ch, bar, dur) {
-        const root = ch[0], sc = ch[1] ? MIN : MAJ;
-        if (beat === 0) tone({ type: 'triangle', f: midi(root - 12), t, d: dur * 1.4, v: 0.25, bus: musicBus });
-        else for (const iv of [0, ch[1] ? 3 : 4, 7]) tone({ type: 'sawtooth', f: midi(root + iv), t, d: dur * 0.5, v: 0.04, bus: musicBus });
-        if (beat === 0 || Math.random() < 0.4) {
-          tr.mel = U.clamp((tr.mel || 7) + (Math.random() < 0.5 ? -1 : 1), 3, 11);
-          tone({ type: 'sine', f: midi(root + 12 + sc[tr.mel % 7] + 12 * Math.floor(tr.mel / 7) - 12), t, d: dur * 0.9, v: 0.14, bus: musicBus });
-        }
-      },
-    },
     otsikko: {  // title screen: a lonely arpeggio over a drifting pad
       bpm: 76, beats: 4, prog: [[57, 1], [53, 0], [48, 0], [55, 0]],
       beat(tr, t, beat, ch, bar, dur) {
@@ -290,13 +279,98 @@ GTK.audio = (function () {
     },
   };
 
+  // ---- Songs ---------------------------------------------------------------------
+  // Written-out tunes for the pubs and the lost night. `chords` is one chord per bar; `mel` is a list
+  // of note/length pairs, lengths in beats, r = rest. `comp` is the accompaniment pattern.
+  const NOTE = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+  function pitch(n) {          // 'f#5' -> midi number
+    const m = /^([a-g])([#b]?)(\d)$/.exec(n);
+    return 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+  }
+  function chord(c) {          // 'Bbm' -> [root in the octave below middle C, minor?]
+    const m = /^([A-G])([#b]?)(m?)$/.exec(c);
+    return [pitch(m[1].toLowerCase() + m[2] + '3'), m[3] ? 1 : 0];
+  }
+  const LEADS = {
+    accordion(f, t, d) { tone({ type: 'sawtooth', f, t, d, v: 0.026, a: 0.03, hold: true, detune: -6, bus: musicBus }); tone({ type: 'square', f, t, d, v: 0.02, a: 0.03, hold: true, detune: 7, bus: musicBus }); },
+    guitar(f, t, d) { tone({ type: 'triangle', f, t, d: d + 0.25, v: 0.26, bus: musicBus }); tone({ type: 'sawtooth', f, t, d: d * 0.6, v: 0.03, bus: musicBus }); },
+    marimba(f, t, d) { tone({ type: 'sine', f, t, d: Math.min(d, 0.5), v: 0.3, bus: musicBus }); tone({ type: 'sine', f: f * 4, t, d: 0.07, v: 0.06, bus: musicBus }); },
+    box(f, t, d) { tone({ type: 'sine', f: f * 2, t, d: d + 1, v: 0.06, detune: (Math.random() - 0.5) * 40, bus: musicBus }); tone({ type: 'sine', f: f * 4.02, t, d: 0.5, v: 0.03, bus: musicBus }); },
+  };
+  const bassNote = (n, t, d) => tone({ type: 'triangle', f: midi(n), t, d, v: 0.25, bus: musicBus });
+  const stab = (root, min, t, d) => { for (const iv of [12, min ? 15 : 16, 19]) tone({ type: 'square', f: midi(root + iv), t, d, v: 0.035, bus: musicBus }); };
+  const COMPS = {
+    humppa(r, m, b, t, d) { if (b === 0) bassNote(r, t, d * 0.8); else stab(r, m, t, d * 0.4); },
+    waltz(r, m, b, t, d) { if (b === 0) bassNote(r, t, d * 1.2); else stab(r, m, t, d * 0.45); },
+    tango(r, m, b, t, d) { if (b === 0 || b === 2) bassNote(b ? r + 7 - 12 : r, t, d * 0.7); stab(r, m, t, d * 0.3); if (b === 3) stab(r, m, t + d / 2, d * 0.3); },
+    twang(r, m, b, t, d) { bassNote(b === 2 ? r + 7 : r, t, d * 0.6); if (b % 2) { stab(r, m, t, d * 0.25); noise({ f: 2500, d: 0.08, v: 0.05, ftype: 'highpass', t, bus: musicBus }); } },
+    island(r, m, b, t, d) { if (b === 0 || b === 2) bassNote(b ? r + 7 : r, t, d * 0.6); stab(r, m, t + d / 2, d * 0.25); },
+    sneak(r, m, b, t, d) { if (b === 0 || b === 2) bassNote(b ? r + 7 : r, t, d * 0.3); },
+    none() {},
+  };
+  function song(o) {
+    const at = [];                                   // at[beat] = [[offset, midi, length], ...]
+    let pos = 0;
+    for (const tok of o.mel.trim().split(/\s+/)) {
+      const [n, len] = tok.split('/');
+      if (n !== 'r') (at[Math.floor(pos)] = at[Math.floor(pos)] || []).push([pos % 1, pitch(n), +len]);
+      pos += +len;
+    }
+    const lead = LEADS[o.lead], comp = COMPS[o.comp];
+    return {
+      name: o.name, bpm: o.bpm, beats: o.beats, rounds: o.rounds || 2, length: pos, prog: o.chords.split(' ').map(chord),
+      beat(tr, t, beat, ch, bar, dur) {
+        comp(ch[0], ch[1], beat, t, dur);
+        for (const [off, n, len] of at[(bar % tr.prog.length) * tr.beats + beat] || []) lead(midi(n), t + off * dur, len * dur * 0.92);
+      },
+    };
+  }
+  const SUMU = { chords: 'Am Am Dm Am Dm Am E Am Dm G C C Dm Am E Am', mel: `
+    e5/1.5 d5/.5 c5/1 b4/1  a4/3 r/1  f5/1.5 e5/.5 d5/1 c5/1  e5/3 r/1
+    d5/1 f5/1 a5/1.5 g5/.5  e5/1 c5/1 a4/2  b4/1 d5/1 g#4/1 b4/1  a4/3 r/1
+    a5/2 f5/1 d5/1  g5/1.5 f5/.5 d5/1 b4/1  e5/2 g5/2  e5/3 r/1
+    f5/1 e5/1 d5/1 f5/1  e5/1.5 c5/.5 a4/2  g#4/1 b4/1 e5/1 d5/1  a4/3 r/1` };
+  Object.assign(TRACKS, {
+    sumu: song({ name: 'Savonlinnan sumussa', bpm: 116, beats: 4, lead: 'accordion', comp: 'tango', ...SUMU }),
+    kaiho: song({ name: 'Kerimäen Kaiho', bpm: 138, beats: 2, lead: 'accordion', comp: 'humppa',
+      chords: 'Dm Dm A A A A Dm Dm Gm Gm Dm Dm A A Dm Dm', mel: `
+      d5/.5 e5/.5 f5/.5 a5/.5  a5/1 f5/1  g5/.5 f5/.5 e5/.5 c#5/.5  e5/1.5 r/.5
+      a4/.5 c#5/.5 e5/.5 g5/.5  g5/1 e5/1  f5/.5 e5/.5 d5/.5 e5/.5  d5/1.5 r/.5
+      bb5/1 a5/.5 g5/.5  g5/1 d5/1  a5/1 g5/.5 f5/.5  f5/1 d5/1
+      e5/.5 f5/.5 g5/.5 e5/.5  c#5/1 a4/1  d5/.5 a4/.5 f5/.5 e5/.5  d5/1 r/1` }),
+    muta: song({ name: 'Puruveden pohjamutaa', bpm: 144, beats: 4, lead: 'guitar', comp: 'twang', rounds: 6,
+      chords: 'Em Em Am Am C D Em Em', mel: `
+      e4/1 g4/1 b4/1 e5/1  d5/.5 b4/.5 g4/1 b4/2  a4/1 c5/1 e5/1 a5/1  g5/.5 e5/.5 c5/1 e5/2
+      g5/1.5 f#5/.5 e5/1 c5/1  f#5/1.5 e5/.5 d5/1 a4/1  b4/1 d5/1 g4/1 f#4/1  e4/3 r/1` }),
+    ananas: song({ name: 'Ananaspitsa', bpm: 120, beats: 4, lead: 'marimba', comp: 'island', rounds: 3,
+      chords: 'C F G C C F G C', mel: `
+      g4/.5 c5/1 e5/.5 g5/1 e5/1  a5/1.5 g5/.5 f5/1 a4/1  b4/.5 d5/1 f5/.5 g5/1 d5/1  e5/3 r/1
+      g5/.5 e5/1 c5/.5 e5/1 g4/1  a4/.5 c5/1 f5/.5 a5/1 f5/1  g5/.5 f5/1 d5/.5 b4/1 d5/1  c5/3 r/1` }),
+    koira: song({ name: 'Wanhan Koiran valssi', bpm: 126, beats: 3, lead: 'accordion', comp: 'waltz',
+      chords: 'Gm Gm Cm Gm Cm Gm D Gm Bb Bb F F Cm Gm D Gm', mel: `
+      d5/2 g5/1  f#5/1 g5/1 bb5/1  a5/1 g5/1 eb5/1  d5/3  c5/2 eb5/1  d5/1 bb4/1 g4/1  a4/1 c5/1 f#4/1  g4/3
+      f5/2 d5/1  bb5/3  a5/1 g5/1 f5/1  c5/3  eb5/1 g5/1 c5/1  bb4/1 d5/1 g5/1  f#5/1 eb5/1 c5/1  bb4/1 g4/2` }),
+    // Only in the lost night: tiptoeing in the museum, the tango as a broken music box on the lake, the tap.
+    hiipi: song({ bpm: 120, beats: 4, lead: 'marimba', comp: 'sneak', chords: 'Cm Cm Fm G', mel: `
+      c5/.5 r/.5 eb5/.5 r/.5 g5/.5 r/.5 f#5/.5 r/.5  c6/.5 r/1.5 f#5/.5 r/.5 g5/.5 r/.5
+      f5/.5 r/.5 ab5/.5 r/.5 c6/.5 r/.5 b5/.5 r/.5  d6/.5 r/1.5 g5/1 r/1` }),
+    jarvi: song({ bpm: 76, beats: 4, lead: 'box', comp: 'none', ...SUMU }),
+    hana: { bpm: 46, beats: 1, prog: [[0, 0]], beat(tr, t) { tone({ type: 'sine', f: 1900, f2: 900, t, d: 0.07, v: 0.16, bus: musicBus }); } },
+  });
+  // What the Europub jukebox has; it moves on by itself after `rounds` times through a song.
+  const JUKEBOX = ['sumu', 'kaiho', 'muta', 'ananas'];
+  let juke = 0;
+  function play(id) { juke = Math.max(0, JUKEBOX.indexOf(id)); music.kind = null; }
+
   function trackFor(g) {
     if (g.state === 'ending') return null;
     if (g.state === 'title') return 'otsikko';
+    if (g.state === 'night') return GTK.night.song();
     if (g.scene === 'out' && GTK.blackout && GTK.blackout.active(g)) return null;       // the village is silent in a power cut
     if (g.scene === 'out') return 'humppa';
     if (g.scene === 'kirkko') return 'urut';
-    if (g.scene === 'europub' || g.scene === 'koira') return 'jukebox';
+    if (g.scene === 'koira') return 'koira';
+    if (g.scene === 'europub') { if (g.evening) juke = 0; return JUKEBOX[juke]; }   // the prologue has the tango
     return null;
   }
 
@@ -317,6 +391,9 @@ GTK.audio = (function () {
       tr.beat(tr, music.next, music.beat, ch, music.bar, spb);
       music.next += spb * (1 + Math.min(0.25, g.promille * 0.06));
       if (++music.beat >= tr.beats) { music.beat = 0; music.bar++; }
+      if (want === JUKEBOX[juke] && g.state !== 'night' && !g.evening && music.bar >= tr.rounds * tr.prog.length) {
+        juke = (juke + 1) % JUKEBOX.length; return;      // the next song starts on the next frame
+      }
     }
   }
 
@@ -461,7 +538,12 @@ GTK.audio = (function () {
     const cutoff = 20000 / (1 + p * p * 5);
     lowpass.frequency.setTargetAtTime(Math.max(500, cutoff), now(), 0.3);
     reverbSend.gain.setTargetAtTime(p > 1.6 ? Math.min(0.6, (p - 1.6) * 0.5) : 0, now(), 0.5);
-    if (g.state === 'passout' || g.state === 'night') lowpass.frequency.setTargetAtTime(300, now(), 0.2);
+    if (g.state === 'passout') lowpass.frequency.setTargetAtTime(300, now(), 0.2);
+    // The lost night: the pub sinks away, then the songs come as if from the next room.
+    if (g.state === 'night') {
+      lowpass.frequency.setTargetAtTime(g.blackout >= 1 ? 2400 : 8000 - 7000 * (g.haze || 0), now(), 0.2);
+      reverbSend.gain.setTargetAtTime(0.4, now(), 0.5);
+    }
   }
 
   // ---- Per-frame: detect changes, play sounds ---------------------------------
@@ -532,5 +614,5 @@ GTK.audio = (function () {
 
   applyVolume();
 
-  return { update, sfx, unlock, setMuted, setVolume, isMuted: () => muted, volume: () => vol, SFX, TRACKS };
+  return { update, sfx, unlock, setMuted, setVolume, isMuted: () => muted, volume: () => vol, SFX, TRACKS, JUKEBOX, play, playing: () => music.kind };
 })();

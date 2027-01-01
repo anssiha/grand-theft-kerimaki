@@ -52,5 +52,13 @@ for (const sc of ['out', 'europub', 'koira', 'asunto', 'harjumaja', 'kirkko']) {
 g.scene = 'out'; g.min = 2 * 60; g.rainLevel = 0.6; step(300); g.rainLevel = 0; g.promille = 2.6; g.hangover = 90; step(300);
 check('ambience schedules sounds in all scenes', stats.osc > o0 + 50 && stats.noise > n0 + 5, (stats.osc - o0) + '/' + (stats.noise - n0));
 g.state = 'title'; step(120); check('title screen has its own track', GTK.audio.TRACKS.otsikko);
+// songs: the melody fills its chords exactly, and every scrap of the night has a track
+const T = GTK.audio.TRACKS, songs = Object.keys(T).filter((k) => T[k].length);
+check('melodies fit their bars', songs.length >= 7 && songs.every((k) => T[k].length === T[k].prog.length * T[k].beats), songs.map((k) => k + ':' + T[k].length + '/' + T[k].prog.length * T[k].beats).join(' '));
+check('every scrap of the night has its own song', new Set(GTK.dialogue.night.map((s) => s.song)).size === 5 && GTK.dialogue.night.every((s) => T[s.song]));
+g.promille = 0; g.hangover = 0; g.evening = false; g.state = 'play'; g.scene = 'koira'; step(10); check('Wanha Koira has its own waltz', GTK.audio.playing() === 'koira');
+g.scene = 'europub'; step(10); check('the jukebox plays', GTK.audio.playing() === GTK.audio.JUKEBOX[0], GTK.audio.playing());
+GTK.dialogue.props.jukebox(g).after(); press('KeyS'); step(2); press('KeyS'); step(2); press('KeyE'); step(2); talkAll(); step(5);
+check('a song can be picked', GTK.audio.playing() === 'muta' && g.state === 'play', GTK.audio.playing() + '/' + g.state);
 GTK.audio.setVolume(0.3); check('volume stored', Math.abs(GTK.audio.volume() - 0.3) < 1e-9);
 h.done();

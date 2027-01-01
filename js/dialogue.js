@@ -40,13 +40,14 @@ GTK.dialogue = {
     },
   ],
 
-  // Scraps of the lost night, shown one by one on a black screen (js/night.js). `who` is the time.
+  // Scraps of the lost night, shown one by one on a black screen (js/night.js). `who` is the time,
+  // `song` the track that plays (js/audio.js).
   night: [
-    { who: '21.10', text: 'Vielä yhdet.' },
-    { who: '23.40', text: 'Vielä yhdet. Jossain muualla.' },
-    { who: '02.15', text: 'Jokin painaa. Se on liukas. Et päästä irti.' },
-    { who: '04.40', text: 'Kylmä. Märkä. Joku nauraa. Ehkä sinä.' },
-    { who: '10.00', text: 'Hana tippuu.' },
+    { who: '21.10', text: 'Vielä yhdet.', song: 'kaiho' },
+    { who: '23.40', text: 'Vielä yhdet. Jossain muualla.', song: 'koira' },
+    { who: '02.15', text: 'Jokin painaa. Se on liukas. Et päästä irti.', song: 'hiipi' },
+    { who: '04.40', text: 'Kylmä. Märkä. Joku nauraa. Ehkä sinä.', song: 'jarvi' },
+    { who: '10.00', text: 'Hana tippuu.', song: 'hana' },
   ],
 
   intro: [
@@ -1078,13 +1079,23 @@ GTK.dialogue = {
     },
 
     jukebox(g) {
-      const songs = [
-        'Jukeboksi soittaa: "Kerimäen Kaiho" (humppaversio).',
-        'Jukeboksi soittaa: "Puruveden pohjamutaa" kuusi kertaa putkeen.',
-        'Jukeboksi soittaa: jotain, mikä kuulostaa ananaspitsalta.',
-        'Jukeboksi soittaa: "Savonlinnan sumussa". Pokkari laulaa mukana väärin.',
-      ];
-      return { lines: [GTK.util.pick(songs)] };
+      const A = GTK.audio, say = {
+        sumu: 'Haikea tango. Pokkari laulaa ovelta mukana. Väärin.',
+        kaiho: 'Humppa. Kaikki osaavat sen, mutta kukaan ei myönnä sitä.',
+        muta: 'Se soi aina kuusi kertaa putkeen. Kukaan ei tiedä, miksi.',
+        ananas: 'Pesonen katsoo muualle.',
+      };
+      return { lines: ['Jukeboksi. Maksu MobilePayllä. Tämäkään ei tarkista.'], after() {
+        g.openMenu({
+          title: 'Mitä soitetaan?',
+          options: A.JUKEBOX.map((id) => ({ label: A.TRACKS[id].name, note: A.playing() === id ? 'soi nyt' : undefined })).concat([{ label: 'Ei mitään' }]),
+          onPick(i) {
+            const id = A.JUKEBOX[i]; if (!id) return;
+            A.play(id);
+            g.openDialog('Sinä', ['Jukeboksi soittaa: "' + A.TRACKS[id].name + '". ' + say[id]]);
+          },
+        });
+      } };
     },
 
     kermakannu(g) {

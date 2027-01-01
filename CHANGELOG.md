@@ -285,3 +285,7 @@
 ## Phase 46: louder sound
 - The whole mix is boosted and passed through a limiter (`BOOST` in `js/audio.js`), because it was very quiet on phones. Measured at the normal volume, music and ambience are 13 to 18 dB louder.
 - The steady background noise (wind, water, pub murmur) has its own bus at a fifth of its old level, rain is softer, and the music is louder with less deep bass. On a phone the rain and the river used to drown the music.
+
+## Phase 47: songs
+- Written-out tunes replace the random pub waltz (`song()` in `js/audio.js`): the Europub jukebox has "Savonlinnan sumussa" (tango), "Kerimäen Kaiho" (humppa), "Puruveden pohjamutaa" (guitar instrumental, six times in a row) and "Ananaspitsa". Use the jukebox to choose one; otherwise it moves on by itself. Wanha Koira has its own waltz.
+- **The lost night has music**: the tango sinks away with the pub, then each scrap has its own track (humppa 21.10, waltz 23.40, tiptoeing 02.15, the tango as a slow music box 04.40, a dripping tap 10.00). The scraps stay up for 4 seconds instead of 2.5, so the night takes about 33 seconds.
