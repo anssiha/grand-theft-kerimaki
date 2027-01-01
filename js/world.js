@@ -95,6 +95,7 @@ GTK.world = (function () {
   // door.x is on the south wall; the door's y is b.y + b.h.
   const buildings = [
     { id: 'harjumaja', name: 'Harjumaja',   style: 'lodge',  x: 40,   y: 640, w: 130, h: 70,  wall: '#8a5a32', roof: '#4a3a32', door: { x: 105 }, enter: 'harjumaja' },
+    { id: 'kamppa',    name: 'Kämppä',      style: 'house',  x: 285,  y: 795, w: 110, h: 56,  wall: '#c8a860', roof: '#6a3f34', door: { x: 340 }, enter: 'asunto' },   // the player's home
     { id: 'kirkko',    name: 'Kerimäen kirkko', style: 'church', x: 560, y: 190, w: 240, h: 200, wall: '#e8dfc0', roof: '#3f6b4a', door: { x: 680 }, enter: 'kirkko' },
     { id: 'koulu',     name: 'Kerimäen koulu', style: 'school', x: 290, y: 330, w: 200, h: 100, wall: '#d8b24a', roof: '#a8442f', door: { x: 390 }, enter: 'koulu' },
     { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 590,  y: 585, w: 250, h: 30,  wall: '#555a62', roof: '#b03a2e', door: { x: 715 }, enter: 'katsomo' },

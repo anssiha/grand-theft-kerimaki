@@ -49,11 +49,15 @@ for (const b of W.buildings.filter((b) => b.enter)) {
     !I.solids.some((s) => GTK.util.hitRect(I.spawn.x, I.spawn.y, 4, s)) &&
     !I.npcs.some((n) => I.solids.some((s) => GTK.util.hitRect(n.x, n.y, 4, s))) &&
     !I.pickups.some((p) => I.solids.some((s) => GTK.util.hitRect(p.x, p.y, 3, s))));
-  g.player.x = 240; g.player.y = 256; step(3);
+  g.player.x = I.exit.x + I.exit.w / 2; g.player.y = I.exit.y + 4; step(3);
   check('leave ' + b.enter, g.scene === 'out');
 }
 
 // ---- school / church / pub-debt quests ----
+const koti = W.buildings.find((b) => b.enter === 'asunto');
+g.scene = 'asunto'; g.state = 'play'; g.flags.dressed = true; g.flags.handle = true; g.player.x = ex.x + ex.w / 2; g.player.y = ex.y + 3; step(3);
+check('the flat opens to its own yard', g.scene === 'out' && Math.abs(g.player.x - koti.door.x) < 5 && g.interact && g.interact.b === koti, g.interact && g.interact.label);
+press('KeyE'); step(2); check('and its door leads back into the flat, by the door', g.scene === 'asunto' && !g.collides(g.player.x, g.player.y, 5) && g.player.y > 180, g.scene); g.scene = 'out';
 const koulu = W.buildings.find((b) => b.id === 'koulu');
 g.player.x = koulu.door.x; g.player.y = koulu.y + koulu.h + 4; step(2); press('KeyE'); step(4);
 const ij = npc('ijas', 'koulu'); g.player.x = ij.x; g.player.y = ij.y + 10; step(2); press('KeyE'); step(2); talkAll();
@@ -86,4 +90,11 @@ g.promille = 3.3; for (let i = 0; i < 900 && g.state !== 'passout'; i++) step(1)
 check('passes out at very high promille', g.state === 'passout');
 step(60 * 6); talkAll();
 check('wakes up with reduced promille', g.promille < 2 && g.state === 'play', g.promille.toFixed(2));
+
+// ---- an old save may have been made where a house stands now ----
+g.scene = 'out'; g.state = 'play'; g.player.vehicle = null; g.player.x = koti.x + 50; g.player.y = koti.y + 30;
+g.vehicles[0].x = koti.x + 20; g.vehicles[0].y = koti.y + 20;
+GTK.save.save(); GTK.save.load();
+check('loading moves the player out of the walls', !g.collides(g.player.x, g.player.y, 5), g.player.x + ',' + g.player.y);
+check('and the vehicle too', !g.collides(g.vehicles[0].x, g.vehicles[0].y, g.vehicles[0].type.r), g.vehicles[0].x + ',' + g.vehicles[0].y);
 h.done();

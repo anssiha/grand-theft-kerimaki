@@ -296,3 +296,6 @@
 - Nobody introduces themselves with the name that is already on the box. The player's name has its own colour, and narration is shown without a name, in italics.
 - The player asks out loud before someone tells a clue or a witness statement. Reijo, the first person outside, gets to the questions after one line.
 - Two scraps of the lost night have a fast polka ("Rymyn polkka", also in the jukebox), and "Kerimäen Kaiho" is faster.
+
+## Phase 49: the flat has its own house
+- The flat used to open onto the yard of Harjumaja, and its door led into the lodge. It is now a house of its own ("Kämppä") south of the main street, a short walk from Reijo, and you can go back in.

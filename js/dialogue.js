@@ -216,7 +216,7 @@ GTK.dialogue = {
         return {
           lines: [
             'Jaaha. Taas joku alasti Harjumajan pihalla. Kolmas viikko putkeen.',
-            'Mene takasin ylös ja laita jotain päälle. Ihan oikeesti.',
+            'Mene takasin kotiin ja laita jotain päälle. Ihan oikeesti.',
           ],
         };
       }

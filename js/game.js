@@ -57,7 +57,7 @@ GTK.game = (function () {
     g.visions = [];
     g.vomits = [];
     g.wetT = 0; g.smelly = false; g.swimming = null; g.swimT = 0; g.swimApplied = null;
-    g.lastOut = { x: 105, y: 722 };           // in front of Harjumaja, below the flat
+    g.lastOut = { x: 340, y: 863 };           // in front of the flat
     g.visionCd = 6;
     g.passT = 0;
     g.blackout = 0;
@@ -599,7 +599,8 @@ GTK.game = (function () {
       openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mie oon isompi ku sun väitteet.']);
       return;
     }
-    changeScene(b.enter, I.spawn.x, I.spawn.y);
+    const at = b.enter === 'asunto' ? I.goal : I.spawn;      // the flat's spawn point is the bathtub
+    changeScene(b.enter, at.x, at.y);
   }
 
   function leaveBuilding() {

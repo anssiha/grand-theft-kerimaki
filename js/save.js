@@ -47,6 +47,16 @@ GTK.save = (function () {
     g.npcs.forEach((n, i) => { const s = d.npcs[i]; if (s) { n.x = s.x; n.y = s.y; n.face = s.face; n.flags = s.flags || {}; } });
     g.vehicles.forEach((v, i) => { const s = d.vehicles[i]; if (s) { v.x = s.x; v.y = s.y; v.h = s.h; v.speed = 0; } });
     if (d.player.vehicle >= 0) g.player.vehicle = g.vehicles[d.player.vehicle];
+    // A save from before a house was built may have the player or a vehicle inside its walls: move them to the front.
+    GTK.world.buildings.forEach((b) => {
+      const inside = (o, r) => GTK.util.hitRect(o.x, o.y, r, b);
+      g.vehicles.forEach((v) => {
+        if (!inside(v, v.type.r - 1)) return;
+        v.x = b.x + b.w - 10; v.y = b.y + b.h + v.type.r + 4;
+        if (g.player.vehicle === v) { g.player.x = v.x; g.player.y = v.y; }
+      });
+      if (g.scene === 'out' && !g.player.vehicle && inside(g.player, 3)) { g.player.x = b.door.x; g.player.y = b.y + b.h + 12; }
+    });
     if (GTK.clues) GTK.clues.sync(g);
     g.hideTitle();
     g.state = 'play';
