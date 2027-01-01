@@ -43,7 +43,7 @@ talk('tuula'); check('same witness does not count twice', GTK.sidequests.witness
 talk('mauno', 'poliisiasema'); check('witness 2', GTK.sidequests.witnessCount(g) === 2);
 const m2 = g.money;
 talk('taisto', 'kalamuseo');
-check('confession pays 8 €', g.q.murha === 3 && g.money === m2 + 8, g.q.murha + '/' + (g.money - m2));
+check('confession gives the boat plug', g.q.murha === 3 && g.q.veneTulppa === 1, g.q.murha + '/' + g.q.veneTulppa);
 
 // ---- 3. flowers ----
 g.q.kalja = 3; g.q.paketti = 6; g.q.velka = 0;
@@ -84,16 +84,16 @@ check('Opa is outside at the car', opaN.scene === 'out' && S.opaOutside(g));
 g.player.x = car.x + 30; g.player.y = car.y + 44; g.state = 'play'; step(2);
 check('car can be targeted', g.interact && g.interact.kind === 'car', g.interact && g.interact.kind);
 const m5 = g.money; press('KeyE'); step(2); talkAll(); g.state = 'play';
-check('caught: egg wasted and no hit', g.q.opaHits === 0 && g.q.eggs === 5 && g.money === Math.max(0, m5 - 3), g.q.eggs + '/' + g.q.opaHits);
+check('caught: egg wasted and no hit', g.q.opaHits === 0 && g.q.eggs === 5, g.q.eggs + '/' + g.q.opaHits);
 setOpa(false);
 check('Opa is in the pub now', opaN.scene === 'europub');
 for (let i = 0; i < 4; i++) { g.player.x = car.x + 30; g.player.y = car.y + 44; g.clock = 5; g.state = 'play'; step(2); press('KeyE'); step(2); }
 check('4 hits, 1 egg left', g.q.opaHits === 4 && g.q.eggs === 1, g.q.opaHits + '/' + g.q.eggs);
 g.player.x = car.x + 30; g.player.y = car.y + 44; g.clock = 5; g.state = 'play'; step(2); press('KeyE'); step(2);
 check('5 hits finish the egg part', g.q.opa === 2 && g.q.opaHits === 5);
-const m6 = g.money; talk('kosti'); check('Kosti pays 12 €', g.q.opa === 3 && g.money === m6 + 12, g.money - m6);
+const m6 = g.money; talk('kosti'); check('Kosti gives the boat tar', g.q.opa === 3 && g.q.veneTerva === 1, g.q.opa + '/' + g.q.veneTerva);
 g.q.opa = 1; g.q.opaHits = 2; g.q.eggs = 0; g.money = 5; talk('kosti');
-check('Kosti sells 3 more eggs for 2 €', g.q.eggs === 3 && g.money === 3);
+check('Kosti gives 3 more eggs', g.q.eggs === 3);
 g.q.opa = 0; g.q.opaHits = 0; g.q.eggs = 0;
 
 // ---- rain follows the clock ----

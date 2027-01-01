@@ -65,6 +65,7 @@ module.exports = function load() {
   if (GTK.blackout && !process.env.GTK_BLACKOUT) GTK.blackout.enabled.on = false;       // tested in tests/blackout.js
   if (GTK.news && !process.env.GTK_NEWS) GTK.news.enabled.on = false;                 // radio and morning paper are tested in tests/news.js
   if (GTK.clues && !process.env.GTK_MEMORIES) GTK.clues.showMemories = false;     // flashbacks interrupt scripted tests; tests/clues.js turns them on
+  GTK.config.sideQuests = process.env.GTK_SIDEQUESTS !== '0';   // the game ships with them off; most suites cover them, tests/rami.js runs without
   const g = GTK.game.state;
   const W = GTK.world;
   let t = 0;

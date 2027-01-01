@@ -15,9 +15,9 @@ g.player.x = ph.x; g.player.y = ph.y; step(3);
 check('picked up the phone', g.flags.phone);
 press('KeyP'); step(2); check('P opens the phone menu', g.state === 'menu', g.state);
 press('KeyE'); step(2); talkAll(); g.state = 'play';
-check('calling Kimmo plays voicemail', g.q.calls === 1);
+check('calling Rami plays voicemail', g.q.calls === 1);
 GTK.clues.find(g, 'sauna', true); ['nakit', 'kirkko', 'vene'].forEach((k) => GTK.clues.find(g, k, true));
-check('after the boat clue the call points to the pier', GTK.phone.kimmoLines(g).join(' ').indexOf('aiturille') >= 0);
+check('after the boat clue the call points to the pier', GTK.phone.ramiLines(g).join(' ').indexOf('aiturille') >= 0);
 g.flags.phone = false; g.scene = 'asunto'; g.flags.handle = true; g.player.x = W.interiors.asunto.exit.x + 18; g.player.y = W.interiors.asunto.exit.y + 3; step(3);
 check('forgotten phone is handed over at the door', g.flags.phone && g.scene === 'out');
 

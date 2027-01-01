@@ -5,13 +5,15 @@
 //   hammas  Sepi's lost gold tooth (find it outdoors, bring it back)
 //   murha   Who bit the museum's pike? Collect two testimonies, confront Taisto
 //   kukat   Matti wants to send flowers to Pirkko (and has no idea how)
+// All except `murha` (the pike bite) and Opa's Saab (`opa`, in dialogue.js) only start when
+// GTK.config.sideQuests is true; `murha` gives the boat plug and `opa` the tar.
 GTK.sidequests = (function () {
   const D = GTK.dialogue, C = GTK.config;
 
   const WITNESSES = {
-    tuula: 'Tuula: "Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!"',
-    mauno: 'Mauno: "Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn."',
-    aaro: 'Aaro: "Mie tiiän kaiken. Hauki täytettiin vuonna 1987. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
+    tuula: '"Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!"',
+    mauno: '"Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn."',
+    aaro: '"Mie tiiän kaiken. Hauki täytettiin vuonna 1987. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
   };
   const witnessCount = (g) => Object.keys(WITNESSES).filter((k) => g.flags['sq_w_' + k]).length;
 
@@ -27,10 +29,10 @@ GTK.sidequests = (function () {
   // ---- 1. Sepi's tooth ------------------------------------------------------
   wrap('sepi', (g, npc) => {
     const q = g.q;
-    if (q.hammas === 0 && npc.flags.met) {
+    if (C.sideQuests && q.hammas === 0 && npc.flags.met) {
       q.hammas = 1;
       return { lines: [
-        'Hic. Hei, sie! Mie menetin hampaan. Kultahampaan. Se oli mun isoisän hammas. Ei se oikeesti ollu mun isoisän, mutta se tuntui siltä.',
+        'Hic. Kultahammas lähti. Isoisän vanha. No ei oikeesti, mutta siltä se tuntu.',
         'Se lähti eilen lentoon, ku nauroin Erkon tikanheitolle. Se lensi ulos ovesta ja kauas. Tai ehkä sisään. En mie muista.',
         'Jos löydät sen kylältä, tuo se tänne. Mie maksan kuuen euron palkkion. Se on kaikki mitä mulla on. Ja sekin on lainattu.',
       ], after() { g.toast('Uusi tehtävä: Sepin kultahammas', 3); } };
@@ -60,15 +62,15 @@ GTK.sidequests = (function () {
     }
     if (q.murha === 1) {
       const n = witnessCount(g);
-      if (n < 2) return { lines: ['Todistajia ' + n + '/2. Tuula, Mauno ja Aaro. Kysy heiltä, kuka purki haukea. Älä sano, että epäilet minua. Enhän minä ole edes epäilty.'] };
+      if (n < 2) return { lines: ['Todistajia ' + n + '/2. Tuula, Mauno ja Aaro. Kysy heiltä, kuka puri haukea. Älä sano, että epäilet minua. Enhän minä ole edes epäilty.'] };
       q.murha = 2;
       return { lines: [
         { who: 'Sinä', text: 'Taisto. Tuula näki sinut ostamassa haarukkaa. Mauno näki sinut kävelemässä museolle pyjamassa. Hammasjäljet ovat sinun leuastasi.' },
         '...',
         'Minä en... ei. Minä en... joo. Joo, se olen minä. Minä olen unissakävelijä. Heräsin aamulla ja suussa oli kalaa.',
-        'Luulin, että se oli unta. Mutta hauen pyrstö on purtu pois. En voi kertoa tätä kenellekään. En museon omistajalle.',
-        'Tässä kahdeksan euroa. Älä kerro kenellekään, että tiedät. Äläkä muistuta minua itseäni.',
-      ], after() { g.q.murha = 3; g.pay(8, 'Taisto maksoi 8 € hiljaisuudesta.'); } };
+        'Luulin sitä uneksi, kunnes näin hauen pyrstön. En voi kertoa tätä edes museon omistajalle.',
+        'Tässä veneen tulppa. Se oli jo valmiina, mutta halusin antaa sen jollekulle, joka ei kerro. Älä kerro kenellekään, että tiedät. Äläkä muistuta minua itseäni.',
+      ], after() { g.q.murha = 3; g.give('tulppa'); g.toast('Tulppa saatu! Vene tarvitsee vielä airot ja tervan.', 3.5); } };
     }
     return null;
   });
@@ -86,7 +88,7 @@ GTK.sidequests = (function () {
   wrap('matti', (g, npc) => {
     const q = g.q;
     if (q.paketti === 4 || q.velka === 1 || q.kalja === 1) return null;   // the main chains go first
-    if (q.kukat === 0 && q.kalja >= 2) {      // after the beer favour is done
+    if (C.sideQuests && q.kukat === 0 && q.kalja >= 2) {      // after the beer favour is done
       q.kukat = 1;
       return { lines: [
         'Hic. Kuule. Mie tykkään Pirkosta. Mie oon tykänny siitä jo kolme vuotta. En mie oo sanonu. Mulla on vaan se kolmen euron velka.',
@@ -108,7 +110,7 @@ GTK.sidequests = (function () {
   wrap('pirkko', (g) => {
     if (g.q.kukat !== 2) return null;
     return { lines: [
-      'Kukkia?! Mulleko? Tuntemattomalta ihailijalta? Ja... kortin kulmassa lukee "Matti". Ja piirretty sydän. Ja toinen sydän. Ja vähän tahraa.',
+      'Kukkia? "Tuntemattomalta ihailijalta"? Kulmassa lukee Matti, kaks sydäntä ja vähän sinappia.',
       'Sano Matille, että mie tiiän. Ja että se on yhä kolme euroa velkaa. Mutta kyllä mie tuun katsomaan, ku on rauhallisempaa.',
       'Kiitos. Ota tästä pullo. Ja varo hautausmaan kukkia, ne on Tauno-vainajan.',
     ], after() { g.q.kukat = 3; g.give('pullo'); } };
@@ -117,20 +119,20 @@ GTK.sidequests = (function () {
   // ---- 4. Uolevi's trunks ---------------------------------------------------
   wrap('uolevi', (g, npc) => {
     const q = g.q;
-    if (q.uimahousut === 0) {
+    if (C.sideQuests && q.uimahousut === 0) {
       npc.flags.met = true; q.uimahousut = 1;
       return { lines: [
         'Hei, sie. Mie oon Uolevi. Kirkkolammen uimamestari. Ja mie oon tässä pyyhkeessä, ku mun uimahousut karkas.',
-        'Ne lähti Jouhenjokeen. Mie hyppäsin sinne ja ne lähti mukaan. Ei kukaan uskalla mennä sinne. En mie uskalla.',
+        'Ne lähti Jouhenjokeen. Kukaan ei uskalla perään, enkä varsinkaan mie.',
         'Jos haet ne, mie maksan viis euroa. Ne on sinisiä. Vähän ruskeita ne on nyt.',
       ], after() { g.toast('Uusi tehtävä: Uolevin uimahousut', 3); } };
     }
-    if (q.uimahousut === 1) return { lines: ['Ne on joessa. Jouhenjoessa, kylän eteläpuolella. Mene vaan. Haiset hetken. Se on hinta.'] };
+    if (q.uimahousut === 1) return { lines: ['Ne on joessa. Jouhenjoessa, kylän keskellä. Mene vaan. Haiset hetken. Se on hinta.'] };
     if (q.uimahousut === 2) {
       return { lines: [
-        'Mun UIMAHOUSUT! Voi, nuo on... hyvin ruskeat. Ja ne haisee. Mutta ne on MUN.',
+        'Mun UIMAHOUSUT! Voi, ne on... aika ruskeet. Ja ne haisee. Mutta ne on MUN.',
         g.smelly ? 'Haiset sie itteki. Mene lampeen. Mie en katso.' : 'Hyvä, että pesit itses. Mie pesen nämä. Joskus.',
-        'Tässä viis euroa. Ja tämä kunniamitali: "Uimamestarin ystävä". Se on pahvia, mutta kunniamitali silti.',
+        'Tässä viitonen ja mitali: "Uimamestarin ystävä". Pahvista, mutta silti.',
       ], after() { g.q.uimahousut = 3; g.pay(5, 'Uolevi maksoi 5 €.'); } };
     }
     return null;
@@ -141,7 +143,7 @@ GTK.sidequests = (function () {
     const q = g.q;
     if (!(q.fishN > 0)) return null;
     const n = q.fishN, v = q.fishVal;
-    return { lines: ['Kalaa! Tuoretta! No, tuoretta ennen ku nostit sen. ' + n + ' kalaa, ' + v + ' euroa. Kaupat.'], after() { q.fishN = 0; q.fishVal = 0; g.pay(v, 'Kosti osti kalat: +' + v + ' €'); } };
+    return { lines: ['Kalaa! Tuoretta! No, tuoretta ennen ku nostit sen. ' + n + (n === 1 ? ' kala, ' : ' kalaa, ') + v + ' euroa. Kaupat.'], after() { q.fishN = 0; q.fishVal = 0; g.pay(v, 'Kosti osti kalat: +' + v + ' €'); } };
   });
 
   // ---- 5. Opa's car ----------------------------------------------------------
@@ -155,7 +157,7 @@ GTK.sidequests = (function () {
       const out = opaOutside(g), want = out ? 'out' : 'europub';
       if (opa.scene !== want) {
         opa.scene = want;
-        if (out) { opa.x = 1660; opa.y = 1078; opa.face = -1; } else { opa.x = 300; opa.y = 124; opa.face = 1; }
+        if (out) { opa.x = 1002; opa.y = 706; opa.face = -1; } else { opa.x = 300; opa.y = 124; opa.face = 1; }
       }
     }
     for (let i = fx.length - 1; i >= 0; i--) {
@@ -166,7 +168,7 @@ GTK.sidequests = (function () {
 
   function throwEgg(g) {
     const q = g.q, car = GTK.world.car, pl = g.player;
-    if (!(q.eggs > 0)) { g.toast('Munat loppuivat. Kosti myy lisää.', 2.5); return; }
+    if (!(q.eggs > 0)) { g.toast('Munat loppuivat. Kosti antaa lisää.', 2.5); return; }
     q.eggs--;
     fx.push({ t: 0, x0: pl.x, y0: pl.y - 8, x1: car.x + 8 + Math.random() * (car.w - 16), y1: car.y + 6 + Math.random() * (car.h - 12) });
     const opa = g.npcs.find((n) => n.id === 'opa');
@@ -175,14 +177,14 @@ GTK.sidequests = (function () {
       opa.flags.caught = true;
       g.toast('Opa huomasi! "HEI!" Muna meni hukkaan.', 3);
       g.state = 'play';
-      g.openDialog('Opa', D.npc.opa(g, opa).lines, () => { const f = Math.min(3, g.money); g.money -= f; g.toast('-' + f + ' € vahingonkorvausta', 3); });
+      g.openDialog('Opa', D.npc.opa(g, opa).lines, () => { g.toast('Opa karkotti sinut autonsa luota. Muna meni hukkaan.', 3); });
       opa.flags.caught = false;
       return;
     }
     q.opaHits++;
     g.toast(q.opaHits >= 5 ? 'Viides osuma! Palaa Kostin luo.' : 'Mätsähti! Osumia ' + q.opaHits + '/5, munia ' + q.eggs + '.', 2.8);
     if (q.opaHits >= 5) q.opa = 2;
-    else if (q.eggs === 0) g.toast('Munat loppuivat. Kosti myy lisää, 2 €.', 3.5);
+    else if (q.eggs === 0) g.toast('Munat loppuivat. Kosti antaa lisää.', 3.5);
   }
 
   function draw(ctx, g, vis) {
@@ -214,13 +216,13 @@ GTK.sidequests = (function () {
   // ---- 6. Pokkari's arc: letter, Matti, friendship -------------------------------
   wrap('pokkari', (g, npc) => {
     const q = g.q;
-    if (q.paketti < 6) return null;
+    if (!C.sideQuests || q.paketti < 6) return null;
     if (q.pokkari === 0) {
       q.pokkari = 1;
       return { lines: [
         'Hei. Sie. Mulla on... asia. Se ei oo uhkaus. Se on pyyntö.',
-        'Kolmannella luokalla mie tein yhen jutun. Matille. En mie oo koskaan pyytäny anteeks, ku kolmannella luokalla ei pyydetty.',
-        'Tässä kirje. Kirjotin sen tiistaina. Kolme kertaa. Kaks ensimmäistä meni märäks. Vie se Matille. Älä lue sitä. Okei, lue, mutta älä sano mitään.',
+        'Kolmannella luokalla mie tein Matille yhen jutun. Ei sillon anteeks pyydelty.',
+        'Tässä kirje. Kirjotin kolme kertaa ku kaks ekaa meni märiks. Vie Matille. Älä lue. Tai lue, mutta pidä turpas kii.',
       ], after() { g.toast('Uusi tehtävä: Pokkarin kirje', 3); } };
     }
     if (q.pokkari === 1) return { lines: ['Kirje Matille. Wanhassa Koirassa tai kadulla. Se on aina jossaki. Mene.'] };
@@ -228,7 +230,7 @@ GTK.sidequests = (function () {
       return { lines: [
         'No? ...Mitä se sanoi?',
         { who: 'Sinä', text: 'Matti sanoi, että on antanu anteeks jo vuonna 1998. Mutta kiitti kirjeestä. Ja että kahvit ois kivat.' },
-        '...Kahvit. Joo. Mie tuon kahvit. Mie tuon ne niinku mie tuon kaiken: liian isosti.',
+        '...Kahvit. Joo. Mie tuon kahvit. Mie tuon ne niinku mie teen kaiken: liian isosti.',
         'Tässä kymmenen euroa. Ja kuule, sie oot kaveri. Kaveri saa joka päivä yhen oluen mun piikkiin.',
       ], after() { g.q.pokkari = 3; g.pay(10, 'Pokkari maksoi 10 €. Pokkari on nyt kaverisi.'); } };
     }
@@ -246,7 +248,7 @@ GTK.sidequests = (function () {
         'Se on kaunein asia, minkä mie oon ikinä lukenu. Se on myös ainoo. Sano sille, että mie annoin anteeks jo vuonna 1998. Ja että kahvit ois kivat.',
       ], after() { g.q.pokkari = 2; g.toast('Matti vastasi. Kerro Pokkarille.', 3); } };
     }
-    if (q.kukat >= 4 && q.kana === 0 && q.paketti !== 4 && q.velka !== 1 && q.kalja !== 1) {
+    if (C.sideQuests && q.kukat >= 4 && q.kana === 0 && q.paketti !== 4 && q.velka !== 1 && q.kalja !== 1) {
       q.kana = 1;
       return { lines: [
         'Hei, sie, hic. Mulla on uus ongelma. Mun kana on karannu. Maija. Se on ollu mun kaa kolme vuotta.',
@@ -268,7 +270,7 @@ GTK.sidequests = (function () {
   wrap('pesonen', (g, npc) => {
     const q = g.q, f = g.flags;
     if (f.pizzaReady || f.orderedAt != null) return null;
-    if (q.tynnyri === 0 && q.paketti >= 6 && f.pubPass) {
+    if (C.sideQuests && q.tynnyri === 0 && q.paketti >= 6 && f.pubPass) {
       q.tynnyri = 1; q.tynnyriN = 0;
       return { lines: [
         'Hei, sie. Mulla on kriisi. Kellari on tyhjä. Tynnyrit on kylällä, ku joku... ei kysytä.',
@@ -279,7 +281,7 @@ GTK.sidequests = (function () {
     if (q.tynnyri === 1 && q.tynnyriN >= 3) {
       return { lines: ['Kolme tynnyriä! Ja kaikki täysiä. En kysy kuka täytti. Tässä kaksitoista euroa.', 'Kellari on taas täynnä. Elämä on taas elämää. Ota olut. Ei, se on maksullinen. Mutta ota silti.'], after() { g.q.tynnyri = 2; g.q.tynnyriN = 0; g.pay(12, 'Pesonen maksoi 12 € tynnyreistä.'); } };
     }
-    if (q.tynnyri === 1) return { lines: ['Tynnyrejä ' + q.tynnyriN + '/3. Ne on tuolla kylällä. Älä pysähdy välillä juomaan. Sie etkä tynnyrit.'] };
+    if (q.tynnyri === 1) return { lines: ['Tynnyrejä ' + q.tynnyriN + '/3. Ne on tuolla kylällä. Äläkä pysähdy välillä juomaan. Ei sie eikä tynnyrit.'] };
     return null;
   });
 
@@ -287,12 +289,12 @@ GTK.sidequests = (function () {
   wrap('hilla', (g, npc) => {
     const q = g.q;
     if (!npc.flags.met) return null;                                   // first meeting stays as it is
-    if (q.sormus === 0) {
+    if (C.sideQuests && q.sormus === 0) {
       q.sormus = 1;
       return { lines: [
         'Voi sinua. Kuule, mie tarviin apua. Vihkisormus on kadonnu. Se putosi järveen, ku mie tein... no, ku mie katsoin kuvaa.',
         'Laiturin liepeillä. Kala nielaisi sen. Mie tiiän, ku näin sen. Kala katto mua. Se oli iloinen.',
-        'Jos sie onkit sen, mie maksan viistoista euroa. Ja sie saat tulla häihin. Ei saa juua altaasta.',
+        'Jos sie onkit sen, mie maksan viistoista euroa. Ja sie saat tulla häihin. Ei saa juua boolimaljasta.',
       ], after() { g.toast('Uusi tehtävä: Hillan sormus (onki, järvi)', 3.5); } };
     }
     if (q.sormus === 1) return { lines: ['Sormus on järvessä. Kala nielaisi sen. Käytä onkea laiturilla tai rannalla. Yöllä kalat on aktiivisempia.'] };

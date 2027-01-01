@@ -4,7 +4,7 @@ const h = require('./harness')();
 const { g, W, GTK, step, press, key, visit, talkAll, npc, check } = h;
 const price = GTK.config.pizzaPrice;
 
-// ---- start: naked in the bathroom of Kimmo's flat ----
+// ---- start: naked in the bathroom of Rami's flat ----
 step(3); press('KeyE'); step(2); talkAll();
 check('game starts in play state', g.state === 'play');
 check('player starts naked in the flat', g.scene === 'asunto' && !g.flags.dressed && !g.clothes.paita);
@@ -24,8 +24,8 @@ g.player.x = fr.x; g.player.y = fr.y; step(3); press('KeyE'); step(2); talkAll()
 check('the handle is in the fridge', g.flags.handle);
 tryExit();
 check('left the flat', g.scene === 'out', g.scene);
-g.player.x = 450; g.player.y = 1260; key('KeyD', true); step(120); key('KeyD', false);
-check('east gate open when dressed', g.player.x > 490, g.player.x | 0);
+Object.assign(g.player, W.spots.harjuGate); key('KeyD', true); step(120); key('KeyD', false);
+check('east gate open when dressed', g.player.x > W.gate.x + 20, g.player.x | 0);
 
 // ---- package chain ----
 let m = g.money;
@@ -34,7 +34,7 @@ visit('ilpo'); visit('pappi'); visit('raili'); visit('matti');
 check('package reached Pokkari step', g.q.paketti === 5, g.q.paketti);
 visit('pokkari');
 check('Pokkari twist: pass + secret', g.q.paketti === 6 && g.flags.pubPass && g.flags.knowsSecret);
-const chainTotal = GTK.R.ilpo + GTK.R.pappi + GTK.R.raili + GTK.R.matti + GTK.R.pokkari;
+const chainTotal = GTK.R.ilpo + GTK.R.pappi + GTK.R.raili + GTK.R.matti;
 check('chain pays exactly the configured rewards', g.money - m === chainTotal, (g.money - m) + ' vs ' + chainTotal);
 
 // ---- economy balance ----

@@ -7,7 +7,7 @@ step(3); press('KeyE'); step(2); talkAll();
 g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 }; g.state = 'play'; g.scene = 'europub';
 
 check('scoring rings', D.score(0) === 50 && D.score(0.1) === 25 && D.score(0.3) === 10 && D.score(0.7) === 5 && D.score(0.9) === 1 && D.score(1.2) === 0);
-check('payout tiers', D.payout(60) === 0 && D.payout(70) === 2 && D.payout(120) === 4);
+check('payout tiers', D.payout(50) === 0 && D.payout(60) === 2 && D.payout(100) === 4);
 const prop = W.interiors.europub.props.find((p) => p.id === 'tikat');
 check('dart prop reachable', prop && !g.collides(prop.x, prop.y, 4));
 

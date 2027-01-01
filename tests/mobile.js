@@ -46,7 +46,7 @@ els.stickZone.fire('pointerup', { pointerId: 1 });
 check('releasing the stick stops running', !GTK.input.held('run'));
 check('release lets go of all directions', !['up', 'down', 'left', 'right'].some((a) => GTK.input.held(a)));
 // Moving the player with the stick
-g.state = 'play'; g.scene = 'out'; g.flags.dressed = true; g.player.x = 700; g.player.y = 895; g.promille = 0; g.hangover = 0;
+g.state = 'play'; g.scene = 'out'; g.flags.dressed = true; Object.assign(g.player, W.spots.road); g.promille = 0; g.hangover = 0;
 els.stickZone.fire('pointerdown', { pointerId: 1, clientX: 100, clientY: 200 });
 els.stickZone.fire('pointermove', { pointerId: 1, clientX: 160, clientY: 200 });
 const x0 = g.player.x; step(30);

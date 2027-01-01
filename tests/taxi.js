@@ -5,7 +5,7 @@ const { g, W, GTK, step, press, talkAll, check, els } = h;
 step(3); press('KeyE'); step(2); talkAll();
 g.state = 'play'; g.flags.dressed = true; g.flags.phone = true; g.scene = 'out';
 const open = (n) => { g.state = 'play'; GTK.phone.open(g); for (let i = 0; i < n; i++) { press('KeyS'); step(1); } press('KeyE'); step(2); };
-g.player.x = 1500; g.player.y = 900;
+Object.assign(g.player, W.spots.crossroad);
 const fare = GTK.phone.fareFor(g);
 check('fare is between 5 and 14', fare >= 5 && fare <= 14, fare);
 g.promille = 0.5; g.money = 50; open(6);

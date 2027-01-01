@@ -12,7 +12,6 @@ GTK.schedule = (function () {
     tuula:  { away: [22, 6] },
     sirkka: { away: [22, 7] },
     ijas:   { away: [17, 7] },
-    kauko:  { away: [22, 6] },
     pappi:  { away: [20, 7] },
     pirkko: { away: [0, 7] },
     tapani: { away: [5, 22] },
@@ -20,7 +19,7 @@ GTK.schedule = (function () {
     unikalle: { away: [5, 22] },
     hilla:  { away: [18, 9] },
     mauno:  { alt: { h: [20, 24], scene: 'koira', x: 300, y: 200, barks: ['Mie oon vapaalla. Poliisi on aina vapaalla, ku on kaljaa.', 'Älä sano Jarille.', 'Yksi pieni vielä, sitten takaisin asemalle.'] } },
-    taisto: { alt: { h: [22, 5], scene: 'out', x: 2150, y: 696, barks: ['Zzz... haarukka... zzz...', '*kävelee silmät kiinni*', 'Hauki... ei... älä... zzz...'] } },
+    taisto: { alt: { h: [22, 5], scene: 'out', x: 1220, y: 678, barks: ['Zzz... haarukka... zzz...', '*kävelee silmät kiinni*', 'Hauki... ei... älä... zzz...'] } },
   };
   const enabled = { on: true };
 

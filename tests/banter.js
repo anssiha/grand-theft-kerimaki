@@ -7,7 +7,7 @@ const B = GTK.banter;
 step(3); press('KeyE'); step(2); talkAll();
 g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 };
 
-// Kimmo is hidden until the "vene" clue; reveal him so the loops below cover him too.
+// Rami is hidden until the "vene" clue; reveal him so the loops below cover him too.
 g.clues = { vene: 1 }; GTK.finale.sync(g);
 // ---- every NPC: placed in free space, has a dialogue function and enough idle lines ----
 const ids = new Set(); let bad = [];
@@ -19,7 +19,7 @@ for (const n of g.npcs) {
 }
 g.scene = 'out';
 check('all NPCs stand on free ground and have dialogue', bad.length === 0, bad.join(' '));
-const named = [...ids].filter((id) => !g.npcs.find((n) => n.id === id).ambient || id === 'kimmo');   // ambient extras share a pool
+const named = [...ids].filter((id) => !g.npcs.find((n) => n.id === id).ambient || id === 'rami');   // ambient extras share a pool
 const poor = named.filter((id) => !(B.idle[id] && B.idle[id].length >= 4));
 check('every named character has 4+ idle lines', poor.length === 0, poor.join(','));
 check('character count is 22+', ids.size >= 22, ids.size);
@@ -69,7 +69,7 @@ g.stats.hits = 2; g.stats.fines = 5; g.flags.jailed = 1; g.flags.mopped = 1; g.f
 const hn = h.npc('hayka'); hn.flags = { met: true };
 const told = new Set();
 for (let i = 0; i < 6; i++) talkTo('hayka').forEach((t) => told.add(t));
-check('Håykkä knows everything and tells it', [...told].some((t) => /päälle/.test(t)) && [...told].some((t) => /putkassa/.test(t)) && [...told].some((t) => /Nalle-Pekasta/.test(t)), told.size);
+check('Håykkä knows everything and tells it', [...told].some((t) => /päälle/.test(t)) && [...told].some((t) => /putkassa/.test(t)) && [...told].some((t) => /karaokekasetista/.test(t)), told.size);
 const firstTold = Object.keys(hn.flags.told).length;
 for (let i = 0; i < 6; i++) talkTo('hayka');
 check('gossip is told once per fact', Object.keys(hn.flags.told).length === firstTold);
@@ -90,7 +90,7 @@ check('quest characters never bark', !ijas.bubble);
 g.scene = 'out';
 
 // ---- ambient walkers move ----
-const x0 = seppo.x; g.player.x = 100; g.player.y = 100; step(180);
+const x0 = seppo.x; Object.assign(g.player, W.spots.far); step(180);
 check('ambient walkers walk their route', Math.abs(seppo.x - x0) > 5 || Math.abs(seppo.y - 900) > 1, seppo.x - x0);
 
 // ---- Tuula sells sausages ----

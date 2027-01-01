@@ -26,7 +26,7 @@ check('plain win is the pizza ending', g.state === 'ending' && g.endKind === 'pi
 check('win achievements: quick + sober', X.unlocked().pikaruoka && X.unlocked().selvin);
 check('ending texts shown', h.els.endTitle.textContent === 'PITSA JA OLUT');
 g.reinit(); g.flags.dressed = true; g.state = 'play'; g.flags.knowsSecret = true; g.win();
-check('secret known -> nalle ending', g.endKind === 'nalle' && h.els.endTitle.textContent.indexOf('NALLE') >= 0);
+check('secret known -> karaoke ending', g.endKind === 'nalle' && h.els.endTitle.textContent.indexOf('KARAOKE') >= 0);
 g.reinit(); g.state = 'play'; g.promille = 2.4; g.win();
 check('drunk win unlocks Täysillä perille', X.unlocked().järkky);
 check('non-pizza ending unlocks alternative achievement', (g.reinit(), g.state = 'play', g.win('jarvi'), X.unlocked().loppu2));
@@ -37,12 +37,12 @@ GTK.chase.jail(g);
 check('third night in the cell ends the game (putka)', g.state === 'ending' && g.endKind === 'putka', g.state + ' ' + g.endKind);
 
 // Lake ending: passing out at the shore
-g.reinit(); g.state = 'play'; g.flags.dressed = true; g.scene = 'out'; g.player.x = 2250; g.player.y = 700;
+g.reinit(); g.state = 'play'; g.flags.dressed = true; g.scene = 'out'; Object.assign(g.player, W.spots.lake);
 check('shore detected', X.nearWater());
 let lake = 0, other = 0;
-for (let i = 0; i < 60; i++) { g.reinit(); g.state = 'play'; g.scene = 'out'; g.player.x = 2250; g.player.y = 700; g.passout(); if (g.state === 'ending') lake++; else other++; }
+for (let i = 0; i < 60; i++) { g.reinit(); g.state = 'play'; g.scene = 'out'; Object.assign(g.player, W.spots.lake); g.passout(); if (g.state === 'ending') lake++; else other++; }
 check('passing out by the lake sometimes ends the game, sometimes not', lake > 5 && other > 5, lake + '/' + other);
-g.reinit(); g.state = 'play'; g.scene = 'out'; g.player.x = 700; g.player.y = 895; g.passout();
+g.reinit(); g.state = 'play'; g.scene = 'out'; Object.assign(g.player, W.spots.road); g.passout();
 check('passing out inland never ends the game', g.state === 'passout');
 
 // Early passout flag

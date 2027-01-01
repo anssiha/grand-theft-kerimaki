@@ -46,7 +46,7 @@ GTK.game = (function () {
     g.scene = 'asunto';
     g.flags = {};
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
-    g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Kimmo (clues.js)
+    g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Rami (clues.js)
     g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, bait: 0, pokkari: 0, kana: 0, tynnyri: 0, tynnyriN: 0, sormus: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0, vene: 0, veneAirot: 0, veneTulppa: 0, veneTerva: 0 };
     g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
     GTK.chase.init(g);
@@ -56,11 +56,11 @@ GTK.game = (function () {
     g.visions = [];
     g.vomits = [];
     g.wetT = 0; g.smelly = false; g.swimming = null; g.swimT = 0; g.swimApplied = null;
-    g.lastOut = { x: 195, y: 1142 };           // in front of Harjumaja, below the flat
+    g.lastOut = { x: 105, y: 722 };           // in front of Harjumaja, below the flat
     g.visionCd = 6;
     g.passT = 0;
     g.blackout = 0;
-    g.arrowQuest = false;   // false: arrow follows the Kimmo lead, true: the open favour
+    g.arrowQuest = false;   // false: arrow follows the Rami lead, true: the open favour
     g.fade = 0;
     g.player = { x: W.interiors.asunto.spawn.x, y: W.interiors.asunto.spawn.y, face: 1, phase: 0, moving: false, vehicle: null, stumbleCd: 3, stumbleT: 0, sx: 0, sy: 0 };
     g.npcs = [];
@@ -114,11 +114,11 @@ GTK.game = (function () {
 
   const visionKinds = {
     norsu: 'vaaleanpunainen norsu', kala: 'lentävä kala', nalle: 'Nalle-Pekka',
-    nakki: 'tanssiva nakki', kirkko: 'kävelevä kirkko', hauki: 'pystyssä seisova hauki', kimmo: 'Kimmo pyyhkeessä',
+    nakki: 'tanssiva nakki', kirkko: 'kävelevä kirkko', hauki: 'pystyssä seisova hauki', rami: 'Rami pyyhkeessä',
     silmat: 'taivaan silmät', kana: 'viulua soittava kana', kuu: 'kuun muotoinen olut',
   };
   // Which hallucinations can show up at a given promille: ordinary ones first, absurd ones when it gets bad.
-  const visionPool = (p) => p > 2.4 ? Object.keys(visionKinds) : p > 1.6 ? ['norsu', 'kala', 'nalle', 'nakki', 'kimmo', 'kana', 'hauki'] : ['norsu', 'kala', 'nalle', 'nakki'];
+  const visionPool = (p) => p > 2.4 ? Object.keys(visionKinds) : p > 1.6 ? ['norsu', 'kala', 'nalle', 'nakki', 'rami', 'kana', 'hauki'] : ['norsu', 'kala', 'nalle', 'nakki'];
   g.spawnVision = function (kind) {
     const S = scn();
     const pl = g.player;
@@ -574,7 +574,7 @@ GTK.game = (function () {
     if (g.smelly && (b.enter === 'europub' || b.enter === 'koira')) {
       openDialog(b.enter === 'europub' ? 'Pokkari' : 'Pirkko', b.enter === 'europub'
         ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sie haiset joelta. Joelta, joka on haistanu jotain pahempaa. Käy Kirkkolammessa ja tule sitte takasin.']
-        : ['Älä astu tänne tuolla hajulla. Pesonenkin sulkisi ovensa.', 'Kirkkolampi on kirkon vieressä. Se on ilmainen. Haju ei ole.']);
+        : ['Älä astu tänne tuolla hajulla. Pesonenkin sulkisi ovensa.', 'Kirkkolampi on uimaranta järven rannalla. Se on ilmainen. Haju ei ole.']);
       return;
     }
     if (b.enter === 'europub' && !GTK.clock.pubOpen(g)) {
@@ -696,7 +696,8 @@ GTK.game = (function () {
   // Wading in Jouhenjoki (dirty, you start to smell) or Kirkkolampi (clean, the smell goes).
   function swimUpdate(dt) {
     g.swimming = null;
-    const s = g.scene === 'out' && !g.player.vehicle && W.swim.find(r => U.pointInRect(g.player.x, g.player.y, r));
+    const onBridge = g.scene === 'out' && W.bridges.some(r => U.pointInRect(g.player.x, g.player.y, r));
+    const s = g.scene === 'out' && !g.player.vehicle && !onBridge && W.swim.find(r => U.pointInRect(g.player.x, g.player.y, r));
     if (!s) { g.swimT = 0; g.swimApplied = null; return; }
     g.swimming = s;
     g.wetT = Math.max(g.wetT, 45);
@@ -794,7 +795,7 @@ GTK.game = (function () {
 
     if (input.consume('tab')) {
       g.arrowQuest = !g.arrowQuest;
-      g.toast(g.arrowQuest ? 'Nuoli: palvelus' : 'Nuoli: Kimmo', 1.2);
+      g.toast(g.arrowQuest ? 'Nuoli: palvelus' : 'Nuoli: Rami', 1.2);
     }
     if (input.consume('journal') && GTK.journal) { GTK.journal.open(); return; }
     if (input.consume('map') && GTK.map) { GTK.map.open(); return; }
@@ -858,18 +859,18 @@ GTK.game = (function () {
       const have = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
       const miss = g.pickups.find(p => p.alive && !g.clothes[p.type] && ['kengat', 'housut', 'paita'].indexOf(p.type) >= 0 && p.scene === g.scene);
       const target = miss ? { x: miss.x, y: miss.y } : null;
-      if (g.scene === 'out') return { text: 'Etsi vaatteet (' + have + '/3): kengät, housut, paita' + (g.clothes.paita ? '' : ' (paita majalla)'), target: g.clothes.paita ? target : W.buildings.find(b => b.id === 'harjumaja') && { x: 195, y: 1130 } };
+      if (g.scene === 'out') return { text: 'Etsi vaatteet (' + have + '/3): kengät, housut, paita' + (g.clothes.paita ? '' : ' (paita majalla)'), target: g.clothes.paita ? target : W.buildings.find(b => b.id === 'harjumaja') && { x: 105, y: 712 } };
       return { text: 'Etsi vaatteet (' + have + '/3)', target };
     }
     const lead = GTK.clues.nextLead(g);
-    const hint = (lead || g.clues && GTK.clues.knowsKimmo(g)) ? (g.arrowQuest ? '[Tab] Kimmo' : '[Tab] tehtävä') : '';
+    const hint = (lead || g.clues && GTK.clues.knowsRami(g)) ? (g.arrowQuest ? '[Tab] Rami' : '[Tab] tehtävä') : '';
     if (g.scene === 'out') {
       const qt = questTarget();
-      if (qt && g.arrowQuest) return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '[Tab] Kimmo' };
-      const kt = kimmoObjective(lead);
+      if (qt && g.arrowQuest) return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '[Tab] Rami' };
+      const kt = ramiObjective(lead);
       if (kt) return Object.assign(kt, { hint: qt ? '[Tab] tehtävä' : '' });
       if (qt) return { text: qt.text, target: qt.x == null ? null : { x: qt.x, y: qt.y }, hint: '' };
-      return { text: 'Kysy kyläläisiltä Kimmosta', target: null, hint: '' };
+      return { text: 'Kysy kyläläisiltä Ramista', target: null, hint: '' };
     }
     const I = W.interiors[g.scene], q = g.q;
     const npc = (id) => g.npcs.find(n => n.id === id && n.scene === g.scene);
@@ -888,14 +889,14 @@ GTK.game = (function () {
       else if (f.orderedAt != null) return { text: 'Pitsa uunissa. Juo, pelaa, odota', target: null, hint: '' };
     }
     if (t && (g.arrowQuest || !lead)) return { text, target: { x: t.x, y: t.y }, hint };
-    const kt = kimmoObjective(lead);
+    const kt = ramiObjective(lead);
     if (kt) return Object.assign(kt, { hint });
     return { text, target: t ? { x: t.x, y: t.y } : { x: I.exit.x + 20, y: I.exit.y }, hint };
   }
 
-  // Where to point the arrow for the Kimmo search (null if nothing to say).
-  function kimmoObjective(lead) {
-    if (GTK.clues.knowsKimmo(g)) {
+  // Where to point the arrow for the search for Rami (null if nothing to say).
+  function ramiObjective(lead) {
+    if (GTK.clues.knowsRami(g)) {
       const o = GTK.finale && GTK.finale.target ? GTK.finale.target(g) : null;
       if (!o) return null;
       return { text: o.text, target: g.scene === 'out' ? o.target : null };

@@ -4,7 +4,7 @@
 // state: each evening the village loses power for a while. The first one is on day 1 at
 // 19:30 (so the player meets it early), later ones vary between 18:00 and 22:00.
 // While it lasts: the screen is nearly black with a small light around the player, the
-// shops and the bottle machine are dead, the radio crackles, and electronic locks (Kimmo's
+// shops and the bottle machine are dead, the radio crackles, and electronic locks (the bedroom
 // cupboard) open by themselves.
 GTK.blackout = (function () {
   const DURATION = 110;                 // game minutes

@@ -14,6 +14,10 @@ GTK.rewards = {
 GTK.R = GTK.rewards;
 
 GTK.config = {
+  // The side stories (cat, tooth, flowers, ...) are switched off for now; the three quests that give
+  // the boat parts (package chain, pike bite, Opa's Saab) always run. Set to true to bring the rest back.
+  sideQuests: false,
+
   viewW: 480,
   viewH: 270,
 

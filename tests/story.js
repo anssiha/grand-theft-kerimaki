@@ -1,5 +1,5 @@
 'use strict';
-// The Kimmo story path: every clue can be earned from the right person.
+// The Rami story path: every clue can be earned from the right person.
 // Run: node tests/story.js
 const h = require('./harness')();
 const { g, W, GTK, step, press, talkAll, check, els, visit } = h;
@@ -17,12 +17,12 @@ const has = (id) => C.has(g, id);
 talk('reijo');
 check('Reijo tells about the sauna night', has('sauna'));
 check('and starts the package chain', g.q.paketti === 1);
-check('toast mentions the new clue', /Saunayö/.test(els.toast.textContent), els.toast.textContent);
+check('toast mentions the new clue', /Hauki tarvitsee happea/.test(els.toast.textContent), els.toast.textContent);
 
 // ---- gated clues stay shut until the right condition ----
 talk('tuula'); check('Tuula: nakit after the sauna clue', has('nakit'));
-talk('kauko', 'kirkko'); check('Kauko: church clue', has('kirkko'));
-talk('ilpo'); check('Ilpo: his guest', has('ilpo') && g.q.paketti === 2, g.q.paketti);
+talk('pappi'); check('Pappi: church clue', has('kirkko'));
+talk('ilpo'); check('Ilpo: the package moves on', g.q.paketti === 2, g.q.paketti);
 check('two lake clues are in hand', C.can(g, 'vene'));
 
 // reset the lake clues to test Taisto's gate
@@ -42,38 +42,35 @@ check('Erkko tells about the darts loss after a game', has('tikka'));
 // ---- Pesonen ----
 talk('pesonen', 'europub'); check('Pesonen: the tab', has('pubi'));
 
-// ---- Viina-Aaro: a shot buys the story ----
+// ---- Viina-Aaro: a shot (on Pesonen's tab) buys the story ----
 g.scene = 'koira'; g.state = 'play';
 const aaro = h.npc('aaro', 'koira'); g.player.x = aaro.x; g.player.y = aaro.y + 8; step(2); press('KeyE'); step(2); talkAll();
 check('Aaro offers a shot', g.state === 'menu', g.state);
-const m0 = g.money; press('KeyE'); step(2); talkAll(); step(2);
-check('shot bought, story told, clue found', g.money === m0 - GTK.config.shotPrice && g.flags.aaroShot && has('haaste'), g.money + '/' + has('haaste'));
+press('KeyE'); step(2); talkAll(); step(2);
+check('shot bought, story told, clue found', g.flags.aaroShot && has('haaste'), has('haaste'));
 g.state = 'play';
 
-// ---- Pokkari: delivering the teddy gives the lake clue ----
+// ---- Pokkari: delivering the tape gives the oars and the clue ----
 g.scene = 'out'; g.q.paketti = 5; delete g.clues.pokkari; g.flags.pubPass = true;
 talk('pokkari');
-check('Pokkari names the thief once the teddy is returned', has('pokkari') && g.q.paketti === 6);
+check('Pokkari hands over the oars once the tape is returned', has('pokkari') && g.q.paketti === 6 && g.q.veneAirot === 1);
 
 // ---- Hayka needs two other clues ----
 delete g.clues.hayka;
 const hay = h.npc('hayka'); g.player.x = hay.x; g.player.y = hay.y + 8;
 talk('hayka');
-check('Håykkä saw Kimmo with a pike', has('hayka'));
+check('Håykkä saw Rami with a pike', has('hayka'));
 
 // ---- Taisto reveals the boat ----
 talk('taisto', 'kalamuseo');
-check('Taisto: the boat and the pier', has('vene') && C.knowsKimmo(g));
+check('Taisto: the boat and the pier', has('vene') && C.knowsRami(g));
 
 // ---- side notes ----
 talk('mauno', 'poliisiasema'); check('Mauno: police do not know', has('poliisi'));
-g.q.rehtori = 1; g.scene = 'koira'; g.scene = 'koulu'; g.state = 'play';
-const board = W.interiors.koulu.props.find((p) => p.id === 'taulu'); g.player.x = board.x; g.player.y = board.y + 8; step(2); press('KeyE'); step(2); talkAll();
-check('wiping the board reveals the artist', has('taulu') && g.q.rehtori === 2);
 check('the pike prop notices it is gone', (() => { g.scene = 'kalamuseo'; g.state = 'play'; const p = W.interiors.kalamuseo.props.find((q) => q.id === 'hauki'); g.player.x = p.x; g.player.y = p.y + 4; step(2); press('KeyE'); step(2); const t = g.dlg ? g.dlg.lines[0].text : ''; talkAll(); return /Lainassa/.test(t); })());
 
-check('all twelve clues earned', C.count(g) === 12, C.count(g));
-check('journal says where Kimmo is', (() => { g.state = 'play'; g.scene = 'out'; step(2); press('KeyJ'); step(2); const t = els.jBody.innerHTML; press('KeyJ'); return /Nuotiosaare/.test(t); })());
+check('all ten clues earned', C.count(g) === 10, C.count(g));
+check('journal says where Rami is', (() => { g.state = 'play'; g.scene = 'out'; step(2); press('KeyJ'); step(2); const t = els.jBody.innerHTML; press('KeyJ'); return /Nuotiosaare/.test(t); })());
 // ---- the arrow sends you to the dart board before Erkko ----
 g.clues = {}; g.clueSeq = 0; g.flags.dartsPlayed = false; g.flags.pubPass = true; g.flags.dressed = true;
 ['sauna', 'haaste'].forEach((k) => C.find(g, k, true)); g.flags.aaroShot = true;

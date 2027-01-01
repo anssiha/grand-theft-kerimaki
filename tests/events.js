@@ -3,13 +3,13 @@
 const h = require('./harness')();
 const { g, W, GTK, step, press, talkAll, check } = h;
 step(3); press('KeyE'); step(2); talkAll();
-g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 }; g.state = 'play'; g.scene = 'out'; g.player.x = 900; g.player.y = 895;
+g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 }; g.state = 'play'; g.scene = 'out'; Object.assign(g.player, W.spots.road2);
 
 const base = g.npcs.length;
 GTK.events.enabled = false;   // manual spawns only, until the scheduler test below
 check('baseNpcs recorded', g.baseNpcs === base, g.baseNpcs);
 for (const ev of GTK.events.list) {
-  g.npcs.length = base; g.state = 'play'; g.player.x = 900; g.player.y = 895;
+  g.npcs.length = base; g.state = 'play'; Object.assign(g.player, W.spots.road2);
   const ok = ev.run(g);
   check('event ' + ev.id + ' spawns NPCs', ok && g.npcs.length > base, g.npcs.length - base);
   const temps = g.npcs.slice(base);
@@ -17,12 +17,12 @@ for (const ev of GTK.events.list) {
   // talk to each
   for (const n of temps) { g.scene = 'out'; g.player.x = n.x; g.player.y = n.y + 8; g.state = 'play'; step(1); press('KeyE'); step(2); talkAll(); }
   check('event ' + ev.id + ': talking works', g.state === 'play');
-  g.player.x = 100; g.player.y = 100; step(60 * 130);
+  Object.assign(g.player, W.spots.far); step(60 * 130);
   check('event ' + ev.id + ': NPCs expire', g.npcs.length === base, g.npcs.length - base);
 }
 // Random scheduler fires eventually and does not stack
 GTK.events.enabled = true; GTK.events.reset();
-g.npcs.length = base; g.state = 'play'; g.chasers = []; g.player.x = 900; g.player.y = 895; g.heat = 0;
+g.npcs.length = base; g.state = 'play'; g.chasers = []; Object.assign(g.player, W.spots.road2); g.heat = 0;
 let fired = 0; let maxTemp = 0;
 for (let i = 0; i < 60 * 60 * 6; i++) { step(1); const t = g.npcs.length - base; maxTemp = Math.max(maxTemp, t); if (i % 2000 === 0) { g.player.x = 900 + (i % 7) * 10; } }
 check('scheduler runs events over time', maxTemp > 0, maxTemp);

@@ -7,7 +7,7 @@ g.state = 'play'; g.flags.dressed = true; g.scene = 'out';
 g.flags.visited = {};
 const M = GTK.map;
 check('every building, pond, river, pier, island and anthill has an entry', M.places.length === W.buildings.length + 5);
-g.player.x = 5; g.player.y = 5; step(2);
+Object.assign(g.player, W.spots.far); step(2);
 check('nothing is visited far from everything', Object.keys(g.flags.visited).length === 0, JSON.stringify(g.flags.visited));
 const kirkko = W.buildings.find((b) => b.id === 'kirkko');
 g.player.x = kirkko.x + kirkko.w / 2; g.player.y = kirkko.y + kirkko.h + 20; step(2);

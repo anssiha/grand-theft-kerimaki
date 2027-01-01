@@ -1,6 +1,6 @@
 'use strict';
 
-// The search for Kimmo. Clues are facts about last night that villagers can
+// The search for Rami, the missing sexton. Clues are facts about last night that villagers can
 // tell you. Finding one stores it in g.clues (id -> order found) and it shows
 // up in the journal (journal.js). Everything is data: add an entry to `list`.
 //
@@ -17,75 +17,64 @@
 GTK.clues = (function () {
   const list = [
     {
-      id: 'pubi', main: true, time: '18:30', place: 'Europub', title: 'Europubin lasku',
-      text: 'Pesosen kirjanpidon mukaan te tilasitte kaksi pitsaa ja yhdeksän olutta. Kimmo maksoi "myöhemmin" ja lupasi hoitaa Pokkarin asian.',
+      id: 'pubi', main: true, time: '19:00', place: 'Europub', title: 'Europubin ilta',
+      text: 'Pesosen kirjanpidon mukaan istuit Europubissa suntio Ramin kanssa. Rami näytti kaikille kirkon avaimia kaulassaan ja kehui, etteivät ne ikinä huku. Lasku meni "MobilePay-heittona", jota kukaan ei ole vielä nähnyt. Sinä ehdotit, että käytäisiin katsomassa museon hauen kokoa.',
       hint: 'Pesonen kirjaa kaiken ylös. Melkein kaiken.',
       lead: { scene: 'europub', npc: 'pesonen', text: 'Kysy Pesoselta (Europub)' }, pri: 2,
       avail: (g) => !!g.flags.pubPass,
     },
     {
-      id: 'tikka', main: true, time: '21:00', place: 'Europub', title: 'Tikkatappio',
-      text: 'Kimmo voitti Erkon tikassa kolme kertaa putkeen. Erkko väittää, että taulu oli vinossa. Kimmo sanoi lähtevänsä "hakemaan jotain Pokkarilta".',
+      id: 'tikka', time: '21:00', place: 'Europub', title: 'Tikkatappio',
+      text: 'Rami hävisi Erkolle tikassa kolme kertaa putkeen ja sanoi, että kirkko ei häviä koskaan. Erkko väittää, että taulu oli vinossa.',
       hint: 'Erkko muistaa tappionsa täsmälleen.',
       lead: { scene: 'europub', npc: 'erkko', text: 'Kysy Erkolta (Europub)' }, pri: 3,
       avail: (g) => !!g.flags.pubPass,
     },
     {
-      id: 'haaste', main: true, time: '23:30', place: 'Wanha Koira', title: 'Haaste',
-      text: 'Viina-Aaro haastoi Kimmon varastamaan Pokkarin lapsuuden nallen. Kimmo sanoi "helppo nakki" ja lähti saman tien. Sinä lähdit perässä, koska kukaan ei kieltänyt.',
-      hint: 'Joku Wanhassa Koirassa teki eilen ehdotuksen. Se oli huono ehdotus.',
+      id: 'haaste', main: true, time: '23:30', place: 'Wanha Koira', title: 'Hauen koko',
+      text: 'Viina-Aaron mukaan lupasit Ramille näyttää museon hauen kokoa, ja Aaro löi vetoa, ettette saa sitä pois museosta. Rami sanoi "helppo nakki" ja nosti avainnippunsa pöydälle. Lähditte yhdessä.',
+      hint: 'Joku Wanhassa Koirassa löi eilen vetoa. Se oli huono veto.',
       lead: { scene: 'koira', npc: 'aaro', text: 'Kysy Viina-Aarolta (Wanha Koira)' }, pri: 4,
       avail: (g) => !!g.flags.dressed,
     },
     {
-      id: 'sauna', main: true, time: '02:00', place: 'Harjumaja', title: 'Saunayö',
-      text: 'Reijon mukaan te olitte saunassa kahdestaan. Kimmo pakkasi jotain pakettiin ja lähti ennen aamua pyyhe päällä itään. Sinä menit "haukkaamaan happea" ja kaaduit muurahaiskekoon. Reijo kantoi sinut sieltä Kimmon kämpälle nukkumaan.',
-      hint: 'Reijo oli saunassa. Hän näki, milloin Kimmo lähti.',
+      id: 'sauna', main: true, time: '02:00', place: 'Harjumaja', title: 'Hauki tarvitsee happea',
+      text: 'Reijon mukaan kävelitte Harjumajan ohi kahdelta yöllä. Sinä kannoit täytettyä haukea kuin vauvaa, ja Rami sanoi, että "hauki tarvitsee happea". Menitte alas järvelle päin.',
+      hint: 'Reijo oli pihalla yöllä. Hän näkee kaiken, mitä ohi kulkee.',
       lead: { scene: 'out', npc: 'reijo', text: 'Kysy Reijolta (Harjumaja)' }, pri: 1,
       avail: (g) => !!g.flags.dressed,
     },
     {
-      id: 'pokkari', main: true, time: '03:30', place: 'Europubin ovi', title: 'Pokkarin raivo',
-      text: 'Pokkari huusi, että Kimmo vei Nalle-Pekan ja juoksi järven suuntaan. Hän etsii Kimmoa edelleen. Kimmon ei kannata antaa löytyä hänelle ensin.',
-      hint: 'Pokkari tietää, kuka vei nallen. Hänelle pitää vain antaa jotain takaisin.',
+      id: 'hayka', main: true, time: '04:30', place: 'Pääkatu', title: 'Vene sumussa',
+      text: 'Håykkä näki sumussa soutuveneen ja kaksi hahmoa. Toisella oli kainalossaan jotain pitkää ja kalamaista. Håykkä ei pysähtynyt, koska reitti oli kesken.',
+      hint: 'Håykkä kertoo vain sen, minkä hän on itse nähnyt reitillään.',
+      lead: { scene: 'out', npc: 'hayka', text: 'Etsi Håykkä (hän polkee pääkatua)' }, pri: 7,
+      need: { of: ['sauna', 'pubi', 'tikka', 'haaste', 'pokkari', 'nakit', 'kirkko'], n: 2 },
     },
     {
-      id: 'taulu', time: '04:00', place: 'Koulu', title: 'Liitutaulun taiteilija',
-      text: 'Ijäksen karikatyyrin koulun taululle piirsi Kimmo. Nurkassa on pieni signeeraus: "K". Ijäs ei tiedä sitä vielä.',
-      hint: 'Liitutaulun piirros on tehty taidolla. Joku on allekirjoittanut sen.',
-    },
-    {
-      id: 'ilpo', time: '04:30', place: 'Koulu', title: 'Ilpon vieras',
-      text: 'Ilpo löysi Kimmon varastosta nukkumasta. Kimmo lupasi pitää suunsa kiinni, jos Ilpo ei kerro kenellekään. Ilpo kertoi juuri sinulle.',
-      hint: 'Ilpo vartioi varastoaan. Hänellä saattoi olla yöllä vieras.',
-      need: { of: ['sauna'], n: 1 },
-    },
-    {
-      id: 'kirkko', main: true, time: '05:00', place: 'Kirkko', title: 'Kauko näki jotain',
-      text: 'Kauko heräsi, kun pyyhkeeseen kääriytynyt mies istui viereen ja kysyi, voiko kalat herättää kirkonkelloilla. Sitten tämä lähti kohti rantaa.',
-      hint: 'Kauko nukkuu kirkossa. Kuka tahansa voi istua hänen viereensä.',
-      lead: { scene: 'kirkko', npc: 'kauko', text: 'Kysy Kaukolta (kirkko)' }, pri: 6,
-      need: { of: ['sauna'], n: 1 },
-      avail: (g) => g.clues && !!g.clues.sauna,
-    },
-    {
-      id: 'nakit', main: true, time: '06:00', place: 'Nakkikioski', title: 'Kaksitoista nakkia',
-      text: 'Kimmo osti Tuulalta kaksitoista nakkia kerralla ja kysyi, voiko kalaa syöttää nakilla. Tuula ei tiennyt. Hän myi silti.',
-      hint: 'Tuula muistaa jokaisen, joka ostaa liikaa nakkeja.',
+      id: 'nakit', main: true, time: '05:30', place: 'Nakkikioski', title: 'Sinappi loppu',
+      text: 'Tuula muistaa, että tulit aamulla yksin, ostit nakin ja kysyit sinappia. Sinappi oli loppu. Sanoit "käyn hakemassa" ja lähdit. Et ole palannut.',
+      hint: 'Tuula muistaa jokaisen, joka kysyy sinappia. Tai ketsuppia. Ketsuppia hän ei muista.',
       lead: { scene: 'out', npc: 'tuula', text: 'Kysy Tuulalta (nakkikioski)' }, pri: 5,
       need: { of: ['sauna'], n: 1 },
       avail: (g) => g.clues && !!g.clues.sauna,
     },
     {
-      id: 'hayka', main: true, time: '06:30', place: 'Pääkatu', title: 'Hauki kainalossa',
-      text: 'Håykkä näki Kimmon kävelevän järvelle päin täytetty hauki kainalossa. Kimmo huusi: "Mie löysin sen!" Håykkä ei pysähtynyt, koska reitti oli kesken.',
-      hint: 'Håykkä kertoo vain sen, minkä hän on itse nähnyt reitillään.',
-      lead: { scene: 'out', npc: 'hayka', text: 'Etsi Håykkä (hän polkee pääkatua)' }, pri: 7,
-      need: { of: ['sauna', 'pubi', 'tikka', 'haaste', 'pokkari', 'nakit', 'kirkko', 'ilpo', 'taulu'], n: 2 },
+      id: 'pokkari', main: true, time: '06:00', place: 'Europubin ovi', title: 'Airot takavarikossa',
+      text: 'Pokkari näki sinun kompuroivan rannalta aamulla yksin, airot olalla. Hän takavarikoi airot, ettei kukaan souda kännissä. Rami ei ollut mukana. Kukaan ei tiedä, missä hän on.',
+      hint: 'Pokkari tietää jotain airoista. Hänelle pitää ensin antaa jotain takaisin.',
+    },
+    {
+      id: 'kirkko', main: true, time: '06:00', place: 'Kirkon portaat', title: 'Lukitut ovet',
+      text: 'Pappi kertoo, että Rami ei tullut avaamaan kirkon ovia. Kirkko on lukossa, koska kaikki avaimet ovat Ramilla. Häävieraat alkavat kerääntyä.',
+      hint: 'Pappi on ollut kirkon portailla jo tunnin. Hän haluaisi puhua jollekulle.',
+      lead: { scene: 'out', npc: 'pappi', text: 'Puhu Papille (kirkko)' }, pri: 6,
+      need: { of: ['sauna'], n: 1 },
+      avail: (g) => g.clues && !!g.clues.sauna,
     },
     {
       id: 'vene', main: true, time: '07:00', place: 'Järvikalamuseo', title: 'Taiston vene',
-      text: 'Taisto huomasi aamulla, että museon hauki ja hänen soutuveneensä olivat kadonneet. Sumussa joku souti hauki kainalossa Nuotiosaarta kohti. Saareen pääsee vain veneellä, ja Taiston vanha vene on uponnut laiturin päähän.',
+      text: 'Taisto huomasi aamulla, että museon hauki ja hänen soutuveneensä olivat kadonneet. Sumussa joku souti Nuotiosaarta kohti. Saareen pääsee vain veneellä, ja Taiston vanha vene on uponnut laiturin päähän.',
       hint: 'Taisto huomaa asioita vasta, kun joku tulee kysymään oikeaa asiaa.',
       lead: { scene: 'kalamuseo', npc: 'taisto', text: 'Kysy Taistolta (Järvikalamuseo)' }, pri: 8,
       need: { of: ['nakit', 'hayka', 'pokkari', 'kirkko'], n: 2 },
@@ -93,7 +82,7 @@ GTK.clues = (function () {
     },
     {
       id: 'poliisi', time: '—', place: 'Poliisiasema', title: 'Poliisi ei tiedä',
-      text: 'Mauno kertoo, ettei mitään Kimmoa ole ilmoitettu kadonneeksi. Hänen mielestään Kimmo on ihan hyvä siellä, missä on.',
+      text: 'Mauno kertoo, ettei ketään suntiota ole ilmoitettu kadonneeksi. Hänen mielestään Rami on ihan hyvä siellä, missä on.',
       hint: 'Poliisi ei ole huolissaan. Poliisi ei ole koskaan huolissaan.',
     },
   ];
@@ -116,18 +105,16 @@ GTK.clues = (function () {
   // Record a clue. Returns true only the first time (and only if allowed).
   // Flashbacks: a few lines of last night, shown (sepia) after a clue is found.
   const memory = {
-    pubi: ['Europub, klo 18.30. Kimmo nojaa tiskiin: "Mie maksan myöhemmin." Pesonen kirjoittaa sen vihkoon yhdeksännen kerran.', 'Sinä sanot: "Ei se maksa." Kimmo vastaa: "Maksan sulle myöhemmin kans." Te kilistätte.'],
-    tikka: ['Tikkataulu. Kimmo heittää silmät kiinni. Kolme kertaa kympin. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Kimmo: "Taulu on vinossa." Erkko: "Ei oo." Kimmo: "Sitten se on mun käsi." Erkko ei vastaa.'],
-    haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Lyön vetoa, ettet sie uskalla viedä Pokkarin nallea."', 'Kimmo nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Kimmo, älä". Lause jää kesken.'],
-    sauna: ['Harjumajan sauna. Kiuas sihisee, Reijo on lauteilla toinen jalka ylhäällä. Kimmo kantaa pakettia kuin vauvaa.', 'Kimmo: "Tää pitää viedä ennen aamua." Sinä: "Minne?" Kimmo: "Pois." Löylyä heitetään, aika katoaa.'],
-    pokkari: ['Europubin ovi. Pokkari seisoo, kädet ristissä. Kimmo ojentaa nallen yhdellä kädellä, toisella vilkuttaa.', 'Pokkari ei sano mitään. Hänen alahuulensa tärisee. Kimmo juoksee. Sinä et.'],
-    taulu: ['Koulu, yö. Kimmo piirtää liidulla taululle jotain, joka muistuttaa kalaa. Tai Ijästä.', 'Kimmo: "Taide on aina vähän vaarallista." Hän allekirjoittaa kulmaan "K." ja nostaa peukalon.'],
-    ilpo: ['Koulun varasto. Kimmo nukahtaa mattojen päälle. Sinä istut vieressä ja ihmettelet, miksi kaikki on märkää.', 'Ilpo avaa oven, katsoo teitä ja sulkee sen hiljaa. Hän on ammattilainen.'],
-    kirkko: ['Kirkko. Kimmo istuu etupenkissä ja kuiskaa: "Kalat kuulevat kellot, jos ne soivat tarpeeksi lujaa."', 'Kauko kuorsaa kaksi penkkiä edempänä. Kimmo nyökkää hänelle kunnioittavasti.'],
-    nakit: ['Nakkikioski, kuuden aikaan. Kimmo ostaa kaksitoista nakkia ja kysyy, voiko kalaa syöttää nakilla.', 'Tuula sanoo "en tiedä". Kimmo sanoo "selvitetään". Tuula kirjaa tapauksen ennätykseksi.'],
-    hayka: ['Aamun ensimmäinen valo. Håykkä ohittaa polkupyörällä. Kimmo kävelee järvelle päin pyyhe lanteilla ja hauki kainalossa.', 'Hän huutaa: "Mie löysin sen!" Håykkä ei pysähdy. Reitti on kesken. Reitti on aina kesken.'],
-    vene: ['Laituri, aamu. Kimmo laskee hauen veneeseen kuin kuninkaan arkkuun ja työntää veneen vesille.', 'Kimmo: "Mie vien sen saareen. Hauki kuuluu järveen." Vene katoaa sumuun. Rannalta kuuluu huuto "älä". Se olet sinä, mutta myös kaiku.'],
-    poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo teitä ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Kimmo kuiskaa: "Se tietää kaiken." Sinä: "Se ei tiedä mitään." Kimmo: "Siks se on vaarallinen."'],
+    pubi: ['Europub, klo 19. Rami nojaa tiskiin ja heiluttaa avaimia kaulassaan: "Ei nää ikinä huku."', 'Sinä sanot: "Otetaan vielä yhdet ja mennään katsomaan sitä hauen kokoa." Rami nyökkää. Se on päivän huonoin päätös.'],
+    tikka: ['Tikkataulu. Rami heittää silmät kiinni ja osuu seinään. Kolmesti. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Rami: "Kirkko ei häviä koskaan." Erkko: "Tää ei oo kirkko." Rami ei vastaa.'],
+    haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Lyön vetoa, ettette saa sitä haukea pois museosta."', 'Rami nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Rami, älä". Lause jää kesken.'],
+    sauna: ['Harjumajan piha, yö. Sinä kannat täytettyä haukea kuin vauvaa. Reijo haravoi pimeässä ja ihmettelee.', 'Rami: "Hauki tarvitsee happea." Sinä: "Järvi on tuolla." Rami: "Siis juuri." Kävelette alas rantaan.'],
+    pokkari: ['Aamu. Pokkari seisoo Europubin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
+    kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Vieraat alkavat tulla, ovi ei aukea.', 'Pappi: "Suntiolla on ne kaikki avaimet." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
+    nakit: ['Nakkikioski. Sinä tilaat nakin ja pyydät sinappia. Tuula kaivaa purkkia: se on tyhjä.', 'Sinä: "Mie käyn hakemassa." Tuula: "Mistä?" Sinä et tiedä. Kävelet pois ja jätät nakin tiskille.'],
+    hayka: ['Sumu. Håykkä ohittaa polkupyörällä rannan. Soutuvene liukuu järvelle kaksi hahmoa sisällä.', 'Toisella on kainalossa jotain kalamaista. Håykkä ei pysähdy. Reitti on aina kesken.'],
+    vene: ['Laituri, aamuyö. Hauki makaa veneen pohjalla kuin kuningas. Rami istuu keulaan ja pitää avaimia kaulassaan.', 'Sinä soudat. Sumu sulkeutuu. Rannalta kuuluu huuto "älä". Et muista, kuka huusi.'],
+    poliisi: ['Poliisiasema, ikkunan takana. Mauno katsoo sinua ja kääntää kyltin "TAUKO". Sinä vilkutat. Hän ei vilkuta takaisin.', 'Mauno: "Kukaan ei oo kateissa." Sinä: "Rami on." Mauno: "Kuka Rami?" Sinä et osaa sanoa.'],
   };
 
   function find(g, id, silent) {
@@ -154,14 +141,14 @@ GTK.clues = (function () {
     return lead;
   }
 
-  // World changes that follow from what you know (the pier and Kimmo appear).
+  // World changes that follow from what you know (the pier and Rami appear).
   function sync(g) {
     if (GTK.finale && GTK.finale.sync) GTK.finale.sync(g);
   }
 
   // Known place on the map for the final clue.
-  const knowsKimmo = (g) => has(g, 'vene');
+  const knowsRami = (g) => has(g, 'vene');
 
   const memoryOf = (id) => memory[id];
-  return { showMemories: true, memoryOf, list, byId, has, count, mainCount, can, find, nextLead, sync, knowsKimmo, total: list.length };
+  return { showMemories: true, memoryOf, list, byId, has, count, mainCount, can, find, nextLead, sync, knowsRami, total: list.length };
 })();

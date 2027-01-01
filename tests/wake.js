@@ -11,7 +11,7 @@ step(3); press('KeyE'); step(2); talkAll();
 
 // ---- every wake spot is valid ----
 for (const s of GTK.wakeSpots) {
-  ready(); g.money = 10; g.player.x = 700; g.player.y = 895;
+  ready(); g.money = 10; Object.assign(g.player, W.spots.road);
   GTK.wake.run(g, 3, s.id);
   const S = g.scene === 'out' ? W : W.interiors[g.scene];
   check('wake spot ' + s.id + ': lands somewhere free', g.scene === (s.scene) && !g.collides(g.player.x, g.player.y, 4), g.scene + ' ' + (g.player.x | 0) + ',' + (g.player.y | 0));
@@ -31,7 +31,7 @@ g.lastWake = 'koulu'; let repeat = false; for (let i = 0; i < 100; i++) if (GTK.
 check('never the same spot twice in a row', !repeat);
 
 // ---- passing out end-to-end ----
-ready(); g.promille = 3.3; g.money = 10; g.player.x = 700; g.player.y = 895;
+ready(); g.promille = 3.3; g.money = 10; Object.assign(g.player, W.spots.road);
 for (let i = 0; i < 900 && g.state !== 'passout'; i++) step(1);
 check('passes out', g.state === 'passout');
 step(60 * 6); talkAll();
@@ -50,8 +50,8 @@ step(120);
 check('Ilpo follows through the door', (g.chasers.length === 1 && g.chasers[0].scene === 'out') || g.state === 'dialog', g.chasers[0] && g.chasers[0].scene);
 talkAll();
 // Escape by distance
-ready(); g.chasers = []; g.player.x = 1500; g.player.y = 895;
-GTK.chase.spawn(g, 'ilpo', { x: 700, y: 895, scene: 'out' }); g.chasers[0].state = 'chase'; g.chasers[0].t = 0;
+ready(); g.chasers = []; Object.assign(g.player, W.spots.crossroad);
+GTK.chase.spawn(g, 'ilpo', { x: W.spots.road.x, y: W.spots.road.y, scene: 'out' }); g.chasers[0].state = 'chase'; g.chasers[0].t = 0;
 GTK.chaserTypes.ilpo.speed = 0; step(60 * 7); GTK.chaserTypes.ilpo.speed = 64;
 check('Ilpo gives up after you outrun him', g.chasers.length === 0);
 

@@ -16,7 +16,7 @@ GTK.critters = (function () {
       g.critters.push({ kind: 'rabbit', x, y, hx: x, hy: y, vx: 0, vy: 0, t: rnd() * 4, hop: 0, face: 1, fleeing: 0, shade: rnd() < 0.3 ? 1 : 0 });
     }
     for (let tries = 0; tries < 800; tries++) {                       // Matti's hen (only visible during her quest)
-      const x = 620 + rnd() * 700, y = 880 + rnd() * 140;
+      const x = 300 + rnd() * 750, y = 555 + rnd() * 190;
       if (spotOk(g, x, y)) { g.critters.push({ kind: 'kana', x, y, vx: 0, vy: 0, t: 0, hop: 0, face: 1, fleeing: 0 }); break; }
     }
     const pond = W.swim.find(s => s.id === 'kirkkolampi');

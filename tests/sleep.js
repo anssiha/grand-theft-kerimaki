@@ -1,5 +1,5 @@
 'use strict';
-// Sleeping off a hangover in Kimmo's bed. Run: node tests/sleep.js
+// Sleeping off a hangover in Rami's bed. Run: node tests/sleep.js
 const h = require('./harness')();
 const { g, GTK, step, press, talkAll, check } = h;
 step(3); press('KeyE'); step(2); talkAll();

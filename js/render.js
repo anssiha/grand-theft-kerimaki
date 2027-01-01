@@ -813,9 +813,16 @@ GTK.render = (function () {
     // Swimming spots
     W.swim.forEach(s => {
       if (s.dirty) {
-        g.fillStyle = '#7a6a42'; g.fillRect(s.x - 3, s.y - 3, s.w + 6, s.h + 6);
-        g.fillStyle = '#5a6a3a'; g.fillRect(s.x, s.y, s.w, s.h);
-        speckle(g, rng, s, ['#6a7a44', '#4a5a2e', '#7a6a3a'], (s.w * s.h) / 40, 3, 1);
+        g.fillStyle = '#8a7a4c'; g.fillRect(s.x - 3, s.y - 3, s.w + 6, s.h + 6);       // muddy bank
+        g.fillStyle = '#587a64'; g.fillRect(s.x, s.y, s.w, s.h);                        // murky water
+        speckle(g, rng, s, ['#6a8f78', '#46685a', '#7a9a7a'], (s.w * s.h) / 30, 4, 1);
+      } else if (s.lake) {
+        // Shallow water that opens into the lake on its east side.
+        g.fillStyle = '#e4d29a'; g.fillRect(s.x - 8, s.y - 6, s.w + 8, s.h + 12);
+        g.fillStyle = '#58a6dc'; g.fillRect(s.x, s.y, s.w, s.h);
+        speckle(g, rng, s, ['#6ab8ec', '#4a96cc'], (s.w * s.h) / 90, 5, 1);
+        g.fillStyle = '#d83a3a'; g.fillRect(s.x + 24, s.y + 10, 3, 3); g.fillRect(s.x + 40, s.y + 84, 3, 3);   // buoys
+        g.fillStyle = '#fff'; g.fillRect(s.x + 25, s.y + 11, 1, 1); g.fillRect(s.x + 41, s.y + 85, 1, 1);
       } else {
         g.fillStyle = '#e4d29a'; g.beginPath(); g.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2 + 12, s.h / 2 + 10, 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#3a8ac4'; g.beginPath(); g.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2); g.fill();
@@ -825,7 +832,20 @@ GTK.render = (function () {
       }
     });
     g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    [['Kirkkolampi (uimaranta)', 850, 520], ['Jouhenjoki (ei uimaan)', 720, 1340], ['Jouhenjoki (ei uimaan)', 1180, 1350]].forEach(([t, x, y]) => {
+    // Bridges over Jouhenjoki: planks with rails
+    W.bridges.forEach(b => {
+      g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(b.x + 2, b.y + 4, b.w, b.h);
+      g.fillStyle = '#7a5a36'; g.fillRect(b.x, b.y, b.w, b.h);
+      const along = b.w >= b.h;
+      for (let i = 0; i < (along ? b.w : b.h); i += 5) {
+        g.fillStyle = (i / 5) % 2 ? '#8a6a42' : '#6e5030';
+        if (along) g.fillRect(b.x + i, b.y + 2, 4, b.h - 4); else g.fillRect(b.x + 2, b.y + i, b.w - 4, 4);
+      }
+      g.fillStyle = '#4a3420';
+      if (along) { g.fillRect(b.x, b.y, b.w, 3); g.fillRect(b.x, b.y + b.h - 3, b.w, 3); } else { g.fillRect(b.x, b.y, 3, b.h); g.fillRect(b.x + b.w - 3, b.y, 3, b.h); }
+    });
+    g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    W.labels.forEach(({ text: t, x, y }) => {
       g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(x - 56, y - 6, 112, 12);
       g.fillStyle = '#f4ecc8'; g.fillText(t, x, y);
     });
@@ -976,7 +996,7 @@ GTK.render = (function () {
     ctx.fillStyle = '#222'; ctx.fillRect(234, 136, 12, 1); ctx.fillRect(234, 139, 8, 1);
   }
 
-  // Kimmo's pike (it is his pillow too) and a floating "Zzz".
+  // Rami's pike (it is his pillow too) and a floating "Zzz".
   function drawPikeInArms(ctx, x, y, t) {
     x = Math.round(x); y = Math.round(y);
     ctx.fillStyle = '#6a8a58'; ctx.beginPath(); ctx.ellipse(x + 1, y - 3, 10, 3, -0.1, 0, Math.PI * 2); ctx.fill();
@@ -1237,7 +1257,7 @@ GTK.render = (function () {
       ctx.fillStyle = '#4a6a2a'; ctx.fillRect(x - 3, y - 26, 6, 4); ctx.fillRect(x - 2, y - 7, 4, 3);
       ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, y - 24, 2, 2); ctx.fillStyle = '#111'; ctx.fillRect(x - 1, y - 23, 1, 1);
       ctx.fillStyle = '#6a8a4a'; ctx.fillRect(x - 8, y - 18 + Math.sin(time * 8) * 2, 5, 2); ctx.fillRect(x + 3, y - 18 - Math.sin(time * 8) * 2, 5, 2);
-    } else if (v.kind === 'kimmo') {
+    } else if (v.kind === 'rami') {
       ctx.fillStyle = '#e8b78a'; ctx.fillRect(x - 3, y - 22, 6, 6); ctx.fillStyle = '#3a2a1a'; ctx.fillRect(x - 3, y - 23, 6, 2);
       ctx.fillStyle = '#e8eef6'; ctx.fillRect(x - 4, y - 16, 8, 10); ctx.fillStyle = '#e8b78a'; ctx.fillRect(x - 3, y - 6, 2, 5); ctx.fillRect(x + 1, y - 6, 2, 5);
       ctx.fillRect(x + 4, y - 20 + Math.sin(time * 7) * 3, 2, 7);   // waving
@@ -1474,5 +1494,5 @@ GTK.render = (function () {
     if (zoom) ctx.restore();
   }
 
-  return { bake, drawScene };
+  return { bake, drawScene, worldImage: () => baked };
 })();

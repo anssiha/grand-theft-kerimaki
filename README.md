@@ -22,8 +22,8 @@ python3 -m http.server 8000
 | J | Open or close the journal (clues and favours) |
 | K | Village map (shows only places you have visited; K again closes it) |
 | Esc | Pause menu: continue, save now, controls help, start over (Esc also closes the journal, map and menus) |
-| P | Phone (call Kimmo and others) |
-| Tab | Switch the HUD arrow between the Kimmo lead and the current favour |
+| P | Phone (call Rami and others) |
+| Tab | Switch the HUD arrow between the Rami lead and the current favour |
 | M | Mute / unmute (there is also a volume slider in the HUD) |
 | C (title screen) | Continue from the autosave |
 
@@ -33,9 +33,9 @@ The game autosaves every few seconds (and when the tab is hidden) to `localStora
 
 ## Goal
 
-You wake up naked on the bathroom floor of Kimmo's flat at 10:00 with a hangover, and your friend Kimmo is gone. Find him.
+You wake up naked on the bathroom floor of your flat at 10:00 with a hangover. Today is a wedding and you are the best man, but sexton Rami, who has the keys of the church, disappeared last night. Find him and open the church.
 
-Dress yourself first (shoes, trousers, shirt), and find the missing door handle (try the fridge). Jouhenjoki is a dirty river: swimming there makes you smell, and Kirkkolampi by the church washes it off. Then ask around: twelve clues are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
+Dress yourself first (shoes, trousers, shirt), and find the missing door handle (try the fridge). The village is small (1500 x 900 px) and circled by a ring road. Jouhenjoki is a dirty river that rises inside the ring and runs through the village into the lake (there are two bridges): wading in it makes you smell, and Kirkkolampi, the beach on the lake, washes it off. Then ask around: twelve clues are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
 
 Money comes from favours and from returning bottles (two bottles = 1 EUR at the shop); pubs sell beer (4 EUR) and shots (2 EUR). Pokkari guards Europub and turns you away if you are too drunk (above 2.5 per mille). The last clue sends you to Nuotiosaari, an island in the north-east bay where Kimmo sleeps by an old campfire. Taisto's old boat has sunk at the end of the pier behind the fish museum: fetch its oars (by the Kirkkolampi beach), buy a plug and tar at Sairasen kauppa, repair it, then row to the island and wake Kimmo. The pizza at Europub is still on the menu, but ordering it ends the game early with the "gave up" ending.
 
@@ -56,7 +56,7 @@ Along the way: three side stories (Sepi's gold tooth, the pike murder, flowers f
 | `js/wake.js` | Passout wake-up spots (`GTK.wakeSpots`, data-driven) |
 | `js/audio.js` | WebAudio synthesis: SFX, engines, dialogue blips, music, drunk filter |
 | `js/critters.js` | Rabbits and ducks |
-| `js/clues.js`, `js/journal.js`, `js/finale.js`, `js/sidequests.js` | The Kimmo clue chain, the journal and menu overlays, the island finale, side stories |
+| `js/clues.js`, `js/journal.js`, `js/finale.js`, `js/sidequests.js` | The Rami clue chain, the journal and menu overlays, the island finale, side stories |
 | `js/boat.js` | The sunken boat, its repair, rowing and Nuotiosaari |
 | `js/clock.js`, `js/events.js`, `js/darts.js`, `js/extras.js`, `js/banter.js` | Time of day and pub closing; random events; darts; endings and achievements; reactive dialogue |
 | `js/touch.js`, `js/save.js` | Touch controls and fullscreen; autosave and continue |
@@ -103,3 +103,12 @@ Bump `CACHE` in `sw.js` if you ever want to force clients to drop their offline 
 - **Drunk effects:** all in `js/effects.js` (screen) and `walk()` / `drive()` in `js/game.js` (controls).
 
 See `DESIGN.md` for the roadmap.
+
+## Dialogue round trip
+
+`dialogs.md` is a Markdown export of all dialogue, meant for editing outside the game.
+
+1. `node tools/dialogs.js export` writes a fresh `dialogs.md` and a snapshot `tools/dialogs.base.md`.
+2. Edit the wording in `dialogs.md` (keep the structure, speaker names and `▸ Sinä: "..."` markers as they are).
+3. `node tools/dialogs.js diff` lists what changed. `node tools/dialogs.js apply` writes every one-to-one wording change back into `js/`. Added or removed lines, new options and lines built from variables are listed for manual handling.
+4. Run `bash tests/all.sh`, then `export` again for a new snapshot.

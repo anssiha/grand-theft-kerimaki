@@ -6,7 +6,7 @@
 // (g.q.vene = 1) the player collects the oars, a plug and tar (g.q.veneAirot / veneTulppa /
 // veneTerva) and repairs it (g.q.vene = 2). Rowing is a movement mode (g.flags.rowing, saved with
 // the flags): the boat may only move on water, so the lake and the bay are the only way to the
-// island where Kimmo sleeps by the campfire. g.flags.boatAt says where the boat is moored:
+// island where Rami sits by the campfire. g.flags.boatAt says where the boat is moored:
 // 'pier' or 'isle'.
 GTK.boat = (function () {
   const W = GTK.world, U = GTK.util, input = GTK.input;
@@ -38,8 +38,9 @@ GTK.boat = (function () {
     const miss = missing(g);
     if (g.q.vene >= 2) return ['Vene kelluu! Hyvä, hyvä. Kunhan ei taas upota. Tuo hauki takaisin, kiitos.'];
     const out = [];
-    if (miss.indexOf('airot') >= 0) out.push('Airot unohdin Kirkkolammen rannalle, uimarannan itäpuolelle.');
-    if (miss.indexOf('tulppa') >= 0 || miss.indexOf('terva') >= 0) out.push('Tulpan ja tervan saa Sirkalta, Sairasen kaupasta. Yhteensä viisi euroa.');
+    if (miss.indexOf('airot') >= 0) out.push('Airot otti Pokkari talteen. Hän ei anna niitä ilman syytä.');
+    if (miss.indexOf('tulppa') >= 0) out.push('Tulppa... se liittyy hauen pyrstöön. Selvitä, kuka haukea on purrut.');
+    if (miss.indexOf('terva') >= 0) out.push('Tervan saa Kostilta, kalakauppiaalta. Opan Saab on osa sitä kauppaa.');
     out.push('Sitten vain laiturin päähän korjaamaan. Puuttuu: ' + miss.join(', ') + '.');
     return out;
   }
@@ -120,24 +121,25 @@ GTK.boat = (function () {
     }
   }
 
-  // The goal arrow and text while Kimmo's whereabouts are known.
+  // The goal arrow and text while Rami's whereabouts are known.
   function objective(g) {
     const q = g.q, pl = g.player;
     const onIsle = U.pointInRect(pl.x, pl.y, { x: W.island.x - 6, y: W.island.y - 6, w: W.island.w + 12, h: W.island.h + 12 });
     if (!q.vene) return null;
     if (q.vene === 1) {
       const miss = missing(g);
+      const n = ' (' + have(g).length + '/3 osaa)';
+      const npcAt = (id) => { const k = g.npcs.find(nn => nn.id === id && nn.scene === 'out'); return k ? { x: k.x, y: k.y } : null; };
+      const doorOf = (id) => { const b = W.buildings.find(bb => bb.id === id); return { x: b.door.x, y: b.y + b.h }; };
       if (miss.indexOf('airot') >= 0) {
-        const o = g.pickups.find(pk => pk.type === 'airot' && pk.alive);
-        return { text: 'Hae Taiston airot Kirkkolammen rannalta (' + have(g).length + '/3 osaa)', target: o ? { x: o.x, y: o.y } : null };
+        const stops = ['reijo', 'ilpo', 'pappi', 'raili', 'matti', 'pokkari'];
+        return { text: 'Airot: Pokkari luopuu niistä, kun kiertävä paketti on perillä' + n, target: npcAt(stops[Math.max(0, Math.min(5, q.paketti || 0))]) };
       }
-      if (miss.length) {
-        const b = W.buildings.find(bb => bb.id === 'kmarket');
-        return { text: 'Osta ' + miss.join(' ja ') + ' Sairasen kaupasta (' + have(g).length + '/3 osaa)', target: { x: b.door.x, y: b.y + b.h } };
-      }
+      if (miss.indexOf('tulppa') >= 0) return { text: 'Tulppa: selvitä Taistolta, kuka puri haukea' + n, target: doorOf('kalamuseo') };
+      if (miss.indexOf('terva') >= 0) return { text: 'Terva: auta Kostia Opan Saabin kanssa' + n, target: npcAt('kosti') };
       return { text: 'Korjaa vene laiturin päässä (museon takana)', target: { x: W.pier.x + W.pier.w - 6, y: W.pier.y + 12 } };
     }
-    if (onIsle) return { text: 'Kimmo nukkuu nuotion ääressä. Mene puhumaan hänelle!', target: { x: 2056, y: 118 } };
+    if (onIsle) return { text: 'Rami istuu nuotion ääressä. Mene puhumaan hänelle!', target: { x: W.campfire.x + 16, y: W.campfire.y + 6 } };
     if (g.flags.rowing) return { text: 'Souda Nuotiosaareen ja rantaudu [E]', target: { x: W.boatIsle.x, y: W.boatIsle.y } };
     if (boatAt(g) === 'isle') return { text: 'Vene on saaressa. Palaa saareen.', target: { x: W.landIsle.x, y: W.landIsle.y } };
     return { text: 'Nouse veneeseen laiturin päässä ja souda Nuotiosaareen', target: { x: W.boat.x - 20, y: W.boat.y } };

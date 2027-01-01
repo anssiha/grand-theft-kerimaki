@@ -13,7 +13,7 @@
 //   after(g)    runs when the dialogue closes (e.g. start a chase)
 GTK.wakeSpots = [
   {
-    id: 'koulu', scene: 'koulu', x: 240, y: 196, weight: 2, vomit: true, near: { x: 680, y: 760, r: 600 },
+    id: 'koulu', scene: 'koulu', x: 240, y: 196, weight: 2, vomit: true, near: { x: 390, y: 440, r: 350 },
     lines: [
       'Heräät kylmältä lattialta. Pulpetit. Liitutaulu. Haju.',
       'Olet oksentanut Kerimäen koulun luokkahuoneen lattialle. Se on yllättävän paljon. Ja yllättävän vihreää.',
@@ -22,16 +22,16 @@ GTK.wakeSpots = [
     after(g) { GTK.chase.spawn(g, 'ilpo', { x: 300, y: 110, scene: 'koulu' }); },
   },
   {
-    id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 1100, y: 760, r: 400 },
+    id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 680, y: 400, r: 250 },
     apply(g) { g.money = Math.max(0, g.money - 2); },
     lines: [
       'Heräät kirkon penkin alta. Katossa kaikuu jotain. Se on sinun kuorsauksesi.',
-      'Kauko katsoo sinua penkistä. Hän ei sano mitään. Hän on nähnyt pahempaakin. Ei ole.',
+      'Joku on peitellyt sinut hymnikirjoilla. Se on ainoa ystävällinen teko koko aamuna.',
       'Kolehtihaarikasta on käyty. Joku pani siihen sinun kahden euron kolikkosi. Kukaan ei muista kuka. Tiedät kuka.',
     ],
   },
   {
-    id: 'ranta', scene: 'out', x: 2262, y: 640, weight: 1, near: { x: 2100, y: 640, r: 500 },
+    id: 'ranta', scene: 'out', x: 1318, y: 642, weight: 1, near: { x: 1250, y: 560, r: 350 },
     apply(g) { g.wetT = 60; },
     lines: [
       'Heräät rannalta. Aallot nuolevat kenkiäsi. Housut on märät. Ne ovat märkiä jostain, mitä et halua selvittää.',
@@ -40,7 +40,7 @@ GTK.wakeSpots = [
     ],
   },
   {
-    id: 'stadion', scene: 'out', x: 1050, y: 1190, weight: 1, near: { x: 1170, y: 1190, r: 400 },
+    id: 'stadion', scene: 'out', x: 700, y: 700, weight: 1, near: { x: 715, y: 660, r: 250 },
     lines: [
       'Heräät stadionin maalissa. Sinulla on verkko päällä. Se sopii sinulle.',
       'Raili seisoo kentän laidalla: "Kuules nuori mies! Mie pyysin sua tekemään palveluksia enkä makaamaan maalissa!"',
@@ -104,7 +104,7 @@ GTK.wakeSpots = [
     ],
   },
   {
-    id: 'harjumaja', scene: 'harjumaja', x: 60, y: 100, weight: 1, near: { x: 200, y: 1250, r: 500 },
+    id: 'harjumaja', scene: 'harjumaja', x: 60, y: 100, weight: 1, near: { x: 110, y: 770, r: 300 },
     apply(g) { g.hangover = Math.max(0, g.hangover - 10); },
     lines: [
       'Heräät Harjumajan punkasta. Joku on peitellyt sinut. Peitto haisee vahalta.',

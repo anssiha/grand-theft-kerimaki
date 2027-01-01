@@ -16,7 +16,7 @@ GTK.fishing = (function () {
     ],
     river: [
       { name: 'ruskea kala', val: 1, w: 4, smell: true }, { name: 'pyöränrengas', val: 0, w: 3, msg: 'Pyöränrengas. Joku on menettänyt jotain isompaakin.' },
-      { name: 'saapas', val: 0, w: 2, msg: 'Toinen saapas. Pari löytyy ehkä Kimmolta.' }, { name: 'kultahammas?', val: 1, w: 1, msg: 'Hammas. Ei se ole kultaa. Mutta se on jonkun.' },
+      { name: 'saapas', val: 0, w: 2, msg: 'Toinen saapas. Pari löytyy ehkä Ramilta.' }, { name: 'kultahammas?', val: 1, w: 1, msg: 'Hammas. Ei se ole kultaa. Mutta se on jonkun.' },
     ],
   };
 
@@ -32,7 +32,9 @@ GTK.fishing = (function () {
     }
     const p = W.pier;
     if (pl.x > p.x - 4 && pl.x < p.x + p.w + 6 && pl.y > p.y - 6 && pl.y < p.y + p.h + 6) return { kind: 'lake', tx: p.x + p.w + 22, ty: p.y + 6 };
-    if (pl.x > 2236 && pl.x < 2276 && (pl.y < 600 || pl.y > 632)) return { kind: 'lake', tx: 2312, ty: pl.y };
+    for (const r of W.lake) {                                        // the open shore, west of the lake
+      if (pl.x > r.x - 40 && pl.x < r.x - 4 && pl.y > r.y + 4 && pl.y < r.y + r.h - 4 && !(pl.y > p.y - 30 && pl.y < p.y + p.h + 30)) return { kind: 'lake', tx: r.x + 36, ty: pl.y };
+    }
     return null;
   }
 

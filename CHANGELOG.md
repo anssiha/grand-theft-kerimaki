@@ -212,3 +212,18 @@
 - Compact HUD on all touch screens (it was only compact indoors); the goal shows just its arrow.
 - `GTK.touch.layout()` measures the black bars beside the 16:9 game. If a bar (minus the notch inset) is at least 56 px wide, `bars-l` moves the HUD into the left bar and `bars-r` moves the buttons into the right bar. Narrower screens keep the overlay layout, with button spacing fixed so the map button no longer touches E.
 - Help text and tests updated (`tests/mobile.js` covers running by stick).
+
+## Phase 35: a compact village
+- The world shrank from 2400 x 1600 to 1500 x 900 px and was re-laid by hand: a ring road, a main street, Jouhenjoki rising from a spring inside the ring and flowing east to the lake (footbridge by the church, road bridge on the ring), the beach (Kirkkolampi) on the lake, the fish museum and harbour pier with the old boat, and Nuotiosaari in the lake nearby. Harjumaja is a walled clearing in the south-west.
+- `world.js` gained `bridges`, `lake`, `labels` and `spots`; the lake is cut from rectangles with `carve()`. The river is a dirty swim zone (wading smells) and bridges do not count as swimming.
+- Tests no longer hard-code coordinates: they use `W.spots` (road, far, lake, pier, bay, ...). `tools/world-map.sh NAME` renders the whole baked world with NPC, pickup and vehicle markers.
+- A few texts mentioning places were updated (Kirkkolampi is now the lake beach, the river runs through the village centre).
+
+## Phase 36: a new plot skeleton (Rami, the sexton)
+- The missing person is now **Rami, the sexton**, who has the keys of the church on the day of a wedding. The player is the best man who left him on Nuotiosaari the night before, "to fetch mustard". Kimmo and Kauko are gone; Kauko became Rami.
+- **Clues** (`clues.js`): ten instead of twelve, in chronological order, all new texts and flashbacks. The Viina-Aaro shot and the Taisto gate are unchanged; the church clue now comes from the vicar on the steps.
+- **Boat parts come from three quests** instead of money and pickups: the package chain gives the oars (the package is now a VHS tape of Pokkari's 1997 karaoke, he hands over the oars he confiscated), the pike-bite quest gives the plug, Opa's Saab gives the tar. Egg refills are free.
+- **Side stories are off** behind `GTK.config.sideQuests` (cat, tooth, flowers, debts, letter, hen, barrels, ring, trunks, board, bells). The code is intact; set the flag to true to bring them back. Tests run with it on by default (`GTK_SIDEQUESTS=0` turns it off); `tests/rami.js` covers the shipped setup.
+- The ending text and achievements are rewritten for Rami; the vicar, phone voicemail, news and banter no longer mention Kimmo.
+- Not done yet (next phases): the Europub prologue, waking in the bathtub with the Puruvesi headline, the church-opening finale, removing money, drunkenness-gated dialogue, new characters (Malinen, Kauppinen, Ridge and Brooke).
+

@@ -94,7 +94,7 @@ GTK.items = {
     name: 'Airot',
     shape: 'oars',
     color: '#a0763c',
-    msg: 'Taiston airot! Niissä on hämähäkinseittiä ja yksi hammasjälki. Nyt puuttuu tulppa ja terva, jos ne eivät vielä ole mukana.',
+    msg: 'Taiston airot! Pokkari on pitänyt niistä hyvää huolta. Nyt puuttuu tulppa ja terva, jos ne eivät vielä ole mukana.',
     apply(g) { g.q.veneAirot = 1; },
   },
   tulppa: {
@@ -115,7 +115,7 @@ GTK.items = {
     name: 'Puhelin',
     shape: 'can',
     color: '#3a3a44',
-    msg: 'Puhelin! Akkua 4 %. Paina P soittaaksesi (ensimmäisenä tietysti Kimmolle).',
+    msg: 'Puhelin! Akkua 4 %. Paina P soittaaksesi (ensimmäisenä tietysti Ramille).',
     apply(g) { g.flags.phone = true; },
   },
   onki: {

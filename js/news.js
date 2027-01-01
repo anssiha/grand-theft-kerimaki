@@ -38,10 +38,10 @@ GTK.news = (function () {
     { id: 'drunk', w: 6, when: (g) => g.promille > 2, text: 'Tilastokeskus: alkoholin kulutus Kerimäellä on tänään ennätyksellistä. Selitystä ei tarvita, ilmeisesti.' },
     { id: 'broke', w: 3, when: (g) => g.money < 2 && g.flags.dressed, text: 'Talousuutiset: kylän pienituloisin on edelleen ihminen, joka kuuntelee tätä. Tilanteen odotetaan jatkuvan.' },
     { id: 'rich', w: 3, when: (g) => g.money >= 40, text: 'Pörssi: yhdellä kyläläisellä on nyt enemmän käteistä kuin kioskilla. Poliisi seuraa tilannetta.' },
-    { id: 'clues', w: 4, when: (g) => GTK.clues.count(g) >= 3, text: 'Kysytty: kuka on Kimmo? Kyläläiset eivät tiedä, mutta kaikki ovat nähneet hänet. Se on tavallista.' },
-    { id: 'kimmo', w: 8, when: (g) => GTK.clues.knowsKimmo(g), text: 'Nuotiosaaren suunnalta kantautuu kuorsausta. Kalamiehet ovat tehneet ilmoituksen. Selitys on saaressa.' },
+    { id: 'clues', w: 4, when: (g) => GTK.clues.count(g) >= 3, text: 'Kysytty: missä on suntio Rami? Kyläläiset eivät tiedä, mutta kaikki ovat nähneet hänet. Se on tavallista.' },
+    { id: 'rami', w: 8, when: (g) => GTK.clues.knowsRami(g), text: 'Nuotiosaaren suunnalta kuuluu huutoa, jossa on sana "sinappi". Kalamiehet ovat tehneet ilmoituksen. Selitys on saaressa.' },
     { id: 'phone', w: 3, when: (g) => (g.q.calls || 0) >= 2, text: 'Teleoperaattori: matkapuhelinverkko kuuluu Kerimäellä hyvin kaikkialla paitsi saunassa. Reijo sanoo, että se on ominaisuus.' },
-    { id: 'flat', w: 6, when: (g) => g.clock < 240 && g.flags.dressed, text: 'Kimmo-niminen mies on ilmoitettu kadonneeksi. Perhe ei ole ilmoittanut. Ilmoituksen teki ovenkahva.' },
+    { id: 'flat', w: 6, when: (g) => g.clock < 240 && g.flags.dressed, text: 'Suntio on ilmoitettu kadonneeksi. Poliisi ei ole huolissaan. Ilmoituksen teki kirkon ovi.' },
     { id: 'naked', w: 5, when: (g) => !g.flags.dressed, text: 'Poliisi muistuttaa: alasti ei saa poistua asunnosta. Se on enemmän suositus kuin laki, mutta naapuri on soittanut.' },
     { id: 'filler1', w: 1, once: false, when: () => true, text: 'Kerimäki, maailman suurin puinen kirkko. Edelleen. Kukaan ei ole yrittänyt isompaa.' },
     { id: 'filler2', w: 1, once: false, when: () => true, text: 'Kuntaliitosta: päätöstä lykätään. Syy: kukaan ei muista, mistä oli kysymys.' },
@@ -80,7 +80,7 @@ GTK.news = (function () {
 
   // pri: higher wins the headline. text(g) returns [headline, body]
   const paperRules = [
-    { pri: 100, when: (g) => GTK.clues.knowsKimmo(g), t: () => ['KIMMO LÖYTYY? SAARELTA KUULUU KUORSAUSTA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
+    { pri: 100, when: (g) => GTK.clues.knowsRami(g), t: () => ['RAMI LÖYTYY? SAARELTA KUULUU HUUTOA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
     { pri: 88, when: (g) => (g.flags.blackouts || 0) > was(g, 'blackouts'), t: () => ['SÄHKÖT KATKESIVAT: KYLÄ PIMEÄNÄ ILLAN AJAN', 'Sähköyhtiö syyttää oravaa. Orava ei kommentoi. Pesonen sanoo, että olut oli joka tapauksessa lämmintä.'] },
     { pri: 90, when: (g) => (g.flags.crashed || 0) > was(g, 'crashed'), t: () => ['MOPOLLA SEINÄÄN: "SE OLI SEINÄN VIKA"', 'Terveyskeskus on tottunut. Helmi pyytää kuljettajia ottamaan huomioon, että seinät eivät väisty.'] },
     { pri: 85, when: (g) => (g.flags.jailed || 0) > was(g, 'jailed'), t: () => ['PUTKA TÄYNNÄ: YKSI VIERAS', 'Mauno kertoo, että yö oli rauhallinen. Vieras nukkui, Mauno nukkui. Selli oli taas auki, kuten aina.'] },
@@ -97,7 +97,7 @@ GTK.news = (function () {
     { pri: 40, when: (g) => delta(g, 'drinks') >= 8, t: (g) => ['KULUTUSENNÄTYS: ' + delta(g, 'drinks') + ' JUOMAA YHDESSÄ PÄIVÄSSÄ', 'Pesonen ei kommentoi, koska kirjaa vain. Tilastokeskus pitää lukua "outona mutta uskottavana".'] },
     { pri: 35, when: (g) => g.stats.maxPromille > 2.5, t: () => ['KERIMÄKI HUMALASSA: KUKAAN EI MUISTA MITÄÄN', 'Silminnäkijät eivät kerro mitään. Tai kertovat, mutta toistavat itseään.'] },
     { pri: 30, when: (g) => GTK.clues.count(g) >= 6, t: () => ['KYSELIJÄ KYLÄLLÄ: ETSITÄÄN KIMMOA', 'Kyläläiset kertovat nähneensä "pitkän, hymyilevän miehen pyyhkeessä". Poliisi ei ole nähnyt ketään, mutta on kuullut kaikesta.'] },
-    { pri: 25, when: (g) => g.flags.dressed && g.day === 1, t: () => ['ALASTON MIES KÄVELI KYLÄLLÄ: "NAAPURI SOITTI"', 'Naapurin mukaan mies kulki ulos Kimmon kämpästä kengät jalassa mutta housut kädessä. Asia on käsitelty.'] },
+    { pri: 25, when: (g) => g.flags.dressed && g.day === 1, t: () => ['ALASTON MIES KÄVELI KYLÄLLÄ: "NAAPURI SOITTI"', 'Naapurin mukaan mies kulki ulos kämpästä kengät jalassa mutta housut kädessä. Asia on käsitelty.'] },
     { pri: 20, when: (g) => raining(g), t: () => ['SADE JATKUU KERIMÄELLÄ', 'Viikon sääennuste: sadetta, sumua, kalan hajua. Sateenvarjoja saa Sairasen kaupasta, mutta niitä ei ole.'] },
     { pri: 0, when: () => true, t: () => [U.pick(['RAUHALLINEN YÖ KERIMÄELLÄ: KALA NOUSI PINTAAN, EI KUKAAN MUU', 'KUNTALIITOSKESKUSTELU JATKUU: PÄÄTÖSTÄ EI TEHTY', 'KIRKKO SEISOO EDELLEEN: "SE ON ISO"', 'UUTISTYHJIÖ: KIRJOITETTU YHDEN KALAN HISTORIA']), 'Toimitus pahoittelee, ettei tapahtunut mitään. Tämä on kylän suurin uutinen kuukauteen.'] },
   ];
@@ -106,7 +106,7 @@ GTK.news = (function () {
     'MYYDÄÄN: Saab 1991, ongelmaton. Munat eivät kuulu kauppaan. Puh. Opa.',
     'LÖYTYNYT: kolmas saapas. Toinen sama. Kysy Jouhenjoelta.',
     'ETSITÄÄN: kukkia (ei hautausmaalta). Palkkio. Matti.',
-    'OSTETAAN: nakkeja, 12 kpl. Kaikki kerralla. Kimmo.',
+    'OSTETAAN: sinappia. Mieluiten nyt. Kysy Tuulalta.',
     'VUOKRATAAN: uimapuku, käytetty kerran. Puh. Uolevi. Ei kysymyksiä.',
     'MYYDÄÄN: tikkataulu, hieman vinossa. Erkko ei halua puhua asiasta.',
     'HUOM: Kirkkolampi on ilmainen. Jouhenjoki ei ole uimapaikka. Sillä on mielipiteitä.',

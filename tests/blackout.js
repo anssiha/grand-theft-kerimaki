@@ -1,5 +1,5 @@
 'use strict';
-// Power cut and Kimmo's locked cupboard. Run: node tests/blackout.js
+// Power cut and Rami's locked cupboard. Run: node tests/blackout.js
 process.env.GTK_BLACKOUT = '1';
 const h = require('./harness')();
 const { g, GTK, step, press, talkAll, check, visit } = h;

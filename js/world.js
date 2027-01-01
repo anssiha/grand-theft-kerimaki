@@ -1,148 +1,176 @@
 'use strict';
 
 // World data. Everything here is plain data: add a building, NPC, pickup or
-// vehicle by adding an entry. Coordinates are world pixels (2400 x 1600).
+// vehicle by adding an entry. Coordinates are world pixels (1500 x 900).
 //
-// Rough layout:
-//   south-west: Harjumaja (start)      centre: church, school
-//   centre-east: Wanha Koira, Europub  south: stadium    far east: lake + fish museum
+// Layout (a compact village):
+//   A ring road runs round the village. Inside it: school, health centre and church in the north,
+//   Wanha Koira and the police station north-east, a main street across the middle, and the shop,
+//   kiosk, stadium and Europub in the south. Jouhenjoki rises from a spring inside the ring, flows east
+//   through the village (footbridge by the church, road bridge on the ring) and empties into the lake.
+//   East of the ring: the beach (Kirkkolampi) and the island Nuotiosaari in the lake, the fish museum and
+//   the harbour pier with the old boat. Harjumaja (the start) is a walled clearing in the south-west.
 GTK.world = (function () {
   const U = GTK.util;
-  const w = 2400, h = 1600;
+  const w = 1500, h = 900;
 
   const roads = [
-    { x: 0,    y: 880,  w: 2280, h: 30 },   // main road (east-west)
-    { x: 480,  y: 880,  w: 30,   h: 520 },  // down to Harjumaja
-    { x: 1400, y: 230,  w: 30,   h: 1370 }, // village road (north-south)
-    { x: 1900, y: 230,  w: 30,   h: 680 },  // to the museum
-    { x: 1085, y: 710,  w: 30,   h: 170 },  // church
-    { x: 665,  y: 700,  w: 30,   h: 180 },  // school
-    { x: 1430, y: 782,  w: 150,  h: 20 },   // Wanha Koira
-    { x: 1430, y: 1112, w: 150,  h: 20 },   // Europub
-    { x: 1930, y: 672,  w: 240,  h: 20 },   // museum
-    { x: 1760, y: 830,  w: 30,   h: 50 },   // police station
+    // ring road
+    { x: 240,  y: 150, w: 890, h: 30 },    // north
+    { x: 240,  y: 750, w: 890, h: 30 },    // south
+    { x: 240,  y: 150, w: 30,  h: 630 },   // west
+    { x: 1100, y: 150, w: 30,  h: 630 },   // east
+    // main street and spurs
+    { x: 270,  y: 530, w: 1030, h: 20 },   // main street, runs on east to the museum and pier
+    { x: 665,  y: 390, w: 30,  h: 140 },   // church (crosses the river on the footbridge)
+    { x: 380,  y: 430, w: 20,  h: 100 },   // school
+    { x: 1000, y: 290, w: 20,  h: 240 },   // police station and Wanha Koira
+    { x: 975,  y: 680, w: 20,  h: 70 },    // Europub
+    { x: 705,  y: 615, w: 20,  h: 25 },    // stadium
   ];
 
   // kind: sand | asphalt | track | field  (walkable, drawn under buildings)
   const ground = [
-    { kind: 'sand',    x: 150,  y: 1130, w: 330, h: 260 }, // Harjumaja sand field (woods to the west)
-    { kind: 'asphalt', x: 580,  y: 700,  w: 200, h: 140 }, // school yard
-    { kind: 'track',   x: 1000, y: 1080, w: 340, h: 220 }, // stadium track
-    { kind: 'field',   x: 1030, y: 1110, w: 280, h: 160 }, // stadium pitch
+    { kind: 'sand',    x: 25,   y: 720, w: 180, h: 140 },  // Harjumaja sand field (woods all round)
+    { kind: 'sand',    x: 1130,  y: 200, w: 95,  h: 190 },  // the beach
+    { kind: 'track',   x: 590,   y: 620, w: 250, h: 115 },  // stadium track
+    { kind: 'field',   x: 610,   y: 635, w: 210, h: 85 },   // stadium pitch
   ];
 
-  // Solid water. The lake runs along the east edge and the north-east bay.
-  // The pier behind the museum (y 604-628) is a gap in the water.
-  // Nuotiosaari ("campfire island") sits in the north-east bay: the bay is built from four
-  // rectangles around the island, so the island itself is walkable land that only a boat reaches.
-  const island = { x: 1970, y: 62, w: 160, h: 88, name: 'Nuotiosaari' };
-  const campfire = { x: 2030, y: 112 };
-  const boatIsle = { x: 2148, y: 108 };      // where the boat waits east of the island
-  const landIsle = { x: 2118, y: 108 };      // where you step ashore
-  const water = [
-    { x: 2280, y: 0,   w: 120, h: 604 },
-    { x: 2280, y: 628, w: 120, h: 972 },
-    { x: 2352, y: 604, w: 48,  h: 24 },     // open water at the end of the pier
-    { x: 1700, y: 0,   w: 700, h: island.y },                                          // bay, north of the island
-    { x: 1700, y: island.y + island.h, w: 700, h: 230 - island.y - island.h },         // bay, south of the island
-    { x: 1700, y: island.y, w: island.x - 1700, h: island.h },                         // bay, west of the island
-    { x: island.x + island.w, y: island.y, w: 2400 - island.x - island.w, h: island.h }, // bay, east of the island
+  // Solid water: the lake along the east edge. The north part reaches further west than the south part.
+  // Holes are cut out of it for the walkable things in the lake: the swimming pocket by the beach,
+  // the pier and the island (Nuotiosaari, which only a boat reaches).
+  const island = { x: 1335, y: 225, w: 120, h: 80, name: 'Nuotiosaari' };
+  const campfire = { x: 1395, y: 268 };
+  const boatIsle = { x: 1473, y: 265 };      // where the boat waits east of the island
+  const landIsle = { x: 1443, y: 265 };      // where you step ashore
+  const pier = { x: 1295, y: 600, w: 120, h: 24 };
+  const boat = { x: 1427, y: 612 };          // the old rowing boat that sank at the end of the pier (and floats again once repaired)
+  // Swimming spots: walkable shallow water (not solid). Jouhenjoki is dirty and makes you smell;
+  // the beach (Kirkkolampi) washes the smell off.
+  const swim = [
+    { id: 'kirkkolampi', name: 'Kirkkolampi', dirty: false, lake: true, x: 1220, y: 250, w: 70, h: 100 },
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 410,  y: 448, w: 50,  h: 42 },    // the spring
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 450,  y: 462, w: 240, h: 22 },
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 680,  y: 457, w: 260, h: 22 },
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 930,  y: 461, w: 250, h: 22 },
+    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 1170, y: 458, w: 60,  h: 22 },
   ];
-  // Chamfered corners: little water notches make the island look less like a rectangle.
+  // Bridges over the river. Standing on one is not swimming.
+  const bridges = [
+    { x: 655,  y: 448, w: 50, h: 40 },     // footbridge by the church
+    { x: 1092, y: 448, w: 46, h: 40 },     // the ring road bridge
+  ];
+  // Rectangles minus holes: used to cut the walkable spots out of the lake.
+  const carve = (r, holes) => {
+    const ys = [r.y, r.y + r.h];
+    holes.forEach(o => { if (o.y > r.y && o.y < r.y + r.h) ys.push(o.y); if (o.y + o.h > r.y && o.y + o.h < r.y + r.h) ys.push(o.y + o.h); });
+    ys.sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i + 1 < ys.length; i++) {
+      const y0 = ys[i], y1 = ys[i + 1];
+      if (y1 <= y0) continue;
+      const cuts = holes.filter(o => o.y < y1 && o.y + o.h > y0).sort((a, b) => a.x - b.x);
+      let x = r.x;
+      cuts.forEach(o => { if (o.x > x) out.push({ x, y: y0, w: o.x - x, h: y1 - y0 }); x = Math.max(x, o.x + o.w); });
+      if (x < r.x + r.w) out.push({ x, y: y0, w: r.x + r.w - x, h: y1 - y0 });
+    }
+    return out;
+  };
+  const holes = [swim[0], island, pier];
+  const water = carve({ x: 1220, y: 0, w: 280, h: 520 }, holes).concat(carve({ x: 1340, y: 520, w: 160, h: 380 }, holes));
+  // Chamfered island corners: little water notches make the island look less like a rectangle.
   [[island.x, island.y], [island.x + island.w - 16, island.y], [island.x, island.y + island.h - 16], [island.x + island.w - 16, island.y + island.h - 16]]
     .forEach(([x, y]) => water.push({ x, y, w: 16, h: 16 }));
-  // Swimming spots: walkable shallow water (not solid). Jouhenjoki is dirty and makes you smell;
-  // Kirkkolampi (the beach by the church) washes the smell off.
-  const swim = [
-    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 520, y: 1352, w: 420, h: 22 },
-    { id: 'jouhenjoki',  name: 'Jouhenjoki',  dirty: true,  x: 920, y: 1362, w: 470, h: 22 },
-    { id: 'kirkkolampi', name: 'Kirkkolampi', dirty: false, x: 790, y: 430,  w: 120, h: 76 },
+  // The two lake rectangles before carving: used to find the shore for fishing.
+  const lake = [{ x: 1220, y: 0, w: 280, h: 520 }, { x: 1340, y: 520, w: 160, h: 380 }];
+  const labels = [
+    { text: 'Kirkkolampi (uimaranta)', x: 1175, y: 236 },
+    { text: 'Jouhenjoki (ei uimaan)', x: 560, y: 473 },
+    { text: 'Jouhenjoki (ei uimaan)', x: 1000, y: 471 },
   ];
-  const pier = { x: 2256, y: 604, w: 96, h: 24 };
-  const boat = { x: 2374, y: 616 };          // the old rowing boat that sank at the end of the pier (and floats again once repaired)
 
   // style: lodge | church | school | stands | house | pub | museum
   // door.x is on the south wall; the door's y is b.y + b.h.
   const buildings = [
-    { id: 'harjumaja', name: 'Harjumaja',   style: 'lodge',  x: 130,  y: 1060, w: 130, h: 70,  wall: '#8a5a32', roof: '#4a3a32', door: { x: 195 }, enter: 'harjumaja' },
-    { id: 'kirkko',    name: 'Kerimäen kirkko', style: 'church', x: 950, y: 450, w: 300, h: 260, wall: '#e8dfc0', roof: '#3f6b4a', door: { x: 1100 }, enter: 'kirkko' },
-    { id: 'koulu',     name: 'Kerimäen koulu', style: 'school', x: 580, y: 600, w: 200, h: 100, wall: '#d8b24a', roof: '#a8442f', door: { x: 680 }, enter: 'koulu' },
-    { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 1000, y: 1040, w: 340, h: 36,  wall: '#555a62', roof: '#b03a2e', door: { x: 1170 }, enter: 'katsomo' },
-    { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 1470, y: 690, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 1550 }, enter: 'koira' },
-    { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 1470, y: 1010, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 1555 }, labelColor: '#ffd84a', enter: 'europub' },
-    { id: 'kmarket',    name: 'Sairasen kauppa', style: 'house', x: 610, y: 940, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 695 }, enter: 'kmarket', labelColor: '#ffffff' },
-    { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 850, y: 800, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 885 }, labelColor: '#ffd84a' },
-    { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 1700, y: 740, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1775 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
-    { id: 'terveyskeskus', name: 'Terveyskeskus', style: 'house', x: 1160, y: 925, w: 150, h: 70, wall: '#eef0ec', roof: '#2f8a7a', door: { x: 1235 }, enter: 'terveyskeskus', labelColor: '#ffffff' },
-    { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 2060, y: 560, w: 190, h: 110, wall: '#9bb7c9', roof: '#456b8a', door: { x: 2150 }, enter: 'kalamuseo' },
+    { id: 'harjumaja', name: 'Harjumaja',   style: 'lodge',  x: 40,   y: 640, w: 130, h: 70,  wall: '#8a5a32', roof: '#4a3a32', door: { x: 105 }, enter: 'harjumaja' },
+    { id: 'kirkko',    name: 'Kerimäen kirkko', style: 'church', x: 560, y: 190, w: 240, h: 200, wall: '#e8dfc0', roof: '#3f6b4a', door: { x: 680 }, enter: 'kirkko' },
+    { id: 'koulu',     name: 'Kerimäen koulu', style: 'school', x: 290, y: 330, w: 200, h: 100, wall: '#d8b24a', roof: '#a8442f', door: { x: 390 }, enter: 'koulu' },
+    { id: 'stadion',   name: 'Stadion',     style: 'stands', x: 590,  y: 585, w: 250, h: 30,  wall: '#555a62', roof: '#b03a2e', door: { x: 715 }, enter: 'katsomo' },
+    { id: 'koira',     name: 'Wanha Koira & Kermakannu', style: 'house', logs: true, x: 830, y: 340, w: 160, h: 90, wall: '#7a5230', roof: '#3b2b22', door: { x: 910 }, enter: 'koira' },
+    { id: 'europub',   name: 'EUROPUB',     style: 'pub',    x: 900,  y: 580, w: 170, h: 100, wall: '#8b3a2f', roof: '#2b2b33', door: { x: 985 }, labelColor: '#ffd84a', enter: 'europub' },
+    { id: 'kmarket',    name: 'Sairasen kauppa', style: 'house', x: 290, y: 580, w: 170, h: 84, wall: '#e8e4d8', roof: '#c8262a', door: { x: 375 }, enter: 'kmarket', labelColor: '#ffffff' },
+    { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 480, y: 600, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 515 }, labelColor: '#ffd84a' },
+    { id: 'poliisi',    name: 'Poliisiasema', style: 'house', x: 910, y: 200, w: 150, h: 90, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 1010 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
+    { id: 'terveyskeskus', name: 'Terveyskeskus', style: 'house', x: 290, y: 210, w: 150, h: 70, wall: '#eef0ec', roof: '#2f8a7a', door: { x: 365 }, enter: 'terveyskeskus', labelColor: '#ffffff' },
+    { id: 'kalamuseo', name: 'Järvikalamuseo', style: 'museum', x: 1145, y: 560, w: 150, h: 90, wall: '#9bb7c9', roof: '#456b8a', door: { x: 1220 }, enter: 'kalamuseo' },
   ];
 
   // Opa's car in the Europub yard (solid, drawn dynamically so it can show egg splats)
-  const car = { x: 1668, y: 1040, w: 58, h: 28 };
+  const car = { x: 1015, y: 706, w: 58, h: 28 };
 
-  const start = { x: 104, y: 1268 };  // on the anthill, in the west woods of Harjumaja
+  const start = { x: 74, y: 841 };  // on the anthill, in the woods of Harjumaja
 
   // Where the arrow points and where the game is won (talk to the bouncer).
-  const goal = { x: 1555, y: 1124 };
+  const goal = { x: 962, y: 704 };
 
   const npcs = [
-    { id: 'reijo',    name: 'Reijo',   x: 330,  y: 1190, shirt: '#2e6f9e', pants: '#3a3a3a', hair: '#bbbbbb' },
-    { id: 'ilpo',     name: 'Ilpo',    x: 740,  y: 765,  shirt: '#2d5d8a', pants: '#2d5d8a', hair: '#4a3a2a', cap: '#2a2a2a' },
-    { id: 'pappi',    name: 'Pappi',   x: 1145, y: 742,  shirt: '#161616', pants: '#161616', hair: '#8a8a8a', collar: true },
-    { id: 'raili',    name: 'Raili',   x: 1368, y: 1180, shirt: '#b0508c', pants: '#6a4a6a', hair: '#e6e6e6' },
-    { id: 'matti',    name: 'Matti',   x: 1585, y: 800,  shirt: '#a0762a', pants: '#3a2f20', hair: '#2a1a0a' },
-    { id: 'hayka',    name: 'Håykkä',  x: 520,  y: 895,  shirt: '#7a4a8a', pants: '#4a3a5a', hair: '#e0e0e0', bike: true, speed: 50,
-      route: [{ x: 520, y: 895 }, { x: 1415, y: 895 }, { x: 1915, y: 895 }, { x: 1915, y: 350 }, { x: 1915, y: 895 }, { x: 1415, y: 895 }, { x: 1415, y: 1300 }, { x: 1415, y: 895 }] },
-    { id: 'kalle',    name: 'Kalle',   x: 2100, y: 702,  shirt: '#2a7a8a', pants: '#2a2a3a', hair: '#7a4a1a' },
-    { id: 'tuula',    name: 'Tuula',   x: 885,  y: 866,  reach: 40, shirt: '#c0562a', pants: '#3a3a3a', hair: '#8a5a2a' },
-    { id: 'lasse',    name: 'Lasse',   x: 1385, y: 1062, shirt: '#2a5a9a', pants: '#2a2a3a', hair: '#cccccc', cap: '#b03a2e', stache: true },
-    { id: 'seppo',    name: 'Seppo',   x: 700,  y: 900,  ambient: true, talk: 'ambient', speed: 28, shirt: '#6a7a3a', pants: '#3a3a2a', hair: '#7a5a2a', intro: ['Seppo. Kävelen tätä tietä päivittäin. Ei syytä. Se on vain tie.'],
-      route: [{ x: 700, y: 900 }, { x: 1380, y: 900 }] },
-    { id: 'aune',     name: 'Aune',    x: 1415, y: 320,  ambient: true, talk: 'ambient', speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Aune. Mie käyn kaupassa. Kauppa on kiinni. Mie käyn silti.'],
-      route: [{ x: 1415, y: 320 }, { x: 1415, y: 860 }] },
-    { id: 'tapio',    name: 'Tapio',   x: 1600, y: 900,  ambient: true, talk: 'ambient', speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.'],
-      route: [{ x: 1600, y: 900 }, { x: 2200, y: 900 }] },
-    // Kimmo sleeps by the campfire on the island. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
+    { id: 'reijo',    name: 'Reijo',   x: 150,  y: 775, shirt: '#2e6f9e', pants: '#3a3a3a', hair: '#bbbbbb' },
+    { id: 'ilpo',     name: 'Ilpo',    x: 430,  y: 440,  shirt: '#2d5d8a', pants: '#2d5d8a', hair: '#4a3a2a', cap: '#2a2a2a' },
+    { id: 'pappi',    name: 'Pappi',   x: 725, y: 422,  shirt: '#161616', pants: '#161616', hair: '#8a8a8a', collar: true },
+    { id: 'raili',    name: 'Raili',   x: 865, y: 600, shirt: '#b0508c', pants: '#6a4a6a', hair: '#e6e6e6' },
+    { id: 'matti',    name: 'Matti',   x: 945, y: 445,  shirt: '#a0762a', pants: '#3a2f20', hair: '#2a1a0a' },
+    { id: 'hayka',    name: 'Håykkä',  x: 255,  y: 765,  shirt: '#7a4a8a', pants: '#4a3a5a', hair: '#e0e0e0', bike: true, speed: 50,
+      route: [{ x: 255, y: 765 }, { x: 255, y: 170 }, { x: 1115, y: 170 }, { x: 1115, y: 765 }, { x: 255, y: 765 }] },
+    { id: 'kalle',    name: 'Kalle',   x: 1170, y: 682,  shirt: '#2a7a8a', pants: '#2a2a3a', hair: '#7a4a1a' },
+    { id: 'tuula',    name: 'Tuula',   x: 515,  y: 666,  reach: 40, shirt: '#c0562a', pants: '#3a3a3a', hair: '#8a5a2a' },
+    { id: 'lasse',    name: 'Lasse',   x: 860, y: 690, shirt: '#2a5a9a', pants: '#2a2a3a', hair: '#cccccc', cap: '#b03a2e', stache: true },
+    { id: 'seppo',    name: 'Seppo',   x: 320,  y: 540,  ambient: true, talk: 'ambient', chat: ['Sie haiset kahvilta ja huonoilta päätöksiltä. Tervetuloa.', 'Tie jatkuu. Mie en välttämättä.', 'Ei mulla oo mitään uutta. Vanhaa on.', 'Hm. Asfaltti on tänään kostea.'], speed: 28, shirt: '#6a7a3a', pants: '#3a3a2a', hair: '#7a5a2a', intro: ['Seppo. Kävelen tätä tietä päivittäin. Ei syytä. Se on vain tie.'],
+      route: [{ x: 320, y: 540 }, { x: 1080, y: 540 }] },
+    { id: 'aune',     name: 'Aune',    x: 255, y: 180,  ambient: true, talk: 'ambient', chat: ['Ovi ei auennu tänäänkään. Ehkä huomenna.', 'Onneks en tarvinnu mitään. Paitsi maitoa.', 'Sirkka varmaan vitsailee taas. Pitää odottaa.', 'No? Ootko menossa sisään? Yritä sieki.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Aune. Mie käyn kaupassa. Kauppa on kiinni. Mie käyn silti.'],
+      route: [{ x: 255, y: 180 }, { x: 255, y: 520 }] },
+    { id: 'tapio',    name: 'Tapio',   x: 1110, y: 540,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.'],
+      route: [{ x: 1110, y: 540 }, { x: 1300, y: 540 }] },
+    // Rami sits by the campfire on the island. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
     // Opa (car owner) walks between his car and the Europub bar; Kosti is owed money for fish. See sidequests.js.
-    { id: 'opa', name: 'Opa', x: 1660, y: 1078, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
-    { id: 'kosti', name: 'Kosti', x: 1700, y: 1140, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
+    { id: 'opa', name: 'Opa', x: 1002, y: 706, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
+    { id: 'kosti', name: 'Kosti', x: 935, y: 722, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
     // Night life (schedule.js hides them by day) and the bride
-    { id: 'tapani', name: 'Tapani', x: 2300, y: 612, talk: 'tapani', ambient: true, barks: ['Kuha puree yöllä.', 'Hss. Kalat kuulevat.', 'Yöllä vesi on ihan eri vesi.'], shirt: '#2a3a2a', pants: '#2a2a2a', hair: '#8a8a8a', cap: '#3a4a2a', stache: true },
-    { id: 'raija', name: 'Raija', x: 1120, y: 770, talk: 'raija', ambient: true, barks: ['Yölenkki on terveellistä.', 'Kuu on tänään liian iso.', 'Älä katso. Mie en oo täällä.'], shirt: '#6a2a6a', pants: '#2a2a3a', hair: '#c8c0b0' },
-    { id: 'unikalle', name: 'Uni-Kalle', x: 640, y: 1052, talk: 'unikalle', ambient: true, barks: ['Zzz... yksi vielä... zzz...', '*kuorsaa penkillä*', 'Ei... mie en... zzz...'], shirt: '#5a4a3a', pants: '#3a3a2a', hair: '#4a3a2a' },
-    { id: 'hilla', name: 'Hilla', x: 1170, y: 738, talk: 'hilla', ambient: true, barks: ['Vihkimiseen on vielä aikaa.', 'Sormus, sormus, sormus...', 'Mie en itke. Mie vain katson tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
-    { id: 'uolevi', name: 'Uolevi', x: 770, y: 520, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
+    { id: 'tapani', name: 'Tapani', x: 1306, y: 642, talk: 'tapani', ambient: true, barks: ['Kuha puree yöllä.', 'Hss. Kalat kuulevat.', 'Yöllä vesi on ihan eri vesi.'], shirt: '#2a3a2a', pants: '#2a2a2a', hair: '#8a8a8a', cap: '#3a4a2a', stache: true },
+    { id: 'raija', name: 'Raija', x: 740, y: 430, talk: 'raija', ambient: true, barks: ['Yölenkki on terveellistä.', 'Kuu on tänään liian iso.', 'Älä katso. Mie en oo täällä.'], shirt: '#6a2a6a', pants: '#2a2a3a', hair: '#c8c0b0' },
+    { id: 'unikalle', name: 'Uni-Kalle', x: 320, y: 692, talk: 'unikalle', ambient: true, barks: ['Zzz... yksi vielä... zzz...', '*kuorsaa penkillä*', 'Ei... mie en... zzz...'], shirt: '#5a4a3a', pants: '#3a3a2a', hair: '#4a3a2a' },
+    { id: 'hilla', name: 'Hilla', x: 750, y: 418, talk: 'hilla', ambient: true, barks: ['Vihkimiseen on vielä aikaa.', 'Sormus, sormus, sormus...', 'Mie en itke. Mie vain katson tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
+    { id: 'uolevi', name: 'Uolevi', x: 1170, y: 300, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
       intro: ['Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.'] },
-    { id: 'kimmo', name: 'Kimmo', scene: 'hidden', talk: 'kimmo', ambient: true, barks: ['Zzz...', 'Zzzzz...', '*kuorsaa*', 'Hauki... ei... ei...'], x: 2056, y: 118, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
-    { id: 'pokkari',  name: 'Pokkari', x: 1532, y: 1126, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
+    { id: 'rami', name: 'Rami', scene: 'hidden', talk: 'rami', ambient: true, barks: ['Kuus tuntia...', 'Sinappia...', 'Hauki ei puhu takasin.'], x: 1411, y: 276, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
+    { id: 'pokkari',  name: 'Pokkari', x: 962, y: 704, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
   ];
 
   const pickups = [
     // Bottles are scattered over the village further down (see "Bottles").
     // Booze: gets you drunk early, which is half the game
-    { type: 'olut',    x: 360,  y: 1160 }, { type: 'lonkero', x: 500,  y: 1000 },
-    { type: 'olut',    x: 560,  y: 895  }, { type: 'olut',    x: 1250, y: 780  },
-    { type: 'olut',    x: 1180, y: 1230 }, { type: 'olut',    x: 1415, y: 1060 },
-    { type: 'kossu',   x: 1100, y: 432  },
+    { type: 'olut',    x: 130,  y: 790 }, { type: 'lonkero', x: 300,  y: 720 },
+    { type: 'olut',    x: 460,  y: 512 }, { type: 'olut',    x: 790,  y: 420 },
+    { type: 'olut',    x: 880,  y: 728 }, { type: 'olut',    x: 860,  y: 562 },
+    { type: 'kossu',   x: 540,  y: 172 },
     // Hangover cure
-    { type: 'kahvi',   x: 1100, y: 960  },
+    { type: 'kahvi',   x: 700,  y: 562 },
     // Clothes. Harjumaja is sealed until all three are found (the shirt is in the lodge).
     // Quest item: only visible while Raili's cat quest is active
-    { type: 'kissa',   x: 1075, y: 1022, needs: { q: 'kissa', v: 1 } },
-    { type: 'onki',    x: 775, y: 548 },
-    { type: 'airot',   x: 935, y: 498, needs: { q: 'vene', v: 1 } },       // Taisto's oars, left by the Kirkkolampi beach
-    { type: 'hammas',  x: 1460, y: 1090, needs: { q: 'hammas', v: 1 } },
-    { type: 'kukat',   x: 300,  y: 1090, needs: { q: 'kukat', v: 1 } },
-    { type: 'tynnyri', x: 930, y: 1195, needs: { q: 'tynnyri', v: 1 } },
-    { type: 'tynnyri', x: 1260, y: 1240, needs: { q: 'tynnyri', v: 1 } },
-    { type: 'tynnyri', x: 520,  y: 760,  needs: { q: 'tynnyri', v: 1 } },
-    { type: 'uimahousut', x: 760, y: 1363, needs: { q: 'uimahousut', v: 1 } },
+    { type: 'kissa',   x: 700,  y: 566, needs: { q: 'kissa', v: 1 } },
+    { type: 'onki',    x: 1150, y: 360 },
+    { type: 'hammas',  x: 870,  y: 700, needs: { q: 'hammas', v: 1 } },
+    { type: 'kukat',   x: 100,  y: 790, needs: { q: 'kukat', v: 1 } },
+    { type: 'tynnyri', x: 800,  y: 735, needs: { q: 'tynnyri', v: 1 } },
+    { type: 'tynnyri', x: 1160, y: 710, needs: { q: 'tynnyri', v: 1 } },
+    { type: 'tynnyri', x: 620,  y: 168, needs: { q: 'tynnyri', v: 1 } },
+    { type: 'uimahousut', x: 820, y: 468, needs: { q: 'uimahousut', v: 1 } },
   ];
 
   const vehicles = [
-    { type: 'mopo',     x: 545, y: 1080, h: Math.PI / 2 },
-    { type: 'traktori', x: 880, y: 960,  h: 0 },
-    { type: 'pyora',    x: 440, y: 935,  h: 0 },
+    { type: 'mopo',     x: 254, y: 660, h: Math.PI / 2 },
+    { type: 'traktori', x: 520, y: 690, h: 0 },
+    { type: 'pyora',    x: 300, y: 560, h: 0 },
   ];
 
 
@@ -150,14 +178,14 @@ GTK.world = (function () {
   // You wake up naked in an anthill. The woods around the sand field are
   // impassable until you have shoes, trousers and a shirt; then the east gate
   // (thicket) opens.
-  const harju = { x: 60, y: 1040, w: 410, h: 380 };
+  const harju = { x: 20, y: 600, w: 195, h: 270 };
   const harjuWalls = [
-    { x: 50,  y: 1030, w: 10,  h: 400 },  // west
-    { x: 50,  y: 1030, w: 430, h: 10 },   // north
-    { x: 50,  y: 1420, w: 430, h: 10 },   // south
+    { x: 10,  y: 590, w: 10,  h: 290 },   // west
+    { x: 10,  y: 590, w: 210, h: 10 },    // north
+    { x: 10,  y: 870, w: 210, h: 10 },    // south
   ];
-  const gate = { x: 470, y: 1030, w: 10, h: 400 };  // east, opens when dressed
-  const anthill = { x: 100, y: 1262 };
+  const gate = { x: 212, y: 590, w: 10, h: 290 };  // east, opens when dressed
+  const anthill = { x: 70, y: 835 };
 
   // ---- Interiors ---------------------------------------------------------
   const std = () => ({
@@ -218,18 +246,18 @@ GTK.world = (function () {
         { id: 'sepi',    name: 'Sepi',    x: 225, y: 104, seated: true, shirt: '#7a2a2a', pants: '#222222', hair: '#2a1a0a', goatee: true, scale: 0.9 },
         { id: 'erkko',   name: 'Erkko',   x: 322, y: 178, shirt: '#3a3a4a', pants: '#2a3a5a', hair: '#d9a577', scale: 1.3 },
         // Regulars: ambient patrons who chat when talked to and bark when you pass
-        { id: 'jorma', name: 'Jorma', x: 75, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#4a6a8a', pants: '#2a2a3a', hair: '#8a8a8a',
+        { id: 'jorma', name: 'Jorma', x: 75, y: 104, seated: true, ambient: true, talk: 'ambient', chat: ['Hmm. Ässä.', 'Kukaan ei huijaa, ku on yksin. Paitsi mie.', 'Tää on sentään pelkkää urheilua.', 'Pahus. Hävisin taas ittelleni.'], shirt: '#4a6a8a', pants: '#2a2a3a', hair: '#8a8a8a',
           intro: ['Jorma. Mie pelaan korttia itseäni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Hmm. Ässä.', 'Kukaan ei huijaa, kun on yksin. Paitsi mie.', 'Tämä on sentään pelkkää urheilua.'] },
         { id: 'marketta', name: 'Marketta', x: 125, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#9a4a6a', pants: '#3a3a4a', hair: '#d8d8c8',
-          intro: ['Marketta. Mie käyn täällä joka päivä kello neljä. Se on mun terapiapäivä. Pesonen on terapeutti. Hän ei tiedä sitä.'], barks: ['Yksi pieni vielä.', 'Pesonen, sie oot ihmisen paras ystävä.', 'Mie en oo humalassa. Mie oon vain ilmava.'] },
+          intro: ['Marketta. Käyn täällä joka päivä neljältä terapiassa. Pesonen ei vaan oo vielä hoksannu olevansa terapeutti.'], barks: ['Yksi pieni vielä.', 'Pesonen, sie oot ihmisen paras ystävä.', 'Mie en oo humalassa. Mie oon vaan ilmava.'] },
         { id: 'reino', name: 'Reino', x: 84, y: 180, seated: true, ambient: true, talk: 'ambient', shirt: '#6a5a3a', pants: '#2a2a2a', hair: '#5a4a3a',
-          intro: ['Reino. Mie tulin tänne hakemaan tupakkaa. Tää on pubi. Mie tulen aina väärään paikkaan. Se on mun lahjakkuus.'], barks: ['Tupakkaa en saanut. Sain olutta. Se on lähes sama.', 'Kello on kohta jotain.', 'Hyvä biisi. Aina sama.'] },
-        { id: 'lea', name: 'Lea', x: 264, y: 180, seated: true, ambient: true, talk: 'ambient', shirt: '#3a8a6a', pants: '#3a3a5a', hair: '#c8a050',
-          intro: ['Lea. Mie odotan Reinoa. Hän istuu tuolla. Ei hän tiedä sitä. Se on kolmas vuosi.'], barks: ['Ihan sama, mie oon täällä.', 'Älä katso mua. Katso taulua.', 'Pesonen, yksi lisää, ja sano Reinolle, että mie oon kiireinen.'] },
+          intro: ['Reino. Mie tulin tänne hakemaan tupakkaa. Tää on pubi. Mie tuun aina väärään paikkaan. Se on mun erikoisala.'], barks: ['Tupakkaa en saanu. Sain kaljaa. Melekeen sama.', 'Kello on kohta jotain.', 'Hyvä biisi. Aina sama.'] },
+        { id: 'lea', name: 'Lea', x: 264, y: 180, seated: true, ambient: true, talk: 'ambient', chat: ['Älä kato mua. Kato taulua.', 'Pesonen, yks lisää, ja sano Reinolle että mie oon kiireinen.', 'Ihan sama, mie oon täällä.', 'Ei se vieläkään huomannu.'], shirt: '#3a8a6a', pants: '#3a3a5a', hair: '#c8a050',
+          intro: ['Lea. Mie ootan Reinoa. Se istuu tuossa selän takana. Kolmatta vuotta mennään.'], barks: ['Ihan sama, mie oon täällä.', 'Älä katso mua. Katso taulua.', 'Pesonen, yksi lisää, ja sano Reinolle, että mie oon kiireinen.'] },
         { id: 'veijo', name: 'Veijo', x: 330, y: 224, ambient: true, talk: 'ambient', shirt: '#8a3a3a', pants: '#2a2a4a', hair: '#2a1a0a', stache: true,
-          intro: ['Veijo. Mie odotan biljardivuoroa. Erkko pelaa yksin. Se on pelannut samaa peliä kolme päivää. Mie odotan.'], barks: ['Seuraava vuoro. Tai ylihuomenna.', 'Erkko, sie et voi pelata mustalla ja valkoisella.', 'Mie oon ylpeä odottaja.'] },
+          intro: ['Veijo. Mie odotan biljardivuoroa. Erkko pelaa yksin. Se on pelannu samaa peliä kolme päivää. Mie odotan.'], barks: ['Seuraava vuoro. Tai ylihuomenna.', 'Erkko, sie et voi pelata mustalla ja valkoisella.', 'Mie oon ylpeä odottaja.'] },
         { id: 'aino', name: 'Aino', x: 184, y: 224, seated: true, ambient: true, talk: 'ambient', shirt: '#c08a3a', pants: '#3a2a2a', hair: '#7a3a1a',
-          intro: ['Aino. Mie oon kyläkirjailija. Kirjoitan kirjaa kylän asukkaista. Sinä olet luku seitsemän. "Se, joka ei muista." Hyvä nimi.'], barks: ['Tämä menee kirjaan.', 'Hmm. Hyvä repliikki. Kirjoitan sen muistiin.', 'Älä liiku, mie luonnostelen sua.'] },
+          intro: ['Aino. Mie oon kyläkirjailija. Kirjoitan kirjaa kylän asukkaista. Sie oot luku seitsemän. "Se, joka ei muista." Hyvä nimi.'], barks: ['Tämä menee kirjaan.', 'Hmm. Hyvä repliikki. Kirjoitan sen muistiin.', 'Älä liiku, mie luonnostelen sua.'] },
       ],
       pickups: [
         { type: 'olut',  x: 205, y: 160 },
@@ -262,12 +290,12 @@ GTK.world = (function () {
       npcs: [
         { id: 'pirkko', name: 'Pirkko', x: 110, y: 72, reach: 42, shirt: '#b04a6a', pants: '#2a2a3a', hair: '#c8742a' },
         { id: 'aaro', name: 'Viina-Aaro', x: 338, y: 176, seated: true, shirt: '#5a4a2a', pants: '#2a2a2a', hair: '#3a2a1a', stache: true },
-        { id: 'toivo', name: 'Toivo', x: 110, y: 192, seated: true, ambient: true, talk: 'ambient', shirt: '#4a5a7a', pants: '#2a2a2a', hair: '#9a9a9a', stache: true,
+        { id: 'toivo', name: 'Toivo', x: 110, y: 192, seated: true, ambient: true, talk: 'ambient', chat: ['Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.', 'Rymy ei syö mitään. Siksi se on niin pitkäikäinen.', 'Hyvä poika. Ei, ei sie. Koira.', 'Se on pysyny paikallaan koko päivän. Hyvä.'], shirt: '#4a5a7a', pants: '#2a2a2a', hair: '#9a9a9a', stache: true,
           intro: ['Toivo. Mie oon koiran vartija. Koira on täytetty. Se ei karkaa. Mutta mie vartioin silti, ihan varmuuden vuoksi.'], barks: ['Hyvä poika. Ei, ei sinä. Koira.', 'Rymy ei syö mitään. Siksi se on niin pitkäikäinen.', 'Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.'] },
         { id: 'hilkka', name: 'Hilkka', x: 150, y: 192, seated: true, ambient: true, talk: 'ambient', shirt: '#8a5a8a', pants: '#3a3a3a', hair: '#e8e0d0',
-          intro: ['Hilkka. Mie tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täällä kuulee kaiken ennen kuin se on tapahtunut.'], barks: ['Hiljaa. Kuuntelen.', 'Se Pokkarin nalle... no, ei mitään.', 'Hyvä juoru ei vanhene.'] },
-        { id: 'osmo', name: 'Osmo', x: 240, y: 240, seated: true, ambient: true, talk: 'ambient', shirt: '#6a7a4a', pants: '#2a3a2a', hair: '#4a3a2a',
-          intro: ['Osmo. Mie istun tässä, koska tuolit ovat ilmaisia. Kaljakin olisi, mutta se maksaa. Joten mie istun.'], barks: ['Istua on hienoa.', 'Ei kukaan nouse ylös ilman syytä.', 'Joku pyöräilee ulkona. Häiritsevää.'] },
+          intro: ['Hilkka. Mie tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täällä kuulee kaiken ennen ku se on tapahtunu.'], barks: ['Hiljaa. Kuuntelen.', 'Se Pokkarin nalle... no, ei mitään.', 'Hyvä juoru ei vanhene.'] },
+        { id: 'osmo', name: 'Osmo', x: 240, y: 240, seated: true, ambient: true, talk: 'ambient', chat: ['Ei kukaan nouse ylös ilman syytä.', 'Joku pyöräilee ulkona. Häiritsevää.', 'Istua on hienoa.', 'Tää tuoli ei petä.'], shirt: '#6a7a4a', pants: '#2a3a2a', hair: '#4a3a2a',
+          intro: ['Osmo. Istun tässä ku tuolit on ilmasia. Kalja maksaa, nii mie vaan istun.'], barks: ['Istua on hienoa.', 'Ei kukaan nouse ylös ilman syytä.', 'Joku pyöräilee ulkona. Häiritsevää.'] },
       ],
       pickups: [
         { type: 'olut',  x: 305, y: 172 },
@@ -291,9 +319,7 @@ GTK.world = (function () {
       props: [
         { id: 'kello', label: 'Kellonnuora', x: 82, y: 240 },
       ],
-      npcs: [
-        { id: 'kauko', name: 'Kauko', x: 120, y: 158, seated: true, shirt: '#4a4a5a', pants: '#2a2a2a', hair: '#9a9a9a' },
-      ],
+      npcs: [],
       pickups: [
         { type: 'kahvi', x: 100, y: 228 },
         { type: 'kossu', x: 240, y: 90 },
@@ -445,7 +471,7 @@ GTK.world = (function () {
     // The flat where the game starts. One small room, shown zoomed in (zoom 1.8 around the
     // screen centre); everything outside the room rectangle is black and solid.
     asunto: {
-      id: 'asunto', name: 'Kimmon kämppä', w: 480, h: 270, zoom: 1.8,
+      id: 'asunto', name: 'Kämppä', w: 480, h: 270, zoom: 1.8,
       room: { x: 108, y: 60, w: 264, h: 150 },
       spawn: { x: 150, y: 104 },
       exit: { x: 222, y: 212, w: 36, h: 14 },
@@ -477,7 +503,7 @@ GTK.world = (function () {
         { id: 'poyta',     label: 'Pöytä', x: 264, y: 178 },
         { id: 'sanky',     label: 'Sänky', x: 330, y: 212 },
         { id: 'ovi',       label: 'Ulko-ovi', x: 240, y: 204 },
-        { id: 'kaappi',    label: 'Kimmon kaappi', x: 332, y: 112 },
+        { id: 'kaappi',    label: 'Lukittu kaappi', x: 332, y: 112 },
       ],
       npcs: [],
       pickups: [
@@ -532,16 +558,17 @@ GTK.world = (function () {
   // Empty bottles lie around the village. Two of them are worth 1 EUR at the
   // Sairasen kauppa bottle machine. Spots are drawn from zones, away from walls.
   const bottleZones = [
-    { x: 520,  y: 850, w: 700,  h: 90,  n: 4 },    // main road, west
-    { x: 1250, y: 850, w: 1000, h: 90,  n: 4 },    // main road, east
-    { x: 1370, y: 300, w: 90,   h: 540, n: 3 },    // village road, north
-    { x: 1370, y: 930, w: 90,   h: 600, n: 3 },    // village road, south
-    { x: 980,  y: 1020, w: 380, h: 300, n: 2 },    // around the stadium
-    { x: 930,  y: 710, w: 340,  h: 80,  n: 2 },    // church yard
-    { x: 560,  y: 700, w: 260,  h: 130, n: 2 },    // school yard
-    { x: 160,  y: 1140, w: 300, h: 240, n: 2 },    // Harjumaja sand field
-    { x: 2170, y: 300, w: 100,  h: 1100, n: 3 },   // lake shore
-    { x: 1450, y: 1130, w: 250, h: 150, n: 1 },    // behind the pub
+    { x: 290,  y: 532, w: 780, h: 16,  n: 4 },    // main street
+    { x: 290,  y: 752, w: 780, h: 26,  n: 4 },    // ring road, south
+    { x: 290,  y: 152, w: 800, h: 26,  n: 3 },    // ring road, north
+    { x: 1110, y: 200, w: 10,  h: 540, n: 2 },    // ring road, east
+    { x: 1135, y: 205, w: 80,  h: 180, n: 3 },    // the beach
+    { x: 600,  y: 625, w: 230,  h: 100, n: 2 },   // around the stadium
+    { x: 560,  y: 395, w: 250, h: 50,  n: 2 },    // church yard
+    { x: 300,  y: 435, w: 200, h: 24,  n: 2 },    // school yard
+    { x: 30,   y: 730, w: 170, h: 120, n: 2 },    // Harjumaja sand field
+    { x: 1150, y: 660, w: 160, h: 70,  n: 2 },    // museum yard
+    { x: 880,  y: 690, w: 180, h: 50,  n: 1 },    // in front of the pub
   ];
   const brnd = U.rng(5150);
   const bottleSpots = [];
@@ -577,10 +604,12 @@ GTK.world = (function () {
   const trees = [];
   const rnd = U.rng(20241230);
   const kinds = ['kuusi', 'kuusi', 'koivu', 'manty'];
-  for (let tries = 0; tries < 6000 && trees.length < 520; tries++) {
+  for (let tries = 0; tries < 6000 && trees.length < 230; tries++) {
     const x = 12 + rnd() * (w - 24);
     const y = 24 + rnd() * (h - 36);
     let ok = true;
+    // Inside the ring road the village is mostly open: only a third of the tries keep a tree.
+    if (x > 270 && x < 1100 && y > 180 && y < 750 && rnd() > 0.33) continue;
     for (const k of keep) {
       if (U.pointInRect(x, y, k)) { ok = false; break; }
     }
@@ -601,13 +630,13 @@ GTK.world = (function () {
       trees.push({ x, y: y + 6, kind: rnd() < 0.7 ? 'kuusi' : 'koivu', s: 1.0 + rnd() * 0.3, wall: true, gate: !!gateTree });
     }
   };
-  ring(52, 1034, 52, 1428);
-  ring(52, 1034, 478, 1034);
-  ring(52, 1424, 478, 1424);
-  ring(474, 1034, 474, 1428, true);
+  ring(14, 594, 14, 876);
+  ring(14, 594, 218, 594);
+  ring(14, 874, 218, 874);
+  ring(214, 594, 214, 878, true);
   // Thick grove in the west strip of Harjumaja, with a clearing for the anthill.
   for (let tries = 0; tries < 900; tries++) {
-    const x = 66 + rnd() * 80, y = 1048 + rnd() * 368;
+    const x = 26 + rnd() * 34, y = 610 + rnd() * 250;
     if (Math.hypot(x - anthill.x, (y - anthill.y) * 1.3) < 44) continue;
     if (pickups.some(p => Math.abs(p.x - x) < 14 && Math.abs(p.y - y) < 14)) continue;
     if (U.pointInRect(x, y, pad(buildings.find(b => b.id === 'harjumaja'), 16, 30))) continue;
@@ -615,9 +644,18 @@ GTK.world = (function () {
     trees.push({ x, y, kind: rnd() < 0.7 ? 'kuusi' : 'koivu', s: 0.9 + rnd() * 0.4 });
   }
   // A few trees on Nuotiosaari, around the edges so the campfire clearing stays open.
-  [[1992, 84, 'kuusi', 1.1], [2010, 74, 'koivu', 1.0], [2040, 72, 'kuusi', 1.2], [2070, 78, 'manty', 1.0], [1990, 128, 'koivu', 1.1], [2012, 140, 'kuusi', 1.0], [2096, 76, 'kuusi', 1.1], [2100, 138, 'koivu', 1.0]]
+  [[1350, 248, 'kuusi', 1.1], [1370, 236, 'koivu', 1.0], [1402, 234, 'kuusi', 1.2], [1430, 240, 'manty', 1.0], [1358, 292, 'koivu', 1.1], [1380, 297, 'kuusi', 1.0], [1438, 236, 'kuusi', 1.1], [1430, 296, 'koivu', 1.0]]
     .forEach(([x, y, kind, s]) => trees.push({ x, y, kind, s }));
   trees.forEach(t => { if (!t.wall) solids.push({ x: t.x - 3, y: t.y - 4, w: 6, h: 5 }); });
 
-  return { w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, island, campfire, boatIsle, landIsle, swim, car };
+  // Named open spots for tests and scripted teleports, so that a change to the village layout only
+  // needs these points moved. road/road2: a straight stretch of road with clear road on both sides.
+  // far: empty ground away from every NPC. crossroad: by the pub road. lake/pier/bay: water edge spots.
+  const spots = {
+    road: { x: 400, y: 540 }, road2: { x: 500, y: 540 }, far: { x: 40, y: 40 }, crossroad: { x: 985, y: 540 },
+    lake: { x: 1325, y: 700 }, pier: { x: 1350, y: 612 }, bay: { x: 1400, y: 120 }, woods: { x: 150, y: 300 },
+    harjuGate: { x: 195, y: 790 },
+  };
+
+  return { spots, w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, island, campfire, boatIsle, landIsle, swim, bridges, lake, labels, car };
 })();

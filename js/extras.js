@@ -10,9 +10,9 @@ GTK.extras = (function () {
   const U = GTK.util;
 
   const endings = {
-    kimmo: { title: 'KIMMO LÖYTYI', tag: 'Kimmo löytyi Nuotiosaaresta. Hauki oli mukana.' },
-    pizza: { title: 'PITSA JA OLUT', tag: 'Pitsa oli hyvää. Kimmoa ei löytynyt, mutta ei häntä kukaan oikeastaan kaivannut. Paitsi Pokkari.' },
-    nalle: { title: 'PITSA, OLUT JA NALLE', tag: 'Pokkari nyyhkii tiskin vieressä. Nalle-Pekka istuu pöydässä ja syö ananasta. Kukaan ei kysy mitään.' },
+    rami: { title: 'RAMI LÖYTYI', tag: 'Rami löytyi Nuotiosaaresta. Hauki oli mukana.' },
+    pizza: { title: 'PITSA JA OLUT', tag: 'Pitsa oli hyvää. Ramia ei löytynyt, kirkon ovet jäivät kiinni ja häät pidettiin pihalla. Morsian ei puhu sinulle enää.' },
+    nalle: { title: 'PITSA, OLUT JA KARAOKE', tag: 'Pokkari nyyhkii tiskin vieressä. Autiotalon karaokekasetti pyörii jukeboksissa. Kirkon ovet ovat yhä kiinni, mutta kukaan ei kysy mitään.' },
     putka: { title: 'VAKITUINEN ASUKAS', tag: 'Mauno antoi sinulle avaimen. Putka on nyt koti. Televisiota ei saa käyttää, mutta sängyn saa.' },
     jarvi: { title: 'LÄHES KALA', tag: 'Heräsit rannalta, tai niin luulit. Taisto nosti sinut verkostaan ja kutsui sinua ahveneksi. Se tuntui kunnialta.' },
   };
@@ -38,7 +38,7 @@ GTK.extras = (function () {
     { id: 'jänis2',   name: 'Valitettava tapaus',   desc: 'Aja jäniksen yli.',                     test: () => g.stats.roadkill > 0 },
     { id: 'kämppä',   name: 'Nopea lähtijä',        desc: 'Pääse ulos kämpästä alle 90 sekunnissa.', test: () => g.flags.fastExit },
     { id: 'uimahousut', name: 'Uimahousujen pelastaja', desc: 'Pelasta Uolevin uimahousut joesta.', test: () => g.q.uimahousut >= 3 },
-    { id: 'kaappi',    name: 'Kimmon salaisuus',     desc: 'Avaa Kimmon lukittu kaappi.',           test: () => g.flags.kaappi },
+    { id: 'kaappi',    name: 'Bestmanin salaisuus',   desc: 'Avaa oma lukittu kaappi.',           test: () => g.flags.kaappi },
     { id: 'sahkokatko', name: 'Pimeän kylän asukas', desc: 'Selviä sähkökatkosta.',                 test: () => (g.flags.blackouts || 0) >= 1 },
     { id: 'pokkariystava', name: 'Pokkarin kaveri',   desc: 'Pokkari antaa sinulle ystävän piikin.',  test: () => g.q.pokkari >= 3 },
     { id: 'kana',     name: 'Kanankuiskaaja',       desc: 'Saa Maija-kana kiinni kävelemällä.',    test: () => g.q.kana >= 3 },
@@ -53,7 +53,7 @@ GTK.extras = (function () {
     { id: 'mopped',   name: 'Lattianpesijä',        desc: 'Pese koulun lattia Ilpon silmien alla.', test: () => g.flags.mopped > 0 },
     { id: 'nakit',    name: 'Nakkifriikki',         desc: 'Osta 5 nakkia Tuulalta.',               test: () => { const t = g.npcs.find(n => n.id === 'tuula'); return t && t.flags.sold >= 5; } },
     { id: 'paketti',  name: 'Postimies Pat',        desc: 'Vie paketti perille asti.',             test: () => g.q.paketti === 6 },
-    { id: 'salaisuus',name: 'Nalle-Pekan ystävä',   desc: 'Opi Pokkarin salaisuus.',               test: () => g.flags.knowsSecret },
+    { id: 'salaisuus',name: 'Autiotalon ystävä',     desc: 'Opi Pokkarin salaisuus.',               test: () => g.flags.knowsSecret },
     { id: 'juoru',    name: 'Håykän uskottu',       desc: 'Kuule 4 eri juorua Håykältä.',               test: () => { const h = g.npcs.find(n => n.id === 'hayka'); return h && h.flags.told && Object.keys(h.flags.told).length >= 4; } },
     { id: 'pohatta',  name: 'Kylän pohatta',        desc: 'Kanna mukana 50 €.',                    test: () => g.money >= 50 },
     { id: 'kello',    name: 'Kellonsoittaja',       desc: 'Soita kirkonkellot.',                   test: () => g.q.kello === 3 },
@@ -61,13 +61,13 @@ GTK.extras = (function () {
     { id: 'päivä2',   name: 'Toinen päivä',         desc: 'Elä yli ensimmäisen yön.',              test: () => g.day >= 2 },
     { id: 'poliisi',  name: 'Poliisin tuttu',       desc: 'Saa sakko Jarilta.',                    test: () => (g.stats.fines || 0) > 0 },
     { id: 'pikaruoka',name: 'Pikaruoka',            desc: 'Voita peli alle 8 minuutissa.',         win: (ctx) => ctx.secs < 480 && ctx.kind !== 'putka' && ctx.kind !== 'jarvi' },
-    { id: 'selvin',   name: 'Selvin päin',          desc: 'Voita peli alle 0,3 promillella.',      win: (ctx) => g.promille < 0.3 && (ctx.kind === 'pizza' || ctx.kind === 'nalle' || ctx.kind === 'kimmo') },
-    { id: 'järkky',   name: 'Täysillä perille',     desc: 'Voita peli yli 2 promillella.',         win: (ctx) => g.promille > 2 && (ctx.kind === 'pizza' || ctx.kind === 'nalle' || ctx.kind === 'kimmo') },
-    { id: 'loppu2',   name: 'Vaihtoehtoinen loppu', desc: 'Näe jokin muu loppu kuin Kimmon löytyminen.', win: (ctx) => ctx.kind !== 'kimmo' },
-    { id: 'kimmo',    name: 'Löysit Kimmon',        desc: 'Löydä Kimmo Nuotiosaaresta.',               win: (ctx) => ctx.kind === 'kimmo' },
-    { id: 'hauki',    name: 'Vapaa hauki',          desc: 'Vapauta hauki järveen.',                win: (ctx) => ctx.kind === 'kimmo' && g.flags.pike === 'released' },
-    { id: 'etsivä',   name: 'Etsivä',               desc: 'Löydä kaikki 12 vihjettä ennen Kimmoa.', win: (ctx) => ctx.kind === 'kimmo' && GTK.clues.count(g) >= GTK.clues.total },
-    { id: 'pikalöytö',name: 'Nopea etsivä',         desc: 'Löydä Kimmo alle 12 minuutissa.',       win: (ctx) => ctx.kind === 'kimmo' && ctx.secs < 720 },
+    { id: 'selvin',   name: 'Selvin päin',          desc: 'Voita peli alle 0,3 promillella.',      win: (ctx) => g.promille < 0.3 && (ctx.kind === 'pizza' || ctx.kind === 'nalle' || ctx.kind === 'rami') },
+    { id: 'järkky',   name: 'Täysillä perille',     desc: 'Voita peli yli 2 promillella.',         win: (ctx) => g.promille > 2 && (ctx.kind === 'pizza' || ctx.kind === 'nalle' || ctx.kind === 'rami') },
+    { id: 'loppu2',   name: 'Vaihtoehtoinen loppu', desc: 'Näe jokin muu loppu kuin Ramin löytyminen.', win: (ctx) => ctx.kind !== 'rami' },
+    { id: 'rami',     name: 'Löysit Ramin',         desc: 'Löydä Rami Nuotiosaaresta.',                win: (ctx) => ctx.kind === 'rami' },
+    { id: 'hauki',    name: 'Vapaa hauki',          desc: 'Vapauta hauki järveen.',                win: (ctx) => ctx.kind === 'rami' && g.flags.pike === 'released' },
+    { id: 'etsivä',   name: 'Etsivä',               desc: 'Löydä kaikki vihjeet ennen Ramia.', win: (ctx) => ctx.kind === 'rami' && GTK.clues.count(g) >= GTK.clues.total },
+    { id: 'pikalöytö',name: 'Nopea etsivä',         desc: 'Löydä Rami alle 12 minuutissa.',       win: (ctx) => ctx.kind === 'rami' && ctx.secs < 720 },
   ];
 
   let unlocked = {};

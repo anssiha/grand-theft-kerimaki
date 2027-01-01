@@ -15,8 +15,8 @@ GTK.darts = (function () {
   }
 
   function score(r) {
-    if (r < 0.08) return 50;
-    if (r < 0.2) return 25;
+    if (r < 0.1) return 50;
+    if (r < 0.22) return 25;
     if (r < 0.5) return 10;
     if (r < 0.8) return 5;
     if (r < 1) return 1;
@@ -33,10 +33,10 @@ GTK.darts = (function () {
   // Crosshair position in board units (-1..1 is the board).
   function aim(g) {
     const p = Math.min(g.promille, 3.2);
-    const amp = 0.55 + p * 0.22;
-    const t = st.t * (1.5 + p * 0.25) + st.ph;
-    st.x = Math.sin(t) * amp + Math.sin(t * 2.3 + 1) * 0.12 * (1 + p);
-    st.y = Math.cos(t * 1.37) * amp * 0.9 + Math.sin(t * 3.1) * 0.1 * (1 + p);
+    const amp = 0.32 + p * 0.2;
+    const t = st.t * (0.9 + p * 0.25) + st.ph;
+    st.x = Math.sin(t) * amp + Math.sin(t * 2.3 + 1) * 0.05 * (1 + p);
+    st.y = Math.cos(t * 1.37) * amp * 0.9 + Math.sin(t * 3.1) * 0.04 * (1 + p);
   }
 
   function render(g) {
@@ -47,7 +47,7 @@ GTK.darts = (function () {
     u.info.textContent = st.done ? st.msg : ('Tikka ' + (st.thrown + 1) + '/3 · pisteet ' + total + ' · [E] heitä');
   }
 
-  function payout(total) { return total >= 120 ? 4 : total >= 70 ? 2 : 0; }
+  function payout(total) { return total >= 100 ? 4 : total >= 60 ? 2 : 0; }
 
   function finish(g) {
     const total = st.scores.reduce((a, b) => a + b, 0);
@@ -57,8 +57,8 @@ GTK.darts = (function () {
     if (pay) { g.flags.dartsPaid++; g.pay(pay, 'Erkko maksoi ' + pay + ' € tikoista.'); }
     g.stats.darts = (g.stats.darts || 0) + 1;
     g.flags.dartsPlayed = true;
-    const lines = total >= 120 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollu tuuria. Tässä rahat."']
-      : total >= 70 ? ['Tulos ' + total + '. Erkko tuhahtaa ja kaivaa kolikot.']
+    const lines = total >= 100 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollu tuuria. Tässä rahat."']
+      : total >= 60 ? ['Tulos ' + total + '. Erkko tuhahtaa ja kaivaa kolikot.']
       : ['Tulos ' + total + '. Yksi tikka on seinässä. Yksi on Sepin hiuksissa. Sepi ei huomaa.'];
     if (pay === 0 && payout(total) > 0) lines.push('Erkko: "Mie oon jo maksanu tänään tarpeeks. Tule huomenna."');
     st.on = false;

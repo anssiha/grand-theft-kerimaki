@@ -56,7 +56,7 @@ check('Pesonen pays 12 €', g.q.tynnyri === 2 && g.money === m2 + 12, g.q.tynny
 g.scene = 'out'; visit('hilla'); visit('hilla');
 check('Hilla gives the ring quest', g.q.sormus === 1, g.q.sormus);
 const real = Math.random; Math.random = () => 0.05;
-g.flags.rod = true; g.state = 'play'; g.player.x = 2300; g.player.y = 640;
+g.flags.rod = true; g.state = 'play'; Object.assign(g.player, W.spots.pier);
 GTK.fishing.start(g, { kind: 'lake', tx: 2330, ty: 640 }); g.fishing.state = 'bite'; g.fishing.bt = 0;
 press('KeyE'); step(2);
 Math.random = real;

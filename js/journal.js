@@ -44,7 +44,7 @@ GTK.journal = (function () {
   function openHelp() {
     openHtml('OHJEET',
       '<ul class="helpKeys">' + helpList() + '</ul>' +
-      '<p><b>Tavoite.</b> Etsi Kimmo. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
+      '<p><b>Tavoite.</b> Etsi suntio Rami, jolla on kirkon avaimet. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
       '<p><b>Raha.</b> Palauta pulloja K-marketin koneeseen, tee palveluksia kyläläisille tai kalasta.</p>' +
       '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (sänky, punkka tai katsomon alla) tai soittamalla taksin, kun on rahaa.</p>' +
       '<p><b>Tallennus.</b> Peli tallentuu itsestään. Otsikkoruudusta voi jatkaa tallennuksesta.</p>');
@@ -59,7 +59,7 @@ GTK.journal = (function () {
       const B = GTK.boat;
       out.push('Taisto: korjaa vanha vene laiturin päässä (' + (B ? B.have(g).length : 0) + '/3: airot, tulppa, terva) ja souda Nuotiosaareen.');
     }
-    if (q.vene === 2) out.push('Souda veneellä Nuotiosaareen. Kimmo nukkuu siellä.');
+    if (q.vene === 2) out.push('Souda veneellä Nuotiosaareen. Rami on siellä.');
     if (q.rehtori === 1) out.push('Ijäs: pyyhi liitutaulu koulussa.');
     if (q.rehtori === 2) out.push('Ijäs: kerro, että taulu on puhdas.');
     if (q.kello === 1) out.push('Pappi: soita kirkonkelloja.');
@@ -78,10 +78,10 @@ GTK.journal = (function () {
     const n = C.count(g);
     const lead = C.nextLead(g);
     let goal;
-    if (C.knowsKimmo(g)) goal = 'Kimmo nukkuu Nuotiosaaressa. Korjaa Taiston vanha vene museon takana olevan laiturin päässä ja souda sinne.';
+    if (C.knowsRami(g)) goal = 'Rami on Nuotiosaaressa. Hanki veneen osat (airot, tulppa, terva), korjaa Taiston vanha vene museon takana olevan laiturin päässä ja souda sinne.';
     else if (lead) goal = 'Seuraava johtolanka: ' + lead.text + '.';
     else goal = 'Ei uusia johtolankoja juuri nyt. Puhu kyläläisille uudestaan, tee palveluksia ja kokeile uusia paikkoja.';
-    let html = '<p class="jGoal"><b>Tavoite:</b> löydä Kimmo. Vihjeitä ' + n + '/' + C.total + '.</p>';
+    let html = '<p class="jGoal"><b>Tavoite:</b> löydä Rami ja avaa kirkko. Vihjeitä ' + n + '/' + C.total + '.</p>';
     html += '<p class="jLead">' + esc(goal) + '</p>';
     html += '<h3>Viime yö</h3><ol class="jClues">';
     // Timeline order, found and unfound mixed, so the gaps are visible.
