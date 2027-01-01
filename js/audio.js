@@ -9,7 +9,9 @@
 GTK.audio = (function () {
   const AC = typeof AudioContext !== 'undefined' ? AudioContext : (typeof webkitAudioContext !== 'undefined' ? webkitAudioContext : null);
   const U = GTK.util;
-  let ctx = null, master = null, lowpass = null, sfxBus = null, musicBus = null, reverbSend = null;
+  // The synth voices are quiet, so the mix is boosted and then limited to keep loud moments from clipping.
+  const BOOST = 5;
+  let ctx = null, mix = null, master = null, lowpass = null, sfxBus = null, musicBus = null, reverbSend = null;
   let vol = 0.7, muted = false;
   try {
     const sv = localStorage.getItem('gtk.vol'); if (sv !== null) vol = U.clamp(parseFloat(sv) || 0, 0, 1);
@@ -30,15 +32,21 @@ GTK.audio = (function () {
     if (ctx) return true;
     try {
       ctx = new AC();
-      master = ctx.createGain();
+      mix = ctx.createGain(); master = ctx.createGain();
       lowpass = ctx.createBiquadFilter(); lowpass.type = 'lowpass'; lowpass.frequency.value = 20000;
       sfxBus = ctx.createGain(); musicBus = ctx.createGain(); musicBus.gain.value = 0.45;
-      sfxBus.connect(lowpass); musicBus.connect(lowpass); lowpass.connect(master); master.connect(ctx.destination);
+      sfxBus.connect(lowpass); musicBus.connect(lowpass); lowpass.connect(mix); master.connect(ctx.destination);
+      mix.gain.value = BOOST;
+      if (ctx.createDynamicsCompressor) {
+        const lim = ctx.createDynamicsCompressor();
+        lim.threshold.value = -14; lim.knee.value = 8; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.2;
+        mix.connect(lim); lim.connect(master);
+      } else mix.connect(master);
       // Cheap reverb: feedback delay, only fed when very drunk.
       const dl = ctx.createDelay(1); dl.delayTime.value = 0.23;
       const fb = ctx.createGain(); fb.gain.value = 0.45;
       reverbSend = ctx.createGain(); reverbSend.gain.value = 0;
-      lowpass.connect(reverbSend); reverbSend.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(master);
+      lowpass.connect(reverbSend); reverbSend.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(mix);
       applyVolume();
       return true;
     } catch (e) { ctx = null; return false; }

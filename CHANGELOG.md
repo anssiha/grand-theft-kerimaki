@@ -281,3 +281,6 @@
 - Villagers share one bag of remarks about the player's state, and the same person rarely repeats a remark.
 - Narration in the middle of a talk is now marked as the player's, not the speaker's. Lines rewritten for flow, dialect and continuity (shop open, museum open, mustard sold out, Hilla already at the church).
 - The touch menu button is hidden when it cannot be used (dialogue, title).
+
+## Phase 46: louder sound
+- The whole mix is boosted and passed through a limiter (`BOOST` in `js/audio.js`), because it was very quiet on phones. Measured at the normal volume, music and ambience are 13 to 18 dB louder.
