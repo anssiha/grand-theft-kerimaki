@@ -1,7 +1,7 @@
 {
   "name": "Kerimäki Noir",
   "short_name": "Kerimäki Noir",
-  "description": "Krapulainen komediaseikkailu: etsi Kimmo, juo olutta ja tee huonoja päätöksiä.",
+  "description": "Krapulainen komediaseikkailu Kerimäellä.",
   "lang": "fi",
   "start_url": "./index.html",
   "scope": "./",
