@@ -15,14 +15,10 @@ check('every prop has a dialogue', I.props.every((p) => GTK.dialogue.props[p.id]
 function use(id) {
   const p = I.props.find((q) => q.id === id); g.state = 'play'; g.player.x = p.x; g.player.y = p.y + 6; step(2); press('KeyE'); step(2); talkAll();
 }
-g.money = 30; g.promille = 0; g.hangover = 50;
-use('hylly_olut'); check('beer: -4 €, drunker', g.money === 26 && g.promille > 0.4, g.money + ' ' + g.promille.toFixed(2));
-use('hylly_vesi'); check('water: -1 €, less hangover', g.money === 25 && g.hangover < 40);
-use('hylly_kahvi'); check('coffee: -2 €', g.money === 23);
-use('hylly_lonkero'); check('lonkero: -5 €', g.money === 18);
-use('hylly_kossu'); check('kossu: -8 €', g.money === 10);
-g.money = 0; const p0 = g.promille; use('hylly_olut'); check('no money, no beer', g.money === 0 && g.promille === p0 || g.promille < p0 + 0.01);
-use('pullokone'); check('bottle machine talks', g.state === 'play');
+g.promille = 0; g.hangover = 50;
+use('hylly_olut'); check('beer is free and makes you drunker', g.promille > 0.4, g.promille.toFixed(2));
+use('hylly_vesi'); check('water: less hangover', g.hangover < 40, g.hangover);
+check('no bottle machine in the shop', !I.props.some((q) => q.id === 'pullokone'));
 const sirkka = h.npc('sirkka', 'kmarket'); g.player.x = sirkka.x; g.player.y = sirkka.y + 12; g.state = 'play'; step(2); press('KeyE'); step(2);
 check('Sirkka talks', g.state === 'dialog'); talkAll();
 // leave

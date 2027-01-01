@@ -24,27 +24,19 @@ GTK.phone = (function () {
 
   // ---- Taxi: a ride home to bed when you are far gone ---------------------------
   const BED = { x: 190, y: 190 };
-  const fareFor = (g) => {
-    const door = { x: 105, y: 722 };
-    const here = g.scene === 'out' ? g.player : (g.lastOut || g.player);
-    return Math.max(5, Math.min(14, 5 + Math.round(Math.hypot(here.x - door.x, here.y - door.y) / 70)));
-  };
   function callTaxi(g) {
-    const fare = fareFor(g);
     if (g.scene !== 'out') { g.openDialog('Taksi', ['Taksikeskus: "Missä sie oot?" Sie oot sisällä. "Tule ulos. Taksi ei aja pubin läpi."']); return; }
     if (g.promille < 1.5) { g.openDialog('Taksi', ['Taksikeskus: "Taksi? Ootko sie selvä? Sie kuulostat selvältä. Kävele. Se on ilmasta."']); return; }
-    if (g.money < fare) { g.openDialog('Taksi', ['Taksikeskus: "Kyyti maksaa ' + fare + ' €. Sulla on ' + g.money + ' €. Rahat ensin, sitte kyyti. Kerää pulloja."']); return; }
     const p = g.promille;
     const ride = [
       'Taksikeskus: "Taksi tulee." Se tulee neljässä minuutissa. Tai kolmessa. Sie et oo varma, ku katu liikkuu.',
       { who: 'Taksi-Eero', text: p > 2.5 ? 'Oho. Sie oot kunnossa. Tai sitte et. Minne? ...Ei, älä vastaa. Mie tiiän. kämpälle.' : 'Päivää. Sie näytät siltä, että tarttet sängyn. Mihinkä?' },
-      { who: 'Taksi-Eero', text: GTK.util.pick(['Pysy tuolla takapenkillä. Älä nojaa ikkunaan. Ikkuna ei oo sun ystävä.', 'Mulla on ämpäri takakontissa. Tiedät varmaan miks.', 'Kyyti maksaa ' + fare + ' euroa. Hinnassa on mukana ihmiskuskin hiljaisuus.']) },
+      { who: 'Taksi-Eero', text: GTK.util.pick(['Pysy tuolla takapenkillä. Älä nojaa ikkunaan. Ikkuna ei oo sun ystävä.', 'Mulla on ämpäri takakontissa. Tiedät varmaan miks.', 'Kyyti maksetaan MobilePayllä. Heitä vaan. ...Ei tullu. Ei se mitään.']) },
       'Matka on lyhyt ja pehmeä. Kerimäki ohittaa ikkunan kuin sumuinen kalakuva.',
     ];
     g.openDialog('Taksi', ride, () => {
-      g.money -= fare;
       g.min += 12;
-      g.toast('Taksi: -' + fare + ' €', 3);
+      g.toast('Taksi-Eero: "MobilePay-heitto riittää." Ei tullu.', 3);
       g.changeScene('asunto', BED.x, BED.y);
       g.fade = 1;
       const s = GTK.dialogue.sleepSpot(g, 'Oma sänky', ['Taksi-Eero kantaa sinut ovelle ja sanoo "hyvää yötä". Kämppä on yhtä sotkuinen kuin ennenkin. Sänky odottaa.']);
@@ -56,7 +48,7 @@ GTK.phone = (function () {
     if (!g.flags.phone) { g.toast('Sulla ei ole puhelinta. Katso kämpästä.', 2.5); return; }
     g.openMenu({
       title: 'Puhelin (akku 4 %)',
-      options: [{ label: 'Soita Ramille' }, { label: 'Soita Maunolle (poliisi)' }, { label: 'Soita Reijolle' }, { label: 'Soita Pokkarille', note: 'huono idea' }, { label: 'Lue Puruvesi', note: 'päivän lehti' }, { label: 'Radio Kerimäki', note: 'kuuntele uutiset' }, { label: 'Tilaa taksi', note: fareFor(g) + ' €' }, { label: 'Sulje' }],
+      options: [{ label: 'Soita Ramille' }, { label: 'Soita Maunolle (poliisi)' }, { label: 'Soita Reijolle' }, { label: 'Soita Pokkarille', note: 'huono idea' }, { label: 'Lue Puruvesi', note: 'päivän lehti' }, { label: 'Radio Kerimäki', note: 'kuuntele uutiset' }, { label: 'Tilaa taksi', note: 'MobilePay' }, { label: 'Sulje' }],
       onPick(i) {
         if (i === 0) g.openDialog('Puhelin', ramiLines(g));
         else if (i === 1) g.openDialog('Puhelin', [g.heat > 0 ? 'Mauno: "Etsintäkuulutus on voimassa. Jari on jo liikkeellä. En mie kertonu sulle mitään."' : 'Mauno: "Ei oo ilmotuksia. Jari on tauolla. Jari on aina tauolla."']);
@@ -72,5 +64,5 @@ GTK.phone = (function () {
     });
   }
 
-  return { open, ramiLines, fareFor };
+  return { open, ramiLines };
 })();

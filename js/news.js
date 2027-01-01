@@ -36,8 +36,6 @@ GTK.news = (function () {
     { id: 'trunks', w: 5, when: (g) => g.q.uimahousut === 1, text: 'Kirkkolammen uimamestari kertoo: uimahousut ovat joessa. Hän ei itse käy hakemassa, koska se on joki.' },
     { id: 'murder', w: 6, when: (g) => g.q.murha === 1, text: 'Museossa tutkitaan hauen purentavammoja. Ahvenen kuolema on todettu luonnolliseksi. Hauen ei.' },
     { id: 'drunk', w: 6, when: (g) => g.promille > 2, text: 'Tilastokeskus: alkoholin kulutus Kerimäellä on tänään ennätyksellistä. Selitystä ei tarvita, ilmeisesti.' },
-    { id: 'broke', w: 3, when: (g) => g.money < 2 && g.flags.dressed, text: 'Talousuutiset: kylän pienituloisin on edelleen ihminen, joka kuuntelee tätä. Tilanteen odotetaan jatkuvan.' },
-    { id: 'rich', w: 3, when: (g) => g.money >= 40, text: 'Pörssi: yhdellä kyläläisellä on nyt enemmän käteistä kuin kioskilla. Poliisi seuraa tilannetta.' },
     { id: 'clues', w: 4, when: (g) => GTK.clues.count(g) >= 3, text: 'Kysytty: missä on suntio Rami? Kyläläiset eivät tiedä, mutta kaikki ovat nähneet hänet. Se on tavallista.' },
     { id: 'rami', w: 8, when: (g) => GTK.clues.knowsRami(g), text: 'Nuotiosaaren suunnalta kuuluu huutoa, jossa on sana "sinappi". Kalamiehet ovat tehneet ilmoituksen. Selitys on saaressa.' },
     { id: 'phone', w: 3, when: (g) => (g.q.calls || 0) >= 2, text: 'Teleoperaattori: matkapuhelinverkko kuuluu Kerimäellä hyvin kaikkialla paitsi saunassa. Reijo sanoo, että se on ominaisuus.' },
@@ -125,7 +123,7 @@ GTK.news = (function () {
     const head = hits[0].t(g);
     const items = hits.slice(1, 4).filter((r) => r.pri > 0).map((r) => r.t(g));
     const rain = raining(g);
-    let h = '<div class="paperHead"><span>PURUVESI</span><small>Kerimäen sanomalehti · päivä ' + g.day + ' · kello ' + GTK.clock.hhmm(g) + ' · 1 €</small></div>';
+    let h = '<div class="paperHead"><span>PURUVESI</span><small>Kerimäen sanomalehti · päivä ' + g.day + ' · kello ' + GTK.clock.hhmm(g) + ' · hinta: MobilePay-heitto</small></div>';
     h += '<h3 class="big">' + head[0] + '</h3><p>' + head[1] + '</p>';
     items.forEach((t) => { h += '<h4>' + t[0] + '</h4><p>' + t[1] + '</p>'; });
     h += '<div class="paperBox"><b>Sää:</b> ' + (rain ? 'sateista, jopa sadetta' : 'poutaa tai ei') + '. <b>Horoskooppi:</b> ' + horoscopes[g.day % horoscopes.length] + '</div>';

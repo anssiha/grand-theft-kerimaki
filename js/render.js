@@ -548,7 +548,7 @@ GTK.render = (function () {
       g.fillStyle = '#2a2a2a'; g.fillRect(386, 6, 46, 26);                    // menu board
       g.strokeStyle = '#8a5a30'; g.strokeRect(386.5, 6.5, 45, 25);
       g.fillStyle = '#e8e8e8'; g.font = 'bold 7px monospace';
-      g.fillText('PITSA ' + GTK.config.pizzaPrice + 'e', 409, 14); g.fillText('+ OLUT', 409, 24);
+      g.fillText('PITSA', 409, 14); g.fillText('+ OLUT', 409, 24);
       g.fillStyle = '#111'; g.beginPath(); g.arc(452, 20, 11, 0, Math.PI * 2); g.fill();   // dartboard
       g.fillStyle = '#c0392b'; g.beginPath(); g.arc(452, 20, 8, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#e8e0c0'; g.beginPath(); g.arc(452, 20, 5, 0, Math.PI * 2); g.fill();

@@ -7,8 +7,8 @@ GTK.items = {
     name: 'Pullo',
     shape: 'bottle',
     color: '#3a8f3a',
-    msg: (g) => 'Pullo! Taskussa ' + g.bottles + ' kpl. Pantti Sairasen kaupassa.',
-    apply(g) { g.bottles = (g.bottles || 0) + 1; g.stats.bottles++; },
+    msg: 'Tyhjä pullo. Ei sillä enää mitään tee, mutta kauniisti kilisee.',
+    apply() {},
   },
   olut: {
     name: 'Olut',

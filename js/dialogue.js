@@ -48,7 +48,7 @@ GTK.dialogue = {
     'Joo joo. Sie tarkoitit jotain. Mie tiiän mitä. Ehkä.',
   ],
 
-  // Police arrest scene. info: { fine, paid, canPay, promille, drunkDriving, hits }
+  // Police arrest scene. info: { warning, promille, drunkDriving, hits }. Fines are paid "by MobilePay" and never arrive.
   arrest(g, info) {
     const L = [
       'Jari. Konstaapeli. Håykän veljenpoika. Älä kerro äidille, että mie tein tämän.',
@@ -58,26 +58,26 @@ GTK.dialogue = {
     L.push('Puhallus: ' + p.toFixed(2) + ' ‰. ' + (p > 1.5 ? 'Voi veljet. Voi veljet.' : (p > 0.5 ? 'Ei hyvä.' : 'Aika selvä. Epäilyttävää.')));
     if (info.drunkDriving) L.push('Ajoit ajoneuvolla humalassa. Se on laitonta ja tyhmää. Ajoneuvo takavarikoidaan.');
     if (info.hits > 0) L.push('Lisäksi ajoit ' + (info.hits > 1 ? info.hits + ' kyläläisen' : 'kyläläisen') + ' päälle. Ihmiset valittavat. Erityisesti ne ihmiset.');
-    L.push('Sakko: ' + info.fine + ' €.');
-    if (info.canPay) L.push('Maksettu. Kiitos. Mene. Äläkä aja. Äläkä sano äidille.');
-    else L.push('Sulla on vaan ' + info.paid + ' €. Se ei riitä. Yö putkaan. Ota se rauhallisesti. Se on kuin hotelli, mutta ilman hotellia.');
+    L.push('Sakko maksetaan MobilePayllä. Heitä.');
+    L.push('...Ei tullu. Puhelimessa ei oo kenttää. Sillä ei oo koskaan ollu.');
+    if (info.warning) L.push('No, ku sie oot näin selvä: suullinen varoitus. Mene. Äläkä aja. Äläkä sano äidille.');
+    else L.push('Yö putkaan. Ota se rauhallisesti. Se on kuin hotelli, mutta ilman hotellia.');
     return L;
   },
 
-  // A shelf in Sairasen kauppa: pay and get the item.
-  shelf(g, type, price, blurb) {
-    if (g.money < price) return { lines: [blurb, 'Hinta ' + price + ' €. Sulla on ' + g.money + ' €. Sirkka katsoo sua kassalta. Hän ei sano mitään. Se on pahinta.'] };
+  // A shelf in Sairasen kauppa: take the item ("paid" by a MobilePay throw that never shows up).
+  shelf(g, type, blurb) {
     return {
-      lines: [blurb, 'Maksat ' + price + ' € kassalle ja otat sen mukaan.'],
-      after() { g.money -= price; g.give(type); },
+      lines: [blurb, 'Heität MobilePayn kassalle ja otat sen mukaan. Sirkka katsoo puhelintaan. Ei tullu. Hän ei sano mitään.'],
+      after() { g.give(type); },
     };
   },
 
-  // Opens a buy menu at a bar. items: [{ label, price, type }]; extras:
+  // Opens an order menu at a bar. items: [{ label, type }]; extras:
   // [{ label, note, run }] are other choices (e.g. ordering pizza).
   bar(g, who, items, extras) {
     extras = extras || [];
-    const opts = items.map(i => ({ label: i.label, note: i.price + ' €' }))
+    const opts = items.map(i => ({ label: i.label }))
       .concat(extras.map(e => ({ label: e.label, note: e.note })))
       .concat([{ label: 'Ei mitään' }]);
     g.openMenu({
@@ -87,11 +87,6 @@ GTK.dialogue = {
         if (i < 0 || i >= opts.length - 1) return;
         if (i < items.length) {
           const it = items[i];
-          if (g.money < it.price) {
-            g.openDialog(who, ['Se on ' + it.price + ' €. Sulla on ' + g.money + ' €. Matematiikka ei riitä.']);
-            return;
-          }
-          g.money -= it.price;
           g.give(it.type);
         } else extras[i - items.length].run();
       },
@@ -209,9 +204,9 @@ GTK.dialogue = {
           lines: [
             'Ilpo, koulun talkkari. Ai paketti Reijolta. Kolisee kivasti.',
             'Hmm. Ei tää mulle kuulu. Tää on Papin. Ne vaihtaa näitä keskenää ku kortteja.',
-            'Tässä ' + GTK.R.ilpo + ' euroa kuljetuksesta. Vie se Papille kirkolle. Älä kysy mitä siinä on. Mie kysyin kerran.',
+            'Vie se Papille kirkolle. Älä kysy mitä siinä on. Mie kysyin kerran.',
           ],
-          after() { g.pay(GTK.R.ilpo, 'Ilpo maksoi ' + GTK.R.ilpo + ' €. Paketti: Pappille.'); },
+          after() { g.toast('Paketti: Papille (kirkko).', 3); },
         };
       }
       if (!npc.flags.met) {
@@ -235,9 +230,9 @@ GTK.dialogue = {
           lines: [
             'Poikani. Mitä sinulla on siinä paketissa? ...Älä vastaa.',
             'Herra siunatkoon. Tämä ei ole minun. Tämä on Railin. Tai sitten Railin edesmenneen miehen.',
-            'Tässä ' + GTK.R.pappi + ' euroa. Pidä se kolehtina. Ja jos joku kysyy, et nähnyt minua.',
+            'Vie se Railille. Ja jos joku kysyy, et nähnyt minua.',
           ],
-          after() { g.pay(GTK.R.pappi, 'Pappi maksoi ' + GTK.R.pappi + ' €. Paketti: Railille.'); },
+          after() { g.toast('Paketti: Railille (stadion).', 3); },
         };
       }
       if (!npc.flags.met) {
@@ -271,9 +266,9 @@ GTK.dialogue = {
           lines: [
             'Kuules nuori mies! Mikäs paketti se siinä on? Anna tänne.',
             '...Voi hyvänen aika. Ei tää oo mun. Tää on Matin. Se unohti tän tänne 1994.',
-            'Tässä ' + GTK.R.raili + ' euroa. Vie se Matille. Se on Wanhan Koiran terassilla. Tai sen alla.',
+            'Vie se Matille. Se on Wanhan Koiran terassilla. Tai sen alla.',
           ],
-          after() { g.pay(GTK.R.raili, 'Raili maksoi ' + GTK.R.raili + ' €. Paketti: Matille.'); },
+          after() { g.toast('Paketti: Matille (Wanha Koira).', 3); },
         };
       }
       if (q.kissa === 0 && !GTK.config.sideQuests) return { lines: ['Kuules nuori mies! Sie haiset samalta ku mun edesmennyt mies vuonna 1987.'] };
@@ -313,9 +308,9 @@ GTK.dialogue = {
             '...',
             'Voi vittu. Tää ei oo mun. Tää on VHS-kasetti. Siinä lukee tussilla: "POKKARI 1997. KARAOKE. ÄLÄ KATSO."',
             'Pokkari, se koulukiusaaja. Se hukkas sen kasetin vuonna -97 ja oli sen jälkeen kuukauden ihan rikki. Koko koulu muistaa.',
-            'Tässä ' + GTK.R.matti + ' euroa. Vie se Pokkarille Europubin ovelle. Mutta älä katso sitä kasettia. Äläkä Pokkaria silmiin. Ja älä naura. Tai naura, mutta vasta ku se on kääntäny selän.',
+            'Vie se Pokkarille Europubin ovelle. Mutta älä katso sitä kasettia. Äläkä Pokkaria silmiin. Ja älä naura. Tai naura, mutta vasta ku se on kääntäny selän.',
           ],
-          after() { g.pay(GTK.R.matti, 'Matti maksoi ' + GTK.R.matti + ' €. Kasetti: Pokkarille.'); },
+          after() { g.toast('Kasetti: Pokkarille (Europub).', 3); },
         };
       }
       if (q.velka === 1) {
@@ -423,8 +418,8 @@ GTK.dialogue = {
       res.after = () => {
         if (quest) quest();
         GTK.dialogue.bar(g, 'Pirkko', [
-          { label: 'Olut', price: GTK.config.beerPrice, type: 'olut' },
-          { label: 'Shotti', price: GTK.config.shotPrice, type: 'shotti' },
+          { label: 'Olut', type: 'olut' },
+          { label: 'Shotti', type: 'shotti' },
         ]);
       };
       return res;
@@ -500,40 +495,37 @@ GTK.dialogue = {
       const first = !npc.flags.met;
       npc.flags.met = true;
       const items = [
-        { label: 'Olut', price: GTK.config.beerPrice, type: 'olut' },
-        { label: 'Vesi', price: 1, type: 'vesi' },
-        { label: 'Kahvi', price: 2, type: 'kahvi' },
-        { label: 'Nakki', price: GTK.config.nakkiPrice, type: 'nakki' },
-        { label: 'Madot (3 kpl)', price: 1, type: 'mato' },
-        { label: 'Puruvesi (päivän lehti)', price: 1, type: 'lehti' },
+        { label: 'Olut', type: 'olut' },
+        { label: 'Vesi', type: 'vesi' },
+        { label: 'Kahvi', type: 'kahvi' },
+        { label: 'Nakki', type: 'nakki' },
+        { label: 'Madot (3 kpl)', type: 'mato' },
+        { label: 'Puruvesi (päivän lehti)', type: 'lehti' },
       ];
-      if (g.q.opa === 1) items.push({ label: 'Munat (3 kpl)', price: 2, type: 'munat' });
+      if (g.q.opa === 1) items.push({ label: 'Munat (3 kpl)', type: 'munat' });
       const lines = first ? [
         'Sirkka Sairanen. Sairasen kauppa, perustettu 1974. Tavaraa on, ja ku ei oo, tilataan. Tilataan ja sitte odotetaan.',
-        'Kassalle maksetaan, ei hyllylle. Ei tää oo mikään itsepalvelu. No, oli se vitsi. Hyvä vitsi.',
+        'Maksa MobilePayllä, heitä vaan. Ei tää oo mikään itsepalvelu. No, oli se vitsi. Hyvä vitsi.',
       ] : [GTK.util.pick([
         'Päivää. Tai iltaa. Ostamaanko vai katsomaan, miten kallista kaikki on?',
-        'Pullot palautetaan tuonne koneeseen. Pantti on pantti. Se on periaatekysymys.',
-        'Älä koske pakastealtaaseen. Siellä on Pokkarin salainen varasto.',
+                'Älä koske pakastealtaaseen. Siellä on Pokkarin salainen varasto.',
         g.rainLevel > 0.4 ? 'Sataa. Sateenvarjoja ei oo. Ei oo koskaan ollu. Se on kylän suurin puute.' : 'Lehti tuli tänä aamuna. Tai ei tullu. Se on aina sama lehti.',
       ])];
       return { lines, after() { GTK.dialogue.bar(g, 'Sirkka', items, []); } };
     },
 
     tuula(g, npc) {
-      const price = GTK.config.nakkiPrice;
-      const sell = () => { g.money -= price; g.give('nakki'); };
+      const sell = () => { g.give('nakki'); };
       if (!npc.flags.met) {
         npc.flags.met = true;
         return {
           lines: [
-            'Tuula. Nakkikioski. Nakki ja sinappi, ' + price + ' euroa. Ei ketsuppia. Ketsuppi on lapsille.',
+            'Tuula. Nakkikioski. Nakki ja sinappi. Ei ketsuppia. Ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.',
             g.promille > 0.8 ? 'Sie näytät siltä, että tarttet nakin. Tai kolme. Aloitetaan yhdestä.' : 'Ensimmäinen on aina parasta. Toinen on kokemus. Kolmas on elämäntapa.',
           ],
-          after() { if (g.money >= price) sell(); else g.toast('Nakki maksaa ' + price + ' €.', 2.5); },
+          after: sell,
         };
       }
-      if (g.money < price) return { lines: ['Nakki ' + price + ' euroa. Sulla ei oo. En mie anna velaksi. Sepille annoin kerran.'] };
       npc.flags.sold = (npc.flags.sold || 0) + 1;
       const lines = npc.flags.sold >= 5
         ? ['Viides nakki. Sie oot mun parhaita asiakkaita. Ja mun huolestuttavin.']
@@ -634,7 +626,7 @@ GTK.dialogue = {
 
     opa(g, npc) {
       const q = g.q, hit = q.opaHits > 0;
-      if (npc.flags.caught) { npc.flags.caught = false; return { lines: ['SIE! Sie heitit mun autoon munan! Mie näin sen! Mie näin kanan kasvot!', 'Kolme euroa vahingonkorvausta. Pesu maksaa ainaki sen.'], after() { const f = Math.min(3, g.money); g.money -= f; g.toast('-' + f + ' € vahingonkorvausta', 3); } }; }
+      if (npc.flags.caught) { npc.flags.caught = false; return { lines: ['SIE! Sie heitit mun autoon munan! Mie näin sen! Mie näin kanan kasvot!', 'Mene pois. Tai mie soitan Jarille.'] }; }
       if (hit) {
         npc.flags.met = true;
         const n = q.opaHits;
@@ -779,7 +771,6 @@ GTK.dialogue = {
     // Bouncer. Talking to him, or trying the pub door, runs this. When he is
     // satisfied he sets g.flags.pubPass and the door opens.
     pokkari(g, npc) {
-      const price = GTK.config.pubEntry;
       // Plot twist: the circling package is a VHS tape of Pokkari's 1997 karaoke night. He trades the oars for it.
       if (g.q.paketti === 5) {
         g.q.paketti = 6;
@@ -819,32 +810,23 @@ GTK.dialogue = {
         return {
           lines: [
             'Ei. Sie et pysy edes pystyssä. Mie näen sut kahtena, ja molemmat näyttää yhtä surkeilta.',
-            'Kävele kortteli ympäri, juo vettä ja tule takasin. Tai soita taksi, jos on rahaa.',
-          ],
-        };
-      }
-      if (g.money < price) {
-        return {
-          lines: [
-            'Pokkari. Iso. Koulukiusaaja. Ammatiltani nykyään portsari.',
-            'Sisäänpääsy maksaa ' + price + ' €. Narikkamaksu. Ei, sulla ei oo takkia. Narikka on silti pakollinen.',
-            'Sulla on ' + g.money + ' €. Kerää pulloja tai tee palveluksia kyläläisille. Tai anna mulle välipalarahat. Vitsi. Tai ei.',
+            'Kävele kortteli ympäri, juo vettä ja tule takasin. Tai soita taksi.',
           ],
         };
       }
       return {
         lines: [
           'Pokkari. Muistatko mut? Mie muistan sut. Kolmas luokka, välitunti, se liukumäki.',
-          'Narikkamaksu ' + price + ' €. Ei, sulla ei oo takkia. Ei se haittaa. Sie oot kasvanu. Vähän.',
+          'Narikkamaksu MobilePayllä. Ei, sulla ei oo takkia. Ei se haittaa. Sie oot kasvanu. Vähän.',
           'Sisään vaan. Pesonen on tiskillä.',
         ],
-        after() { g.money -= price; g.flags.pubPass = true; g.toast('Pokkari päästi sinut sisään. -' + price + ' €'); },
+        after() { g.flags.pubPass = true; g.toast('Pokkari päästi sinut sisään.', 3); },
       };
     },
 
     // ---- Inside Europub ----
     pesonen(g, npc) {
-      const D = GTK.dialogue, price = GTK.config.pizzaPrice, C = GTK.config;
+      const D = GTK.dialogue, C = GTK.config;
       const f = g.flags;
       if (f.pizzaReady) {
         return {
@@ -872,22 +854,20 @@ GTK.dialogue = {
         : [GTK.util.pick(['No niin?', 'Mitä saisi olla?', 'Pesonen palvelee. Tai ainaki seisoo tässä.', 'Tiski on auki. Se on aina auki. Sellanen se on.'])];
       const order = () => {
         g.openDialog('Pesonen', [
-          'Pitsa ja iso olut, ' + price + ' euroa.',
+          'Pitsa ja iso olut. Maksu MobilePayllä.',
           { who: 'Sinä', text: 'Entä Rami?' },
           'Rami? Ketä Rami? Ei kukaan oo kysyny. Uuniin meni, noin ' + C.pizzaWaitSec + ' sekuntia.',
         ], () => {
-          if (g.money < price) { g.toast('Pitsaan puuttuu ' + (price - g.money) + ' €.', 3); return; }
-          g.money -= price;
           f.orderedAt = g.clock;
-          g.toast('Pitsa tilattu. -' + price + ' €', 3);
+          g.toast('Pitsa tilattu.', 3);
         });
       };
       return {
         lines,
         after() {
           D.bar(g, 'Pesonen',
-            [{ label: 'Olut', price: C.beerPrice, type: 'olut' }, { label: 'Shotti', price: C.shotPrice, type: 'shotti' }],
-            [{ label: 'Pitsa ja olut (lopeta etsintä)', note: price + ' €', run: order }]);
+            [{ label: 'Olut', type: 'olut' }, { label: 'Shotti', type: 'shotti' }],
+            [{ label: 'Pitsa ja olut (lopeta etsintä)', run: order }]);
         },
       };
     },
@@ -1072,30 +1052,14 @@ GTK.dialogue = {
       return { lines: ['Täytetty hauki. 1,3 metriä. Silmät seuraavat sinua. Pidät kiinni lompakostasi.'] };
     },
 
-    hylly_olut(g) { return GTK.dialogue.shelf(g, 'olut', 4, 'Olut. Hylly on puoliksi tyhjä. Joku kävi aiemmin. Se olit sinä, ehkä.'); },
-    hylly_vesi(g) { return GTK.dialogue.shelf(g, 'vesi', 1, 'Vesi. Kerimäellä sitä tulee myös hanasta, mutta tämä on pullossa. Se on hienompaa.'); },
-    hylly_kahvi(g) { return GTK.dialogue.shelf(g, 'kahvi', 2, 'Kahvi. Pannukahvia termoksessa. Sirkka keitti sen viime viikolla.'); },
-    hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 5, 'Lonkero. Maistuu limsalta, mutta potkii kuin muuli. Tiedät sen jo.'); },
-    hylly_lehti(g) { return GTK.dialogue.shelf(g, 'lehti', 1, 'Lehtiteline. Puruvesi on ainoa lehti, jota kylällä painetaan. Se on myös ainoa, jota luetaan.'); },
-    hylly_mato(g) { return GTK.dialogue.shelf(g, 'mato', 1, 'Matopurkki: "Elävää syöttiä. Kohtuullisen elävää."'); },
-    hylly_nakki(g) { return GTK.dialogue.shelf(g, 'nakki', GTK.config.nakkiPrice, 'Kuumatiski. Nakkeja on aina. Se on kylän vakaa perusta.'); },
-    hylly_kossu(g) { return GTK.dialogue.shelf(g, 'kossu', 8, 'Kossu. Pullo on pienempi kuin se tuntuu. Sen vaikutus on isompi.'); },
-    pullokone(g) {
-      const per = GTK.config.bottlesPerEuro, have = g.bottles || 0;
-      if (have < per) {
-        return { lines: [
-          'Pullonpalautusautomaatti. Näyttö: "Syötä pullo."',
-          have
-            ? 'Sulla on ' + have + ' pullo. Pantti maksetaan kahdesta pullosta (1 €). Etsi lisää.'
-            : 'Sulla ei ole yhtään tyhjää pulloa. Kone kuuluttaa: "Kiitos kerimäkeläisestä ympäristötyöstä." Se on vähän pilkallista.',
-        ] };
-      }
-      const euros = Math.floor(have / per), n = euros * per;
-      return {
-        lines: ['Syötät koneeseen ' + n + ' pulloa. Kone rahisee ja kolisee.', 'Pantti: ' + euros + ' €. Kuitti tulee ulos, ja kone nielaisee sen takaisin.'],
-        after() { g.bottles -= n; g.pay(euros, 'Pantti +' + euros + ' €'); },
-      };
-    },
+    hylly_olut(g) { return GTK.dialogue.shelf(g, 'olut', 'Olut. Hylly on puoliksi tyhjä. Joku kävi aiemmin. Se olit sinä, ehkä.'); },
+    hylly_vesi(g) { return GTK.dialogue.shelf(g, 'vesi', 'Vesi. Kerimäellä sitä tulee myös hanasta, mutta tämä on pullossa. Se on hienompaa.'); },
+    hylly_kahvi(g) { return GTK.dialogue.shelf(g, 'kahvi', 'Kahvi. Pannukahvia termoksessa. Sirkka keitti sen viime viikolla.'); },
+    hylly_lonkero(g) { return GTK.dialogue.shelf(g, 'lonkero', 'Lonkero. Maistuu limsalta, mutta potkii kuin muuli. Tiedät sen jo.'); },
+    hylly_lehti(g) { return GTK.dialogue.shelf(g, 'lehti', 'Lehtiteline. Puruvesi on ainoa lehti, jota kylällä painetaan. Se on myös ainoa, jota luetaan.'); },
+    hylly_mato(g) { return GTK.dialogue.shelf(g, 'mato', 'Matopurkki: "Elävää syöttiä. Kohtuullisen elävää."'); },
+    hylly_nakki(g) { return GTK.dialogue.shelf(g, 'nakki', 'Kuumatiski. Nakkeja on aina. Se on kylän vakaa perusta.'); },
+    hylly_kossu(g) { return GTK.dialogue.shelf(g, 'kossu', 'Kossu. Pullo on pienempi kuin se tuntuu. Sen vaikutus on isompi.'); },
     vaaka(g) {
       return { lines: [
         'Vaaka. Astut päälle. Se näyttää: "ERROR". Astut pois. Se näyttää: "Kiitos".',
@@ -1112,7 +1076,7 @@ GTK.dialogue = {
     tikat(g) {
       return {
         lines: [
-          { who: 'Erkko', text: 'Tikkaa? Panoksena on sun ylpeys. Jos saat yli 70, mie maksan kaks euroa. Yli 120, neljä.' },
+          { who: 'Erkko', text: 'Tikkaa? Panoksena on sun ylpeys. Jos saat yli 60, mie tarjoan yhen oluen. Yli 100, kaks.' },
           'Kolme tikkaa. Tähtäin heiluu sitä enemmän, mitä enemmän olet juonut. Heitä painamalla E.',
         ],
         after() { GTK.darts.start(g); },

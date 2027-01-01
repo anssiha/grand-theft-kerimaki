@@ -4,7 +4,7 @@
 // state: each evening the village loses power for a while. The first one is on day 1 at
 // 19:30 (so the player meets it early), later ones vary between 18:00 and 22:00.
 // While it lasts: the screen is nearly black with a small light around the player, the
-// shops and the bottle machine are dead, the radio crackles, and electronic locks (the bedroom
+// shops and the shop tills are dead, the radio crackles, and electronic locks (the bedroom
 // cupboard) open by themselves.
 GTK.blackout = (function () {
   const DURATION = 110;                 // game minutes
@@ -63,8 +63,6 @@ GTK.blackout = (function () {
     };
     dead('sirkka', ['Sähkökatko. Kassa ei aukea, eikä mulla oo laskinta. Kynttilöitä ei oo. Tule sitte ku valot palaa.']);
     dead('tuula', ['Nakkikeitin on kylmä. Sähkökatko. Nyt ei oo nakkeja, vaan filosofiaa. Tule myöhemmin.']);
-    const pk = D.props.pullokone;
-    D.props.pullokone = function (g) { return active(g) ? { lines: ['Pullonpalautusautomaatin näyttö on musta. Se on sähkökatkon kunniaksi hiljaa. Pullot odottavat.'] } : pk.call(this, g); };
   }
   hook();
 

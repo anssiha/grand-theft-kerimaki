@@ -8,7 +8,7 @@ const C = GTK.clues;
 step(3); press('KeyE'); step(2); talkAll();
 g.state = 'play'; g.scene = 'out';
 g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 };
-g.money = 30; g.promille = 0;
+g.promille = 0;
 
 const talk = (id, scene) => { g.state = 'play'; g.scene = scene || 'out'; visit(id, scene || 'out'); if (g.state === 'menu') { press('KeyJ'); step(2); } g.state = 'play'; };
 const has = (id) => C.has(g, id);

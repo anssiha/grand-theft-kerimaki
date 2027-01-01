@@ -19,8 +19,8 @@ g.changeScene('out', door.x, door.y + 20); g.state = 'play';
 
 // ---- slow bump does not send you there ----
 const mopo = g.vehicles.find((v) => v.type.name === 'Mopo');
-function ram(speed, promille, money) {
-  g.state = 'play'; g.scene = 'out'; g.money = money === undefined ? 10 : money; g.promille = promille; g.min = 600;
+function ram(speed, promille) {
+  g.state = 'play'; g.scene = 'out'; g.promille = promille; g.min = 600;
   g.dayEnd = false; g.chasers = [];
   mopo.x = b.x + b.w / 2; mopo.y = b.y + b.h + 30; mopo.h = -Math.PI / 2;   // straight at the south wall of the building
   g.player.x = mopo.x; g.player.y = mopo.y; g.player.vehicle = mopo; mopo.speed = speed;
@@ -36,7 +36,6 @@ check('hard crash starts a blackout', g.state === 'passout' && g.passKind === 'c
 check('driver leaves the vehicle', g.player.vehicle === null);
 for (let i = 0; i < 60 * 6 && g.state === 'passout'; i++) step(1);
 check('wake up in the terveyskeskus', g.scene === 'terveyskeskus', g.scene);
-check('hospital fee charged', g.money === 10 - GTK.config.hospitalFee, 'money ' + g.money);
 check('promille dropped', g.promille <= 0.45, g.promille.toFixed(2));
 check('time passed', g.min >= minBefore + GTK.config.crashMinutes - 1, 'min ' + g.min);
 check('crash recorded', g.flags.crashed === 1);
@@ -46,11 +45,10 @@ talkAll(); step(2);
 check('can walk after the dialogue', g.state === 'play', g.state);
 check('crash is not a random wake spot', !GTK.wakeSpots.find((s) => s.id === 'terveyskeskus').when());
 
-// ---- a broke player is not charged below zero ----
+// ---- a second crash works the same ----
 g.changeScene('out', door.x, door.y + 20);
-ram(170, 0.2, 2);
+ram(170, 0.2);
 for (let i = 0; i < 60 * 6 && g.state === 'passout'; i++) step(1);
-check('fee capped by money', g.money === 0, 'money ' + g.money);
 check('crashed twice', g.flags.crashed === 2);
 
 // ---- the nurse talks ----

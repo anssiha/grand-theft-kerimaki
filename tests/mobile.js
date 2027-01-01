@@ -62,21 +62,21 @@ talkAll();
 // ---- save / continue ----
 GTK.save.clear();
 check('no save at start', !GTK.save.has());
-g.state = 'play'; g.scene = 'europub'; g.money = 37; g.promille = 1.1; g.q.kissa = 2; g.flags.pubPass = true; g.flags.dressed = true;
+g.state = 'play'; g.scene = 'europub'; g.promille = 1.1; g.q.kissa = 2; g.flags.pubPass = true; g.flags.dressed = true;
 g.clothes = { kengat: 1, housut: 1, paita: 1 }; g.player.x = 200; g.player.y = 150;
 const cat = g.pickups.find((p) => p.type === 'kissa'); if (cat) cat.alive = false;
-const bottles = g.pickups.filter((p) => p.type === 'pullo'); bottles[0].alive = false;
+const bottles = g.pickups.filter((p) => p.type === 'olut'); bottles[0].alive = false;
 g.npcs[0].flags.testFlag = 7;
 check('autosave works while playing', GTK.save.save() && GTK.save.has());
 g.state = 'dialog'; const before = JSON.stringify(GTK.save.snapshot());
 check('no save during a dialogue', GTK.save.save() === false);
 g.state = 'play';
 // Wreck the state, then load
-g.money = 0; g.q.kissa = 0; g.scene = 'out'; g.flags = {}; g.player.x = 1; g.npcs[0].flags = {}; bottles[0].alive = true;
+g.q.kissa = 0; g.scene = 'out'; g.flags = {}; g.player.x = 1; g.npcs[0].flags = {}; bottles[0].alive = true;
 check('load succeeds', GTK.save.load());
-check('money, quest, scene, flags restored', g.money === 37 && g.q.kissa === 2 && g.scene === 'europub' && g.flags.pubPass && g.flags.dressed);
+check('quest, scene, flags restored', g.q.kissa === 2 && g.scene === 'europub' && g.flags.pubPass && g.flags.dressed);
 check('position restored', Math.abs(g.player.x - 200) < 1e-6 && Math.abs(g.player.y - 150) < 1e-6);
-check('picked up items stay gone', g.pickups.filter((p) => p.type === 'pullo')[0].alive === false);
+check('picked up items stay gone', g.pickups.filter((p) => p.type === 'olut')[0].alive === false);
 check('npc flags restored', g.npcs[0].flags.testFlag === 7);
 check('state is play after load', g.state === 'play');
 step(30); check('game runs after load', g.state === 'play');

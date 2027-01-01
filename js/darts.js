@@ -2,7 +2,7 @@
 
 // Darts minigame in Europub. A crosshair drifts over the board; press E to
 // throw. The more you have had to drink, the wilder it swings. Three darts
-// per round. Good scores win a few euros (limited, so it is no money machine).
+// per round. Good scores win a free beer from Erkko (limited to twice).
 GTK.darts = (function () {
   const U = GTK.util;
   const st = { on: false, thrown: 0, scores: [], t: 0, ph: 0, x: 0, y: 0, hits: [], msg: '', done: 0 };
@@ -47,20 +47,21 @@ GTK.darts = (function () {
     u.info.textContent = st.done ? st.msg : ('Tikka ' + (st.thrown + 1) + '/3 · pisteet ' + total + ' · [E] heitä');
   }
 
-  function payout(total) { return total >= 100 ? 4 : total >= 60 ? 2 : 0; }
+  // Beers Erkko gives for a score.
+  function payout(total) { return total >= 100 ? 2 : total >= 60 ? 1 : 0; }
 
   function finish(g) {
     const total = st.scores.reduce((a, b) => a + b, 0);
     g.flags.dartsPaid = g.flags.dartsPaid || 0;
     let pay = payout(total);
     if (g.flags.dartsPaid >= 2) pay = 0;
-    if (pay) { g.flags.dartsPaid++; g.pay(pay, 'Erkko maksoi ' + pay + ' € tikoista.'); }
+    if (pay) { g.flags.dartsPaid++; for (let i = 0; i < pay; i++) g.give('olut'); }
     g.stats.darts = (g.stats.darts || 0) + 1;
     g.flags.dartsPlayed = true;
-    const lines = total >= 100 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollu tuuria. Tässä rahat."']
-      : total >= 60 ? ['Tulos ' + total + '. Erkko tuhahtaa ja kaivaa kolikot.']
+    const lines = total >= 100 ? ['Tulos ' + total + '. Erkko: "Se oli... ei. Ei se ollu tuuria. Tässä palkinto."']
+      : total >= 60 ? ['Tulos ' + total + '. Erkko tuhahtaa ja kaataa kaljan.']
       : ['Tulos ' + total + '. Yksi tikka on seinässä. Yksi on Sepin hiuksissa. Sepi ei huomaa.'];
-    if (pay === 0 && payout(total) > 0) lines.push('Erkko: "Mie oon jo maksanu tänään tarpeeks. Tule huomenna."');
+    if (pay === 0 && payout(total) > 0) lines.push('Erkko: "Mie oon jo tarjonnu tänään tarpeeks. Tule huomenna."');
     st.on = false;
     els().root.hidden = true;
     g.state = 'play';

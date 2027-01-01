@@ -16,7 +16,6 @@ let bad = null, frames = 0, endings = 0, passouts = 0, jails = 0, dialogs = 0, s
 const t0 = Date.now();
 function inv() {
   if (!STATES.has(g.state)) return 'bad state ' + g.state;
-  if (!(g.money >= 0)) return 'negative money ' + g.money;
   if (!(g.promille >= 0 && g.promille <= GTK.config.maxPromille + 1e-9)) return 'promille ' + g.promille;
   if (!(g.hangover >= 0 && g.hangover <= 100.0001)) return 'hangover ' + g.hangover;
   if (g.state === 'dialog' && !g.dlg) return 'dialog state without dlg';
@@ -40,7 +39,6 @@ for (let f = 0; f < SECS * 60 && !bad; f++) {
   if (rnd() < 0.004) press('KeyJ');
   // booze / events to reach deep states
   if (rnd() < 0.0015) g.drink(0.6, 0);
-  if (rnd() < 0.0008) { g.money += 15; }
   if (rnd() < 0.0004 && g.state === 'play') { g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 }; }
   if (rnd() < 0.0004 && g.state === 'play') { const v = g.vehicles[(rnd() * g.vehicles.length) | 0]; if (g.scene === 'out' && !g.player.vehicle) { g.player.x = v.x; g.player.y = v.y + 6; } }
   if (rnd() < 0.0005 && g.state === 'play' && g.scene === 'out') { const b = W.buildings.filter((q) => q.enter); const q = b[(rnd() * b.length) | 0]; g.player.x = q.door.x; g.player.y = q.y + q.h + 8; }

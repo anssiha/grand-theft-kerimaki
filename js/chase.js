@@ -194,7 +194,7 @@ GTK.chase = (function () {
     }
   }
 
-  // Overnight in the cell. Used when you cannot pay the fine.
+  // Overnight in the cell. Used when the police catch you drunk-driving or after running someone over.
   function jail(g) {
     const I = W.interiors.poliisiasema;
     g.changeScene('poliisiasema', I.jail.x, I.jail.y);
@@ -208,25 +208,22 @@ GTK.chase = (function () {
   // Ilpo catches you: mop duty.
   GTK.chaserTypes.ilpo.onCatch = function (g, c) {
     g.openDialog('Ilpo', GTK.dialogue.ilpoCatch(g), () => {
-      const cost = Math.min(g.money, 3);
-      g.money -= cost;
       g.hangover = Math.min(100, g.hangover + 10);
       g.flags.mopped = (g.flags.mopped || 0) + 1;
       g.vomits = g.vomits.filter(v => v.scene !== 'koulu');   // you cleaned it
       remove(g, c);
       const b = W.buildings.find(bb => bb.id === 'koulu');
       g.changeScene('out', b.door.x, b.y + b.h + 12);
-      g.toast('Lattia pesty. Ämpäri ja moppi maksoivat ' + cost + ' €.', 3);
+      g.toast('Lattia pesty. Ilpo kiittää. Ei kiitä, mutta ei huuda.', 3);
     });
   };
 
   // Police behaviour on catching the player.
   GTK.chaserTypes.poliisi.onCatch = function (g, c) {
     const pl = g.player;
-    const fine = 5 + (g.heatDrunkDriving ? 6 : 0) + 3 * Math.min(3, g.heatHits);
-    const paid = Math.min(g.money, fine);
-    const canPay = g.money >= fine;
-    const info = { fine, paid, canPay, promille: g.promille, drunkDriving: g.heatDrunkDriving, hits: g.heatHits };
+    // The fine is a MobilePay joke that never arrives: a warning for a minor case, a night in the cell otherwise.
+    const warning = !g.heatDrunkDriving && !(g.heatHits > 0);
+    const info = { warning, promille: g.promille, drunkDriving: g.heatDrunkDriving, hits: g.heatHits };
     // Impound the vehicle: it ends up outside the station.
     if (pl.vehicle) {
       const v = pl.vehicle;
@@ -236,12 +233,11 @@ GTK.chase = (function () {
     }
     g.state = 'play';
     g.openDialog('Jari', GTK.dialogue.arrest(g, info), () => {
-      g.money -= paid;
-      g.stats.fines = (g.stats.fines || 0) + paid;
+      g.stats.fines = (g.stats.fines || 0) + 1;
       g.heat = 0; g.heatHits = 0; g.heatDrunkDriving = false;
       g.policeCd = 40;
       remove(g, c);
-      if (!canPay) jail(g);
+      if (!warning) jail(g);
     });
   };
 

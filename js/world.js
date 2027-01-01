@@ -132,7 +132,7 @@ GTK.world = (function () {
     { id: 'tapio',    name: 'Tapio',   x: 1110, y: 540,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.'],
       route: [{ x: 1110, y: 540 }, { x: 1300, y: 540 }] },
     // Rami sits by the campfire on the island. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
-    // Opa (car owner) walks between his car and the Europub bar; Kosti is owed money for fish. See sidequests.js.
+    // Opa (car owner) walks between his car and the Europub bar; Kosti buys fish. See sidequests.js.
     { id: 'opa', name: 'Opa', x: 1002, y: 706, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
     { id: 'kosti', name: 'Kosti', x: 935, y: 722, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
     // Night life (schedule.js hides them by day) and the bride
@@ -147,7 +147,6 @@ GTK.world = (function () {
   ];
 
   const pickups = [
-    // Bottles are scattered over the village further down (see "Bottles").
     // Booze: gets you drunk early, which is half the game
     { type: 'olut',    x: 130,  y: 790 }, { type: 'lonkero', x: 300,  y: 720 },
     { type: 'olut',    x: 460,  y: 512 }, { type: 'olut',    x: 790,  y: 420 },
@@ -261,7 +260,6 @@ GTK.world = (function () {
       ],
       pickups: [
         { type: 'olut',  x: 205, y: 160 },
-        { type: 'pullo', x: 380, y: 232 },
       ],
     },
 
@@ -428,14 +426,13 @@ GTK.world = (function () {
         { kind: 'shelf', x: 200, y: 48, w: 60, h: 16, goods: ['#e8e0c0', '#c0392b', '#3a6ac8'] },
       ],
       props: [
-        { id: 'hylly_olut',    label: 'Olut (4 €)',       x: 85,  y: 134 },
-        { id: 'hylly_vesi',    label: 'Vesi (1 €)',       x: 85,  y: 194 },
-        { id: 'hylly_kahvi',   label: 'Kahvi (2 €)',      x: 235, y: 134 },
-        { id: 'hylly_lonkero', label: 'Lonkero (5 €)',    x: 235, y: 194 },
-        { id: 'hylly_kossu',   label: 'Kossu (8 €)',      x: 385, y: 154 },
-        { id: 'pullokone',     label: 'Pullonpalautus',   x: 419, y: 244 },
-        { id: 'hylly_lehti',   label: 'Puruvesi (1 €)',   x: 230, y: 78 },
-        { id: 'hylly_mato',    label: 'Madot (1 €)',      x: 98,  y: 78 },
+        { id: 'hylly_olut',    label: 'Olut',       x: 85,  y: 134 },
+        { id: 'hylly_vesi',    label: 'Vesi',       x: 85,  y: 194 },
+        { id: 'hylly_kahvi',   label: 'Kahvi',      x: 235, y: 134 },
+        { id: 'hylly_lonkero', label: 'Lonkero',    x: 235, y: 194 },
+        { id: 'hylly_kossu',   label: 'Kossu',      x: 385, y: 154 },
+        { id: 'hylly_lehti',   label: 'Puruvesi',   x: 230, y: 78 },
+        { id: 'hylly_mato',    label: 'Madot',      x: 98,  y: 78 },
       ],
       npcs: [
         { id: 'sirkka', name: 'Sirkka', x: 365, y: 50, reach: 46, shirt: '#c8262a', pants: '#2a2a3a', hair: '#8a5a2a' },
@@ -553,37 +550,6 @@ GTK.world = (function () {
   solids.push({ x: car.x, y: car.y, w: car.w, h: car.h });
   water.forEach(r => solids.push(r));
   harjuWalls.forEach(r => solids.push(r));
-
-  // ---- Bottles ---------------------------------------------------------------
-  // Empty bottles lie around the village. Two of them are worth 1 EUR at the
-  // Sairasen kauppa bottle machine. Spots are drawn from zones, away from walls.
-  const bottleZones = [
-    { x: 290,  y: 532, w: 780, h: 16,  n: 4 },    // main street
-    { x: 290,  y: 752, w: 780, h: 26,  n: 4 },    // ring road, south
-    { x: 290,  y: 152, w: 800, h: 26,  n: 3 },    // ring road, north
-    { x: 1110, y: 200, w: 10,  h: 540, n: 2 },    // ring road, east
-    { x: 1135, y: 205, w: 80,  h: 180, n: 3 },    // the beach
-    { x: 600,  y: 625, w: 230,  h: 100, n: 2 },   // around the stadium
-    { x: 560,  y: 395, w: 250, h: 50,  n: 2 },    // church yard
-    { x: 300,  y: 435, w: 200, h: 24,  n: 2 },    // school yard
-    { x: 30,   y: 730, w: 170, h: 120, n: 2 },    // Harjumaja sand field
-    { x: 1150, y: 660, w: 160, h: 70,  n: 2 },    // museum yard
-    { x: 880,  y: 690, w: 180, h: 50,  n: 1 },    // in front of the pub
-  ];
-  const brnd = U.rng(5150);
-  const bottleSpots = [];
-  const clearOfSolids = (x, y) => !solids.some(s => x > s.x - 9 && x < s.x + s.w + 9 && y > s.y - 9 && y < s.y + s.h + 9);
-  bottleZones.forEach(z => {
-    for (let placed = 0, tries = 0; placed < z.n && tries < 200; tries++) {
-      const x = Math.round(z.x + brnd() * z.w), y = Math.round(z.y + brnd() * z.h);
-      if (!clearOfSolids(x, y)) continue;
-      if (bottleSpots.some(b => Math.hypot(b.x - x, b.y - y) < 70)) continue;
-      if (pickups.some(p => Math.hypot(p.x - x, p.y - y) < 20)) continue;
-      bottleSpots.push({ type: 'pullo', x, y });
-      placed++;
-    }
-  });
-  bottleSpots.forEach(b => pickups.push(b));
 
   // ---- Trees (seeded, kept away from anything important) ------------------
   const keep = [];

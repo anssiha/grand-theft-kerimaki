@@ -44,21 +44,21 @@ g.state = 'play';
 // ---- shop ----
 const kc = W.buildings.find((b) => b.id === 'kmarket');
 check('the shop is Sairasen kauppa', kc.name === 'Sairasen kauppa' && W.interiors.kmarket.name === 'Sairasen kauppa');
-g.money = 20; g.q.bait = 0; g.q.opa = 1;
+g.q.bait = 0; g.q.opa = 1;
 g.scene = 'kmarket'; visit('sirkka', 'kmarket');
 check('Sirkka opens a shop menu', g.state === 'menu', g.state);
 // items: olut, vesi, kahvi, nakki, madot, lehti, munat
 for (let i = 0; i < 4; i++) { press('KeyS'); step(1); } press('KeyE'); step(2); talkAll(); g.state = 'play';
-check('bought worms', g.q.bait === 3 && g.money === 19, g.q.bait + '/' + g.money);
+check('bought worms', g.q.bait === 3, g.q.bait);
 g.scene = 'kmarket'; visit('sirkka', 'kmarket');
 for (let i = 0; i < 6; i++) { press('KeyS'); step(1); } press('KeyE'); step(2); g.state = 'play';
 check('bought eggs for the Opa quest', g.q.eggs >= 3, g.q.eggs);
 g.q.opa = 0;
 const props = W.interiors.kmarket.props.map((p) => p.id);
 check('newspaper and worm shelves exist', props.includes('hylly_lehti') && props.includes('hylly_mato'));
-g.scene = 'kmarket'; g.money = 5; g.state = 'play';
+g.scene = 'kmarket'; g.state = 'play';
 const lp = W.interiors.kmarket.props.find((p) => p.id === 'hylly_lehti'); g.player.x = lp.x; g.player.y = lp.y; step(3); press('KeyE'); step(2); talkAll(); step(3);
-check('buying a paper opens it', g.state === 'journal' && g.money === 4, g.state + '/' + g.money);
+check('buying a paper opens it', g.state === 'journal', g.state);
 press('KeyJ'); step(2);
 
 // ---- bait speeds up fishing ----

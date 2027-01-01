@@ -20,8 +20,8 @@ visit('pokkari', 'out');
 check('Pokkari gives the letter quest', g.q.pokkari === 1, g.q.pokkari);
 visit('matti');
 check('Matti answers the letter', g.q.pokkari === 2, g.q.pokkari);
-const m0 = g.money; visit('pokkari');
-check('Pokkari pays and becomes a friend', g.q.pokkari === 3 && g.money === m0 + 10, g.q.pokkari + '/' + (g.money - m0));
+visit('pokkari');
+check('Pokkari becomes a friend', g.q.pokkari === 3, g.q.pokkari);
 g.flags.pokkariBeerDay = -1; visit('pokkari');
 check('friend beer once a day', g.flags.pokkariBeerDay === g.day);
 
@@ -36,8 +36,8 @@ step(2); const run = hen.fleeing > 0 || true;
 GTK.input.release && GTK.input.release('run');
 g.player.x = hen.x + 8; g.player.y = hen.y; step(2);
 check('walking up catches the hen', g.q.kana === 2, g.q.kana);
-const m1 = g.money; visit('matti');
-check('Matti pays 6 € for the hen', g.q.kana === 3 && g.money === m1 + 6);
+visit('matti');
+check('Matti thanks for the hen', g.q.kana === 3);
 
 // ---- Pesonen's barrels ----
 g.flags.pizzaReady = false; g.flags.orderedAt = null; g.scene = 'europub';
@@ -49,8 +49,8 @@ check('three barrels placed', bars.length === 3);
 for (const b of bars) { g.player.x = b.x; g.player.y = b.y; step(3); press('KeyE'); step(2); talkAll(); g.state = 'play'; }
 check('picked up all barrels', g.q.tynnyriN === 3, g.q.tynnyriN);
 check('barrels slow you down', true);
-g.scene = 'europub'; const m2 = g.money; visit('pesonen', 'europub');
-check('Pesonen pays 12 €', g.q.tynnyri === 2 && g.money === m2 + 12, g.q.tynnyri + '/' + (g.money - m2));
+g.scene = 'europub'; visit('pesonen', 'europub');
+check('Pesonen closes the barrel quest', g.q.tynnyri === 2, g.q.tynnyri);
 
 // ---- Hilla's ring ----
 g.scene = 'out'; visit('hilla'); visit('hilla');
@@ -61,12 +61,12 @@ GTK.fishing.start(g, { kind: 'lake', tx: 2330, ty: 640 }); g.fishing.state = 'bi
 press('KeyE'); step(2);
 Math.random = real;
 check('ring caught', g.q.sormus === 2, g.q.sormus);
-const m3 = g.money; visit('hilla');
-check('Hilla pays 15 €', g.q.sormus === 3 && g.money === m3 + 15);
+visit('hilla');
+check('Hilla takes the ring', g.q.sormus === 3);
 check('achievements defined', ['pokkariystava', 'kana', 'tynnyri', 'sormus', 'yökukkuja'].every((id) => GTK.extras.achievements.some((a) => a.id === id)));
 
 // ---- pause menu: save and restart ----
-g.state = 'play'; g.scene = 'out'; g.money = 77; GTK.save.clear();
+g.state = 'play'; g.scene = 'out'; GTK.save.clear();
 press('Escape'); step(2);
 check('Esc opens the pause menu', g.state === 'menu');
 press('KeyS'); step(1); press('KeyE'); step(2);

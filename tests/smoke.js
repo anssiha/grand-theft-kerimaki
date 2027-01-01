@@ -2,7 +2,6 @@
 // Core smoke test: runs the whole game loop headlessly. Run: node tests/smoke.js
 const h = require('./harness')();
 const { g, W, GTK, step, press, key, visit, talkAll, npc, check } = h;
-const price = GTK.config.pizzaPrice;
 
 // ---- start: naked in the bathroom of Rami's flat ----
 step(3); press('KeyE'); step(2); talkAll();
@@ -28,27 +27,17 @@ Object.assign(g.player, W.spots.harjuGate); key('KeyD', true); step(120); key('K
 check('east gate open when dressed', g.player.x > W.gate.x + 20, g.player.x | 0);
 
 // ---- package chain ----
-let m = g.money;
 visit('reijo'); check('Reijo starts package chain', g.q.paketti === 1);
 visit('ilpo'); visit('pappi'); visit('raili'); visit('matti');
 check('package reached Pokkari step', g.q.paketti === 5, g.q.paketti);
 visit('pokkari');
 check('Pokkari twist: pass + secret', g.q.paketti === 6 && g.flags.pubPass && g.flags.knowsSecret);
-const chainTotal = GTK.R.ilpo + GTK.R.pappi + GTK.R.raili + GTK.R.matti;
-check('chain pays exactly the configured rewards', g.money - m === chainTotal, (g.money - m) + ' vs ' + chainTotal);
-
-// ---- economy balance ----
-const favours = GTK.R.ilpo + GTK.R.pappi + GTK.R.raili + GTK.R.matti + GTK.R.pokkari + GTK.R.kissa + GTK.R.kalja + GTK.R.rehtori + GTK.R.kello + GTK.R.velka;
-const bottles = Math.floor(g.pickups.filter((p) => p.type === 'pullo').length / GTK.config.bottlesPerEuro);
-const total = GTK.config.startMoney + favours + bottles;
-check('money available covers the entry fee and a few drinks', total >= GTK.config.pubEntry + 2 * GTK.config.shotPrice + 8, total);
-check('20-30 bottles lie around the village', g.pickups.filter((p) => p.type === 'pullo' && p.scene === 'out').length >= 20 && g.pickups.filter((p) => p.type === 'pullo' && p.scene === 'out').length <= 30);
 
 // ---- side quests ----
 visit('raili'); check('Raili offers cat', g.q.kissa === 1);
 const cat = g.pickups.find((p) => p.type === 'kissa'); check('cat visible during quest', g.pickupVisible(cat));
 g.player.x = cat.x; g.player.y = cat.y; step(3); check('cat picked up', g.q.kissa === 2);
-m = g.money; visit('raili'); check('cat reward', g.money - m === GTK.R.kissa);
+visit('raili'); check('cat quest done', g.q.kissa === 3, g.q.kissa);
 
 // ---- interiors: enter and leave each ----
 for (const b of W.buildings.filter((b) => b.enter)) {
@@ -71,18 +60,18 @@ const ij = npc('ijas', 'koulu'); g.player.x = ij.x; g.player.y = ij.y + 10; step
 check('Ijas offers board quest', g.q.rehtori === 1);
 g.player.x = 240; g.player.y = 62; step(2); press('KeyE'); step(2); talkAll();
 check('board wiped', g.q.rehtori === 2);
-g.player.x = ij.x; g.player.y = ij.y + 10; step(2); m = g.money; press('KeyE'); step(2); talkAll();
-check('Ijas pays', g.q.rehtori === 3 && g.money - m === GTK.R.rehtori);
+g.player.x = ij.x; g.player.y = ij.y + 10; step(2); press('KeyE'); step(2); talkAll();
+check('Ijas closes the board quest', g.q.rehtori === 3, g.q.rehtori);
 g.scene = 'out';
 
 // ---- pub: order, wait, win ----
-g.money = price + 10; g.flags.pubPass = true; g.q.tynnyri = 2;
+g.flags.pubPass = true; g.q.tynnyri = 2;
 const pub = W.buildings.find((b) => b.id === 'europub');
 g.player.x = pub.door.x; g.player.y = pub.y + pub.h + 4; step(2); press('KeyE'); step(5);
 g.player.x = 150; g.player.y = 96; step(2); press('KeyE'); step(2); talkAll();
 check('Pesonen opens a menu', g.state === 'menu', g.state);
 press('KeyS'); step(2); press('KeyS'); step(2); press('KeyE'); step(2); talkAll();
-check('pizza ordered and paid', g.flags.orderedAt != null && g.money === 10, g.money);
+check('pizza ordered', g.flags.orderedAt != null);
 step(60 * (GTK.config.pizzaWaitSec + 1)); check('pizza ready after wait', g.flags.pizzaReady);
 press('KeyE'); step(2); talkAll(); check('game won', g.state === 'ending');
 
@@ -93,7 +82,7 @@ check('replay resets to title', g.state === 'title' && g.scene === 'asunto' && g
 // ---- drunk systems don't crash ----
 g.state = 'play'; g.promille = 2.4; g.visionCd = 0; step(20);
 check('visions appear when very drunk', g.visions.length > 0);
-g.promille = 3.3; g.money = 10; for (let i = 0; i < 900 && g.state !== 'passout'; i++) step(1);
+g.promille = 3.3; for (let i = 0; i < 900 && g.state !== 'passout'; i++) step(1);
 check('passes out at very high promille', g.state === 'passout');
 step(60 * 6); talkAll();
 check('wakes up with reduced promille', g.promille < 2 && g.state === 'play', g.promille.toFixed(2));

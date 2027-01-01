@@ -16,8 +16,8 @@ check('Kyläkolhija unlocks at 5 hits', X.unlocked().kolhi5);
 const t = Date.now(); const stamp = X.unlocked().kolhi5; step(60);
 check('stays unlocked, not re-unlocked', X.unlocked().kolhi5 === stamp);
 check('persisted in localStorage', JSON.parse(sandbox.localStorage.getItem('gtk.ach')).kolhi5);
-g.flags.knowsSecret = true; g.money = 55; step(60);
-check('secret and rich achievements', X.unlocked().salaisuus && X.unlocked().pohatta);
+g.flags.knowsSecret = true; step(60);
+check('secret achievement', X.unlocked().salaisuus);
 g.flags.knowsSecret = false;
 
 // Endings

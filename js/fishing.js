@@ -75,7 +75,7 @@ GTK.fishing = (function () {
         const c = pickCatch(f.sp.kind), q = g.q;
         if (c.val > 0 || c.msg) {
           if (c.val > 0) { q.fishN = (q.fishN || 0) + 1; q.fishVal = (q.fishVal || 0) + c.val; g.stats.fish = (g.stats.fish || 0) + 1; }
-          g.toast(c.msg || 'Sait: ' + c.name + '! (' + c.val + ' €)', 3);
+          g.toast(c.msg || 'Sait: ' + c.name + '!', 3);
         }
         if (c.ring) g.q.sormus = 2;
         if (c.name === 'saapas') g.stats.boots = (g.stats.boots || 0) + 1;

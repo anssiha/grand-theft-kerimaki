@@ -34,24 +34,23 @@ GTK.chase.spawn(g, 'poliisi', { x: W.spots.road.x + 12, y: W.spots.road.y }); g.
 step(2);
 check('ramming stuns the officer instead of arrest', g.chasers.length === 1 && g.chasers[0].stun > 0 && g.state === 'play');
 
-// ---- arrest with enough money: fine, no jail ----
-ready(); g.promille = 0.8; g.money = 30; g.heatDrunkDriving = true; g.heatHits = 1; g.heat = 40;
+// ---- minor arrest: a MobilePay joke and a warning, no jail ----
+ready(); g.promille = 0.3; g.heatDrunkDriving = false; g.heatHits = 0; g.heat = 40;
 Object.assign(g.player, W.spots.road);
 GTK.chase.spawn(g, 'poliisi', { x: W.spots.road.x + 4, y: W.spots.road.y }); g.chasers[0].state = 'chase'; g.chasers[0].t = 0;
 step(2);
 check('catch opens arrest dialog', g.state === 'dialog');
 talkAll();
-const expectedFine = 5 + 6 + 3;
-check('fine paid, no jail', g.money === 30 - expectedFine && g.scene === 'out', g.money);
+check('warning only, no jail', g.scene === 'out', g.scene);
 check('heat reset and police on cooldown', g.heat === 0 && g.policeCd > 0 && g.chasers.length === 0);
 
-// ---- arrest without money: jail ----
-ready(); g.promille = 1.2; g.money = 3; g.heatDrunkDriving = true; g.heat = 40;
+// ---- drunk-driving arrest: jail ----
+ready(); g.promille = 1.2; g.heatDrunkDriving = true; g.heat = 40;
 Object.assign(g.player, W.spots.road);
 GTK.chase.spawn(g, 'poliisi', { x: W.spots.road.x + 4, y: W.spots.road.y }); g.chasers[0].state = 'chase'; g.chasers[0].t = 0;
 step(2); talkAll(); step(2); talkAll();
-check('broke player ends up in the cell', g.scene === 'poliisiasema', g.scene);
-check('money taken, promille lowered', g.money === 0 && g.promille <= 0.3 + 1e-9);
+check('drunk driver ends up in the cell', g.scene === 'poliisiasema', g.scene);
+check('promille lowered in the cell', g.promille <= 0.3 + 1e-9);
 const I = W.interiors.poliisiasema;
 check('cell spawn is not inside a wall', !I.solids.some((s) => GTK.util.hitRect(I.jail.x, I.jail.y, 4, s)));
 // Walk out of the cell and the station

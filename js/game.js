@@ -15,7 +15,7 @@ GTK.game = (function () {
   const ctx = scene.getContext('2d');
 
   const el = {
-    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valMoney: $('valMoney'), valClock: $('valClock'), valClues: $('valClues'), valBottles: $('valBottles'),
+    barHang: $('barHang'), barProm: $('barProm'), valProm: $('valPromille'), valClock: $('valClock'), valClues: $('valClues'),
     arrow: $('arrow'), goalText: $('goalText'), toast: $('toast'), prompt: $('prompt'),
     dialog: $('dialog'), dlgName: $('dlgName'), dlgText: $('dlgText'),
     title: $('title'), ending: $('ending'), endStats: $('endStats'), endTitle: $('endTitle'), endTag: $('endTag'),
@@ -35,13 +35,11 @@ GTK.game = (function () {
     g.state = 'title';
     g.time = 0;
     g.clock = 0;
-    g.money = C.startMoney;
-    g.bottles = 0;
     g.promille = C.startPromille;
     g.hangover = C.startHangover;
     g.wake = 0;
     g.shake = 0;
-    g.stats = { bottles: 0, drinks: 0, hits: 0, bumps: 0, maxPromille: 0, earned: 0 };
+    g.stats = { drinks: 0, hits: 0, bumps: 0, maxPromille: 0, earned: 0 };
     g.crossed = 0;
     g.scene = 'asunto';
     g.flags = {};
@@ -97,11 +95,9 @@ GTK.game = (function () {
     g.stats.drinks++;
   };
 
-  g.pay = function (amount, msg) {
-    g.money += amount;
-    g.stats.earned += amount;
-    g.toast(msg || ('+' + amount + ' €'), 3);
-  };
+  // Money is gone from the game. The switched-off side stories (config.sideQuests) still call this;
+  // they need a rewrite when they come back.
+  g.pay = function () {};
 
   g.dress = function (type) {
     g.clothes[type] = true;
@@ -152,12 +148,10 @@ GTK.game = (function () {
     const mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
     el.endStats.innerHTML =
       'Aika: ' + mm + ':' + ss + ' (kello ' + GTK.clock.hhmm(g) + ', päivä ' + g.day + ')<br>' +
-      'Pulloja kerätty: ' + s.bottles + '<br>' +
       'Juotuja juomia: ' + s.drinks + '<br>' +
       'Suurin promille: ' + s.maxPromille.toFixed(2) + ' ‰<br>' +
       'Kolhittuja kyläläisiä: ' + s.hits + '<br>' +
-      'Kolhittuja seiniä: ' + s.bumps + '<br>' +
-      'Palveluksilla ansaittu: ' + s.earned + ' €' +
+      'Kolhittuja seiniä: ' + s.bumps +
       (X ? '<br>' + X.summaryHtml() : '');
     el.ending.hidden = false;
   };
@@ -662,8 +656,6 @@ GTK.game = (function () {
   }
 
   function finishCrash() {
-    const fee = Math.min(C.hospitalFee, g.money);
-    g.money -= fee;
     g.promille *= 0.4;                         // a drip and a nap
     g.hangover = U.clamp(g.hangover - 10, 0, 100);
     g.visions = [];
@@ -671,7 +663,7 @@ GTK.game = (function () {
     g.flags.crashed = (g.flags.crashed || 0) + 1;
     g.min += C.crashMinutes;
     g.state = 'play';
-    GTK.wake.run(g, fee, 'terveyskeskus');
+    GTK.wake.run(g, 'terveyskeskus');
   }
 
   function passoutUpdate(dt) {
@@ -685,10 +677,8 @@ GTK.game = (function () {
       g.hangover = Math.min(100, g.hangover + 25);
       g.visions = [];
       g.chasers = []; g.heat = 0; g.heatHits = 0; g.heatDrunkDriving = false;
-      const lost = Math.min(C.passoutLoss, g.money);
-      g.money -= lost;
       g.state = 'play';
-      GTK.wake.run(g, lost);
+      GTK.wake.run(g);
       GTK.clock.afterWake(g);
     }
   }
@@ -927,14 +917,12 @@ GTK.game = (function () {
     el.barProm.style.width = Math.min(100, (g.promille / C.maxPromille) * 100).toFixed(1) + '%';
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
     el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
-    el.valMoney.textContent = g.money + ' €';
     el.valClock.textContent = GTK.clock.hhmm(g);
     el.valClues.textContent = GTK.clues.count(g) + '/' + GTK.clues.total;
     {
       const rd = $('radio');
       if (rd) { const on = !!g.radioMsg && g.state === 'play'; rd.hidden = !on; if (on) $('radioText').textContent = g.radioMsg; }
     }
-    el.valBottles.textContent = String(g.bottles || 0);
     const police = g.chasers.some(c => c.kind === 'poliisi');
     const janitor = g.chasers.some(c => c.kind === 'ilpo');
     const stars = police ? (g.heat >= 60 ? '★★' : '★') : (g.heat >= 30 ? '★' : '');

@@ -22,7 +22,7 @@ check('police come at night with low heat', g.chasers.length === 1);
 g.chasers = []; g.heat = 0;
 setT(12); g.heat = 20; g.policeCd = 0; step(5); check('no police by day with the same heat', g.chasers.length === 0); g.heat = 0;
 // Closing time: outdoors
-g.scene = 'out'; Object.assign(g.player, W.spots.road); g.money = 10; g.flags.orderedAt = 5; g.promille = 0.2;
+g.scene = 'out'; Object.assign(g.player, W.spots.road); g.flags.orderedAt = 5; g.promille = 0.2;
 setT(25, 59); g.min += 0.5; step(60);
 check('closing time knocks you out', g.state === 'passout');
 step(60 * 7); talkAll();

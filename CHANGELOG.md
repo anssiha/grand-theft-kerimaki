@@ -227,3 +227,9 @@
 - The ending text and achievements are rewritten for Rami; the vicar, phone voicemail, news and banter no longer mention Kimmo.
 - Not done yet (next phases): the Europub prologue, waking in the bathtub with the Puruvesi headline, the church-opening finale, removing money, drunkenness-gated dialogue, new characters (Malinen, Kauppinen, Ridge and Brooke).
 
+## Phase 37: no money
+- `g.money`, `g.bottles`, the HUD purse and bottle counter, the empty bottles in the village and the bottle machine are gone. `tests/balance.js` is removed; `tests/economy.js` now checks that money does not exist.
+- Drinks, sausages, shop shelves, pizza, taxi and the health centre are free; payments are MobilePay jokes ("heitä MobilePayllä", it never arrives). Menus and shelf labels show no prices and the price keys are gone from `GTK.config`.
+- The package chain no longer pays. Erkko's darts prize is free beers (1 for 60 points, 2 for 100, at most two games). Pokkari's door is free, but he refuses above 1.8 per mille (was 2.5).
+- Police: no fine. A minor stop gives a warning; drunk driving or running someone over ends in the cell. Passing out no longer costs anything.
+- The switched-off side stories still mention euros in their text and call a no-op `g.pay`; they need a rewrite before they return.

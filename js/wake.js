@@ -7,8 +7,8 @@
 //   weight      base likelihood; near/scene boosts it when you passed out close by
 //   when(g)     optional condition
 //   vomit       leave a puddle where you wake up
-//   apply(g)    side effects (money, items, status)
-//   lines       what you realise (array of strings, or fn(g, lost) -> array)
+//   apply(g)    side effects (items, status)
+//   lines       what you realise (array of strings, or fn(g) -> array)
 //   noPockets   skip the generic "pockets checked / hangover is back" lines
 //   after(g)    runs when the dialogue closes (e.g. start a chase)
 GTK.wakeSpots = [
@@ -23,11 +23,10 @@ GTK.wakeSpots = [
   },
   {
     id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 680, y: 400, r: 250 },
-    apply(g) { g.money = Math.max(0, g.money - 2); },
     lines: [
       'Heräät kirkon penkin alta. Katossa kaikuu jotain. Se on sinun kuorsauksesi.',
       'Joku on peitellyt sinut hymnikirjoilla. Se on ainoa ystävällinen teko koko aamuna.',
-      'Kolehtihaarikasta on käyty. Joku pani siihen sinun kahden euron kolikkosi. Kukaan ei muista kuka. Tiedät kuka.',
+      'Kolehtihaarikasta on käyty. Joku pani siihen sinun nimesi. Kukaan ei muista kuka. Tiedät kuka.',
     ],
   },
   {
@@ -59,13 +58,11 @@ GTK.wakeSpots = [
   {
     // Never picked at random: you get here by crashing a vehicle at speed (see startCrash in game.js).
     id: 'terveyskeskus', scene: 'terveyskeskus', x: 120, y: 134, weight: 0, when: () => false, noPockets: true,
-    lines(g, fee) {
+    lines(g) {
       return [
         'Piip. Piip. Piip. Katossa on loisteputki, ja se vilkkuu sinulle. Olet sängyssä. Sinulla on ranneke.',
         'Helmi seisoo jalkopäässä ja lukee papereita: "Mopolla seinään. Ei murtumia, ei aivotärähdystä. Ihme."',
-        fee > 0
-          ? 'Helmi: "Hoito maksoi ' + fee + ' €. Otin ne taskustasi, koska et reagoinut. Kuittia ei tule, kuittirulla on mopossa."'
-          : 'Helmi: "Hoito olisi maksanut, mutta taskusi olivat tyhjät. Kirjasin sen palvelukseksi. Älä kerro lääkärille."',
+        'Helmi: "Hoito maksetaan MobilePayllä. Heitin puolestasi. Ei tullu, mutta kirjasin sen palvelukseksi. Älä kerro lääkärille."',
         g.promille > 0.5
           ? 'Helmi: "Verikoe näytti vähän muutakin kuin verta. Annoin tiputuksen. Nyt olet vähemmän... sinä."'
           : 'Kello on vierähtänyt, mutta pää on selkeämpi. Helmi vilkaisee ovea: "Kävele ulos. Äläkä ota sitä mopoa."',
@@ -135,7 +132,7 @@ GTK.wake = (function () {
   }
 
   // Apply a wake spot: move the player, leave vomit, show the story.
-  function run(g, lost, spotId) {
+  function run(g, spotId) {
     const s = spotId ? GTK.wakeSpots.find(x => x.id === spotId) : pick(g);
     g.lastWake = s.id;
     g.stats.wakeSpots = g.stats.wakeSpots || {};
@@ -145,15 +142,12 @@ GTK.wake = (function () {
     g.player.vehicle = null;
     if (s.vomit || Math.random() < 0.3) g.vomits.push({ scene: s.scene, x: g.player.x + 6, y: g.player.y + 4 });
     if (s.apply) s.apply(g);
-    const lines = typeof s.lines === 'function' ? s.lines(g, lost) : s.lines;
+    const lines = typeof s.lines === 'function' ? s.lines(g) : s.lines;
     if (s.noPockets) {
       g.openDialog('Sinä', lines, () => { if (s.after) s.after(g); });
       return s;
     }
-    const lossLine = lost > 0
-      ? 'Taskut on käyty läpi. ' + lost + ' € puuttuu. Ei hätää, joku tarvitsi sitä selvästi enemmän.'
-      : 'Taskut on käyty läpi. Löytyi tyhjää. Joku on pettynyt.';
-    g.openDialog('Sinä', lines.concat([lossLine, 'Krapula on takaisin. Promillet putosivat. Päässä soi jukeboksi.']), () => { if (s.after) s.after(g); });
+    g.openDialog('Sinä', lines.concat(['Krapula on takaisin. Promillet putosivat. Päässä soi jukeboksi.']), () => { if (s.after) s.after(g); });
     return s;
   }
 

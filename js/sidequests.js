@@ -142,8 +142,8 @@ GTK.sidequests = (function () {
   wrap('kosti', (g) => {
     const q = g.q;
     if (!(q.fishN > 0)) return null;
-    const n = q.fishN, v = q.fishVal;
-    return { lines: ['Kalaa! Tuoretta! No, tuoretta ennen ku nostit sen. ' + n + (n === 1 ? ' kala, ' : ' kalaa, ') + v + ' euroa. Kaupat.'], after() { q.fishN = 0; q.fishVal = 0; g.pay(v, 'Kosti osti kalat: +' + v + ' €'); } };
+    const n = q.fishN;
+    return { lines: ['Kalaa! Tuoretta! No, tuoretta ennen ku nostit sen. ' + n + (n === 1 ? ' kala' : ' kalaa') + '. Kirjaan ne Opan velkoihin. Kaupat.'], after() { q.fishN = 0; q.fishVal = 0; } };
   });
 
   // ---- 5. Opa's car ----------------------------------------------------------

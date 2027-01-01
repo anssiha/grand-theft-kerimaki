@@ -5,7 +5,7 @@ const { g, W, GTK, step, press, talkAll, check, visit } = h;
 const C = GTK.clues;
 
 step(3); press('KeyE'); step(2); talkAll();
-g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 }; g.money = 0; g.promille = 0;
+g.flags.dressed = true; g.clothes = { kengat: 1, housut: 1, paita: 1 }; g.promille = 0;
 const talk = (id, scene) => { g.state = 'play'; g.scene = scene || 'out'; visit(id, scene || 'out'); g.state = 'play'; };
 const obj = () => { step(2); return g.objective ? g.objective() : null; };
 
@@ -27,9 +27,8 @@ check('tooth visible now', g.pickupVisible(tooth));
 g.scene = 'out'; g.state = 'play'; g.player.x = tooth.x; g.player.y = tooth.y; step(3);
 check('picking up the tooth advances the quest', g.q.hammas === 2 && !tooth.alive);
 check('journal lists it', GTK.sidequests.open(g).some((t) => /kultahammas/.test(t)));
-const m = g.money;
 talk('sepi', 'europub');
-check('Sepi pays 6 € for the tooth', g.q.hammas === 3 && g.money === m + 6, g.money - m);
+check('Sepi closes the tooth quest', g.q.hammas === 3, g.q.hammas);
 
 // ---- 2. pike murder ----
 talk('taisto', 'kalamuseo');           // meet (clue dialogue may hold or give vene)
@@ -41,7 +40,6 @@ check('Taisto asks for witnesses first', g.q.murha === 1);
 talk('tuula'); check('witness 1', GTK.sidequests.witnessCount(g) === 1, GTK.sidequests.witnessCount(g));
 talk('tuula'); check('same witness does not count twice', GTK.sidequests.witnessCount(g) === 1);
 talk('mauno', 'poliisiasema'); check('witness 2', GTK.sidequests.witnessCount(g) === 2);
-const m2 = g.money;
 talk('taisto', 'kalamuseo');
 check('confession gives the boat plug', g.q.murha === 3 && g.q.veneTulppa === 1, g.q.murha + '/' + g.q.veneTulppa);
 
@@ -55,9 +53,8 @@ check('flowers picked', g.q.kukat === 2);
 talk('pirkko', 'koira');
 g.state = 'play';
 check('Pirkko takes them and gives a bottle', g.q.kukat === 3);
-const m3 = g.money;
 talk('matti');
-check('Matti pays 5 €', g.q.kukat === 4 && g.money === m3 + 5, g.money - m3);
+check('Matti closes the flower quest', g.q.kukat === 4, g.q.kukat);
 
 // ---- 4. Uolevi's trunks ----
 g.scene = 'out';
@@ -66,8 +63,8 @@ const tr = g.pickups.find((x) => x.type === 'uimahousut');
 check('trunks visible', g.pickupVisible(tr));
 g.state = 'play'; g.player.x = tr.x; g.player.y = tr.y; step(3);
 check('trunks picked up', g.q.uimahousut === 2);
-const m4 = g.money; talk('uolevi');
-check('Uolevi pays 5 €', g.q.uimahousut === 3 && g.money === m4 + 5);
+talk('uolevi');
+check('Uolevi closes the swim-trunks quest', g.q.uimahousut === 3, g.q.uimahousut);
 
 // ---- 5. Opa's car ----
 g.scene = 'out'; g.state = 'play';
@@ -83,7 +80,7 @@ setOpa(true);
 check('Opa is outside at the car', opaN.scene === 'out' && S.opaOutside(g));
 g.player.x = car.x + 30; g.player.y = car.y + 44; g.state = 'play'; step(2);
 check('car can be targeted', g.interact && g.interact.kind === 'car', g.interact && g.interact.kind);
-const m5 = g.money; press('KeyE'); step(2); talkAll(); g.state = 'play';
+press('KeyE'); step(2); talkAll(); g.state = 'play';
 check('caught: egg wasted and no hit', g.q.opaHits === 0 && g.q.eggs === 5, g.q.eggs + '/' + g.q.opaHits);
 setOpa(false);
 check('Opa is in the pub now', opaN.scene === 'europub');
@@ -91,8 +88,8 @@ for (let i = 0; i < 4; i++) { g.player.x = car.x + 30; g.player.y = car.y + 44; 
 check('4 hits, 1 egg left', g.q.opaHits === 4 && g.q.eggs === 1, g.q.opaHits + '/' + g.q.eggs);
 g.player.x = car.x + 30; g.player.y = car.y + 44; g.clock = 5; g.state = 'play'; step(2); press('KeyE'); step(2);
 check('5 hits finish the egg part', g.q.opa === 2 && g.q.opaHits === 5);
-const m6 = g.money; talk('kosti'); check('Kosti gives the boat tar', g.q.opa === 3 && g.q.veneTerva === 1, g.q.opa + '/' + g.q.veneTerva);
-g.q.opa = 1; g.q.opaHits = 2; g.q.eggs = 0; g.money = 5; talk('kosti');
+talk('kosti'); check('Kosti gives the boat tar', g.q.opa === 3 && g.q.veneTerva === 1, g.q.opa + '/' + g.q.veneTerva);
+g.q.opa = 1; g.q.opaHits = 2; g.q.eggs = 0; talk('kosti');
 check('Kosti gives 3 more eggs', g.q.eggs === 3);
 g.q.opa = 0; g.q.opaHits = 0; g.q.eggs = 0;
 

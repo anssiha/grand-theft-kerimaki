@@ -70,13 +70,6 @@ GTK.banter = (function () {
       'Sie loiskut. Missä sie oot uinu? Älä vastaa.',
       'Märät housut. Selitystä ei tartte, mutta mie haluan sen silti.',
     ] },
-    { key: 'broke', w: 1, when: (g) => g.money === 0, lines: [
-      'Sulla ei oo rahaa, eihän? Mie näen sen. Taskut roikkuu.',
-    ] },
-    { key: 'rich', w: 1, when: (g) => g.money >= 30, lines: [
-      'Sulla on rahaa. Mistä? Ei, älä kerro. En mie halua olla todistajana.',
-      'Sun taskut kilisee. Älä mene Viina-Aaron lähelle.',
-    ] },
     { key: 'wanted', w: 5, when: (g) => g.heat >= 30 || g.chasers.some(c => c.kind === 'poliisi'), lines: [
       'Poliisi etsii sua. En mie oo nähny sua. Ketään. Mitään.',
       'Jari kysyi susta. Sanoin, ettet oo täälä. Silti sie seisot siinä.',

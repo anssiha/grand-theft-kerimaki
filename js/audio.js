@@ -17,7 +17,7 @@ GTK.audio = (function () {
   } catch (e) { /* storage may be blocked */ }
 
   const st = {                    // previous-frame snapshot for change detection
-    money: null, scene: null, drinks: 0, hits: 0, vomits: 0, kello: 0, state: null, stepD: 0, px: 0, py: 0,
+    scene: null, drinks: 0, hits: 0, vomits: 0, kello: 0, state: null, stepD: 0, px: 0, py: 0,
     chasers: 0, dlgShown: 0, dlgI: -1, pickups: -1, toast: '', fines: 0,
   };
   let engine = null, siren = null;
@@ -432,8 +432,6 @@ GTK.audio = (function () {
     st.fishN = g.stats.fish || 0;
     if (st.boOn !== undefined && !!g.boOn !== st.boOn) sfx(g.boOn ? 'powerdown' : 'powerup');
     st.boOn = !!g.boOn;
-    if (st.bottles !== undefined && (g.bottles || 0) < st.bottles) sfx('rattle');
-    st.bottles = g.bottles || 0;
     if (g.state === 'journal' && st.gstate !== 'journal') sfx('rustle');
     if (g.state === 'menu' && st.gstate !== 'menu') sfx('tick');
     st.gstate = g.state;
@@ -464,10 +462,6 @@ GTK.audio = (function () {
     if (muted || ctx.state !== 'running') { stopEngine(); updateSiren({ siren: false }); }
     else {
       const drunk = g.promille > 1.2;
-      if (st.money !== null) {
-        if (g.money > st.money) sfx('coin'); else if (g.money < st.money) sfx('pay');
-      }
-      st.money = g.money;
       // Rain patter outdoors, a splash when wading starts or a fish bites
       if (g.rainLevel > 0.2 && g.state === 'play') { st.rainT = (st.rainT || 0) - dt; if (st.rainT <= 0) { noise({ f: 3500 + Math.random() * 2000, d: 0.07, v: 0.02 * g.rainLevel, ftype: 'highpass' }); st.rainT = 0.04 + Math.random() * 0.06; } }
       const sw = !!g.swimming, bite = !!(g.fishing && g.fishing.state === 'bite');
