@@ -2,6 +2,17 @@
 
 // Dialogue. Each NPC id maps to a function (g, npc) -> { lines: [...], after?: fn }.
 // `g` is the game state; npc.flags is per-NPC memory for "already talked" logic.
+
+// How the shelf purchases in the shop go, in turn.
+const SHELF_PAY = [
+  'Heität taas MobilePayn. Puhelin ei piippaa. Sirkka huokaisee, mutta nyökkää.',
+  'Heität MobilePayn kassalle ja otat ostoksen mukaan. Sirkka katsoo puhelintaan. Ei tullut. Hän ei sano mitään.',
+  'Sirkka katsoo ensin puhelinta ja sitten sinua. Kumpikaan ei ole maksanut.',
+];
+// A later meeting with nothing new to tell. `small` is every line the character may say;
+// GTK.banter.wrap serves one of them, together with the idle lines, without repeats.
+const smallTalk = (small) => ({ lines: [GTK.util.pick(small)], small });
+
 GTK.dialogue = {
   // The evening before: a short scene at the Europub bar, played before the game proper.
   prologue: [
@@ -16,14 +27,14 @@ GTK.dialogue = {
       who: 'Rami',
       text: 'Kauheen hyvä ilta. Mitäs sie ajattelit?',
       opts: [
-        { label: 'Yksi vielä?', say: 'Yksi vielä?', ask: true, lines: [
-          { who: 'Rami', text: 'Yksi on aina hyvä idea. Varsinki ku huomenna on häät.' },
+        { label: 'Yks vielä?', say: 'Yks vielä?', ask: true, lines: [
+          { who: 'Rami', text: 'Yks on aina hyvä idea. Varsinki ennen häitä.' },
           { who: 'Pesonen', text: 'Mie kirjaan sen piikkiin.' },
         ] },
         { label: 'Mitäs jos käydään vielä kattomassa se museon hauki?', say: 'Mitäs jos käydään vielä kattomassa se museon hauki?', lines: [
           { who: 'Rami', text: '...Okei. Mutta vaan pikaisesti.' },
           { who: 'Pokkari', text: '(takaa) Älkää tehkö mitään tyhmää.' },
-          'Jukeboksista soi Savonlinnan sumussa. Valot alkavat sumeta.',
+          { who: 'Sinä', text: 'Jukeboksista soi Savonlinnan sumussa. Valot alkavat sumeta.' },
         ] },
       ],
     },
@@ -100,7 +111,7 @@ GTK.dialogue = {
   // A shelf in Sairasen kauppa: take the item ("paid" by a MobilePay throw that never shows up).
   shelf(g, type, blurb) {
     return {
-      lines: [blurb, 'Heität MobilePayn kassalle ja otat sen mukaan. Sirkka katsoo puhelintaan. Ei tullu. Hän ei sano mitään.'],
+      lines: [blurb, SHELF_PAY[(g.flags.shelfN = (g.flags.shelfN || 0) + 1) % SHELF_PAY.length]],
       after() { g.give(type); },
     };
   },
@@ -213,10 +224,10 @@ GTK.dialogue = {
             'Ahaa! Vaatteet päällä. Nyt sie näytät melekeen ihmiseltä. Melekeen.',
             'Mie näin teijät viime yönä, sut ja sen suntion. Sie kannoit täytettyä haukea. Menitte alas järvelle päin.',
             {
-              text: 'Reijo nojaa haravaan ja pitelee kolisevaa pakettia.',
+              who: 'Sinä', text: 'Reijo nojaa haravaan ja pitelee kolisevaa pakettia.',
               opts: [
-                { label: 'Missä Rami on?', ask: true, lines: ['En tiiä. Se oli sun mukana, ku menitte. En mie nähny, ku tulit takasin. Mie menin nukkumaan.', 'Sie tulit varmaan omin jaloin. Tai jonkun kantamana. Mie en kysy koskaan.'] },
-                { label: 'Mitä eilen oikein tapahtu?', ask: true, lines: ['Sie kannoit haukea ku vauvaa. Rami kulki vieressä ja sano, että hauki tarttee happea.', 'Mie en kysyny mitään. Mie en kysy koskaan. Ihan normaalia.'] },
+                { label: 'Missä Rami on?', ask: true, lines: ['En tiiä. Se oli sun mukana, ku menitte. En mie nähny, ku tulit takasin. Mie menin nukkumaan.', 'Omin jaloin sie varmaan tulit. Tai jonku kantamana.'] },
+                { label: 'Mitä eilen oikein tapahtu?', ask: true, lines: ['Sie kannoit haukea ku vauvaa. Rami kulki vieressä ja sano, että hauki tarttee happea.', 'Mie en kysyny mitään. Mie en kysy koskaan.'] },
                 { label: 'Mikä se paketti on?', ask: true, lines: ['En mie tiiä. Se kolisee. Se tuli eilen postissa, eikä kukaan oo sitä tilannu. Älä availe.'] },
                 { label: 'Mitä mun pitäis tehdä?', lines: ['Tee mulle palvelus. Vie tää paketti Ilpolle koululle.', 'Ilpo ohjaa sua eteenpäin. Näin täälä asiat hoituu.', 'Mopo on tien vieressä. En mie oo nähny mitään. Ota kahvia.'] },
               ],
@@ -226,7 +237,7 @@ GTK.dialogue = {
         };
       }
       if (g.q.paketti === 1) return { lines: ['Paketti Ilpolle, koululle. Pohjosta tietä pitkin. Mene jo.'] };
-      return { lines: ['Rami meni järvelle päin. Mene perään. Mulla on pihaa haravoitavana ja yks mies, joka ei lähe mihinkään.'] };
+      return smallTalk(['Rami meni järvelle päin. Mene perään. Mulla on pihaa haravoitavana.']);
     },
 
     ilpo(g, npc) {
@@ -252,7 +263,7 @@ GTK.dialogue = {
           after() { g.give('lonkero'); },
         };
       }
-      return { lines: ['En mie oo nähny sua. Etkä sie oo nähny mua. Kouluun ei menä tänään.'] };
+      return smallTalk(['En mie oo nähny sua. Etkä sie oo nähny mua. Kouluun ei mennä tänään.']);
     },
 
     pappi(g, npc) {
@@ -271,24 +282,24 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Poikani. Tämä on maailman suurin puukirkko. Ovet ovat auki, urut on viritetty ja kukat ovat paikoillaan. Vain suntio Rami puuttuu. Ja vihkisormukset, mutta puhutaan siitä hiljaa. Hilla ei tiedä.',
-            'Häät alkavat kohta. Morsian on jo matkalla, ja minulla on ainoastaan kirkkoherran rukous ja huono omatunto.',
+            'Poikani. Kaikki on valmista. Ovet ovat auki, urut on viritetty ja kukat ovat paikoillaan. Vain suntio Rami puuttuu. Ja vihkisormukset, mutta puhutaan siitä hiljaa. Hilla ei tiedä.',
+            'Häät alkavat kohta. Morsian seisoo jo pihalla, ja minulla on ainoastaan kirkkoherran rukous ja huono omatunto.',
             {
-              text: 'Pappi katsoo sinua hädissään ja hurskaasti.',
+              who: 'Sinä', text: 'Pappi katsoo sinua hädissään ja hurskaasti.',
               opts: [
-                { label: 'Voiko täällä saada anteeksi?', ask: true, lines: ['Jumala antaa anteeksi. Europubin Pokkari ei.', 'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.'] },
-                { label: 'Mie etsin Ramin.', lines: ['Jumala teitä siunatkoon. Sinä olet bestman, eikö vain? Sinun pitäisi tietää, missä hän on.', 'Kysy kyläläisiltä. Jokainen on nähnyt jotain. Ei kukaan ole nähnyt mitään. Se on tämän kylän tapa.'] },
+                { label: 'Voiko täälä saaha anteeks?', ask: true, lines: ['Jumala antaa anteeksi. Europubin Pokkari ei.', 'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.'] },
+                { label: 'Mie etin Ramia.', lines: ['Jumala sinua siunatkoon. Sinä olet bestman, eikö vain? Sinun pitäisi tietää, missä hän on.', 'Kysy kyläläisiltä. Jokainen on nähnyt jotain, eikä kukaan ole nähnyt mitään. Se on tämän kylän tapa.'] },
               ],
             },
           ],
         };
       }
-      return { lines: [GTK.util.pick([
+      return smallTalk([
         'Kirkko on auki. Ramilla on siihen kyllä 40 avainta, mutta ovi ei ole mennyt lukkoon vuosiin. Sormuksia meillä sen sijaan oli vain kaksi.',
         'Minä olen harkinnut verhorenkaita. Ne ovat pyöreitä. Jumala katsoisi niitä pitkään.',
         'Hilla on jo pukeutunut. Hän kysyi, missä sulhanen on. Minä kysyin, missä suntio on. Kumpikaan ei tiennyt.',
         'Jos löydät Ramin, sano hänelle, että kaikki on anteeksi annettu. Sano se ennen kuin hän kuulee, mitä oikeasti tapahtui.',
-      ])] };
+      ]);
     },
 
     raili(g, npc) {
@@ -304,7 +315,11 @@ GTK.dialogue = {
           after() { g.toast('Paketti: Matille (Wanha Koira).', 3); },
         };
       }
-      if (q.kissa === 0 && !GTK.config.sideQuests) return { lines: ['Kuules nuori mies! Sie haiset samalta ku mun edesmennyt mies vuonna 1987.'] };
+      if (q.kissa === 0 && !GTK.config.sideQuests) {
+        if (npc.flags.met) return smallTalk(['Taas sie? Mene pesulle. Mie ootan tässä.']);
+        npc.flags.met = true;
+        return { lines: ['Kuules nuori mies! Mie oon Raili. Sie haiset samalta ku mun edesmennyt mies vuonna 1987.'] };
+      }
       if (q.kissa === 0) {
         q.kissa = 1;
         return {
@@ -328,7 +343,7 @@ GTK.dialogue = {
           after() { g.pay(GTK.R.kissa, 'Raili maksoi ' + GTK.R.kissa + ' €.'); },
         };
       }
-      return { lines: ['Ei mulla oo enempää! Mene pesulle!'] };
+      return smallTalk(['Ei mulla oo enempää! Mene pesulle!']);
     },
 
     matti(g, npc) {
@@ -356,7 +371,11 @@ GTK.dialogue = {
           after() { g.toast('Sait Matilta kolikot. Vie ne Pirkolle.', 3); },
         };
       }
-      if (q.kalja === 0 && !GTK.config.sideQuests) return { lines: ['Heeei! Tää on Wanha Koira. Kermakannu on sisällä. Mie oon Matti. Tai olin.'] };
+      if (q.kalja === 0 && !GTK.config.sideQuests) {
+        if (npc.flags.met) return smallTalk(['Zzz... mitä... ai sie. Onkos Pirkko kyselly?']);
+        npc.flags.met = true;
+        return { lines: ['Heeei! Tää on Wanha Koira. Kermakannu on sisällä. Mie oon Matti. Tai olin.'] };
+      }
       if (q.kalja === 0) {
         q.kalja = 1;
         q.kaljaBase = g.stats.drinks;
@@ -365,7 +384,7 @@ GTK.dialogue = {
             'Heeei! Sie oot se Harjumajan kaveri! Tää on Wanha Koira. Kermakannu on sisällä.',
             'Kuules, mulla on yks pyyntö. Juo mun kaa kaks olutta. En mie yksin juo. Tulee juopon olo.',
             {
-              text: 'Matti katsoo sinua toiveikkaana. Hic.',
+              who: 'Sinä', text: 'Matti katsoo sinua toiveikkaana.',
               opts: [
                 { label: 'Miks kukaan ei juo sun kaa?', ask: true, lines: ['No... Ei se oo mun vika. Mie vaan puhun ja puhun, ja sitte ne lähtee. Ja jättää lasit.'] },
                 { label: 'Paljonko maksat?', lines: ['Mie maksan ' + GTK.R.kalja + ' euroa. Halvempaa seuraa ei oo kukaan koskaan saanu.', 'Olutta on tuolla ja tuolla ja ainaki yks puun alla. Hic.'] },
@@ -389,7 +408,7 @@ GTK.dialogue = {
         }
         return { lines: ['Vielä ' + (2 - n) + ' olutta. Mie odotan. Mie oon hyvä siinä. Mie oon odottanu Pirkkoa vuodesta 1994.'] };
       }
-      return { lines: ['Zzz... mitä... ai sie. Onkos Pirkko kysellyt?'] };
+      return smallTalk(['Zzz... mitä... ai sie. Onkos Pirkko kyselly?']);
     },
 
     hayka(g, npc) {
@@ -399,7 +418,7 @@ GTK.dialogue = {
           lines: [
             'Hoh hoh! Häykkä täälä, poika! Mie oon polkenu kylältä kylälle joka päivä vuodesta -71.',
             'Mie tiiän kaiken. Pappi maistaa kirkkoviinit etukäteen, Ilpo vie siivousainetta ja Pokkari itkee yksin kylppärissä.',
-            'Ota marjaviiniä. Ite tehty. Poliisi ei tiiä, ja jos tietää, se on mun veljenpoika.',
+            'Ota marjaviiniä. Ite tehty. Poliisi kyllä tietää, mutta se on mun veljenpoika.',
           ],
           after() { g.give('marjaviini'); },
         };
@@ -411,14 +430,16 @@ GTK.dialogue = {
         'Ijäs ei oo se, mitä se luulee olevansa. Ei kukaan meistä. Hoh.',
         'Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen norsun, se on mun viinan syytä.',
       ];
-      const lines = [GTK.util.pick(gossip)];
-      if (g.promille > 1.5) lines.unshift('Hoh, sie näytät kahtena. Ota vettä. Tai viinaa. Sama.');
-      return { lines };
+      return smallTalk(g.promille > 1.5 ? gossip.concat('Hoh, mie nään sut kahtena. Kumpi teistä maksaa?') : gossip);
     },
 
     ijas(g, npc) {
       const q = g.q;
-      if (q.rehtori === 0 && !GTK.config.sideQuests) return { lines: ['Ijäs. Rehtori. Kalju, iso ja kiinnostunut kurinpidosta.', 'Koulu on tänään kiinni. Miksi olet täällä? Mene pois. Ja älä mene Ilpon varastoon.'] };
+      if (q.rehtori === 0 && !GTK.config.sideQuests) {
+        if (npc.flags.met) return smallTalk(['Koulu on yhä kiinni, ja sinä olet yhä täällä. Tämä ei voi jatkua.']);
+        npc.flags.met = true;
+        return { lines: ['Ijäs. Rehtori. Kalju, iso ja kiinnostunut kurinpidosta.', 'Koulu on tänään kiinni. Miksi olet täällä? Mene pois. Ja älä mene Ilpon varastoon.'] };
+      }
       if (q.rehtori === 0) {
         q.rehtori = 1;
         const lines = [];
@@ -441,7 +462,7 @@ GTK.dialogue = {
           after() { g.pay(GTK.R.rehtori, 'Ijäs maksoi ' + GTK.R.rehtori + ' €.'); },
         };
       }
-      return { lines: ['Koulu on tänään kiinni. Miksi olet täällä? Mene pois. Ja älä mene Ilpon varastoon.'] };
+      return smallTalk(['Koulu on yhä kiinni, ja sinä olet yhä täällä. Tämä ei voi jatkua.']);
     },
 
     // Pirkko runs the Wanha Koira bar: after her own lines she takes orders.
@@ -460,12 +481,16 @@ GTK.dialogue = {
 
     pirkkoQuest(g, npc) {
       const q = g.q;
-      if (q.velka === 0 && !GTK.config.sideQuests) return { lines: ['Pirkko. Wanhan Koiran emäntä. Täällä on oltu vuodesta 1993.', 'Kermakannu on tuossa. Älä juo sitä. Tai juo, mutta älä sano että mie sanoin.'] };
+      if (q.velka === 0 && !GTK.config.sideQuests) {
+        if (npc.flags.met) return smallTalk(['Mitäs sulle? Kermakannu ei oo listalla.']);
+        npc.flags.met = true;
+        return { lines: ['Pirkko. Wanhan Koiran emäntä. Täälä on oltu vuodesta 1993.', 'Kermakannu on tuossa. Älä juo sitä. Tai juo, mutta älä sano että mie sanoin.'] };
+      }
       if (q.velka === 0) {
         q.velka = 1;
         return {
           lines: [
-            'Pirkko. Wanhan Koiran emäntä. Täällä on oltu vuodesta 1993.',
+            'Pirkko. Wanhan Koiran emäntä. Täälä on oltu vuodesta 1993.',
             'Matti on mulle velkaa kolme euroa kermakannusta. Käy perimässä. Saat ' + GTK.R.velka + ' euroa provisiota.',
             'Se on vähän enemmän ku velka, mutta kuka sitä laskee.',
           ],
@@ -483,7 +508,7 @@ GTK.dialogue = {
           after() { g.pay(GTK.R.velka, 'Pirkko maksoi ' + GTK.R.velka + ' €.'); },
         };
       }
-      return { lines: ['Kermakannu on tuossa. Älä juo sitä. Tai juo, mutta älä sano että mie sanoin.'] };
+      return smallTalk(['Mitäs sulle? Kermakannu ei oo listalla.']);
     },
 
 
@@ -498,12 +523,12 @@ GTK.dialogue = {
           ],
         };
       }
-      return { lines: [GTK.util.pick([
-        'Täälä on rauhallista. Se on mun työ, pitää täälä rauhallista.',
-        'Kahvia? Ei oo kahvia. Jari joi sen.',
+      return smallTalk([
+        'Täälä on rauhallista. Se on mun ansiota. Mie en tee mitään, ja se toimii.',
+        'Kahvia? Ei oo. Jari joi sen.',
         'Jos Häykkä kysyy, en mie oo nähny mitään.',
         'Putka on tyhjä. Haluutko vuokrata?',
-      ])] };
+      ]);
     },
 
     helmi(g, npc) {
@@ -516,12 +541,12 @@ GTK.dialogue = {
         ] };
       }
       if (g.promille > 1) return { lines: ['Sinä haisit jo ennen kuin tulit ovesta. Istu. Ei, ei sinne, siinä on pyörätuolin paikka. Siinä on pyörätuoli.'] };
-      return { lines: [GTK.util.pick([
+      return smallTalk([
         'Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.',
         'Lääkäri on lounaalla. Hän on ollut lounaalla vuodesta 2009. Hän syö hitaasti.',
         'Kaikki paikat on varattu. Paitsi sänky kolme. Se on varattu sinulle, koska tulet kuitenkin takaisin.',
         'Ei, pitsaa me ei anneta. Mutta jos kaadut kunnolla, saat kahvia. Se on melkein sama asia.',
-      ])] };
+      ]);
     },
 
     sirkka(g, npc) {
@@ -536,15 +561,16 @@ GTK.dialogue = {
         { label: 'Puruvesi (päivän lehti)', type: 'lehti' },
       ];
       if (g.q.opa === 1) items.push({ label: 'Munat (3 kpl)', type: 'munat' });
+      const small = [
+        'Päivää. Tai iltaa. Ostamaanko vai kattomaan, miten kallista kaikki on?',
+        'Älä koske pakastealtaaseen. Siellä on Pokkarin salanen varasto.',
+        g.rainLevel > 0.4 ? 'Sataa. Sateenvarjoja ei oo. Ei oo koskaan ollu.' : 'Lehti tuli tänä aamuna. Siinä on samat uutiset ku eilen.',
+      ];
       const lines = first ? [
         'Sirkka Sairanen. Sairasen kauppa, perustettu 1974. Tavaraa on, ja ku ei oo, tilataan. Tilataan ja sitte odotetaan.',
-        'Maksa MobilePayllä, heitä vaan. Ei tää oo mikään itsepalvelu. No, oli se vitsi. Hyvä vitsi.',
-      ] : [GTK.util.pick([
-        'Päivää. Tai iltaa. Ostamaanko vai katsomaan, miten kallista kaikki on?',
-                'Älä koske pakastealtaaseen. Siellä on Pokkarin salainen varasto.',
-        g.rainLevel > 0.4 ? 'Sataa. Sateenvarjoja ei oo. Ei oo koskaan ollu. Se on kylän suurin puute.' : 'Lehti tuli tänä aamuna. Tai ei tullu. Se on aina sama lehti.',
-      ])];
-      return { lines, after() { GTK.dialogue.bar(g, 'Sirkka', items, []); } };
+        'Maksu MobilePayllä, heitä vaan. Ota hyllystä, mitä tarttet. Mie katon, ettet ota enempää.',
+      ] : small.slice(0, 1);
+      return { lines, small: first ? null : small, after() { GTK.dialogue.bar(g, 'Sirkka', items, []); } };
     },
 
     tuula(g, npc) {
@@ -553,17 +579,15 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Tuula. Nakkikioski. Nakki ja sinappi. Ei ketsuppia. Ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.',
-            g.promille > 0.8 ? 'Sie näytät siltä, että tarttet nakin. Tai kolme. Aloitetaan yhdestä.' : 'Ensimmäinen on aina parasta. Toinen on kokemus. Kolmas on elämäntapa.',
+            'Tuula. Nakkikioski. Nakki ja sinappi, ei ketsuppia. Ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.',
+            g.promille > 0.8 ? 'Sie näytät siltä, että tarttet nakin. Tai kolme. Aloitetaan yhdestä.' : 'Ensimmäinen on aina paras. Toinen on kokemus. Kolmas on elämäntapa.',
           ],
           after: sell,
         };
       }
       npc.flags.sold = (npc.flags.sold || 0) + 1;
-      const lines = npc.flags.sold >= 5
-        ? ['Viides nakki. Sie oot mun parhaita asiakkaita. Ja mun huolestuttavin.']
-        : [GTK.util.pick(['Nakki ja sinappi. Kuten aina.', 'Tuoretta ja kuumaa. No, kuumaa ainaki.', 'Ota. Syö. Älä kysy mistä liha on.'])];
-      return { lines, after: sell };
+      if (npc.flags.sold === 4) return { lines: ['Viides nakki. Sie oot mun parhaita asiakkaita. Ja mun huolestuttavin.'], after: sell };
+      return Object.assign(smallTalk(['Nakki ilman sinappia. Ei oo mun syy.', 'Tuoretta ja kuumaa. No, kuumaa ainaki.', 'Ota. Syö. Älä kysy mistä liha on.']), { after: sell });
     },
 
     lasse(g, npc) {
@@ -573,25 +597,25 @@ GTK.dialogue = {
           lines: [
             'Lasse. Kerimäen Hiihtoseuran puheenjohtaja. Seuran lahja kyläläisille on Harjumajan hiekkakenttä.',
             'Viimeks hiihettiin 2007. Silloin satoi lunta kolme tuntia, ja mie pidin puheen.',
-            'Jäsenmaksu on kakskymppiä. Eiku ilimasta se on, mutta älä huutele.',
+            'Jäsenmaksu on kakskymppiä. Sulle ilmanen, mutta älä huutele.',
           ],
         };
       }
-      return { lines: [GTK.util.pick(['Hiihtäjä!', 'Taas sie. Hiihtoseura kiittää.'])] };
+      return smallTalk(['Hiihtäjä!', 'Taas sie. Hiihtoseura kiittää.']);
     },
 
     aaro(g, npc) {
       const C = GTK.clues;
       const story = [
-        'Eilen illalla te istuitte tossa, sie ja se suntio. Se näytti sormusrasiaa koko pubille.',
+        'Eilen illalla työ istuitte tossa, sie ja se suntio. Se näytti sormusrasiaa koko pubille.',
         'Mie löin vetoa, ettette saa sitä haukea pois museosta. Mie en koskaan häviä vetoja.',
         {
-          text: 'Aaro pyörittää tyhjää lasia.',
+          who: 'Sinä', text: 'Aaro pyörittää tyhjää lasia.',
           opts: [
             { label: 'Mikä hauki?', ask: true, lines: ['Järvikalamuseon hauki. 1,3 metriä, täytetty vuonna 1983. Taisto rakastaa sitä enemmän ku ihmisiä.'] },
             { label: 'Ja sitten?', lines: [
-              'Suntio sano "helppo nakki" ja löi sormusrasian pöytään panokseks. Vihkisormukset! Mie sanoin, että pie ne. Sitte te lähditte.',
-              'En mie tienny, että te oikeesti tekisitte sen. Se on koko illan huolestuttavin asia.',
+              'Suntio sano "helppo nakki" ja löi sormusrasian pöytään panokseks. Vihkisormukset! Mie sanoin, että pie ne. Sitte työ lähitte.',
+              'En mie tienny, että työ oikeesti tekisitte sen. Se on koko illan huolestuttavin asia.',
             ] },
           ],
         },
@@ -599,11 +623,11 @@ GTK.dialogue = {
       const first = !npc.flags.met;
       npc.flags.met = true;
       const lines = first ? [
-        'Aaro. Viina-Aaro. Kysy mitä vaan Wanhasta Koirasta. Mie tiiän kaiken.',
+        'Aaro. Viina-Aaro. Mie oon Wanhan Koiran muisti. Se vaan pätkii välillä.',
         'Esimerkiks koira on nimeltää Rymy. Se on täytetty. Se oli täytetty jo ennen ku se kuoli. Pitkä tarina.',
         'En mie maksa koskaan mitään. Mie oon paikka, en asiakas.',
-      ] : [GTK.util.pick(['Mitä sie tiiät Koirasta? Et mitään. Mie kerron.', 'Istu. Mie kerron sulle kaiken uuestaan.'])];
-      if (C.has(g, 'haaste')) return { lines };
+      ] : [];
+      if (C.has(g, 'haaste')) return first ? { lines } : smallTalk(['Istu. Mie kerron sulle kaiken uuestaan.']);
       if (g.flags.aaroShot) {
         return { lines: ['No niin. Kurkku on kostea ja muisti toimii.'].concat(story), after() { C.find(g, 'haaste'); } };
       }
@@ -628,16 +652,16 @@ GTK.dialogue = {
     // The finale. Rami sits by the campfire on Nuotiosaari, left there by the player; talking to him wakes the memory.
     rami(g, npc) {
       const lines = [
-        { who: 'Sinä', text: 'Vanhan nuotion ääressä istuu mies pyyhkeessä. Kainalossa on täytetty hauki. Taskuja ei ole. Sormusrasiaa ei näy. Ja ympärillä lojuu nakinkääreitä.' },
+        { who: 'Sinä', text: 'Vanhan nuotion ääressä istuu mies pyyhkeessä. Kainalossa on täytetty hauki, ja ympärillä lojuu nakinkääreitä. Sormusrasiaa ei näy.' },
         { who: 'Sinä', text: 'Rami!' },
         'SIE! Sie tulit takasin!',
-        { who: 'Sinä', text: 'Mitä sie täällä teet? Koko kylä ettii sua!' },
+        { who: 'Sinä', text: 'Mitä sie täälä teet? Koko kylä ettii sua!' },
         {
-          text: 'Rami nousee jäykästi. Huulet ovat sinisiä ja silmissä on tuomiopäivän kirkkaus.',
+          who: 'Sinä', text: 'Rami nousee jäykästi. Huulet ovat sinisiä ja silmissä on tuomiopäivän kirkkaus.',
           opts: [
             { label: 'Miten sie edes tänne pääsit?', ask: true, lines: [
               'SIE souit mut tänne! Sie sanoit, että hauki tarvitsee happea ja että järvellä on parasta happea. Mie en osannu väittää vastaan.',
-              'Taiston toisella veneellä. Se on semmonen, joka ei sinänsä uppoo. Se vaan käyttäytyy ku vene, joka aikoo upota.',
+              'Taiston veneellä. Se on semmonen, joka ei sinänsä uppoo. Se vaan käyttäytyy ku vene, joka aikoo upota.',
             ] },
             { label: 'Miks sulla on museon hauki?', ask: true, lines: [
               'Se oli sun idea! Sie väitit, että hauki kuuluu järveen. Mie olin samaa mieltä. Se oli ainoo asia, mistä myö oltiin koko iltana samaa mieltä.',
@@ -645,9 +669,9 @@ GTK.dialogue = {
             ] },
             { label: 'Mikä sulla on hätänä?', lines: [
               'SIE jätit mut tänne! Sanoit, että lähet hakemaan sinappia ja soudit pois!',
-              'Kuus tuntia. Mie oon ollu täällä kuus tuntia hauen kanssa. Ja se ei ees puhu takasin.',
+              'Kuus tuntia. Mie oon ollu täälä kuus tuntia hauen kanssa. Ja se ei ees puhu takasin.',
               { who: 'Sinä', text: '...Sinappia.' },
-              'Joo. Sinappia. Mie en kysyny, miksi. Mie en oo koskaan kysyny sulta mitään, ja tässä ollaan.',
+              'Joo. Sinappia. Mie en kysyny, miks. Mie en oo koskaan kysyny sulta mitään, ja tässä ollaan.',
               { who: 'Sinä', text: 'Rami. Sormukset. Missä sormukset on?' },
               'Tallessa. Sie et luottanu itteesi, nii annoit ne mulle. Mie en luottanu itteeni, nii annoin ne hauelle.',
               { who: 'Sinä', text: 'Rami kallistaa haukea. Kita on auki. Syvällä kurkussa kiiltää jotain.' },
@@ -675,12 +699,12 @@ GTK.dialogue = {
           ['Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!', 'Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.'],
         ] : [
           ['Joku on heittäny munia mun Saabiin! Kuka tekee tommosta?!', 'Mie epäilen kanaa. Tai naapuria. Tai kanan naapuria.'],
-          ['Joku on heittäny munia mun Saabiin! Kuka tekee tommosta?!', 'Mie epäilen kanaa. Tai naapuria. Tai kanan naapuria.'],
+          ['Mun Saabin katolla on keltuainen! Ei se sinne ite kiivenny!', 'Mie soitin Jarille. Jari kysy, onko se paistettu vai keitetty.'],
         ];
         return { lines: GTK.util.pick(pool) };
       }
       if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Opa. Mulla on Saab, vuosimallia 1991. Täysin ongelmaton. Älä vaan kato liian läheltä, se vaistoaa sen.', 'Joo, vähäsen mie oon velkaa kalasta. Mutta kala on jo syöty. Velka on... käsitteellinen.'] }; }
-      return { lines: [GTK.util.pick(['Mun auto on ku lapsi, joka ei koskaan puhu takasin.', 'Hyvää oli. Maksan sitte ku se kasvaa takasin.', 'Jos kuulet jonku kyselevän rahaa, en mie oo täälä.'])] };
+      return smallTalk(['Mun auto on ku lapsi, joka ei koskaan puhu takasin.', 'Hyvää oli. Maksan sitte ku se kasvaa takasin.', 'Jos kuulet jonku kyselevän rahaa, en mie oo täälä.']);
     },
 
     kosti(g, npc) {
@@ -690,11 +714,11 @@ GTK.dialogue = {
         return { lines: [
           'Kosti. Kalakauppias. Myyn kalaa kaikille ja kaikesta. Mutta yks mies on velkaa mulle 140 euroa, eikä maksa.',
           {
-            text: 'Kosti heiluttaa haukea kuin osoitinkeppiä.',
+            who: 'Sinä', text: 'Kosti heiluttaa ahventa kuin karttakeppiä.',
             opts: [
               { label: 'Kuka se on?', ask: true, lines: ['Opa. Sillä on Saab Europubin pihassa. Vuosimallia 1991 ja ylpeä siitä.'] },
-              { label: 'Mitä sie aiot tehdä?', ask: true, lines: ['Rahaa mie en saa, ni otan ainaki hyvityksen. Munilla.'] },
-              { label: 'Mie voin hoitaa sen.', lines: ['Hyvä. Tässä kuus munaa. Heitä niitä Opan autoon. Viis osumaa riittää, ja sitte sie saat multa tervapurkin. Taisto tarvitsee sitä veneeseen.', 'Mutta heitä ku Opa ei nää. Se ramppaa pubin ja auton väliä.', 'Ku se on sisällä, auto on vapaa. Ku se on ulkona, se näkee kaiken. Ei se oo fiksu, mutta silmät sillä on.'] },
+              { label: 'Mitä sie aiot tehdä?', ask: true, lines: ['Rahaa mie en saa, nii otan ainaki hyvityksen. Munilla.'] },
+              { label: 'Mie voin hoitaa sen.', lines: ['Hyvä. Tässä kuus munaa. Heitä niitä Opan autoon. Viis osumaa riittää, ja sitte sie saat multa tervapurkin. Sillä paikkaa vaikka veneen.', 'Mutta heitä ku Opa ei nää. Se ramppaa pubin ja auton väliä.', 'Ku se on sisällä, auto on vapaa. Ku se on ulkona, se näkee kaiken. Ei se oo fiksu, mutta silmät sillä on.'] },
             ],
           },
         ], after() { g.toast('Uusi tehtävä: Opan Saab. Munia: 6', 3.5); } };
@@ -703,30 +727,30 @@ GTK.dialogue = {
         if ((q.eggs || 0) === 0 && q.opaHits < 5) {
           return { lines: ['Munat loppu? Tässä kolme lisää. Älä suutu, kuluja on. Ne on mulle kirjoilla.'], after() { q.eggs = 3; g.toast('Munia: 3', 2.5); } };
         }
-        return { lines: ['Viis osumaa. Muna lentää ku Opa ei näe. Munia: ' + (q.eggs || 0) + ', osumia: ' + q.opaHits + '/5.'] };
+        return { lines: ['Viis osumaa. Heitä, ku Opa ei nää. Munia: ' + (q.eggs || 0) + ', osumia: ' + q.opaHits + '/5.'] };
       }
       if (q.opa === 2) return { lines: [
         'Kuulin jo. Koko kylä puhuu autosta, joka on ku omelettipannu.',
         'Tässä terva. Rahaa en saanu, mutta hyvän mielen sain. Melekeen sama.',
       ], after() { q.opa = 3; g.give('terva'); g.toast('Terva saatu! Vene tarvitsee vielä airot ja tulpan.', 3.5); } };
-      return { lines: ['Opa on nyt kiltimpi. Tai vaan varovaisempi. Kala on silti maksamatta.'] };
+      return smallTalk(['Opa on nyt varovaisempi. Kala on silti maksamatta.']);
     },
 
     // ---- Night life ----
     tapani(g, npc) {
       g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.tapani = true;
       if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Hss. Hiljaa. Tapani. Yökalastaja. Mie kalastan vaan yöllä, ku päivällä kalat on nähny mut.', 'Vinkki ilmaseks: yöllä kuha ja hauki liikkuu, ja joskus tulee kultaruutana. Siitä ei hyödy mitään, mutta se on kaunis.', 'Älä heitä liian lujaa. Kalat säikkyy ihmisen sydämenlyöntejä.'] }; }
-      return { lines: [GTK.util.pick(['Hss. Koho liikkui. Ei, se oli tuuli.', 'Yöllä järvi on ihan eri paikka. Se kertoo asioita.', 'Kolmekymmentä vuotta tässä. Saalis: yks saapas ja elämänviisaus.'])] };
+      return smallTalk(['Hss. Koho liikku. Ei, se oli tuuli.', 'Päivällä mie nukun. Kalat ei.', 'Yöllä järvi on ihan eri paikka. Se kertoo asioita.', 'Kolmekymmentä vuotta tässä. Saalis: yks saapas ja elämänviisaus.']);
     },
     raija(g, npc) {
       g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.raija = true;
       if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Raija. Yölenkkeilijä. Päivällä on liikaa väkeä ja liikaa tervehtimistä.', 'Näin viime yönä kaks miestä kävelevän rantaan päin. Toisella oli pikkunen rasia, toisella iso kala. Mie sanoin "hyvää yötä". Ne sano "hys". Siinä kaikki.'] }; }
-      return { lines: [GTK.util.pick(['Kuu on tänään liian iso. Se kattoo mua.', 'Yöllä kylä on hiljaa. Silloin se ei valehtele.', 'Älä sano naapureille, että mie kävelen. Ne luulee mua kuolleeks.'])] };
+      return smallTalk(['Kuu on tänään liian iso. Se kattoo mua.', 'Yöllä kylä on hiljaa. Silloin se ei valehtele.', 'Mie kierrän kylän kolme kertaa. Kerran mie oon tullu ittee vastaan.', 'Älä sano naapureille, että mie kävelen. Ne luulee mua kuolleeks.']);
     },
     unikalle(g, npc) {
       g.flags.nightFolk = g.flags.nightFolk || {}; g.flags.nightFolk.unikalle = true;
       if (!npc.flags.met) { npc.flags.met = true; return { lines: ['Zzz... mmh? Joo, nukun. Tää penkki oli mun jo ennen ku kauppaa ees rakennettiin.', 'Ota tää. En mie muista ostaneeni. Taitaa olla olut. Tai sitte se on mun jalka.'], after() { g.give('olut'); } }; }
-      return { lines: [GTK.util.pick(['Zzz... ei... mie en... zzz...', '*kääntyy kyljelleen* Hiljaa. Mie unohdan jotain tärkeää.'])] };
+      return smallTalk(['Zzz... ei... mie en... zzz...', 'Tuu... maanantaina... zzz...', '*kääntyy kyljelleen* Hiljaa. Mie unohdan jotain tärkeää.']);
     },
     hilla(g, npc) {
       if (!npc.flags.met) { npc.flags.met = true; return { lines: [
@@ -738,11 +762,13 @@ GTK.dialogue = {
         'Mene ettimään Rami. Mie seison tässä, koska tää mekko ei taivu istumaan.',
       ] }; }
       if (g.flags.ringsLie && !npc.flags.asked) { npc.flags.asked = true; return { lines: ['Voinko mie nähä ne sormukset? Vaan nopeesti?', { who: 'Sinä', text: 'Se tuo huonoa onnea.' }, 'Ai niinku huonompaa ku tää?'] }; }
-      return { lines: [GTK.util.pick(['En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.', 'Maailman suurin puukirkko, ja mie seison pihalla.', 'Väittävät että häät on elämän onnellisin päivä. Propagandaa.', 'Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.', 'Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?'])] };
+      return smallTalk(['En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.', 'Maailman suurin puukirkko, ja mie seison pihalla.', 'Väittävät että häät on elämän onnellisin päivä. Propagandaa.', 'Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsin sitä tosissaan.', 'Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?']);
     },
 
     uolevi(g, npc) {
-      return { lines: [npc.flags.met ? 'Uimakausi on aina. Vesi on märkää. Se on kaikki, mitä mie tiiän.' : (npc.flags.met = true, 'Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.')] };
+      if (npc.flags.met) return smallTalk(['Vesi on märkää. Muuta mie en lupaa.']);
+      npc.flags.met = true;
+      return { lines: ['Uolevi. Kirkkolammen uimamestari. Ainoo uimari, ainoo mestari.'] };
     },
 
     hirvi(g, npc) {
@@ -764,7 +790,7 @@ GTK.dialogue = {
           after() { g.give('kala'); },
         };
       }
-      return { lines: ['En mie antanu sulle sitä kalaa. En mie nähny sua. Poliisi ei kysy.'] };
+      return smallTalk(['En mie antanu sulle mitään kalaa, jos joku kysyy.']);
     },
 
     haat(g, npc) {
@@ -776,7 +802,7 @@ GTK.dialogue = {
         };
         return { lines: lines[npc.id] || ['Hääjuhla! Mukaan vaan. En mie tunne ketään.', 'Ota kakkua. Tai älä, kaikki on jo maistanu sitä sormella.'] };
       }
-      return { lines: [GTK.util.pick(['Eläköön!', 'Onnea ja iloa!', 'Missä se kuohuviini on?'])] };
+      return smallTalk(['Eläköön!', 'Onnea ja iloa!', 'Missä se kuohuviini on?']);
     },
 
     // Bus driver at the stop and the gym man by the stadium: small talk here, their clue in clueGivers.
@@ -790,19 +816,21 @@ GTK.dialogue = {
       if (!pair.some((n) => n.flags.met)) {
         pair.forEach((n) => { n.flags.met = true; });
         return { lines: [
-          R('Ridge. Ja tässä on Brooke. Me ollaan oltu yhessä kakskymmentä vuotta, ja...'),
+          R('Ridge. Ja tässä on Brooke. Myö ollaan oltu yhessä kakskymmentä vuotta, ja...'),
           B('Yheksäntoista. Yks vuos oltiin erossa.'),
           R('Se oli viikonloppu, Brooke.'),
           B('Se TUNTU vuodelta, Ridge.'),
         ] };
       }
-      return { lines: GTK.util.pick([
+      const scenes = [
         [B('Ridge. Meijän pitää puhua.'), R('Tiiän. Mie oon aina tienny.'), B('Maito on loppu.'), R('...Kuinka kauan sie oot tienny?'), B('Aamusta asti.')],
         [R('Mie näin sut eilen, Brooke. Sen toisen kanssa.'), B('Se oli pesukoneen korjaaja, Ridge.'), R('Ja korjasko se?'), B('Ei. Siinä se tragedia onkin.')],
         [B('Kerro sille, Ridge. Kerro se suntiosta.'), R('Se istu tuossa eilen ja...'), B('...heilutti sormusrasiaa ja...'), R('...mie olin kertomassa, Brooke.'), B('Sie kerrot aina liian hitaasti.')],
-        [R('Katso mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.'), B('Mie en voi, Ridge.'), R('Et voi katsoa vai et voi sanoa?'), B('Mulla on suu täynnä.')],
+        [R('Kato mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.'), B('Mie en voi, Ridge.'), R('Et voi kattoa vai et voi sanoa?'), B('Mulla on suu täynnä.')],
         [B('Kuka tuo on?'), R('Se on se bestman.'), B('Onko se sun veli?'), R('Kaikki ei oo mun veljiä, Brooke.'), B('Niin sie sanoit viimeksiki.')],
-      ]) };
+      ];
+      // The couple share one bag, so no scene is replayed before the others have been seen.
+      return { lines: scenes[GTK.banter.bagPick(pair[0], 'pari', scenes.map((_, k) => k))] };
     },
 
     ambient(g, npc) {
@@ -810,9 +838,7 @@ GTK.dialogue = {
         npc.flags.met = true;
         return { lines: npc.intro || ['Päivää.'] };
       }
-      const extra = ['Niin?', 'No?', 'Mitä nyt?', 'Hm.'];
-      const own = npc.barks && npc.barks.length ? npc.barks : (npc.chat || []);
-      return { lines: [GTK.util.pick(own.concat(own, extra))] };
+      return smallTalk((npc.chat || []).concat(npc.barks || []));
     },
 
     taisto(g, npc) {
@@ -827,14 +853,16 @@ GTK.dialogue = {
           ],
         };
       }
-      return { lines: ['Jos kuulet kalan puhuvan, sinun pitää lopettaa juominen. Tai ei. Pidetään vain hauskaa.'] };
+      return smallTalk(['Jos kuulet kalan puhuvan, lopeta juominen. Tai kysy siltä, missä hauki on.']);
     },
 
     kalle(g, npc) {
+      if (npc.flags.met) return smallTalk(['Kato vaan rauhassa. Ne ei lähe mihinkään. Paitsi se hauki.']);
+      npc.flags.met = true;
       return {
         lines: [
-          'Järvikalamuseo on kiinni. Hauki on sairaslomalla.',
-          'Ahven kuoli viime viikolla. Täytetty, joten se on nyt vähän eri tavalla kuollut.',
+          'Kalle. Museon opas. Museo on auki, mutta hauki on sairaslomalla.',
+          'Ahven kuoli viime viikolla. Se on täytetty, nii eroa ei juuri huomaa.',
         ],
       };
     },
@@ -850,10 +878,10 @@ GTK.dialogue = {
             'Mitä sulla on tuossa? ...',
             '...',
             'Ei. Ei voi olla. Vuoden -97 karaokekasetti.',
-            'Pokkari nyyhkii. Iso mies, pieni kasetti. Molemmat näyttää yllättävän lempeiltä.',
+            { who: 'Sinä', text: 'Pokkari nyyhkii. Iso mies, pieni kasetti. Molemmat näyttävät yllättävän herkiltä.' },
             'Sano ettet sie oo kattonu tätä. Sano ettet.',
             {
-              text: 'Pokkari niistää nenänsä hihaan.',
+              who: 'Sinä', text: 'Pokkari niistää nenänsä hihaan.',
               opts: [
                 { label: 'En tietenkään. Mistä se ees kertoo?', ask: true, lines: ['...Mie vedin Dingon Autiotalon. Kyynel silmässä. Kaks kertaa putkeen.', 'Koko koulu oli paikalla. Siitä lähtien mie oon ollu portsari. Kukaan ei uskalla naurahtaa portsarille.'] },
                 { label: 'Mitä mie saan tästä?', lines: [
@@ -873,9 +901,9 @@ GTK.dialogue = {
         };
       }
       if (g.flags.pubPass) {
-        return { lines: [g.flags.knowsSecret
+        return smallTalk([g.flags.knowsSecret
           ? 'Sisään vaan. Ja jos sanot sanaakaan Autiotalosta, mie... mie lopetan portsarina.'
-          : 'Sisään vaan. Ja älä välitä siitä, mitä tapahtu kolmannella luokalla. Se oli kehittävää.'] };
+          : 'Sisään vaan. Ja älä välitä siitä, mitä tapahtu kolmannella luokalla. Se oli kehittävää.']);
       }
       if (g.promille > GTK.config.refuseAbovePromille) {
         return {
@@ -920,21 +948,22 @@ GTK.dialogue = {
       }
       const first = !npc.flags.met;
       npc.flags.met = true;
+      const small = ['Mitäs sais olla?', 'Pesonen palvelee. Tai ainaki seisoo tässä.', 'Tiski on auki. Se on ainoo asia kylällä, joka on.'];
       const lines = first
         ? ['Pesonen. Europub. Olutta, shotteja ja pitsaa. Ei kysymyksiä, paitsi jos kysyt Sepistä.']
-        : [GTK.util.pick(['No niin?', 'Mitä saisi olla?', 'Pesonen palvelee. Tai ainaki seisoo tässä.', 'Tiski on auki. Se on aina auki. Sellanen se on.'])];
+        : small.slice(0, 1);
       const order = () => {
         g.openDialog('Pesonen', [
           'Pitsa ja iso olut. Maksu MobilePayllä.',
           { who: 'Sinä', text: 'Entä Rami?' },
-          'Rami? Ketä Rami? Ei kukaan oo kysyny. Uuniin meni, noin ' + C.pizzaWaitSec + ' sekuntia.',
+          'Kyllä se Rami jostaki löytyy. Pitsa meni uuniin, noin ' + C.pizzaWaitSec + ' sekuntia.',
         ], () => {
           f.orderedAt = g.clock;
           g.toast('Pitsa tilattu.', 3);
         });
       };
       return {
-        lines,
+        lines, small: first ? null : small,
         after() {
           D.bar(g, 'Pesonen',
             [{ label: 'Olut', type: 'olut' }, { label: 'Shotti', type: 'shotti' }],
@@ -955,7 +984,7 @@ GTK.dialogue = {
           after() { g.give('olut'); },
         };
       }
-      return { lines: ['Mie lähen kotiin kohta. Tai en lähe. Kumpi on lyhyempi matka?'] };
+      return smallTalk(['Mie lähen kohta kotiin. Tai jään tähän. Kumpi on lyhyempi matka?']);
     },
 
     erkko(g, npc) {
@@ -971,7 +1000,7 @@ GTK.dialogue = {
           after() { g.give('kossu'); },
         };
       }
-      return { lines: ['Mie pelaan yksin, ku ei kukaan voita mua. Eikä uskalla yrittääkään.'] };
+      return smallTalk(['Mie pelaan yksin, ku ei kukaan voita mua. Eikä uskalla yrittääkään.']);
     },
   },
 
@@ -1188,10 +1217,10 @@ GTK.dialogue = {
 GTK.dialogue.clueGivers = [
   { npc: 'pesonen', clue: 'pubi', lines: [
     { who: 'Sinä', text: 'Pesonen, muistatko eilisen? Mie ja Rami?' },
-    'Rami? Suntio? Joo. Istuitte tossa kahestaan. Sie annoit sille sormusrasian. Sie sanoit, että sie hukkaat ne kuitenki. Rami vanno, ettei ne ikinä huku.',
+    'Rami? Suntio? Joo. Istuitte tossa kahestaan. Sie annoit sille sormusrasian, ettet ite hukkais sitä. Rami vanno, ettei ne ikinä huku.',
     'Lasku hoidettiin "MobilePay-heittona". Mie en oo vielä nähny sitä heittoa. Mutta mie luotan teihin. Vähän.',
-    'Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami sano, että vaan pikasesti. Se oli se huono hetki.',
-  ], sober: ['Eilisestäkö? Mie en puhu piikeistä noin selvälle ihmiselle. Se on ku kertois vitsin tilintarkastajalle.', 'Ota eka yks. Kysy sitte uuestaan.'],
+    'Sitte sie ehotit, että käytäis kattomassa museon hauen kokoa. Rami sano, että vaan pikasesti. Siitä se sitte lähti.',
+  ], sober: ['Eilisestäkö? Mie en puhu piikeistä noin selvälle ihmiselle. Se on ku kertois vitsin tilintarkastajalle.', 'Ota ensin yks. Kysy sitte uuestaan.'],
   golden: ['No ku sie noin mukavasti kysyt: työ ette menny suoraan museolle. Ensin työ menitte Koiraan. Aaro oli siellä. Aaro on aina siellä.'] },
   { npc: 'erkko', clue: 'tikka', when: (g) => g.flags.dartsPlayed || GTK.mood.golden(g), lines: [
     'Okei. Sulla on tikanheittäjän katse. Nyt mie puhun.',
@@ -1202,14 +1231,14 @@ GTK.dialogue.clueGivers = [
     'Rami lupasi tuoda sormukset alttarille kello kuusi. Hän ei tullut. Bestman oli kuulemma antanut ne hänelle säilöön. Millainen bestman tekee niin?',
     { who: 'Sinä', text: '...Sanopa se.' },
     'Hän jätti yöllä viestin. "Sormukset on tallessa. Niillä on nyt maailman paras vartija. Se ei puhu eikä nuku." Olen rukoillut sen puolesta, että hän tarkoitti Jumalaa.',
-    'Häät alkavat aivan kohta. Morsian on jo tulossa. Jos sormuksia ei löydy, minä en tiedä, mitä teen. En ehkä mitään. Se on minun vahvuuteni.',
-    'Sinä olit hänen kanssaan eilen. Tiedän sen, koska Hilla kertoi. Hän sanoi, että sinusta on tullut bestman. Se oli erehdys, mutta se on tehty.',
+    'Jos sormuksia ei löydy, minä en tiedä, mitä teen. En ehkä mitään. Se on minun vahvuuteni.',
+    'Sinä olit hänen kanssaan eilen. Hilla kertoi. Hän kertoi myös, kenet on valittu bestmaniksi. Se oli erehdys, mutta se on tehty.',
   ], golden: ['Sinussa on tänään jotakin lohdullista. Se saattaa olla olut. Kerron siis senkin: Rami tuoksui eilen hauelta jo iltamessussa. Pidin sitä vertauskuvana.'] },
   { npc: 'tuula', clue: 'nakit', lines: [
     'Sie! Sie tulit aamulla yksin. Tilasit nakin ja kysyit sinappia.',
     'Sinappi oli loppu. Mie sanoin. Sie sanoit "käyn hakemassa" ja lähdit. Jätit nakin tiskille.',
-    'Mie en oo nähny sinappia sen jälkeen. Enkä sua. Nakki ja sinappi. Ei ketsuppia. Se on mun periaate.',
-  ], golden: ['Ja kuule, ku sie oot noin hyvällä tuulella: sulla oli kengät märät ja airot olalla. Mie aattelin, että ei kuulu miulle.'] },
+    'Mie en oo nähny sinappia sen jälkeen. Enkä sua.',
+  ], golden: ['Ja kuule, ku sie oot noin hyvällä tuulella: sulla oli kengät märät ja airot olalla. Mie aattelin, että ei kuulu mulle.'] },
   { npc: 'kauppinen', clue: 'sali', lines: [
     { who: 'Sinä', text: 'Näitkö sie mua viime yönä?' },
     'Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.',
@@ -1220,7 +1249,7 @@ GTK.dialogue.clueGivers = [
     { who: 'Sinä', text: 'Nousiko suntio Rami eilen yöbussiin?' },
     'Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.',
     'Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.',
-    'Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.',
+    'Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Työ jäitte tähän ja lähitte rantaan päin.',
   ], golden: ['Sulla on nyt semmonen matkustajan naama, että kerron: sie vilkutit bussille. Koko matkan mutkaan asti. Mie vilkutin takasin.'] },
   { npc: 'hayka', clue: 'hayka', lines: [
     'Hoh! Mie näin sen! Sumussa meni soutuvene. Siinä oli kaks miestä ja jotain pitkää ja kalamaista.',
@@ -1250,18 +1279,20 @@ GTK.dialogue.clueGivers = [
       const res = orig.call(this, g, npc);
       const C = GTK.clues;
       if (C.has(g, spec.clue)) return res;
+      // Small talk would only get in the way of the story, so it is left out.
+      const before = res.small ? [] : res.lines;
       if (!C.can(g, spec.clue) || (spec.when && !spec.when(g, npc))) {
         const key = 'hint_' + spec.clue;
         if (spec.hint && !npc.flags[key]) {
           npc.flags[key] = true;
-          return Object.assign({}, res, { lines: res.lines.concat(spec.hint) });
+          return Object.assign({}, res, { lines: before.concat(spec.hint), small: null });
         }
         return res;
       }
       // Too sober: some villagers want you to have a drink first (they give in on the third try).
-      if (spec.sober && GTK.mood.refuses(g, npc)) return Object.assign({}, res, { lines: res.lines.concat(spec.sober) });
+      if (spec.sober && GTK.mood.refuses(g, npc)) return Object.assign({}, res, { lines: before.concat(spec.sober), small: null });
       return {
-        lines: res.lines.concat(spec.lines, GTK.mood.golden(g) && spec.golden ? spec.golden : []),
+        lines: before.concat(spec.lines, GTK.mood.golden(g) && spec.golden ? spec.golden : []),
         after() { if (res.after) res.after(); C.find(g, spec.clue); },
       };
     };

@@ -25,15 +25,15 @@ GTK.wakeSpots = [
     id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 680, y: 400, r: 250 },
     lines: [
       'Heräät kirkon penkin alta. Katossa kaikuu jotain. Se on sinun kuorsauksesi.',
-      'Joku on peitellyt sinut hymnikirjoilla. Se on ainoa ystävällinen teko koko aamuna.',
-      'Kolehtihaarikasta on käyty. Joku pani siihen sinun nimesi. Kukaan ei muista kuka. Tiedät kuka.',
+      'Joku on peitellyt sinut virsikirjoilla. Se on ainoa ystävällinen teko koko aamuna.',
+      'Kolehtihaavissa on lappu, jossa on sinun nimesi. Käsiala on sinun. Summa on avoin.',
     ],
   },
   {
     id: 'ranta', scene: 'out', x: 1318, y: 642, weight: 1, near: { x: 1250, y: 560, r: 350 },
     apply(g) { g.wetT = 60; },
     lines: [
-      'Heräät rannalta. Aallot nuolevat kenkiäsi. Housut on märät. Ne ovat märkiä jostain, mitä et halua selvittää.',
+      'Heräät rannalta. Aallot nuolevat kenkiäsi. Housusi ovat märät. Et halua selvittää, mistä.',
       'Kalamuseon takaa kuuluu Taiston ääni: "Se on eloton! Ei, ei, se oli vain... hei, oletko elossa?"',
       'Olet elossa. Märkä, mutta elossa. Vaatteet painavat, ja liikut hitaammin hetken.',
     ],
@@ -42,7 +42,7 @@ GTK.wakeSpots = [
     id: 'stadion', scene: 'out', x: 700, y: 700, weight: 1, near: { x: 715, y: 660, r: 250 },
     lines: [
       'Heräät stadionin maalissa. Sinulla on verkko päällä. Se sopii sinulle.',
-      'Raili seisoo kentän laidalla: "Kuules nuori mies! Mie pyysin sua tekemään palveluksia enkä makaamaan maalissa!"',
+      'Raili seisoo kentän laidalla: "Kuules nuori mies! Maali on palloa varten eikä miestä!"',
       'Painat verkon pois. Pelissä ei ollut tänään ketään. Kenttä oli vain sinun.',
     ],
   },
@@ -62,7 +62,7 @@ GTK.wakeSpots = [
       return [
         'Piip. Piip. Piip. Katossa on loisteputki, ja se vilkkuu sinulle. Olet sängyssä. Sinulla on ranneke.',
         'Helmi seisoo jalkopäässä ja lukee papereita: "Mopolla seinään. Ei murtumia, ei aivotärähdystä. Ihme."',
-        'Helmi: "Hoito maksetaan MobilePayllä. Heitin puolestasi. Ei tullu, mutta kirjasin sen palvelukseksi. Älä kerro lääkärille."',
+        'Helmi: "Hoito maksetaan MobilePayllä. Heitin puolestasi. Ei tullut, mutta kirjasin sen palvelukseksi. Älä kerro lääkärille."',
         g.promille > 0.5
           ? 'Helmi: "Verikoe näytti vähän muutakin kuin verta. Annoin tiputuksen. Nyt olet vähemmän... sinä."'
           : 'Kello on vierähtänyt, mutta pää on selkeämpi. Helmi vilkaisee ovea: "Kävele ulos. Äläkä ota sitä mopoa."',

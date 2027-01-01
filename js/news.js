@@ -90,7 +90,7 @@ GTK.news = (function () {
     { pri: 60, when: (g) => delta(g, 'fish') >= 2, t: (g) => ['KALASAALIS KASVAA: ' + delta(g, 'fish') + ' KALAA YHDESSÄ PÄIVÄSSÄ', 'Kosti on ilahtunut. Kalat eivät. Kosti myy edelleen "hyvin tuoretta kalaa", mikä on hänen mukaansa totta.'] },
     { pri: 55, when: (g) => delta(g, 'scared') >= 5, t: () => ['JÄNIKSET JUOKSEVAT: SYYTÄ EI TIEDETÄ', 'Eläinsuojeluyhdistys kysyy: kuka juoksee metsässä ja huutaa? Vastaus on kylällä tiedossa.'] },
     { pri: 50, when: (g) => g.q.murha >= 3, t: () => ['HAUKI-MURHA RATKAISTU: TEKIJÄ UNISSAKÄVELIJÄ', 'Taisto kiistää kaiken, mutta nukkuu museon ovella haarukka kädessä. Hammasjäljet vastaavat.'] },
-    { pri: 48, when: (g) => g.q.hammas >= 3, t: () => ['SEPIN KULTAHAMPAAN LÖYTYI: "ELÄMÄ ON TAAS ELÄMÄÄ"', 'Hammas löytyi kylältä. Palkkio maksettu: kuusi euroa. Sepi hymyilee, ja hymy kiiltää.'] },
+    { pri: 48, when: (g) => g.q.hammas >= 3, t: () => ['SEPIN KULTAHAMMAS LÖYTYI: "ELÄMÄ ON TAAS ELÄMÄÄ"', 'Hammas löytyi kylältä. Palkkio maksettu: kuusi euroa. Sepi hymyilee, ja hymy kiiltää.'] },
     { pri: 46, when: (g) => g.q.kukat >= 3, t: () => ['KUKKIA PIRKOLLE: "TUNTEMATON IHAILIJA"', 'Pirkko tietää, kuka. Matti ei tiedä, että Pirkko tietää. Kaikki muut tietävät molemmat.'] },
     { pri: 45, when: (g) => g.q.uimahousut >= 3, t: () => ['UOLEVIN UIMAHOUSUT LÖYTYIVÄT JOESTA', 'Löytäjä on tuntematon, mutta haisee. Uimamestari ei tutki asiaa tämän pidemmälle.'] },
     { pri: 40, when: (g) => delta(g, 'drinks') >= 8, t: (g) => ['KULUTUSENNÄTYS: ' + delta(g, 'drinks') + ' JUOMAA YHDESSÄ PÄIVÄSSÄ', 'Pesonen ei kommentoi, koska kirjaa vain. Tilastokeskus pitää lukua "outona mutta uskottavana".'] },

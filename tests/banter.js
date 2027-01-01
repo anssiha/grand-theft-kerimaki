@@ -42,6 +42,19 @@ const seen = new Set();
 for (let i = 0; i < 14; i++) talkTo('reijo').forEach((t) => seen.add(t));
 check('Reijo says many different things', seen.size >= 8, seen.size);
 
+// ---- small talk: one line per meeting, and nothing twice before the bag is empty ----
+const rep = [];
+['kalle', 'aune', 'lasse', 'osmo', 'helmi'].forEach((id) => {
+  const n = g.npcs.find((x) => x.id === id), f = GTK.dialogue.npc[n.talk || n.id], said = [];
+  n.flags = { met: true, said: {}, told: {} };
+  for (let i = 0; i < 4; i++) {
+    const res = f.call(GTK.dialogue.npc, g, n); if (!res.small) { rep.push(id + ' not small'); return; }
+    said.push(B.wrap(g, n, res.lines, false, res).filter((l) => res.small.concat(B.idle[id] || []).indexOf(l.text) >= 0).map((l) => l.text));
+  }
+  if (said.some((l) => l.length !== 1) || new Set(said.map((l) => l[0])).size !== 4) rep.push(id);
+});
+check('small talk is one fresh line per meeting', rep.length === 0, rep.join(', '));
+
 // ---- reactions ----
 function reactionTexts(id, scene, setup) {
   const n = h.npc(id, scene); const all = new Set();

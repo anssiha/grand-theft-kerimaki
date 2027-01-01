@@ -283,7 +283,8 @@ GTK.game = (function () {
         if (o.say !== null) ins.push({ who: 'Sinä', text: o.say || o.label });
         ins.push(...normLines(d.name, o.lines || []));
         const left = ln.opts.filter((_, k) => k !== i);
-        if (o.ask && left.length) ins.push(Object.assign({}, ln, { opts: left }));
+        // The question itself is not read out again: an empty text opens the menu straight away.
+        if (o.ask && left.length) ins.push(Object.assign({}, ln, { text: '', opts: left }));
         if (o.after) o.after();
         d.lines.splice(d.i, 1, ...ins);
         d.shown = 0; d.stall = 0; d.lastStall = 0;

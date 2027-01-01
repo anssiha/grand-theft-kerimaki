@@ -36,7 +36,7 @@ GTK.banter = (function () {
     // --- drunkenness
     { key: 'drunk', w: 3, when: (g) => g.promille > 1.5, lines: [
       'Sie heilut. Tai kylä heiluu. Ei sillä oo väliä, istu.',
-      'Sie haiset koko kyläkaupan alkoholiosastolta.',
+      'Sie haiset ku koko kyläkaupan alkoholiosasto.',
       'En mie tunne sua, mutta sie näytät siltä, että haluat halata. Ei.',
       'Ota vettä. Tai istu. Tai molemmat. Mieluummin kauempana.',
     ] },
@@ -130,7 +130,7 @@ GTK.banter = (function () {
       _: 'Kuulin, että ajoit täysillä seinään ja päädyit terveyskeskukseen. Kylällä sanotaan, että seinä voitti.' } },
     { fact: 'fined', test: (g) => (g.stats.fines || 0) > 0, chance: 0.5, say: {
       hayka: 'Hoh! Poliisi puhalluttaa taas. Mun veljenpoika laskee aina, kuinka monta on saanu kiinni. Sie olit numero kaks.',
-      _: 'Kuulin, että Jari pysäytti sut. Sakko heitettiin MobilePayllä. Se oottaa sitä vieläkin. Se ottaa kaiken vakavasti.' } },
+      _: 'Kuulin, että Jari pysäytti sut. Sakko heitettiin MobilePayllä. Jari oottaa sitä vieläki. Jari ottaa kaiken vakavasti.' } },
     { fact: 'secret', test: (g) => g.flags.knowsSecret, chance: 1, only: ['hayka'], say: {
       hayka: 'Hoh! Mie tiiän, että sie tiiät Pokkarin karaokekasetista. Mie tiesin sen kauan ennen sua. En mie oo koskaan sanonu mitään. Muuta ku nyt.' } },
     { fact: 'kello', test: (g) => g.q.kello === 3, chance: 0.5, say: {
@@ -145,7 +145,7 @@ GTK.banter = (function () {
       'En mie kysy, miks sie heräsit alasti. Mie kysyn vaan, tarttetko saunaa.',
       'Mie haravoin latuja kesälläki. Se on terapiaa. Ei vaan oo vielä nimeä sille.',
       'Pokkarin karaoke... ei. Älä kysy. En mie tiiä mistään mitään.',
-      'Kahvi on loppu. Se on aina loppu. Tää on semmonen talo.',
+      'Kahvi on loppu. Sie sait viimesen kupin. Tää on semmonen talo.',
       'Hiihtäjät on oma kansansa. Ne ei koskaan kerro, kuinka kaukana kävi.',
     ],
     ilpo: [
@@ -204,7 +204,7 @@ GTK.banter = (function () {
       'Ootko nähny miehiä, jotka ossaa ostaa kukkia? En mieki.',
     ],
     rami: [
-      'Kuus tuntia. Hauen kans. Sie et voi kuvitella.',
+      'Hauki tietää musta nyt kaiken. Kaiken.',
       'En mie oo vihanen. Mie oon... kypsä. Se on eri asia.',
       'Hei, mikä sun nimi oli? Ei, älä sano vielä. Sano sitte, ku mie tunnen jalkani.',
       'Mie tiesin, että sie tuut. Tai että joku tulee. Tai että hauki alkaa puhua.',
@@ -218,10 +218,10 @@ GTK.banter = (function () {
       'Jos tuntuu pahalta, tule käymään. Jos tuntuu hyvältä, mene pois. Näin tämä toimii.',
     ],
     mauno: [
-      'Täälä ei oo tapahtunu mitään sitte vuoden 1997. Se oli hyvä vuosi.',
-      'Pokkarin karaokeilta -97... Se oli mun uran suurin tutkinta. Se ei edenny.',
+      'Kerran joku ilmotti varastetun pyörän. Se oli pihassa. Lukossa. Ilmottajan avaimella.',
+      'Se karaokeilta -97... Se oli mun uran suurin tutkinta. Se ei edenny.',
       'Jari on innokas. Niin mieki olin, ennen. Sitte tuli keskiviikko.',
-      'Kahvinkeitin on ollu rikki kaheksan vuotta. Ei sitä voi enää vaihtaa. Se on virkaiältään vanhempi ku Jari.',
+      'Kahvinkeitin on virkaiältään vanhempi ku Jari. Ja luotettavampi.',
       'Putka on meijän ylpeys. Siellä on televisio, mutta sitä ei saa kattoa.',
     ],
     taisto: [
@@ -232,9 +232,9 @@ GTK.banter = (function () {
       'Nukun nykyään huonosti. Herään väsyneenä ja jalat märkinä. Se johtunee ilmastosta.',
     ],
     kalle: [
-      'Mie oon museon opas. Mie nään kaiken. Lähinnä sen, ettei tuu ketään.',
+      'Opas näkee kaiken. Lähinnä sen, ettei tuu ketään.',
       'Ahven on parempi ku hauki. Mutta sitä ei kysytä.',
-      'Mie kirjotan kirjaa. Se kertoo kalasta. Ja ihmisistä. Mutta enimmäkseen kalasta.',
+      'Mie kirjotin museon esitteen. Siinä on kaks sivua. Toinen on hauesta.',
       'Viime viikolla oli kolme kävijää. Pappi, Rami ja yks eksyny pyöräilijä.',
       'Akvaariossa on yks kala. Sen nimi on Pertti. Ei se Ijäksen Pertti. Toinen Pertti.',
     ],
@@ -293,7 +293,7 @@ GTK.banter = (function () {
       'Hiihtäjä ei pysähy. Hiihtäjä vaan hidastaa, kunnes joku huomaa.',
     ],
     aaro: [
-      'Mie tiiän kaiken Wanhasta Koirasta. Kysy mitä vaan. Ei, älä kysy. Mie kerron kuitenki.',
+      'Kysy mitä vaan Wanhasta Koirasta. Ei, älä kysy. Mie kerron kuitenki.',
       'Wanha Koira rakennettiin 1923. Tai 1932. Mie olin paikalla. Tai sitte luin siitä kyltistä.',
       'Kermakannu tuli remontissa 1971. Sen suunnitteli arkkitehti, joka ei käyny täälä koskaan.',
       'Koira on elävä. Tai täytetty. Mie en oo varma, eikä oo koirakaan.',
@@ -309,7 +309,7 @@ GTK.banter = (function () {
     ],
     kalamies: [
       'Ahven ei ota, hauki ei ota. Taisto ottaa, mutta vaan nokkaansa.',
-      'Mie oon kalastanu täälä nelkyt vuotta. Saalis: yks saapas.',
+      'Mie oon kalastanu täälä nelkyt vuotta. Kalat on oppinu siitä enemmän ku mie.',
       'Vene vuotaa. Mie en. Tai no, vähän.',
       'Älä kerro Kostille, että mie annan kalaa ilmaseks. Sen mielestä se on rikos.',
     ],
@@ -328,7 +328,7 @@ GTK.banter = (function () {
     ],
     kosti: [
       'Tuoretta kalaa! Eilen vielä uiskenteli. Nyt uiskentelee vähän vähemmän.',
-      'Opa on velkaa. En mie sano summaa. No, sanon: 140 euroa.',
+      'Mie lähetin Opalle laskun. Se lähetti takasin joulukortin.',
       'Muna on aseena aliarvostettu. Ja hyvää proteiinia, sanoo Kauppinen.',
       'Kala ei valehtele. Opa kyllä.',
     ],
@@ -338,12 +338,6 @@ GTK.banter = (function () {
       'Mie oon pelastanu täälä yhen ihmisen. Se seiso pohjassa koko ajan.',
       'Kirkkolampi on Kerimäen puhtainta vettä. Jouhenjoki on... mielipidekysymys.',
       'Ankat on mun työkavereita. Ne on laiskoja.',
-    ],
-    ambient: [
-      'Päivää. En tunne sua. Se on hyvä.',
-      'Mie meen kauppaan. Tai en mene. Mie vaan kävelen.',
-      'Kerimäki on kaunis kylä. Jos ei kato liikaa.',
-      'Siellä oli kala. Iso. Sitte se oli pieni. Sitte se oli mun appi.',
     ],
   };
 
@@ -424,7 +418,7 @@ GTK.banter = (function () {
   function bagPick(n, key, arr) {
     n.flags.bags = n.flags.bags || {};
     let bag = n.flags.bags[key];
-    if (!bag || !bag.length) {
+    if (!bag || !bag.length || bag.some((i) => i >= arr.length)) {   // used up, or the pool has shrunk
       bag = arr.map((_, i) => i);
       for (let i = bag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
       if (n.flags.lastIdle !== undefined && bag.length > 1 && arr[bag[bag.length - 1]] === n.flags.lastIdle) { bag.unshift(bag.pop()); }
@@ -469,17 +463,25 @@ GTK.banter = (function () {
   function wrap(g, n, lines, first, res) {
     const out = lines.slice();
     const own = (res && res.lines ? res.lines.length : lines.length);
+    const pool = idle[n.talk || n.id] || [];
+    // 0. Nothing new to tell (`small`): one line from a bag that holds the character's stock
+    //    phrases and idle lines, so nothing repeats before everything has been said.
+    const small = !first && res && res.small;
+    if (small) out.splice(out.length - own, own, { who: n.name, text: bagPick(n, 'small', res.small.concat(pool)) });
     // 1. Reaction to your state, in front (rarely on a first meeting)
     if (Math.random() < (first ? 0.3 : 0.7)) {
       const r = pickReaction(g, n);
-      if (r) {
-        n.flags.said = n.flags.said || {}; n.flags.said[r.key] = true;
-        out.unshift({ who: n.name, text: U.pick(!r.to && formal(n) ? formalReactions[r.key] : r.lines) });
+      n.flags.said = n.flags.said || {};
+      // The same person rarely remarks on the same thing twice, and the village shares one bag of lines.
+      if (r && (!n.flags.said[r.key] || Math.random() < 0.3)) {
+        n.flags.said[r.key] = true;
+        const own2 = !r.to && formal(n);
+        g.flags.reactionBag = g.flags.reactionBag || {};
+        out.unshift({ who: n.name, text: bagPick({ flags: g.flags.reactionBag }, (own2 ? 'formal-' : '') + r.key, own2 ? formalReactions[r.key] : r.lines) });
       }
     }
     // 2. Short repeat conversation: add a varied idle line
-    if (!first && own <= 2 && !n.chat) {   // characters with `chat` lines of their own do not need it
-      const pool = idle[n.talk || n.id] || idle.ambient;
+    if (!first && !small && own <= 2 && pool.length) {
       out.push({ who: n.name, text: bagPick(n, 'idle', pool) });
     }
     // 2b. Far gone: people start saying nonsense

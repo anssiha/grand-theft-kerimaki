@@ -138,9 +138,9 @@ GTK.world = (function () {
     { id: 'kauppinen', name: 'Kauppinen', x: 866, y: 652, reach: 34, ambient: true, dumbbell: true, scale: 1.2, shirt: '#d8402a', pants: '#1a1a1a', hair: '#2a1a0a',
       intro: ['Kauppinen. Penkistä nousee sataneljäkymmentä. Sie et kysyny, mutta näin sun silmistä, että mietit.'],
       chat: ['Ootko saanu protskut? Nakki on protskua. Melkein.', 'Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.', 'Lepo on osa treeniä. Sie oot siis treenannu kovaa.', 'Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.', 'Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.'] },
-    { id: 'aune',     name: 'Aune',    x: 255, y: 180,  ambient: true, talk: 'ambient', chat: ['Ovi ei auennu tänäänkään. Ehkä huomenna.', 'Onneks en tarvinnu mitään. Paitsi maitoa.', 'Sirkka varmaan vitsailee taas. Pitää odottaa.', 'No? Ootko menossa sisään? Yritä sieki.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Aune. Mie käyn kaupassa. Kauppa on kiinni. Mie käyn silti.'],
+    { id: 'aune',     name: 'Aune',    x: 255, y: 180,  ambient: true, talk: 'ambient', chat: ['Mie kävin jo. Kohta mie käyn uuestaan.', 'Onneks en tarvinnu mitään. Paitsi maitoa. Se unohtu.', 'Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.', 'Ootko menossa sisään? Tuo mulle maitoa.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Aune. Mie käyn kaupassa. En mie mitään osta. Mie vaan käyn.'],
       route: [{ x: 255, y: 180 }, { x: 255, y: 520 }] },
-    { id: 'tapio',    name: 'Tapio',   x: 1110, y: 540,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.'],
+    { id: 'tapio',    name: 'Tapio',   x: 1110, y: 540,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etin sitä museon haukea. Palkkiota ei oo luvattu, mutta mie elän toivossa.'],
       route: [{ x: 1110, y: 540 }, { x: 1300, y: 540 }] },
     // Rami sits by the campfire on the island. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
     // Opa (car owner) walks between his car and the Europub bar; Kosti buys fish. See sidequests.js.
@@ -148,12 +148,12 @@ GTK.world = (function () {
     { id: 'kosti', name: 'Kosti', x: 935, y: 722, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
     // Night life (schedule.js hides them by day) and the bride
     { id: 'tapani', name: 'Tapani', x: 1306, y: 642, talk: 'tapani', ambient: true, barks: ['Kuha puree yöllä.', 'Hss. Kalat kuulee.', 'Yöllä vesi on ihan eri vesi.'], shirt: '#2a3a2a', pants: '#2a2a2a', hair: '#8a8a8a', cap: '#3a4a2a', stache: true },
-    { id: 'raija', name: 'Raija', x: 740, y: 430, talk: 'raija', ambient: true, barks: ['Yölenkki on terveellistä.', 'Kuu on tänään liian iso.', 'Älä kato. En mie oo täälä.'], shirt: '#6a2a6a', pants: '#2a2a3a', hair: '#c8c0b0' },
-    { id: 'unikalle', name: 'Uni-Kalle', x: 320, y: 692, talk: 'unikalle', ambient: true, barks: ['Zzz... yksi vielä... zzz...', '*kuorsaa penkillä*', 'Ei... mie en... zzz...'], shirt: '#5a4a3a', pants: '#3a3a2a', hair: '#4a3a2a' },
+    { id: 'raija', name: 'Raija', x: 740, y: 430, talk: 'raija', ambient: true, barks: ['Yölenkki on terveellistä.', 'Hys. Mie oon lenkillä.', 'Älä kato. En mie oo täälä.'], shirt: '#6a2a6a', pants: '#2a2a3a', hair: '#c8c0b0' },
+    { id: 'unikalle', name: 'Uni-Kalle', x: 320, y: 692, talk: 'unikalle', ambient: true, barks: ['Zzz... yks vielä... zzz...', '*kuorsaa penkillä*', 'Ei... mie en... zzz...'], shirt: '#5a4a3a', pants: '#3a3a2a', hair: '#4a3a2a' },
     { id: 'hilla', name: 'Hilla', x: 750, y: 418, talk: 'hilla', ambient: true, barks: ['Näkykö Ramia?', 'Kaikki on hyvin. Kaikki on HYVIN.', 'En mie itke. Mie vaan katon tosi tarkasti.'], shirt: '#f4f0ec', pants: '#f4f0ec', hair: '#6a3a1a' },
     { id: 'uolevi', name: 'Uolevi', x: 1170, y: 300, shirt: '#e8e0c0', pants: '#e8e0c0', hair: '#9a9a9a', stache: true,
       intro: ['Uolevi. Kirkkolammen uimamestari. Ainoa uimari, ainoa mestari.'] },
-    { id: 'rami', name: 'Rami', scene: 'hidden', talk: 'rami', ambient: true, barks: ['Kuus tuntia...', 'Sinappia...', 'Hauki ei puhu takasin.'], x: 1411, y: 276, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
+    { id: 'rami', name: 'Rami', scene: 'hidden', talk: 'rami', ambient: true, barks: ['Kuus tuntia...', 'Sinappia...', 'Nyt se hauki taas kattoo.'], x: 1411, y: 276, reach: 46, seated: true, shirt: '#e8b78a', pants: '#e8eef6', skin: '#e8b78a', hair: '#3a2a1a', hugPike: true, towel: true },
     { id: 'pokkari',  name: 'Pokkari', x: 962, y: 704, shirt: '#1d3a1d', pants: '#1a1a1a', hair: '#7a5a2a', cap: '#2e7d32', scale: 1.3 },
   ];
 
@@ -257,9 +257,9 @@ GTK.world = (function () {
         { id: 'erkko',   name: 'Erkko',   x: 322, y: 178, shirt: '#3a3a4a', pants: '#2a3a5a', hair: '#d9a577', scale: 1.3 },
         // Regulars: ambient patrons who chat when talked to and bark when you pass
         { id: 'jorma', name: 'Jorma', x: 75, y: 104, seated: true, ambient: true, talk: 'ambient', chat: ['Hmm. Ässä.', 'Kukaan ei huijaa, ku on yksin. Paitsi mie.', 'Tää on sentään pelkkää urheilua.', 'Pahus. Hävisin taas ittelleni.'], shirt: '#4a6a8a', pants: '#2a2a3a', hair: '#8a8a8a',
-          intro: ['Jorma. Mie pelaan korttia itteeni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Hmm. Ässä.', 'Kukaan ei huijaa, ku on yksin. Paitsi mie.', 'Tää on sentään pelkkää urheilua.'] },
+          intro: ['Jorma. Mie pelaan korttia itteeni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Sekotus on tärkein vaihe.', 'Hiljaa. Vastustaja miettii.', 'Mie nään mun ilmeestä, että mulla on kuningas.'] },
         { id: 'marketta', name: 'Marketta', x: 125, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#9a4a6a', pants: '#3a3a4a', hair: '#d8d8c8',
-          intro: ['Marketta. Käyn täällä joka päivä neljältä terapiassa. Pesonen ei vaan oo vielä hoksannu olevansa terapeutti.'], barks: ['Yks pieni vielä.', 'Tänään on ollu vaikee päivä. No ei oikeesti, mutta siltä tuntuu.', 'Pesonen, sie oot ihmisen paras ystävä.', 'Mie en oo humalassa. Mie oon vaan ilmava.'] },
+          intro: ['Marketta. Käyn täälä joka päivä neljältä terapiassa. Pesonen ei vaan oo vielä hoksannu olevansa terapeutti.'], barks: ['Yks pieni vielä.', 'Tänään on ollu vaikee päivä. No ei oikeesti, mutta siltä tuntuu.', 'Pesonen, sie oot ihmisen paras ystävä.', 'Pesonen nyökkää aina oikeessa kohassa. Siitä mie maksan.'] },
         // Ridge and Brooke share a table and a conversation (talk: 'pari')
         { id: 'ridge', name: 'Ridge', x: 62, y: 180, seated: true, ambient: true, talk: 'pari', shirt: '#2a2a3a', pants: '#2a2a2a', hair: '#3a2a1a',
           barks: ['Brooke. Mie en voi jatkaa näin.', 'Kakskymmentä vuotta, Brooke.', 'Kenen tuoppi tää on, Brooke?'] },
@@ -300,12 +300,12 @@ GTK.world = (function () {
       npcs: [
         { id: 'pirkko', name: 'Pirkko', x: 110, y: 72, reach: 42, shirt: '#b04a6a', pants: '#2a2a3a', hair: '#c8742a' },
         { id: 'aaro', name: 'Viina-Aaro', x: 338, y: 176, seated: true, shirt: '#5a4a2a', pants: '#2a2a2a', hair: '#3a2a1a', stache: true },
-        { id: 'toivo', name: 'Toivo', x: 110, y: 192, seated: true, ambient: true, talk: 'ambient', chat: ['Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.', 'Rymy ei syö mitään. Siksi se on niin pitkäikäinen.', 'Hyvä poika. Ei, ei sie. Koira.', 'Se on pysyny paikallaan koko päivän. Hyvä.'], shirt: '#4a5a7a', pants: '#2a2a2a', hair: '#9a9a9a', stache: true,
-          intro: ['Toivo. Mie oon koiran vartija. Koira on täytetty. Se ei karkaa. Mutta mie vartioin silti, ihan varmuuden vuoksi.'], barks: ['Hyvä poika. Ei, et sie. Koira.', 'Rymy ei syö mitään. Siksi se on niin pitkäikäinen.', 'Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.'] },
+        { id: 'toivo', name: 'Toivo', x: 110, y: 192, seated: true, ambient: true, talk: 'ambient', chat: ['Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.', 'Rymy ei syö mitään. Siks se on nii pitkäikänen.', 'Hyvä poika. Ei, ei sie. Koira.', 'Se on pysyny paikallaan koko päivän. Hyvä.'], shirt: '#4a5a7a', pants: '#2a2a2a', hair: '#9a9a9a', stache: true,
+          intro: ['Toivo. Mie oon koiran vartija. Koira on täytetty. Se ei karkaa. Mutta mie vartioin silti, ihan varmuuden vuoksi.'], barks: ['Paikka, Rymy. Hyvä.', 'Älä silitä vastakarvaan.', 'Kerran se haukku. Tai sitte se olin mie.'] },
         { id: 'hilkka', name: 'Hilkka', x: 150, y: 192, seated: true, ambient: true, talk: 'ambient', shirt: '#8a5a8a', pants: '#3a3a3a', hair: '#e8e0d0',
-          intro: ['Hilkka. Mie tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täällä kuulee kaiken ennen ku se on tapahtunu.'], barks: ['Hiljaa. Kuuntelen.', 'Se Pokkarin kasetti... no, ei mitään.', 'Kerro sitte ku jotain oikeesti tapahtuu.', 'Hyvä juoru ei vanhene.'] },
+          intro: ['Hilkka. Mie tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täälä kuulee kaiken ennen ku se on tapahtunu.'], barks: ['Hiljaa. Kuuntelen.', 'Se Pokkarin kasetti... no, ei mitään.', 'Kerro sitte ku jotain oikeesti tapahtuu.', 'Hyvä juoru ei vanhene.'] },
         { id: 'osmo', name: 'Osmo', x: 240, y: 240, seated: true, ambient: true, talk: 'ambient', chat: ['Ei kukaan nouse ylös ilman syytä.', 'Joku pyöräilee ulkona. Häiritsevää.', 'Istua on hienoa.', 'Tää tuoli ei petä.'], shirt: '#6a7a4a', pants: '#2a3a2a', hair: '#4a3a2a',
-          intro: ['Osmo. Istun tässä ku tuolit on ilmasia. Kaljasta pitäis heittää MobilePay, nii mie vaan istun.'], barks: ['Istua on hienoa.', 'Ei kukaan nouse ylös ilman syytä.', 'Joku pyöräilee ulkona. Häiritsevää.'] },
+          intro: ['Osmo. Istun tässä ku tuolit on ilmasia. Kaljasta pitäis heittää MobilePay, nii mie vaan istun.'], barks: ['Mie nousin viimeks tiistaina.', 'Tää on paras kohta. Mie oon kokeillu muutki.', 'Seisominen on nuorten hommaa.'] },
       ],
       pickups: [
         { type: 'olut',  x: 305, y: 172 },
@@ -332,7 +332,7 @@ GTK.world = (function () {
       npcs: [
         { id: 'mummo', name: 'Hillan mummo', x: 180, y: 188, reach: 46, seated: true, ambient: true, talk: 'ambient', shirt: '#7a6a9a', pants: '#3a3a4a', hair: '#e8e4dc',
           chat: ['Bestman on se, jolla on sormukset. Niin se on aina ollu. Niin se on nytki. Eikö?', 'Mulla on eväät. Häät voi mennä vaikka yöhön.', 'Mie ehotin Nakkikioskia. Siellä on katos.', 'Onko tää vitsi? Saa sanoa. Mie osaan nauraa.'],
-          intro: ['Mie oon Hillan mummo. Tulin kuudelta, että saan hyvän paikan. Kolmetuhatta paikkaa. Tää on hyvä.', 'Sie oot se bestman. Mie sanoin Hillalle, että ota joku muu.'], barks: ['Onko tää vitsi?', 'Omissa häissä mie en myöhästyny.', 'Piirakkaa? En anna. Häihin.'] },
+          intro: ['Mie oon Hillan mummo. Tulin kuudelta, että saan hyvän paikan. Kolmetuhatta paikkaa. Tää on hyvä.', 'Sie oot se bestman. Mie sanoin Hillalle, että ota joku muu.'], barks: ['Mie istun tässä, kunnes joku vihitään.', 'Omissa häissä mie en myöhästyny.', 'Piirakkaa? En anna. Häihin.'] },
       ],
       pickups: [
         { type: 'kahvi', x: 100, y: 228 },

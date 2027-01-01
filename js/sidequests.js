@@ -13,7 +13,7 @@ GTK.sidequests = (function () {
   const WITNESSES = {
     tuula: '"Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!"',
     mauno: '"Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn."',
-    aaro: '"Mie tiiän kaiken. Hauki täytettiin vuonna 1983. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
+    aaro: '"Hauki täytettiin vuonna 1983. Ja joku on purrut sitä. Hammasjäljet on suoraan Taiston leuasta."',
   };
   const witnessCount = (g) => Object.keys(WITNESSES).filter((k) => g.flags['sq_w_' + k]).length;
 
@@ -55,14 +55,14 @@ GTK.sidequests = (function () {
     if (q.murha === 0 && npc.flags.met && !clueGiveable) {
       q.murha = 1;
       return { lines: [
-        'Voi herran jestas. Tulit hyvään aikaan. Minulla on murhamysteeri.',
-        'Akvaarion ahven Kalle löytyi aamulla kyljellään. Ja hauen jalustalle jäi pala pyrstöä, jossa on hampaanjälkiä. Joku on purrut haukea ennen kuin se vietiin. YÖLLÄ. Täällä.',
+        'Hyvä, että tulit. Minulla on murhamysteeri.',
+        'Akvaarion ahven löytyi aamulla kyljellään. Ja hauen jalustalle jäi pala pyrstöä, jossa on hampaanjälkiä. Joku on purrut haukea ennen kuin se vietiin. YÖLLÄ. Täällä.',
         'Kysele kylällä. Tuula, Mauno ja Viina-Aaro tietävät aina kaiken. Kaksi todistajaa riittää. En nuku enää. Tai nukun, mutta pelokkaana.',
       ], after() { g.toast('Uusi tehtävä: Hauki-murha', 3); } };
     }
     if (q.murha === 1) {
       const n = witnessCount(g);
-      if (n < 2) return { lines: ['Todistajia ' + n + '/2. Tuula, Mauno ja Aaro. Kysy heiltä, kuka puri haukea. Älä sano, että epäilet minua. Enhän minä ole edes epäilty.'] };
+      if (n < 2) return { lines: ['Todistajia on ' + n + '/2. Kysy Tuulalta, Maunolta ja Aarolta, kuka puri haukea. Minua ei tarvitse epäillä.'] };
       q.murha = 2;
       return { lines: [
         { who: 'Sinä', text: 'Taisto. Tuula näki sinut ostamassa haarukkaa. Mauno näki sinut kävelemässä museolle pyjamassa. Hammasjäljet ovat sinun leuastasi.' },
@@ -80,7 +80,7 @@ GTK.sidequests = (function () {
       if (g.q.murha !== 1 || g.flags['sq_w_' + id]) return null;
       const res = orig.call(D.npc, g, npc);
       g.flags['sq_w_' + id] = true;
-      return { lines: (res.lines || []).concat([WITNESSES[id], 'Todistajia: ' + witnessCount(g) + '/2.']), after: res.after };
+      return { lines: (res.small ? [] : res.lines || []).concat([WITNESSES[id], { who: 'Sinä', text: 'Todistajia: ' + witnessCount(g) + '/2.' }]), after: res.after };
     });
   });
 

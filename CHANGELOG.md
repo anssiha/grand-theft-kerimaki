@@ -274,3 +274,10 @@
 - **Settings** in the pause menu (`js/settings.js`): sound on/off (on by default), volume in three steps and full screen. The small sound and full-screen buttons are gone from the game view; M still mutes on a keyboard, and the title screen has a full-screen button.
 - The morning text is shorter and no longer explains the game: what happened last night, find Rami, but clothes first. The controls are still on the title and help pages.
 - New suite `tests/settings.js`.
+
+## Phase 45: dialogue pass
+- Later meetings serve one line from a shuffled bag of the character's own lines, so nothing repeats before everything has been said. The generic "Niin? / Hm." filler and the shared villager lines are gone. Matti, Raili, Ijäs, Pirkko and Kalle no longer introduce themselves every time.
+- A clue story is no longer preceded by an unrelated random line, and a question is not read out again after each answer.
+- Villagers share one bag of remarks about the player's state, and the same person rarely repeats a remark.
+- Narration in the middle of a talk is now marked as the player's, not the speaker's. Lines rewritten for flow, dialect and continuity (shop open, museum open, mustard sold out, Hilla already at the church).
+- The touch menu button is hidden when it cannot be used (dialogue, title).
