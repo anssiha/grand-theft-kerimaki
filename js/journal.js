@@ -32,11 +32,12 @@ GTK.journal = (function () {
     ['Peukalo ruudulla', 'liiku'],
     ['Tatti ääriasentoon', 'juokse'],
     ['E', 'puhu, nouse, poistu, jatka'],
+    ['☰', 'avaa muut napit:'],
     ['📓', 'muistikirja: vihjeet ja palvelukset'],
     ['🗺', 'kartta käymistäsi paikoista'],
     ['📱', 'puhelin: soita, lehti, radio, taksi'],
     ['➤', 'vaihda ruudun nuolen kohde'],
-    ['☰', 'valikko: tallenna, ohjeet, alusta'],
+    ['⚙', 'valikko: tallenna, ohjeet, alusta'],
   ];
   const isTouch = () => !!(GTK.touch && GTK.touch.isOn());
   const helpRows = (touch) => (touch === undefined ? isTouch() : touch) ? TOUCH : KEYS;
@@ -45,8 +46,7 @@ GTK.journal = (function () {
     openHtml('OHJEET',
       '<ul class="helpKeys">' + helpList() + '</ul>' +
       '<p><b>Tavoite.</b> Etsi suntio Rami, jolla on kirkon avaimet. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
-      '<p><b>Raha.</b> Palauta pulloja K-marketin koneeseen, tee palveluksia kyläläisille tai kalasta.</p>' +
-      '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (sänky, punkka tai katsomon alla) tai soittamalla taksin, kun on rahaa.</p>' +
+      '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (sänky, punkka tai katsomon alla). Taksin saa puhelimella.</p>' +
       '<p><b>Tallennus.</b> Peli tallentuu itsestään. Otsikkoruudusta voi jatkaa tallennuksesta.</p>');
   }
 
@@ -149,7 +149,7 @@ GTK.journal = (function () {
     g.state = 'menu';
     $('menuTitle').textContent = spec.title || '';
     $('menuHint').textContent = isTouch()
-      ? (spec.required ? 'Napauta valintaa' : 'Napauta valintaa · 📓 peruuta')
+      ? (spec.required ? 'Napauta valintaa' : 'Napauta valintaa · ✕ peruuta')
       : (spec.required ? '↑↓ valitse · [E] ok' : '↑↓ valitse · [E] ok · [J] tai [Esc] peruuta');
     paintMenu();
     $('menu').hidden = false;

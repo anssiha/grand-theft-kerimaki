@@ -1,6 +1,6 @@
 'use strict';
 
-// Village map (K, or the 🗺 button on touch). It shows only the places the player has
+// Village map (K, or ☰ and 🗺 on touch). It shows only the places the player has
 // visited: a building counts once you have been inside or close to its door, other places
 // (pond, river, pier, anthill) once you have walked near them. Visits are stored in
 // g.flags.visited, so they are saved with the game.

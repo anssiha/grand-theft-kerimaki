@@ -253,3 +253,8 @@
 - Håykkä is now spelled Häykkä.
 - The dialogue export covers only what is in the shipped game (`GTK_EXPORT_SIDE=1` adds the side stories) and now includes clue texts, small talk, passer-by lines, shared reactions and gossip.
 - `TARINA.md` rewritten to match the current story. Fixed a randomly failing check in `tests/events.js`.
+
+## Phase 41: touch buttons and the locked church
+- On touch only E and one ☰ button are visible. ☰ opens a labelled list (notebook, phone, map, switch arrow, menu) and turns into ✕ while a page is open. Before this the map button covered E on low screens.
+- The church door is locked, because Rami has the keys, and nobody wakes up inside the church after passing out. Both still work when side quests are on, since the bell quest needs the interior. New suite `tests/church.js`.
+- The help page no longer tells the player to collect money.

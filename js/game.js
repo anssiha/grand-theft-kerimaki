@@ -575,6 +575,11 @@ GTK.game = (function () {
       talk(g.npcs.find(n => n.id === 'pokkari'));
       return;
     }
+    // Rami has the keys, so the church stays shut (the bell side quest needs to get inside).
+    if (b.enter === 'kirkko' && !C.sideQuests) {
+      openDialog(b.name, D.props.kirkonovi(g).lines);
+      return;
+    }
     if (g.smelly && (b.enter === 'europub' || b.enter === 'koira')) {
       openDialog(b.enter === 'europub' ? 'Pokkari' : 'Pirkko', b.enter === 'europub'
         ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sie haiset joelta. Joelta, joka on haistanu jotain pahempaa. Käy Kirkkolammessa ja tule sitte takasin.']
@@ -924,6 +929,7 @@ GTK.game = (function () {
 
   function updateHud(dt) {
     document.body.classList.toggle('indoor', g.scene !== 'out');
+    if (GTK.touch) GTK.touch.sync(g.state);
     el.barHang.style.width = g.hangover.toFixed(1) + '%';
     el.barProm.style.width = Math.min(100, (g.promille / C.maxPromille) * 100).toFixed(1) + '%';
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';

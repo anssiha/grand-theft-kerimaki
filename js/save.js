@@ -55,7 +55,7 @@ GTK.save = (function () {
     return true;
   }
 
-  // Pause menu (Esc, or the ☰ button on touch): continue, save now, read the controls, or wipe the save and start over.
+  // Pause menu (Esc, or ☰ and ⚙ on touch): continue, save now, read the controls, or wipe the save and start over.
   function openMenu() {
     if (g.state !== 'play') return;
     g.openMenu({

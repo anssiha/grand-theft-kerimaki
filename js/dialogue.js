@@ -1067,6 +1067,15 @@ GTK.dialogue = {
       ])] };
     },
 
+    kirkonovi(g) {
+      if (GTK.clues.knowsRami(g)) return { lines: ['Lukossa. Avaimet ovat Nuotiosaaressa, Ramin kaulassa. Rami on hauen kainalossa. Tai toisin päin.'] };
+      return { lines: [GTK.util.pick([
+        'Vedät ovesta. Lukossa. Vedät uudestaan. Maailman suurin puukirkko ei hätkähdä.',
+        'Ovi on lukossa. Kaikki avaimet ovat Ramin kaulassa, eikä kukaan tiedä, missä se kaula on.',
+        'Koputat. Sisällä kaikuu pitkään. Kolmetuhatta istumapaikkaa, eikä kukaan tule avaamaan.',
+      ])] };
+    },
+
     kello(g) {
       if (g.q.kello === 1) {
         return {

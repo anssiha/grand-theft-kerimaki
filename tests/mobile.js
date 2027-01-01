@@ -52,6 +52,18 @@ els.stickZone.fire('pointermove', { pointerId: 1, clientX: 160, clientY: 200 });
 const x0 = g.player.x; step(30);
 check('player walks with the virtual stick', g.player.x > x0 + 10, g.player.x - x0);
 els.stickZone.fire('pointerup', { pointerId: 1 });
+// The ☰ button: opens the list, an item acts, then the same button closes the page
+const item = (act) => els.tmenu.fire('pointerdown', { target: { closest: () => ({ dataset: { a: act } }) } });
+g.state = 'play'; els.tmore.fire('pointerdown', {});
+check('☰ opens the button list', GTK.touch.isMenuOpen() && els.tmenu.hidden === false);
+item('journal'); step(2);
+check('journal opens from the list, list closes', g.state === 'journal' && !GTK.touch.isMenuOpen());
+els.tmore.fire('pointerdown', {}); step(2);
+check('the same button closes the page', g.state === 'play' && !GTK.touch.isMenuOpen());
+els.tmore.fire('pointerdown', {}); item('menu'); step(2); check('pause menu opens from the list', g.state === 'menu');
+els.tmore.fire('pointerdown', {}); step(2); check('and closes', g.state === 'play');
+els.tmore.fire('pointerdown', {}); els.stickZone.fire('pointerdown', { pointerId: 1, clientX: 100, clientY: 200 });
+check('moving closes the list', !GTK.touch.isMenuOpen()); els.stickZone.fire('pointerup', { pointerId: 1 });
 // Tapping the dialogue box advances
 g.openDialog('Test', ['a', 'b']); step(90);
 els.dialog.fire('pointerdown', {}); step(2);

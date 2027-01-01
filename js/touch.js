@@ -1,7 +1,7 @@
 'use strict';
 
-// Touch controls: a floating virtual stick on the left, action buttons on the
-// right, tap-to-advance for dialogue and the title screens. Only shown on touch
+// Touch controls: a floating virtual stick on the left, E on the right, the
+// rarely needed buttons behind one ☰ button (which is ✕ while a page is open), tap-to-advance for dialogue and the title screens. Only shown on touch
 // devices (or after GTK.touch.enable()).
 //
 // Running: drag the stick well past its ring (RUN_ON) to run; ease back inside
@@ -34,19 +34,27 @@ GTK.touch = (function () {
     I.set('left', dx < -t); I.set('right', dx > t); I.set('up', dy < -t); I.set('down', dy > t);
   }
 
+  // Behind the ☰ button: [action, icon, label]
+  const ITEMS = [['journal', '📓', 'Muistikirja'], ['phone', '📱', 'Puhelin'], ['map', '🗺', 'Kartta'], ['tab', '➤', 'Vaihda nuoli'], ['menu', '⚙', 'Valikko']];
+  let menuOpen = false;
+  function showMenu(v) {
+    menuOpen = v;
+    const el = document.getElementById('tmenu');
+    if (el) el.hidden = !v;
+  }
+  // States with their own page on screen: the ☰ button closes it instead.
+  const CLOSE = { journal: 'menu', menu: 'menu', darts: 'tab' };
+
   function build() {
     root = document.createElement('div');
     root.id = 'touch';
     root.innerHTML =
       '<div id="stickZone"><div id="stick"><i id="knob"></i></div></div>' +
       '<div id="tbtns">' +
-      '<button type="button" data-a="journal" class="small">📓</button>' +
-      '<button type="button" data-a="phone" class="small">📱</button>' +
-      '<button type="button" data-a="tab" class="small">➤</button>' +
-      '<button type="button" data-a="menu" class="small">☰</button>' +
-      '<button type="button" data-a="map" class="small">🗺</button>' +
       '<button type="button" data-a="act" class="big">E</button>' +
-      '</div>';
+      '<button type="button" id="tmore"></button>' +
+      '</div>' +
+      '<div id="tmenu" hidden>' + ITEMS.map(([a, icon, label]) => '<button type="button" data-a="' + a + '"><i>' + icon + '</i>' + label + '</button>').join('') + '</div>';
     document.body.appendChild(root);
     knob = document.getElementById('knob');
     stickEl = document.getElementById('stick');
@@ -55,6 +63,7 @@ GTK.touch = (function () {
     zone.addEventListener('pointerdown', (e) => {
       if (stick.id !== null) return;
       e.preventDefault();
+      showMenu(false);
       stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY;
       stickEl.style.left = e.clientX + 'px'; stickEl.style.top = e.clientY + 'px';
       stickEl.classList.add('active');
@@ -66,13 +75,26 @@ GTK.touch = (function () {
     zone.addEventListener('pointerup', end);
     zone.addEventListener('pointercancel', end);
 
-    root.querySelectorAll('#tbtns button').forEach((b) => {
+    root.querySelectorAll('#tbtns button[data-a]').forEach((b) => {
       const a = b.dataset.a;
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); I.set(a, true); b.classList.add('down'); });
       const up = (e) => { e.preventDefault(); I.set(a, false); b.classList.remove('down'); };
       b.addEventListener('pointerup', up);
       b.addEventListener('pointercancel', up);
       b.addEventListener('pointerleave', up);
+    });
+
+    document.getElementById('tmore').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      const close = CLOSE[GTK.game.state.state];
+      if (close) { showMenu(false); I.tap(close); } else showMenu(!menuOpen && GTK.game.state.state === 'play');
+    });
+    document.getElementById('tmenu').addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('button');
+      e.preventDefault();
+      if (!b) return;
+      showMenu(false);
+      if (GTK.game.state.state === 'play') I.tap(b.dataset.a);
     });
 
     // Tapping the dialogue box or full-screen overlays acts like pressing E.
@@ -114,8 +136,8 @@ GTK.touch = (function () {
     if (window.addEventListener) { window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); }
     const set = (id, txt) => { const e = document.getElementById(id); if (e) e.innerHTML = txt; };
     set('titleControls', GTK.journal.helpList(true));
-    set('jHint', 'Sulje: napauta E tai 📓');
-    set('dartHint', '➤ lopeta');
+    set('jHint', 'Sulje: napauta E tai ✕');
+    set('dartHint', '✕ lopeta');
     set('titleStart', 'Napauta aloittaaksesi');
     set('endStart', 'Napauta uudestaan');
   }
@@ -142,5 +164,12 @@ GTK.touch = (function () {
   }
   initFullscreen();
 
-  return { enable, isOn: () => on, releaseStick, layout };
+  // Called every frame: ☰ or ✕, and no open button list outside normal play.
+  function sync(state) {
+    if (!on) return;
+    document.body.classList.toggle('page-open', !!CLOSE[state]);
+    if (menuOpen && state !== 'play') showMenu(false);
+  }
+
+  return { enable, isOn: () => on, releaseStick, layout, sync, isMenuOpen: () => menuOpen };
 })();

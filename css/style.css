@@ -228,22 +228,13 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 #tbtns button.big { width: 84px; height: 84px; border-radius: 42px; font-size: 28px; background: rgba(176, 58, 46, 0.6); }
 #stick.running { border-color: rgba(255, 107, 90, 0.9); }
 #stick.running #knob { background: rgba(255, 107, 90, 0.7); }
-#tbtns button.small { min-width: 48px; height: 48px; border-radius: 24px; }
 #tbtns button.down { background: rgba(255, 216, 74, 0.55); color: #000; }
-/* The small buttons (journal, phone, arrow) live on the right edge, out of the bottom-right corner. */
-#tbtns button.small { position: fixed; right: max(8px, env(safe-area-inset-right)); width: 40px; min-width: 40px; height: 40px; opacity: 0.8; }
-#tbtns button.small:nth-child(1) { top: calc(15% + 0px); }
-#tbtns button.small:nth-child(2) { top: calc(15% + 44px); }
-#tbtns button.small:nth-child(3) { top: calc(15% + 88px); }
-#tbtns button.small:nth-child(4) { top: calc(15% + 132px); }
-#tbtns button.small:nth-child(5) { top: calc(15% + 176px); }
 #tbtns button.big { width: 72px; height: 72px; border-radius: 36px; }
 #tbtns button { min-width: 56px; height: 56px; border-radius: 28px; }
 /* Indoors the rooms fill the whole screen: make the controls smaller and see-through. */
 .touch.indoor #tbtns { opacity: 0.5; }
 .touch.indoor #tbtns button.big { width: 58px; height: 58px; border-radius: 29px; font-size: 22px; }
 .touch.indoor #tbtns button { min-width: 46px; height: 46px; border-radius: 23px; }
-.touch.indoor #tbtns button.small { width: 38px; min-width: 38px; height: 38px; }
 
 /* Wide screens: HUD in the left black bar, buttons in the right one (classes set by touch.js
    when the bar, minus the notch inset, is at least 56px wide). Variables: --il/--ir insets,
@@ -261,14 +252,24 @@ html, body { touch-action: none; -webkit-user-select: none; -webkit-touch-callou
 .touch.bars-l #hud .stat.clues { font-size: 9px; letter-spacing: 0; }
 .touch.bars-l #hud #goal { padding: 1px 4px; }
 .touch.bars-l #hud #arrow { font-size: 16px; }
-.touch.bars-r #tbtns { opacity: 1; right: calc(var(--ir, 0px) + (var(--ur) - 56px) / 2); bottom: 10px; }
-.touch.bars-r #tbtns button.big { width: 56px; height: 56px; border-radius: 28px; font-size: 22px; }
-.touch.bars-r #tbtns button.small { right: calc(var(--ir, 0px) + (var(--ur) - 44px) / 2); width: 44px; min-width: 44px; height: 44px; opacity: 0.9; }
-.touch.bars-r #tbtns button.small:nth-child(1) { top: 6px; }
-.touch.bars-r #tbtns button.small:nth-child(2) { top: 54px; }
-.touch.bars-r #tbtns button.small:nth-child(3) { top: 102px; }
-.touch.bars-r #tbtns button.small:nth-child(4) { top: 150px; }
-.touch.bars-r #tbtns button.small:nth-child(5) { top: 198px; }
+.touch.bars-r { --e: min(72px, calc(var(--ur) - 4px)); }
+.touch.bars-r #tbtns { opacity: 1; right: calc(var(--ir, 0px) + (var(--ur) - var(--e)) / 2); bottom: 10px; }
+.touch.bars-r #tbtns button.big { width: var(--e); min-width: 0; height: var(--e); border-radius: 50%; font-size: 24px; }
+
+/* ☰ in the top right corner opens the list of other buttons; ✕ while a page is open. */
+#tbtns #tmore, .touch.indoor #tbtns #tmore { position: fixed; top: 6px; right: max(8px, env(safe-area-inset-right)); width: 44px; min-width: 0; height: 44px; border-radius: 22px; font-size: 20px; padding: 0; }
+#tmore::before { content: "☰"; }
+.touch.page-open #tmore::before { content: "✕"; }
+.touch.bars-r #tbtns #tmore { right: calc(var(--ir, 0px) + (var(--ur) - 44px) / 2); }
+#tmenu { position: fixed; top: 6px; right: calc(max(14px, env(safe-area-inset-right)) + 80px); display: flex; flex-direction: column; gap: 4px; pointer-events: auto; touch-action: none; }
+#tmenu[hidden] { display: none; }
+.touch.bars-r #tmenu { right: calc(var(--ir, 0px) + var(--ur) + 6px); }
+#tmenu button {
+  display: flex; align-items: center; gap: 8px; height: 40px; min-width: 160px; padding: 0 14px 0 10px; border-radius: 8px;
+  font: bold 14px "Courier New", monospace; color: #fff; background: rgba(12, 14, 30, 0.92); border: 2px solid rgba(255, 255, 255, 0.55); touch-action: none;
+}
+#tmenu button:active { background: #ffd84a; color: #000; }
+#tmenu i { font-style: normal; width: 22px; text-align: center; }
 
 /* On touch the dialogue hint is a tap hint. */
 .touch #dlgHint { font-size: 0; }
