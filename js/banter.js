@@ -72,7 +72,7 @@ GTK.banter = (function () {
     ] },
     { key: 'wanted', w: 5, when: (g) => g.heat >= 30 || g.chasers.some(c => c.kind === 'poliisi'), lines: [
       'Poliisi etsii sua. En mie oo nähny sua. Ketään. Mitään.',
-      'Jari kysyi susta. Sanoin, ettet oo täälä. Silti sie seisot siinä.',
+      'Jari kysyi susta. Sanoin, ettet oo täällä. Silti sie seisot siinä.',
     ] },
     { key: 'parked', w: 4, when: nearVehicle, lines: [
       'Onko tuo sun menopeli tuolla? Älä aja sillä mun yli.',
@@ -255,7 +255,7 @@ GTK.banter = (function () {
       'Mulla on hanassa kolme olutta. Ne maistuu samalta, mutta mie väitän muuta.',
     ],
     sepi: [
-      'Mie oon ollu täälä aina. Kysy keneltä vaan. Älä kysy Pesoselta.',
+      'Mie oon ollu täällä aina. Kysy keneltä vaan. Älä kysy Pesoselta.',
       'Mulla on vaimo. Se asuu Joensuussa. Eiku ex-vaimo. Joensuussa se silti asuu.',
       'Jakkara on perintökalleus. Isä istu tässä. Ja sitte se kaatu tästä.',
       'Hic. En mie oo humalassa. Mie oon vaan... hyvin rentoutunu.',
@@ -295,10 +295,10 @@ GTK.banter = (function () {
     aaro: [
       'Kysy mitä vaan Wanhasta Koirasta. Ei, älä kysy. Mie kerron kuitenki.',
       'Wanha Koira rakennettiin 1923. Tai 1932. Mie olin paikalla. Tai sitte luin siitä kyltistä.',
-      'Kermakannu tuli remontissa 1971. Sen suunnitteli arkkitehti, joka ei käyny täälä koskaan.',
+      'Kermakannu tuli remontissa 1971. Sen suunnitteli arkkitehti, joka ei käyny täällä koskaan.',
       'Koira on elävä. Tai täytetty. Mie en oo varma, eikä oo koirakaan.',
       'Kellarissa on kuulemma aarre. Siellä on perunoita. Mutta ne on tosi vanhoja.',
-      'Mie oon käyny täälä joka päivä viistoista vuotta. Kotona luullaan, että mie oon töissä.',
+      'Mie oon käyny täällä joka päivä viistoista vuotta. Kotona luullaan, että mie oon töissä.',
       'Pesonen on kilpailija. En mie sano siitä enempää. Sillä on jukeboksi.',
     ],
     hirvi: [
@@ -309,7 +309,7 @@ GTK.banter = (function () {
     ],
     kalamies: [
       'Ahven ei ota, hauki ei ota. Taisto ottaa, mutta vaan nokkaansa.',
-      'Mie oon kalastanu täälä nelkyt vuotta. Kalat on oppinu siitä enemmän ku mie.',
+      'Mie oon kalastanu täällä nelkyt vuotta. Kalat on oppinu siitä enemmän ku mie.',
       'Vene vuotaa. Mie en. Tai no, vähän.',
       'Älä kerro Kostille, että mie annan kalaa ilmaseks. Sen mielestä se on rikos.',
     ],
@@ -335,7 +335,7 @@ GTK.banter = (function () {
     uolevi: [
       'Uimakausi alko vuonna 1962 ja jatkuu edelleen.',
       'Vesi on 17 astetta. Se on lämmin. Se on melekeen kuuma. Älä kysy keneltäkään muulta.',
-      'Mie oon pelastanu täälä yhen ihmisen. Se seiso pohjassa koko ajan.',
+      'Mie oon pelastanu täällä yhen ihmisen. Se seiso pohjassa koko ajan.',
       'Kirkkolampi on Kerimäen puhtainta vettä. Jouhenjoki on... mielipidekysymys.',
       'Ankat on mun työkavereita. Ne on laiskoja.',
     ],

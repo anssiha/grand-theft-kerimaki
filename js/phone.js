@@ -52,7 +52,7 @@ GTK.phone = (function () {
       onPick(i) {
         if (i === 0) g.openDialog('Puhelin', ramiLines(g));
         else if (i === 1) g.openDialog('Puhelin', [g.heat > 0 ? 'Mauno: "Etsintäkuulutus on voimassa. Jari on jo liikkeellä. En mie kertonu sulle mitään."' : 'Mauno: "Ei oo ilmotuksia. Jari on tauolla. Jari on aina tauolla."']);
-        else if (i === 2) g.openDialog('Puhelin', ['Reijo: "Mie oon saunassa. Täälä ei oo kenttää. Soita sitte ku ei oo." Tut tut tut.']);
+        else if (i === 2) g.openDialog('Puhelin', ['Reijo: "Mie oon saunassa. Täällä ei oo kenttää. Soita sitte ku ei oo." Tut tut tut.']);
         else if (i === 4) GTK.news.read(g);
         else if (i === 6) callTaxi(g);
         else if (i === 5) {

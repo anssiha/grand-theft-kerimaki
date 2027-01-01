@@ -292,7 +292,7 @@
 - The service worker always asks the server for fresh files; right after a release the browser could mix files up to ten minutes old with new ones.
 
 ## Phase 48: who says what
-- **Tuula's kiosk is a conversation**: she greets, and the player orders a sausage or a beer, asks about the morning (the clue) or the village, or leaves.
+- **Tuula's kiosk is a conversation**: she greets, and the player orders a sausage or a beer, asks about the morning (the clue) or about Rami, or leaves.
 - Nobody introduces themselves with the name that is already on the box. The player's name has its own colour, and narration is shown without a name, in italics.
 - The player asks out loud before someone tells a clue or a witness statement. Reijo, the first person outside, gets to the questions after one line.
 - Two scraps of the lost night have a fast polka ("Rymyn polkka", also in the jukebox), and "Kerimäen Kaiho" is faster.

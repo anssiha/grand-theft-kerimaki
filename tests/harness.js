@@ -78,7 +78,7 @@ module.exports = function load() {
     press(c) { api.key(c, true); api.key(c, false); },
     // Presses through a conversation. Questions to the player (a menu while a dialogue is open) get
     // the last option, which by convention is the one that moves the story on.
-    prefer: /^(Nakki, kiitos|Kävinkö mie täälä)/,
+    prefer: /^(Nakki, kiitos|Kävinkö mie täällä)/,
     talkAll() {
       let n = 0;
       while ((g.state === 'dialog' || (g.state === 'menu' && g.dlg)) && n++ < 120) {
