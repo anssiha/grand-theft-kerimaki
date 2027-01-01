@@ -961,6 +961,14 @@ GTK.render = (function () {
       }
     }
     if (q.vene >= 2 && !row && at === 'isle' && vis(W.boatIsle.x, W.boatIsle.y, 40)) drawBoatShape(ctx, W.boatIsle.x, W.boatIsle.y, { t: g.time });
+    const bs = W.busStop;
+    if (vis(bs.x, bs.y, 40)) {
+      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(bs.x - 3, bs.y - 1, 8, 2);
+      ctx.fillStyle = '#c8ccd0'; ctx.fillRect(bs.x, bs.y - 26, 2, 26);
+      ctx.fillStyle = '#f0c020'; ctx.fillRect(bs.x - 6, bs.y - 36, 14, 12);
+      ctx.fillStyle = '#1a1a1a'; ctx.fillRect(bs.x - 4, bs.y - 33, 10, 5); ctx.fillRect(bs.x - 3, bs.y - 28, 2, 2); ctx.fillRect(bs.x + 3, bs.y - 28, 2, 2);
+      ctx.fillStyle = '#bfe4f4'; ctx.fillRect(bs.x - 3, bs.y - 32, 8, 2);
+    }
     const cf = W.campfire;
     if (vis(cf.x, cf.y, 50)) {
       const t = g.time, f = Math.round(cf.x), y0 = Math.round(cf.y);
@@ -997,6 +1005,19 @@ GTK.render = (function () {
   }
 
   // Rami's pike (it is his pillow too) and a floating "Zzz".
+  // Seppo bounces his volleyball, Kauppinen lifts.
+  function drawBall(ctx, n, t) {
+    const x = Math.round(n.x + 8 * (n.face || 1)), y = Math.round(n.y - 1 - Math.abs(Math.sin(t * 4)) * 9);
+    ctx.fillStyle = '#f4f0e0'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2a5aa0'; ctx.fillRect(x - 3, y, 6, 1);
+    ctx.fillStyle = '#e0b020'; ctx.fillRect(x, y - 3, 1, 6);
+  }
+  function drawDumbbell(ctx, n, t) {
+    const x = Math.round(n.x), y = Math.round(n.y - 13 - (Math.sin(t * 2) + 1) * 5);
+    ctx.fillStyle = '#b8bcc4'; ctx.fillRect(x - 11, y, 22, 1);
+    ctx.fillStyle = '#2a2a30'; ctx.fillRect(x - 13, y - 3, 3, 7); ctx.fillRect(x + 10, y - 3, 3, 7);
+  }
+
   function drawPikeInArms(ctx, x, y, t) {
     x = Math.round(x); y = Math.round(y);
     ctx.fillStyle = '#6a8a58'; ctx.beginPath(); ctx.ellipse(x + 1, y - 3, 10, 3, -0.1, 0, Math.PI * 2); ctx.fill();
@@ -1443,6 +1464,8 @@ GTK.render = (function () {
         } else {
           drawPerson(ctx, e.o.x, e.o.y, Object.assign({ face: e.o.face, phase: g.time * 6, moving: Math.hypot(e.o.vx, e.o.vy) > 10 }, e.o), !!e.o.seated);
           if (e.o.hugPike) drawPikeInArms(ctx, e.o.x, e.o.y, g.time);
+          if (e.o.ball) drawBall(ctx, e.o, g.time);
+          if (e.o.dumbbell) drawDumbbell(ctx, e.o, g.time);
         }
       }
       else if (e.k === 'c') {

@@ -41,6 +41,7 @@ GTK.world = (function () {
   // Holes are cut out of it for the walkable things in the lake: the swimming pocket by the beach,
   // the pier and the island (Nuotiosaari, which only a boat reaches).
   const island = { x: 1335, y: 225, w: 120, h: 80, name: 'Nuotiosaari' };
+  const busStop = { x: 772, y: 524 };        // on the main street; Malinen waits here
   const campfire = { x: 1395, y: 268 };
   const boatIsle = { x: 1473, y: 265 };      // where the boat waits east of the island
   const landIsle = { x: 1443, y: 265 };      // where you step ashore
@@ -125,8 +126,18 @@ GTK.world = (function () {
     { id: 'kalle',    name: 'Kalle',   x: 1170, y: 682,  shirt: '#2a7a8a', pants: '#2a2a3a', hair: '#7a4a1a' },
     { id: 'tuula',    name: 'Tuula',   x: 515,  y: 666,  reach: 40, shirt: '#c0562a', pants: '#3a3a3a', hair: '#8a5a2a' },
     { id: 'lasse',    name: 'Lasse',   x: 860, y: 690, shirt: '#2a5a9a', pants: '#2a2a3a', hair: '#cccccc', cap: '#b03a2e', stache: true },
-    { id: 'seppo',    name: 'Seppo',   x: 320,  y: 540,  ambient: true, talk: 'ambient', chat: ['Sie haiset kahvilta ja huonoilta päätöksiltä. Tervetuloa.', 'Tie jatkuu. Mie en välttämättä.', 'Ei mulla oo mitään uutta. Vanhaa on.', 'Hm. Asfaltti on tänään kostea.'], speed: 28, shirt: '#6a7a3a', pants: '#3a3a2a', hair: '#7a5a2a', intro: ['Seppo. Kävelen tätä tietä päivittäin. Ei syytä. Se on vain tie.'],
+    // Seppo, the volleyball man, walks the main street with his ball.
+    { id: 'seppo',    name: 'Seppo',   x: 320,  y: 540,  ambient: true, talk: 'ambient', ball: true, speed: 28, shirt: '#e8b830', pants: '#2a4a8a', hair: '#7a5a2a',
+      intro: ['Seppo. Lentopallo. Passari. Elämä on ku verkkopeli: kolme kosketusta, ja sitte on oltava jo toisella puolella.', 'Sie näytät mieheltä, joka on syöttäny verkkoon.'],
+      chat: ['Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.', 'Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.', 'Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.', 'Hyvä torjunta alkaa jaloista. Huono ilta kans.', 'Verkko on aina samalla korkeudella. Myö ei olla.'],
       route: [{ x: 320, y: 540 }, { x: 1080, y: 540 }] },
+    // Malinen waits at the bus stop (busStop is drawn in render.js); Kauppinen trains by the stadium.
+    { id: 'malinen',  name: 'Malinen', x: 790,  y: 518, reach: 34, ambient: true, shirt: '#3a5a8a', pants: '#22304a', hair: '#9a9a9a', cap: '#22304a', stache: true,
+      intro: ['Malinen. Mie ajan bussia. Nyt on tauko. Tauko on aikataulussa, bussi ei.'],
+      chat: ['Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.', 'Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.', 'Eestä sisään, takaa ulos. Siinä on koko elämänohje.', 'Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.', 'Savonlinnaan on puol tuntia. Takasin pitempi, ku ei haluttas.'] },
+    { id: 'kauppinen', name: 'Kauppinen', x: 866, y: 652, reach: 34, ambient: true, dumbbell: true, scale: 1.2, shirt: '#d8402a', pants: '#1a1a1a', hair: '#2a1a0a',
+      intro: ['Kauppinen. Penkistä nousee sataneljäkymmentä. Sie et kysyny, mutta näin sun silmistä, että mietit.'],
+      chat: ['Ootko saanu protskut? Nakki on protskua. Melkein.', 'Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.', 'Lepo on osa treeniä. Sie oot siis treenannu kovaa.', 'Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.', 'Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.'] },
     { id: 'aune',     name: 'Aune',    x: 255, y: 180,  ambient: true, talk: 'ambient', chat: ['Ovi ei auennu tänäänkään. Ehkä huomenna.', 'Onneks en tarvinnu mitään. Paitsi maitoa.', 'Sirkka varmaan vitsailee taas. Pitää odottaa.', 'No? Ootko menossa sisään? Yritä sieki.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Aune. Mie käyn kaupassa. Kauppa on kiinni. Mie käyn silti.'],
       route: [{ x: 255, y: 180 }, { x: 255, y: 520 }] },
     { id: 'tapio',    name: 'Tapio',   x: 1110, y: 540,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Tapio. Mie etsin kalaa. Se on kyllä museossa. Mutta mie etsin silti.'],
@@ -249,10 +260,11 @@ GTK.world = (function () {
           intro: ['Jorma. Mie pelaan korttia itseäni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Hmm. Ässä.', 'Kukaan ei huijaa, kun on yksin. Paitsi mie.', 'Tämä on sentään pelkkää urheilua.'] },
         { id: 'marketta', name: 'Marketta', x: 125, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#9a4a6a', pants: '#3a3a4a', hair: '#d8d8c8',
           intro: ['Marketta. Käyn täällä joka päivä neljältä terapiassa. Pesonen ei vaan oo vielä hoksannu olevansa terapeutti.'], barks: ['Yksi pieni vielä.', 'Pesonen, sie oot ihmisen paras ystävä.', 'Mie en oo humalassa. Mie oon vaan ilmava.'] },
-        { id: 'reino', name: 'Reino', x: 84, y: 180, seated: true, ambient: true, talk: 'ambient', shirt: '#6a5a3a', pants: '#2a2a2a', hair: '#5a4a3a',
-          intro: ['Reino. Mie tulin tänne hakemaan tupakkaa. Tää on pubi. Mie tuun aina väärään paikkaan. Se on mun erikoisala.'], barks: ['Tupakkaa en saanu. Sain kaljaa. Melekeen sama.', 'Kello on kohta jotain.', 'Hyvä biisi. Aina sama.'] },
-        { id: 'lea', name: 'Lea', x: 264, y: 180, seated: true, ambient: true, talk: 'ambient', chat: ['Älä kato mua. Kato taulua.', 'Pesonen, yks lisää, ja sano Reinolle että mie oon kiireinen.', 'Ihan sama, mie oon täällä.', 'Ei se vieläkään huomannu.'], shirt: '#3a8a6a', pants: '#3a3a5a', hair: '#c8a050',
-          intro: ['Lea. Mie ootan Reinoa. Se istuu tuossa selän takana. Kolmatta vuotta mennään.'], barks: ['Ihan sama, mie oon täällä.', 'Älä katso mua. Katso taulua.', 'Pesonen, yksi lisää, ja sano Reinolle, että mie oon kiireinen.'] },
+        // Ridge and Brooke share a table and a conversation (talk: 'pari')
+        { id: 'ridge', name: 'Ridge', x: 62, y: 180, seated: true, ambient: true, talk: 'pari', shirt: '#2a2a3a', pants: '#2a2a2a', hair: '#3a2a1a',
+          barks: ['Brooke. Mie en voi jatkaa näin.', 'Kakskymmentä vuotta, Brooke.', 'Kenen tuoppi tää on, Brooke?'] },
+        { id: 'brooke', name: 'Brooke', x: 106, y: 180, face: -1, seated: true, ambient: true, talk: 'pari', shirt: '#b03a5a', pants: '#3a3a5a', hair: '#e0c060',
+          barks: ['Ridge. Katso mua, ku mie lähen vessaan.', 'Yheksäntoista, Ridge.', 'Se oli mun tuoppi, Ridge.'] },
         { id: 'veijo', name: 'Veijo', x: 330, y: 224, ambient: true, talk: 'ambient', shirt: '#8a3a3a', pants: '#2a2a4a', hair: '#2a1a0a', stache: true,
           intro: ['Veijo. Mie odotan biljardivuoroa. Erkko pelaa yksin. Se on pelannu samaa peliä kolme päivää. Mie odotan.'], barks: ['Seuraava vuoro. Tai ylihuomenna.', 'Erkko, sie et voi pelata mustalla ja valkoisella.', 'Mie oon ylpeä odottaja.'] },
         { id: 'aino', name: 'Aino', x: 184, y: 224, seated: true, ambient: true, talk: 'ambient', shirt: '#c08a3a', pants: '#3a2a2a', hair: '#7a3a1a',
@@ -565,6 +577,7 @@ GTK.world = (function () {
   around(start, 50);
   pickups.forEach(p => around(p, 12));
   npcs.forEach(n => around(n, 18));
+  around(busStop, 22);
   vehicles.forEach(v => around(v, 26));
 
   const trees = [];
@@ -623,5 +636,5 @@ GTK.world = (function () {
     harjuGate: { x: 195, y: 790 },
   };
 
-  return { spots, w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, island, campfire, boatIsle, landIsle, swim, bridges, lake, labels, car };
+  return { spots, w, h, roads, ground, water, buildings, solids, trees, start, goal, npcs, pickups, vehicles, interiors, harju, gate, anthill, pier, boat, island, campfire, busStop, boatIsle, landIsle, swim, bridges, lake, labels, car };
 })();

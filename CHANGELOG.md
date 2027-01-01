@@ -239,3 +239,9 @@
 - **Morning**: the intro now starts in the empty bathtub, with the mirror line and the *Puruvesi* headline "KRIISI KERIMÄELLÄ". The first paper is fixed to the same story until the first clue is found or the player is dressed (`news.js`, priority 101).
 - **Wedding clock** (`clock.js`): the guests wait at the church. Messages at 12:00, 14:00, 16:00 and 18:00, when Hilla leaves in tears and the wedding slips a day. Nothing is lost; the ending text tells which way it went (`finale.js`).
 - New suite `tests/prologue.js`.
+
+## Phase 39: the golden buzz and new villagers
+- **Drunkenness changes the dialogue** (`js/mood.js`). Below 0.5 per mille Pesonen and Håykkä refuse to talk about last night, but each gives in on the third try, so nobody can get stuck. At 0.8-1.5 (the golden buzz, yellow in the HUD) clue givers add an extra line, Erkko talks without darts and Mauno talks on duty. From 1.8 Mauno watches you near the police station, which raises the police heat.
+- **New characters**: Malinen the bus driver (at a new bus stop on the main street) and Kauppinen the gym man (by the stadium), each with a new side clue (`bussi`, `sali`; twelve clues in all). Seppo is now the volleyball man. Ridge and Brooke replace Reino and Lea and talk over each other.
+- **Standard Finnish** for the vicar, Ijäs, Helmi and Taisto also in the shared reactions, gossip and drunk nonsense (`banter.js`). Characters with `chat` lines no longer get generic idle lines on top.
+- The dialogue export now includes the prologue, the sober refusals and the golden lines. New suite `tests/mood.js`.

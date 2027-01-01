@@ -95,6 +95,10 @@ Object.keys(base.g.q).forEach((k) => [1, 2, 3].forEach((v) => {
 // 4. Drunk and naked variants.
 {
   const h = fresh((hh) => { hh.g.promille = 1.8; }); npcList.forEach((i) => record(i, 'Humalassa (1,8 ‰)', sample(h, i, 6)));
+  const hs = fresh((hh) => { hh.GTK.mood.enabled.on = true; hh.g.flags.pubPass = true; ['sauna', 'kirkko', 'nakit'].forEach((c) => hh.GTK.clues.find(hh.g, c, true)); });
+  npcList.forEach((i) => record(i, 'Liian selvänä (alle 0,5 ‰)', sample(hs, i, 1)));
+  const hg = fresh((hh) => { hh.g.promille = 1.0; ['sauna', 'kirkko', 'nakit'].forEach((c) => hh.GTK.clues.find(hh.g, c, true)); });
+  npcList.forEach((i) => record(i, 'Kultaisessa nousuhumalassa (0,8–1,5 ‰)', sample(hg, i, 1)));
   const h2 = fresh((hh) => { hh.g.flags.dressed = false; }); npcList.forEach((i) => record(i, 'Alasti', sample(h2, i, 6)));
 }
 
@@ -119,6 +123,7 @@ npcList.forEach((info) => {
 // Intro and banter.
 {
   const h = fresh(); const D = h.GTK.dialogue; const B = h.GTK.banter;
+  out.push('## Prologi (Europub)', '', '```\n' + flatten(D.prologue, 'Rami', 0).join('\n') + '\n```', '');
   out.push('## Alkuteksti', '', '```\n' + flatten(D.intro, 'Sinä', 0).join('\n') + '\n```', '');
   if (B && B.barks) {
     out.push('## Ohikulkijoiden huudot', '');

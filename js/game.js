@@ -24,9 +24,10 @@ GTK.game = (function () {
 
   const g = {};
   const thresholds = [
-    { p: 1.0, msg: 'Maailma alkaa kallistua.' },
-    { p: 1.8, msg: 'Lattia liikkuu. Tai sinä.' },
-    { p: 2.5, msg: 'Pokkari ei ota sinua sisään tässä kunnossa. Odota, että selviät.' },
+    { p: 0.8, msg: 'Kultainen nousuhumala. Nyt uskaltaa kysyä mitä vaan.' },
+    { p: 1.5, msg: 'Maailma alkaa kallistua.' },
+    { p: 1.8, msg: 'Lattia liikkuu. Pokkari ei enää päästä sisään, ja Mauno tarkkailee.' },
+    { p: 2.5, msg: 'Nyt olisi hyvä istua. Tai nukkua.' },
   ];
 
   // ---- Setup -------------------------------------------------------------
@@ -752,6 +753,7 @@ GTK.game = (function () {
     GTK.chase.update(g, dt);
     if (GTK.banter) GTK.banter.update(g, dt);
     if (GTK.events) GTK.events.update(g, dt);
+    if (GTK.mood) GTK.mood.update(g, dt);
     GTK.clock.update(g, dt);
     if (g.state !== 'play') return;
     if (g.state !== 'play') return;
@@ -926,6 +928,7 @@ GTK.game = (function () {
     el.barProm.style.width = Math.min(100, (g.promille / C.maxPromille) * 100).toFixed(1) + '%';
     el.valProm.textContent = g.promille.toFixed(2) + ' ‰';
     el.valProm.classList.toggle('danger', g.promille > C.refuseAbovePromille);
+    el.valProm.classList.toggle('golden', !!GTK.mood && GTK.mood.golden(g));
     el.valClock.textContent = GTK.clock.hhmm(g);
     el.valClues.textContent = GTK.clues.count(g) + '/' + GTK.clues.total;
     {

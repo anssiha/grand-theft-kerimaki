@@ -73,6 +73,11 @@ GTK.dialogue = {
     'Joo joo. Sie tarkoitit jotain. Mie tiiän mitä. Ehkä.',
   ],
 
+  confusedRepliesFormal: [
+    'Anteeksi kuinka? En saanut selvää yhdestäkään sanasta.',
+    'Puhutteko te suomea? Ei se mitään. Minä kuuntelen.',
+  ],
+
   // Police arrest scene. info: { warning, promille, drunkDriving, hits }. Fines are paid "by MobilePay" and never arrive.
   arrest(g, info) {
     const L = [
@@ -85,7 +90,7 @@ GTK.dialogue = {
     if (info.hits > 0) L.push('Lisäksi ajoit ' + (info.hits > 1 ? info.hits + ' kyläläisen' : 'kyläläisen') + ' päälle. Ihmiset valittavat. Erityisesti ne ihmiset.');
     L.push('Sakko maksetaan MobilePayllä. Heitä.');
     L.push('...Ei tullu. Puhelimessa ei oo kenttää. Sillä ei oo koskaan ollu.');
-    if (info.warning) L.push('No, ku sie oot näin selvä: suullinen varoitus. Mene. Äläkä aja. Äläkä sano äidille.');
+    if (info.warning) L.push((p > 0.5 ? 'No, ku sie sentään kävelit' : 'No, ku sie oot näin selvä') + ': suullinen varoitus. Mene. Äläkä aja. Äläkä sano äidille.');
     else L.push('Yö putkaan. Ota se rauhallisesti. Se on kuin hotelli, mutta ilman hotellia.');
     return L;
   },
@@ -155,7 +160,7 @@ GTK.dialogue = {
       'Heräät putkasta. Selkä on litteä kuin pannukakku.',
       'Seinässä lukee "Pekka oli täällä". Alla: "Mie myös." Alla: "Mie ensin."',
       'Selli on auki. Mauno unohti lukita. Hän nukkuu pöydällä.',
-      'Päässä jyskyttää. Promillet ovat poissa, ja rahaakin on vähemmän. Ainakin sakon verran.',
+      'Päässä jyskyttää. Promillet ovat poissa. MobilePay-heitto ei ole vieläkään tullut perille.',
     ];
   },
 
@@ -165,7 +170,7 @@ GTK.dialogue = {
     const out = [];
     if (p >= 1.0 && Math.random() < 0.65) {
       out.push({ who: 'Sinä', text: this.slur(GTK.util.pick(this.drunkOpeners), p) });
-      if (p >= 2.0 && Math.random() < 0.7) out.push({ who: npc.name, text: GTK.util.pick(this.confusedReplies) });
+      if (p >= 2.0 && Math.random() < 0.7) out.push({ who: npc.name, text: GTK.util.pick(['pappi', 'ijas', 'helmi', 'taisto'].indexOf(npc.id) >= 0 ? this.confusedRepliesFormal : this.confusedReplies) });
     }
     return out;
   },
@@ -759,6 +764,32 @@ GTK.dialogue = {
       return { lines: [GTK.util.pick(['Eläköön!', 'Onnea ja iloa!', 'Missä se kuohuviini on?'])] };
     },
 
+    // Bus driver at the stop and the gym man by the stadium: small talk here, their clue in clueGivers.
+    malinen(g, npc) { return GTK.dialogue.npc.ambient(g, npc); },
+    kauppinen(g, npc) { return GTK.dialogue.npc.ambient(g, npc); },
+
+    // Ridge and Brooke, always together at the same table. They talk over each other.
+    pari(g, npc) {
+      const R = (text) => ({ who: 'Ridge', text }), B = (text) => ({ who: 'Brooke', text });
+      const pair = g.npcs.filter((n) => n.talk === 'pari');
+      if (!pair.some((n) => n.flags.met)) {
+        pair.forEach((n) => { n.flags.met = true; });
+        return { lines: [
+          R('Ridge. Ja tässä on Brooke. Me ollaan oltu yhessä kakskymmentä vuotta, ja...'),
+          B('Yheksäntoista. Yks vuos oltiin erossa.'),
+          R('Se oli viikonloppu, Brooke.'),
+          B('Se TUNTU vuodelta, Ridge.'),
+        ] };
+      }
+      return { lines: GTK.util.pick([
+        [B('Ridge. Meijän pitää puhua.'), R('Tiiän. Mie oon aina tienny.'), B('Maito on loppu.'), R('...Kuinka kauan sie oot tienny?'), B('Aamusta asti.')],
+        [R('Mie näin sut eilen, Brooke. Sen toisen kanssa.'), B('Se oli pesukoneen korjaaja, Ridge.'), R('Ja korjasko se?'), B('Ei. Siinä se tragedia onkin.')],
+        [B('Kerro sille, Ridge. Kerro se suntiosta.'), R('Se istu tuossa eilen ja...'), B('...heilutti avaimia ja...'), R('...mie olin kertomassa, Brooke.'), B('Sie kerrot aina liian hitaasti.')],
+        [R('Katso mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.'), B('Mie en voi, Ridge.'), R('Et voi katsoa vai et voi sanoa?'), B('Mulla on suu täynnä.')],
+        [B('Kuka tuo on?'), R('Se on se bestman.'), B('Onko se sun veli?'), R('Kaikki ei oo mun veljiä, Brooke.'), B('Niin sie sanoit viimeksiki.')],
+      ]) };
+    },
+
     ambient(g, npc) {
       if (!npc.flags.met) {
         npc.flags.met = true;
@@ -1145,9 +1176,10 @@ GTK.dialogue.clueGivers = [
     'Rami? Suntio? Joo. Istuitte tossa kahestaan. Rami heilutti avaimia ja vannotti, etteivät ne ikinä huku.',
     'Lasku hoidettiin "MobilePay-heittona". Mie en oo vielä nähny sitä heittoa. Mutta mie luotan teihin. Vähän.',
     'Sitte sie ehdotit, että käytäis katsomassa museon hauen kokoa. Rami sano ettei hänellä ole mitään sitä vastaan. Se oli se huono hetki.',
-  ] },
-  { npc: 'erkko', clue: 'tikka', when: (g) => g.flags.dartsPlayed, lines: [
-    'Sie heitit mun taulua. Okei. Nyt mie puhun.',
+  ], sober: ['Eilisestäkö? Mie en puhu piikeistä noin selvälle ihmiselle. Se on ku kertois vitsin tilintarkastajalle.', 'Ota eka yks. Kysy sitte uuestaan.'],
+  golden: ['No ku sie noin mukavasti kysyt: te ette menny suoraan museolle. Työ menitte ensin Koiraan. Aaro oli siellä. Aaro on aina siellä.'] },
+  { npc: 'erkko', clue: 'tikka', when: (g) => g.flags.dartsPlayed || GTK.mood.golden(g), lines: [
+    'Okei. Sulla on tikanheittäjän katse. Nyt mie puhun.',
     'Rami oli tässä eilen. Se hävisi mulle kolme kertaa putkeen. Taulu oli vinossa, mutta se hävisi silti.',
     'Se sano, että kirkko ei häviä koskaan. Mie sanoin, että tää ei oo kirkko. Se ei vastannu. Hyvä, että tuli sanottua.',
   ], hint: ['Mie puhun vaan tikanheittäjille. Taulu on tuolla seinällä. Yritä edes.'] },
@@ -1155,16 +1187,29 @@ GTK.dialogue.clueGivers = [
     'Suntio Rami ei tullut avaamaan ovia. Hänellä on kaikki avaimet. Kaikki. Ne roikkuvat hänen kaulassaan. Ne ovat aina roikkuneet.',
     'Häät alkavat aivan kohta. Morsian on jo tulossa. Jos ovet eivät aukea, minä en tiedä, mitä teen. En ehkä mitään. Se on minun vahvuuteni.',
     'Sinä olit hänen kanssaan eilen. Tiedän sen, koska Hilla kertoi. Hän sanoi, että sinusta on tullut bestman. Se oli erehdys, mutta se on tehty.',
-  ] },
+  ], golden: ['Sinussa on tänään jotakin lohdullista. Se saattaa olla olut. Kerron siis senkin: Rami tuoksui eilen hauelta jo iltamessussa. Pidin sitä vertauskuvana.'] },
   { npc: 'tuula', clue: 'nakit', lines: [
     'Sie! Sie tulit aamulla yksin. Tilasit nakin ja kysyit sinappia.',
     'Sinappi oli loppu. Mie sanoin. Sie sanoit "käyn hakemassa" ja lähdit. Jätit nakin tiskille.',
     'Mie en oo nähny sinappia sen jälkeen. Enkä sua. Nakki ja sinappi. Ei ketsuppia. Se on mun periaate.',
-  ] },
+  ], golden: ['Ja kuule, ku sie oot noin hyvällä tuulella: sulla oli kengät märät ja airot olalla. Mie aattelin, että ei kuulu miulle.'] },
+  { npc: 'kauppinen', clue: 'sali', lines: [
+    { who: 'Sinä', text: 'Näitkö sie mua viime yönä?' },
+    'Näin. Mie tein yöpunttia. Tulitte museolta päin, sie ja suntio. Sulla oli se hauki sylissä.',
+    'Selkä suorana, paino kantapäillä. Kaheksan kiloa haukea, eikä yhtään notkahusta. Mie melkein taputin.',
+    'Suntio ei kantanu mitään. Paitsi avaimia. Ne on kans hyvä ote-treeni.',
+  ], golden: ['Nyt ku sie oot noin rento, nii sanon suoraan: sie pitelit sitä haukea hellemmin ku mie oon koskaan pidelly ketään.'] },
+  { npc: 'malinen', clue: 'bussi', lines: [
+    { who: 'Sinä', text: 'Nousiko suntio Rami eilen yöbussiin?' },
+    'Ei noussu. Yritti kyllä. Kello kolme, tällä pysäkillä. Suntio, sie ja täytetty hauki.',
+    'Mie sanoin, että kala matkustaa ruumassa. Suntio sano, että hauki on lastenlipulla. Mie laitoin ovet kiinni.',
+    'Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Te jäitte tähän ja lähitte rantaan päin.',
+  ], golden: ['Sulla on nyt semmonen matkustajan naama, että kerron: sie vilkutit bussille. Koko matkan mutkaan asti. Mie vilkutin takasin.'] },
   { npc: 'hayka', clue: 'hayka', lines: [
     'Hoh! Mie näin sen! Sumussa rannalla kulki soutuvene. Siinä oli kaksi miestä ja jotain pitkää ja kalamaista.',
     'En mie pysähtyny. Reitti oli kesken. Mutta mie muistan. Mie muistan aina. Hoh.',
-  ] },
+  ], sober: ['Hoh! Sie oot noin selvä ja kyselet öisistä asioista. Poliisilta näytät. Ota yks ja tule sitte juttelemaan.'],
+  golden: ['Hoh! Sulla on rohkeutta silmissä. No, kuule tää: takasin tuli vaan yks. Eikä sillä ollu kalaa.'] },
   { npc: 'taisto', clue: 'vene', lines: [
     'Voi herran jestas! Sinä tulit juuri oikeaan aikaan. Minulla on vihdoin joku, jolle kertoa.',
     'Aamulla huomasin, että museon hauki on poissa. Jalustalla oli pyyhkeestä revitty lappu: "Lainassa. R."',
@@ -1172,7 +1217,7 @@ GTK.dialogue.clueGivers = [
     'Toinen veneeni on uponnut laiturin päähän jo kymmenen vuotta sitten. Sen saisi kuntoon, jos olisi airot, tulppa reikään ja terva saumoihin.',
     'Airot otti Pokkari talteen, Håykkä kertoi sen minulle. Tervaa kalakauppias Kosti lupaili, mutta hän ei anna sitä ennen kuin Opan Saab-riita on selvitetty. Ja tulppa on hukassa. Siitä myöhemmin.',
   ], hint: ['Minä huomaan kyllä asiat. Tule takaisin, kun tiedät, mistä kysyä.'] },
-  { npc: 'mauno', clue: 'poliisi', when: (g) => !GTK.schedule || !GTK.schedule.enabled.on || (g.min / 60) % 24 >= 20, hint: ['Mie en puhu virka-aikaan. Käy illalla Wanhassa Koirassa, ku mie oon vapaalla.'], lines: [
+  { npc: 'mauno', clue: 'poliisi', when: (g) => !GTK.schedule || !GTK.schedule.enabled.on || (g.min / 60) % 24 >= 20 || GTK.mood.golden(g), hint: ['Mie en puhu virka-aikaan. Käy illalla Wanhassa Koirassa, ku mie oon vapaalla.'], lines: [
     'Rami? Suntio? Ei oo ilmoitettu kadonneeks. Eikä oo tarvinnukkaan.',
     'Mie sanoin Jarille: jos Rami ilmestyy, ilmota. Jari sano: kuka Rami? Mie sanoin: just se.',
     'Mutta jos näet Pokkarin ensin, juokse. Se on poliisin neuvo.',
@@ -1196,8 +1241,10 @@ GTK.dialogue.clueGivers = [
         }
         return res;
       }
+      // Too sober: some villagers want you to have a drink first (they give in on the third try).
+      if (spec.sober && GTK.mood.refuses(g, npc)) return Object.assign({}, res, { lines: res.lines.concat(spec.sober) });
       return {
-        lines: res.lines.concat(spec.lines),
+        lines: res.lines.concat(spec.lines, GTK.mood.golden(g) && spec.golden ? spec.golden : []),
         after() { if (res.after) res.after(); C.find(g, spec.clue); },
       };
     };

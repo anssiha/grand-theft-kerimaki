@@ -48,6 +48,7 @@ body { display: flex; align-items: center; justify-content: center; }
 .bar.hang i { background: linear-gradient(#9fb84a, #6f8a2a); }
 .bar.prom i { background: linear-gradient(#f0b33a, #c9791a); }
 #valPromille { float: right; }
+#valPromille.golden { color: #ffd84a; }
 #valPromille.danger { color: #ff6b5a; }
 
 #goal {

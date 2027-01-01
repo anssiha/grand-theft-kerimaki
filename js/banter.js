@@ -58,7 +58,7 @@ GTK.banter = (function () {
       'Sie oot uinu Jouhenjoessa. Se on ensimmäinen virhe. Toinen on tulla tänne.',
     ] },
     { key: 'flat', w: 1, when: (g) => g.flags.dressed && g.clues && GTK.clues.count(g) === 0 && g.clock < 240, lines: [
-      'Sie näytät siltä, että heräsit kylppärin lattialla. Sen tunnistaa kyllä ilmeestä.',
+      'Sie näytät siltä, että heräsit kylpyammeessa. Sen tunnistaa kyllä ilmeestä.',
       'Sie näytät siltä, ettet muista edes omaa nimeäsi. Onneks sitä ei kukaan kysy.',
     ] },
     { key: 'rain', w: 3, when: (g) => g.rainLevel > 0.5, lines: [
@@ -87,12 +87,16 @@ GTK.banter = (function () {
       'Enempää en anna. Voin tarjota vettä. Se on kuin olut, mutta rehellistä.',
       'Sie seisot tuolla ku tuuliviiri. Pidä kiinni tiskistä.',
     ] },
+    { key: 'mauno-watch', to: ['mauno'], w: 8, when: (g) => GTK.mood.drunk(g), lines: [
+      'Mie näin sut ikkunasta. Sie kävelit samaa katua molempiin suuntiin yhtä aikaa.',
+      'Mie en sano mitään. Mie vaan kirjaan. Kello, paikka ja kallistuskulma.',
+    ] },
     { key: 'i-puke', to: ['ilpo'], w: 8, when: (g) => g.flags.mopped, lines: [
       'Sie. Mie muistan sut. Sun lattia oli kaikista lattioista se vihrein.',
       'Älä astu sisään. Mie näen jo sun kengistä, minne ne sut vie.',
     ] },
     { key: 'ij-naked', to: ['ijas'], w: 8, when: (g) => clothesCount(g) < 3, lines: [
-      'Koulun pihalla ei oo pukeutumispakkoa. Mutta rehtori suosittelee.',
+      'Koulussa ei ole koulupukua. Jokin puku olisi kuitenkin toivottava.',
     ] },
     { key: 'k-cat', to: ['raili'], w: 5, when: (g) => g.q.kissa === 2, lines: [
       'MAURI! Onko tuo MAURI? Anna se heti tänne, mie oon ollu huolesta suunniltani.',
@@ -115,18 +119,18 @@ GTK.banter = (function () {
       _: 'Putkassako olit? Pekkakin oli siellä. Kaikki käy siellä joskus.' } },
     { fact: 'mopped', test: (g) => g.flags.mopped > 0, chance: 0.5, say: {
       hayka: 'Hoh! Sie oksensit koululle ja Ilpo pesetti sen sulla. Kylä nauroi. Mie nauroin eniten.',
-      ijas: 'Koulun lattialla on ollu jotain vihreetä. Kukaan ei tunnusta. Mie katson sua.',
+      ijas: 'Koulun lattialla on ollut jotakin vihreää. Kukaan ei tunnusta. Minä katson sinua.',
       _: 'Joku oksensi koulun lattiaan. Ilpo oli aivan raivona. Se huusi. Kuului pitkälle.' } },
     { fact: 'puke', test: (g) => Object.keys(g.stats.wakeSpots || {}).length > 0, chance: 0.4, say: {
       hayka: 'Sie oot sammunut jossain! Hoh. Ei haittaa. Kaikki ovat joskus.',
       _: 'Joku sammui ja heräsi ihan väärässä paikassa. Se olit varmaan sie.' } },
     { fact: 'crash', test: (g) => g.flags.crashed > 0, chance: 0.6, say: {
       hayka: 'Hoh! Sie menit mopolla seinään ja päädyit Helmille. Mie tiesin sen jo ennen ku ambulanssi lähti. Hoh.',
-      helmi: 'Sie oot taas täällä. Sänky kolme on sun. Sille on tulossa nimikyltti.',
+      helmi: 'Sinä olet taas täällä. Sänky kolme on sinun. Siihen on tulossa nimikyltti.',
       _: 'Kuulin, että ajoit täysillä seinään ja päädyit terveyskeskukseen. Kylällä sanotaan, että seinä voitti.' } },
     { fact: 'fined', test: (g) => (g.stats.fines || 0) > 0, chance: 0.5, say: {
       hayka: 'Hoh! Poliisi puhalluttaa taas. Mun veljenpoika laskee aina, kuinka monta on saanu kiinni. Sie olit numero kaks.',
-      _: 'Kuulin, että Jari sakotti sut. Se tulee kalliiks. Se ottaa sen vakavasti. Se ottaa kaiken vakavasti.' } },
+      _: 'Kuulin, että Jari pysäytti sut. Sakko heitettiin MobilePayllä. Se oottaa sitä vieläkin. Se ottaa kaiken vakavasti.' } },
     { fact: 'secret', test: (g) => g.flags.knowsSecret, chance: 1, only: ['hayka'], say: {
       hayka: 'Hoh! Mie tiiän, että sie tiiät Pokkarin karaokekasetista. Mie tiesin sen kauan ennen sua. En mie oo koskaan sanonu mitään. Muuta ku nyt.' } },
     { fact: 'kello', test: (g) => g.q.kello === 3, chance: 0.5, say: {
@@ -188,7 +192,7 @@ GTK.banter = (function () {
       'Rehtori ei ole koskaan väärässä. Rehtori on joskus erimielinen ajan kanssa.',
       'Koulun menestys on mitattavissa. Mittari on rikki, mutta menestys on mitattavissa.',
       'Ilpo on tärkein työntekijämme. Älä kerro hänelle. Hän vaatii palkankorotusta.',
-      'Minä olen vetänyt tätä koulua 18 vuotta. Minulla on vaan yksi hius. Se on nimeltään Pertti.',
+      'Minä olen vetänyt tätä koulua 18 vuotta. Minulla on vain yksi hius. Se on nimeltään Pertti.',
       'Pokkari oli ennen oppilaani. Nyt hän on... no. Hän on iso.',
       'Opetussuunnitelma on selvä. Matematiikka, suomi, ja kaikki muu on Ilpon asia.',
     ],
@@ -385,6 +389,36 @@ GTK.banter = (function () {
   ];
   const dreamy = (g) => g.promille > 2.0;
 
+  // ---- Standard Finnish speakers ---------------------------------------------
+  // The vicar, the headmaster, the nurse and Taisto do not speak the dialect, so the shared lines
+  // above have their own versions here (by reaction key and gossip fact; a missing key is skipped).
+  const FORMAL = ['pappi', 'ijas', 'helmi', 'taisto'];
+  const formal = (n) => FORMAL.indexOf(n.id) >= 0;
+  const formalReactions = {
+    naked: ['Teillä ei ole vaatteita. Oletan, että tiedätte sen itsekin.', 'Katson nyt toisaalle. Päättäväisesti.'],
+    half: ['Teiltä puuttuu vielä jokin vaatekappale. En halua arvailla, mikä.'],
+    drunk: ['Te huojutte. Tai sitten minä huojun, mutta se olisi uutta.', 'Suosittelen vettä. Ja tuolia. Tässä järjestyksessä.'],
+    tipsy: ['Vaikutatte reippaalta. Epäilyttävän reippaalta.'],
+    hang: ['Näytätte siltä, että yö on ollut pitkä ja aamu vielä pidempi.', 'Kahvi auttaisi. Katumus auttaisi myös, mutta kahvi on nopeampaa.'],
+    smell: ['Anteeksi, mutta te tuoksutte Jouhenjoelta. Kirkkolampi on aivan lähellä, ja se on ilmainen.'],
+    flat: ['Näytätte siltä, että olette herännyt kylpyammeessa. Sen tunnistaa ryhdistä.'],
+    rain: ['Ulkona sataa. Kerimäellä se ei ole sää vaan tapa.'],
+    wet: ['Te valutte vettä lattialle. En kysy, mistä se on peräisin.'],
+    wanted: ['Poliisi kyseli teistä. Vastasin totuudenmukaisesti, etten ymmärrä teitä lainkaan.'],
+    parked: ['Onko tuo ajoneuvo teidän? Se on pysäköity tavalla, jota en osaa kuvailla.'],
+  };
+  const formalGossip = {
+    hit: 'Kuulin, että ajoitte jonkun päälle. Sellaista ei pidä tehdä edes vahingossa.',
+    jail: 'Kuulin, että vietitte yön putkassa. Toivottavasti sänky oli edes tasainen.',
+    mopped: 'Joku oli huonovointinen koulun lattialle. Ilpo on puhunut asiasta. Kovalla äänellä.',
+    puke: 'Joku oli nukahtanut kylälle aivan väärään paikkaan. Kuvaus muistutti teitä.',
+    crash: 'Kuulin, että ajoitte seinään. Seinä on kuulemma toipumassa.',
+    fined: 'Konstaapeli Jari kertoi sakostanne. Hän odottaa yhä maksua puhelimeensa.',
+    kello: 'Kirkonkellot soivat jälleen. Joku on vihdoin tehnyt jotakin hyödyllistä.',
+  };
+  const DIALECT = /(^|[^a-zåäö])(mie|sie|oo|mun|mua|sun|toi|sano|palannu|tuli takasin)(?![a-zåäö])/i;
+  const surrealFor = (n) => (formal(n) ? surreal.filter((s) => !DIALECT.test(s)) : surreal);
+
   // ---- Logic ---------------------------------------------------------------
 
   // Shuffled bag: every line once before any repeats; never the same line twice in a row.
@@ -404,6 +438,7 @@ GTK.banter = (function () {
   function pickReaction(g, n) {
     const cands = reactions.filter((r) => {
       if (r.to && r.to.indexOf(n.id) < 0) return false;
+      if (!r.to && formal(n) && !formalReactions[r.key]) return false;
       if (n.flags.said && n.flags.said[r.key] && r.once) return false;
       return r.when(g, n);
     });
@@ -428,7 +463,7 @@ GTK.banter = (function () {
     if (!cands.length) return null;
     const gs = U.pick(cands);
     n.flags.told[gs.fact] = true;
-    return gs.say[n.id] || gs.say._;
+    return gs.say[n.id] || (formal(n) && formalGossip[gs.fact]) || gs.say._;
   }
 
   // Called by talk(): `lines` is prelude + the character's own lines.
@@ -440,17 +475,17 @@ GTK.banter = (function () {
       const r = pickReaction(g, n);
       if (r) {
         n.flags.said = n.flags.said || {}; n.flags.said[r.key] = true;
-        out.unshift({ who: n.name, text: U.pick(r.lines) });
+        out.unshift({ who: n.name, text: U.pick(!r.to && formal(n) ? formalReactions[r.key] : r.lines) });
       }
     }
     // 2. Short repeat conversation: add a varied idle line
-    if (!first && own <= 2) {
+    if (!first && own <= 2 && !n.chat) {   // characters with `chat` lines of their own do not need it
       const pool = idle[n.talk || n.id] || idle.ambient;
       out.push({ who: n.name, text: bagPick(n, 'idle', pool) });
     }
     // 2b. Far gone: people start saying nonsense
     if (g.promille > 1.5 && Math.random() < Math.min(0.8, (g.promille - 1.2) * 0.35)) {
-      out.splice(Math.min(out.length, 1), 0, { who: n.name, text: U.pick(surreal) });
+      out.splice(Math.min(out.length, 1), 0, { who: n.name, text: U.pick(surrealFor(n)) });
     }
     // 3. Gossip about what you did, at the end
     if (!first && !n.animal) {

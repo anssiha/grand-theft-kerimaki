@@ -38,11 +38,21 @@ GTK.clues = (function () {
       avail: (g) => !!g.flags.dressed,
     },
     {
+      id: 'sali', time: '01:00', place: 'Stadion', title: 'Hyvä nostotekniikka',
+      text: 'Kauppinen teki yöpunttia ja näki teidän tulevan museolta päin. Sinä kannoit hauen, selkä suorana. Rami kantoi vain avaimia.',
+      hint: 'Joku stadionin kulmalla arvioi aina, kuka jaksaa kantaa ja mitä.',
+    },
+    {
       id: 'sauna', main: true, time: '02:00', place: 'Harjumaja', title: 'Hauki tarvitsee happea',
       text: 'Reijon mukaan kävelitte Harjumajan ohi kahdelta yöllä. Sinä kannoit täytettyä haukea kuin vauvaa, ja Rami sanoi, että "hauki tarvitsee happea". Menitte alas järvelle päin.',
       hint: 'Reijo oli pihalla yöllä. Hän näkee kaiken, mitä ohi kulkee.',
       lead: { scene: 'out', npc: 'reijo', text: 'Kysy Reijolta (Harjumaja)' }, pri: 1,
       avail: (g) => !!g.flags.dressed,
+    },
+    {
+      id: 'bussi', time: '03:00', place: 'Bussipysäkki', title: 'Hauki lastenlipulla',
+      text: 'Malinen ei päästänyt teitä yöbussiin. Rami yritti ostaa hauelle lastenlipun. Jäitte pysäkille ja lähditte rantaan päin.',
+      hint: 'Yöbussin kuljettaja muistaa, kuka nousi kyytiin. Ja ketä ei huolittu.',
     },
     {
       id: 'hayka', main: true, time: '04:30', place: 'Pääkatu', title: 'Vene sumussa',
@@ -109,6 +119,8 @@ GTK.clues = (function () {
     tikka: ['Tikkataulu. Rami heittää silmät kiinni ja osuu seinään. Kolmesti. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Rami: "Kirkko ei häviä koskaan." Erkko: "Tää ei oo kirkko." Rami ei vastaa.'],
     haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Lyön vetoa, ettette saa sitä haukea pois museosta."', 'Rami nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Rami, älä". Lause jää kesken.'],
     sauna: ['Harjumajan piha, yö. Sinä kannat täytettyä haukea kuin vauvaa. Reijo haravoi pimeässä ja ihmettelee.', 'Rami: "Hauki tarvitsee happea." Sinä: "Järvi on tuolla." Rami: "Siis juuri." Kävelette alas rantaan.'],
+    sali: ['Stadionin kulma, yö. Kauppinen nostaa tankoa katulampun alla ja laskee ääneen. Sinä kävelet ohi hauki sylissä.', 'Kauppinen: "Hyvä linja!" Rami: "Se on suntion koulutus." Rami ei kanna mitään.'],
+    bussi: ['Pysäkki, kello kolme. Bussin ovi aukeaa. Rami: "Kaks aikuista ja yks hauki. Hauki on alle seitsemän."', 'Malinen sulkee oven. Sinä vilkutat bussille, kunnes se katoaa mutkaan.'],
     pokkari: ['Aamu. Pokkari seisoo Europubin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
     kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Vieraat alkavat tulla, ovi ei aukea.', 'Pappi: "Suntiolla on ne kaikki avaimet." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
     nakit: ['Nakkikioski. Sinä tilaat nakin ja pyydät sinappia. Tuula kaivaa purkkia: se on tyhjä.', 'Sinä: "Mie käyn hakemassa." Tuula: "Mistä?" Sinä et tiedä. Kävelet pois ja jätät nakin tiskille.'],

@@ -10,7 +10,7 @@ g.state = 'play'; g.scene = 'out'; g.flags.dressed = true; g.clothes = { kengat:
 // ---- data integrity ----
 const ids = C.list.map((c) => c.id);
 check('clue ids are unique', new Set(ids).size === ids.length);
-check('ten clues, eight on the main path', C.total === 10 && C.list.filter((c) => c.main).length === 8, C.total);
+check('twelve clues, eight on the main path', C.total === 12 && C.list.filter((c) => c.main).length === 8, C.total);
 check('prerequisites point at real clues', C.list.every((c) => !c.need || c.need.of.every((k) => ids.includes(k))));
 check('leads name real npcs and scenes', C.list.filter((c) => c.lead).every((c) => {
   const where = c.lead.scene === 'out' ? W.npcs : (W.interiors[c.lead.scene] || {}).npcs || [];
@@ -51,7 +51,7 @@ check('J opens the journal', g.state === 'journal', g.state);
 const body = els.jBody.innerHTML;
 check('journal lists a found clue', /Hauki tarvitsee happea/.test(body) && /Reijon mukaan/.test(body));
 check('journal hints at unfound clues', /Erkko muistaa tappionsa/.test(body) && /\?\?:\?\?/.test(body));
-check('journal shows counts and a lead', /2\/10/.test(body) && /Seuraava johtolanka/.test(body));
+check('journal shows counts and a lead', /2\/12/.test(body) && /Seuraava johtolanka/.test(body));
 const t0 = g.clock; step(60);
 check('game is paused while the journal is open', g.clock === t0);
 press('KeyJ'); step(2);
@@ -78,7 +78,7 @@ check('J cancels the menu (-1)', picked === -1, picked);
 // ---- objective text ----
 fresh(); g.state = 'play'; g.scene = 'out'; g.arrowQuest = false; step(3);
 check('goal text points at the lead', /Reijo/.test(els.goalText.textContent), els.goalText.textContent);
-check('clue counter in the HUD', els.valClues.textContent === '0/10', els.valClues.textContent);
+check('clue counter in the HUD', els.valClues.textContent === '0/12', els.valClues.textContent);
 g.q.rehtori = 1; g.arrowQuest = true; step(3);
 check('Tab mode shows the open favour', /liitutaulu/i.test(els.goalText.textContent), els.goalText.textContent);
 
