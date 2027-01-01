@@ -599,7 +599,7 @@ GTK.dialogue = {
         { label: 'Oisko olutta?', ask: true, lines: [pick(npc, 'olut', ['Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.', 'Nakkivettä. Just niin. Ota tuosta.'])], after() { g.give('olut'); } },
         story
           ? { label: 'Kävinkö mie täällä aamulla?', ask: true, lines: spec.lines.concat(GTK.mood.golden(g) ? spec.golden : []), after() { asked = true; } }
-          : { label: 'Ootko kuullu, mitä Ramille on tapahtunu?', ask: true, lines: [rumour] },
+          : { label: 'Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?', ask: true, lines: [rumour] },
         { label: 'Ei muuta, kiitos.', lines: ['Moikka. Jos näät jossain sinappia, tuo tänne.'] },
       ];
       return {
