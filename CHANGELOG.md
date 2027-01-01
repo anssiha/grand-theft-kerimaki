@@ -284,3 +284,4 @@
 
 ## Phase 46: louder sound
 - The whole mix is boosted and passed through a limiter (`BOOST` in `js/audio.js`), because it was very quiet on phones. Measured at the normal volume, music and ambience are 13 to 18 dB louder.
+- The steady background noise (wind, water, pub murmur) has its own bus at a fifth of its old level, rain is softer, and the music is louder with less deep bass. On a phone the rain and the river used to drown the music.

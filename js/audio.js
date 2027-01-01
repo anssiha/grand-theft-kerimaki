@@ -11,7 +11,9 @@ GTK.audio = (function () {
   const U = GTK.util;
   // The synth voices are quiet, so the mix is boosted and then limited to keep loud moments from clipping.
   const BOOST = 5;
-  let ctx = null, mix = null, master = null, lowpass = null, sfxBus = null, musicBus = null, reverbSend = null;
+  // Music against the steady background noise (wind, water, pub murmur), which must stay well below it.
+  const MUSIC = 1, BEDS = 0.2;
+  let ctx = null, mix = null, master = null, lowpass = null, sfxBus = null, musicBus = null, bedBus = null, reverbSend = null;
   let vol = 0.7, muted = false;
   try {
     const sv = localStorage.getItem('gtk.vol'); if (sv !== null) vol = U.clamp(parseFloat(sv) || 0, 0, 1);
@@ -34,7 +36,8 @@ GTK.audio = (function () {
       ctx = new AC();
       mix = ctx.createGain(); master = ctx.createGain();
       lowpass = ctx.createBiquadFilter(); lowpass.type = 'lowpass'; lowpass.frequency.value = 20000;
-      sfxBus = ctx.createGain(); musicBus = ctx.createGain(); musicBus.gain.value = 0.45;
+      sfxBus = ctx.createGain(); musicBus = ctx.createGain(); musicBus.gain.value = MUSIC;
+      bedBus = ctx.createGain(); bedBus.gain.value = BEDS; bedBus.connect(lowpass);
       sfxBus.connect(lowpass); musicBus.connect(lowpass); lowpass.connect(mix); master.connect(ctx.destination);
       mix.gain.value = BOOST;
       if (ctx.createDynamicsCompressor) {
@@ -185,7 +188,7 @@ GTK.audio = (function () {
     if (!ctx || muted || ctx.state !== 'running') return;
     const v = voiceFor(who);
     const f = v.f * (0.85 + Math.random() * 0.3) * (1 + (v.wob || 0) * (Math.random() - 0.5));
-    tone({ type: v.w, f, f2: f * (drunk ? 0.8 : 1.05), d: 0.05, v: 0.07, detune: drunk ? (Math.random() - 0.5) * 300 : 0 });
+    tone({ type: v.w, f, f2: f * (drunk ? 0.8 : 1.05), d: 0.05, v: 0.045, detune: drunk ? (Math.random() - 0.5) * 300 : 0 });
   }
 
   // ---- Engines and siren ---------------------------------------------------
@@ -241,7 +244,7 @@ GTK.audio = (function () {
       bpm: 132, beats: 2, prog: [[55, 0], [60, 0], [55, 0], [62, 0], [55, 0], [60, 0], [62, 0], [55, 0]],
       beat(tr, t, beat, ch, bar, dur) {
         const root = ch[0], sc = ch[1] ? MIN : MAJ;
-        if (beat === 0) tone({ type: 'triangle', f: midi(root - 12), t, d: dur * 0.8, v: 0.5, bus: musicBus });
+        if (beat === 0) tone({ type: 'triangle', f: midi(root - 12), t, d: dur * 0.8, v: 0.25, bus: musicBus });
         else { for (const iv of [0, 4, 7]) tone({ type: 'square', f: midi(root + 12 + iv), t, d: dur * 0.45, v: 0.07, bus: musicBus }); }
         // melody: random walk on the scale, every half beat
         for (let k = 0; k < 2; k++) {
@@ -257,7 +260,7 @@ GTK.audio = (function () {
       bpm: 96, beats: 3, prog: [[57, 1], [62, 1], [64, 0], [57, 1], [60, 0], [62, 1], [64, 0], [57, 1]],
       beat(tr, t, beat, ch, bar, dur) {
         const root = ch[0], sc = ch[1] ? MIN : MAJ;
-        if (beat === 0) tone({ type: 'triangle', f: midi(root - 12), t, d: dur * 1.4, v: 0.5, bus: musicBus });
+        if (beat === 0) tone({ type: 'triangle', f: midi(root - 12), t, d: dur * 1.4, v: 0.25, bus: musicBus });
         else for (const iv of [0, ch[1] ? 3 : 4, 7]) tone({ type: 'sawtooth', f: midi(root + iv), t, d: dur * 0.5, v: 0.04, bus: musicBus });
         if (beat === 0 || Math.random() < 0.4) {
           tr.mel = U.clamp((tr.mel || 7) + (Math.random() < 0.5 ? -1 : 1), 3, 11);
@@ -301,7 +304,7 @@ GTK.audio = (function () {
     const want = muted ? null : trackFor(g);
     if (musicBus) {                      // the music sinks at night and under dialogue
       const night = g.scene === 'out' && GTK.clock && GTK.clock.darkness(g) > 0.6;
-      musicBus.gain.setTargetAtTime(0.45 * (night ? 0.5 : 1) * (g.state === 'dialog' ? 0.55 : 1) * (g.rainLevel > 0.3 ? 0.8 : 1), now(), 0.4);
+      musicBus.gain.setTargetAtTime(MUSIC * (night ? 0.5 : 1) * (g.state === 'dialog' ? 0.55 : 1) * (g.rainLevel > 0.3 ? 0.8 : 1), now(), 0.4);
     }
     if (want !== music.kind) { music.kind = want; music.next = 0; music.beat = 0; music.bar = 0; }
     if (!want || !ctx || ctx.state !== 'running') return;
@@ -328,7 +331,7 @@ GTK.audio = (function () {
     const src = ctx.createBufferSource(); src.buffer = getNoise(); src.loop = true;
     const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; if (q && fl.Q) fl.Q.value = q;
     const gn = ctx.createGain(); gn.gain.value = 0.0001;
-    src.connect(fl); fl.connect(gn); gn.connect(sfxBus); src.start();
+    src.connect(fl); fl.connect(gn); gn.connect(bedBus); src.start();
     return { src, fl, gn };
   }
   function lfo(target, rate, depth) {
@@ -469,7 +472,7 @@ GTK.audio = (function () {
     else {
       const drunk = g.promille > 1.2;
       // Rain patter outdoors, a splash when wading starts or a fish bites
-      if (g.rainLevel > 0.2 && g.state === 'play') { st.rainT = (st.rainT || 0) - dt; if (st.rainT <= 0) { noise({ f: 3500 + Math.random() * 2000, d: 0.07, v: 0.02 * g.rainLevel, ftype: 'highpass' }); st.rainT = 0.04 + Math.random() * 0.06; } }
+      if (g.rainLevel > 0.2 && g.state === 'play') { st.rainT = (st.rainT || 0) - dt; if (st.rainT <= 0) { noise({ f: 3500 + Math.random() * 2000, d: 0.07, v: 0.011 * g.rainLevel, ftype: 'highpass' }); st.rainT = 0.04 + Math.random() * 0.06; } }
       const sw = !!g.swimming, bite = !!(g.fishing && g.fishing.state === 'bite');
       if ((sw && !st.swim) || (bite && !st.bite)) noise({ f: 1200, f2: 500, d: 0.25, v: 0.12 });
       st.swim = sw; st.bite = bite;
