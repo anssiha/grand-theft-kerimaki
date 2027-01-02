@@ -23,6 +23,10 @@ check('drunkenness is untouched', g.promille === 0, g.promille);
 // The second time it can be skipped.
 g.reinit(); step(2); press('KeyE'); step(2); talkAll(); step(SEC);
 check('the night starts again', g.state === 'night');
-press('KeyE'); step(2);
-check('E skips it once it has been seen', g.state === 'dialog' && g.scene === 'asunto' && els.night.hidden === true, g.state + '/' + g.scene);
+press('KeyE'); step(SEC);
+check('a single E does not skip it', g.state === 'night');
+h.key('KeyE', true); step(Math.round(0.6 * SEC)); h.key('KeyE', false); step(5); h.key('KeyE', true); step(Math.round(0.8 * SEC));
+check('letting go starts the hold over', g.state === 'night');
+step(SEC); h.key('KeyE', false); step(2);
+check('holding E skips it once it has been seen', g.state === 'dialog' && g.scene === 'asunto' && els.night.hidden === true, g.state + '/' + g.scene);
 h.done();

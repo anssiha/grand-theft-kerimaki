@@ -47,7 +47,7 @@ press('KeyS'); step(2); press('KeyE'); step(3);
 check('game ends with the Rami ending', g.state === 'ending' && g.endKind === 'rami', g.state + '/' + g.endKind);
 check('ending title', els.endTitle.textContent === 'RAMI LÖYTYI', els.endTitle.textContent);
 check('ending text: the church opens and the pike is released', /Pokkari odotti laiturilla/.test(els.endTag.textContent) && /vapautensa/.test(els.endTag.textContent), els.endTag.textContent);
-check('ending text asks for the name', /Mikä sun nimi oli/.test(els.endTag.textContent));
+check('ending text asks for the name', /Mikä siun nimi oli/.test(els.endTag.textContent));
 check('pike choice remembered', g.flags.pike === 'released');
 const u = GTK.extras.unlocked();
 check('achievements: found Rami + free pike + detective', u.rami && u.hauki && !u['etsivä'], Object.keys(u).join());

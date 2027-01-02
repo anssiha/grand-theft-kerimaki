@@ -590,7 +590,7 @@ GTK.game = (function () {
       return;
     }
     if (b.enter === 'europub' && !GTK.clock.pubOpen(g)) {
-      openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mie oon isompi ku sun väitteet.']);
+      openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mie oon isompi ku siun väitteet.']);
       return;
     }
     const at = b.enter === 'asunto' ? I.goal : I.spawn;      // the spawn point of the changing room is the shower

@@ -61,7 +61,7 @@ GTK.blackout = (function () {
       const orig = D.npc[id];
       D.npc[id] = function (g, npc) { return active(g) ? { lines } : orig.call(this, g, npc); };
     };
-    dead('sirkka', ['Sähkökatko. Kassa ei aukea, eikä mulla oo laskinta. Kynttilöitä ei oo. Tule sitte ku valot palaa.']);
+    dead('sirkka', ['Sähkökatko. Kassa ei aukea, eikä miulla oo laskinta. Kynttilöitä ei oo. Tule sitte ku valot palaa.']);
     dead('tuula', ['Nakkikeitin on kylmä. Sähkökatko. Nyt ei oo nakkeja, vaan filosofiaa. Tule myöhemmin.']);
   }
   hook();

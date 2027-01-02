@@ -42,7 +42,7 @@ D.npc.pari(g, npc('brooke', 'europub'));
 check('meeting one is meeting both', npc('ridge', 'europub').flags.met && npc('brooke', 'europub').flags.met);
 
 // ---- standard Finnish speakers never use the dialect, whatever state you are in ----
-const dialect = /(^|[^a-zåäö])(mie|sie|ku|oo|sun|mun|sua|mua|sut|mut)(?![a-zåäö])/i;
+const dialect = /(^|[^a-zåäö])(mie|sie|ku|oo|siun|miun|siuta|miuta|siut|miut|siulla|miulla)(?![a-zåäö])/i;
 const bad = [];
 [['pappi', 'out'], ['ijas', 'koulu'], ['helmi', 'terveyskeskus'], ['taisto', 'kalamuseo']].forEach(([id, sc]) => {
   const n = npc(id, sc);
@@ -68,4 +68,8 @@ check('Mauno watches at 1.8 and over', g.maunoWatch && g.heat > 0, g.heat);
 g.heat = 0; Object.assign(g.player, W.spots.far); step(30);
 check('not away from the station', g.heat === 0, g.heat);
 check('the arrest of a drunk walker does not call him sober', !/näin selvä/.test(D.arrest(g, { warning: true, promille: 2, drunkDriving: false, hits: 0 }).join(' ')));
+// Around Kerimäki people say miulla, siun, miut: never mulla, sun, mut.
+const fs = require('fs'), path = require('path'), JS = path.join(__dirname, '..', 'js'), western = [];
+fs.readdirSync(JS).forEach((f) => (fs.readFileSync(path.join(JS, f), 'utf8').replace(/\/\/[^\n]*/g, '').match(/(?<![a-zåäö'-])[ms]u(n|t|lla|lle|lta|a|sta|hun)(ki)?(?![a-zåäö'])/gi) || []).forEach((w) => western.push(f + ': ' + w)));
+check('the dialect is miulla and siun, not mulla and sun', !western.length, western.join(', '));
 h.done();

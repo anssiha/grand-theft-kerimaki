@@ -19,5 +19,5 @@ const opa = g.npcs.find((n) => n.id === 'opa');
 g.q.opaHits = 2; opa.flags.met = false;
 const d = GTK.dialogue.npc.opa(g, opa);
 check('Opa is furious about the car even on a first meeting', /muna|munia/i.test(d.lines.join(' ')) && opa.flags.met === true);
-g.q.opaHits = 5; check('and more so after five hits', /5|Viis|MUN SAAB|VIIS/.test(JSON.stringify(GTK.dialogue.npc.opa(g, opa).lines)));
+g.q.opaHits = 5; check('and more so after five hits', /5|Viis|MIUN SAAB|VIIS/.test(JSON.stringify(GTK.dialogue.npc.opa(g, opa).lines)));
 h.done();

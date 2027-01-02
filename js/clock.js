@@ -55,7 +55,7 @@ GTK.clock = (function () {
   const WEDDING_CALLS = [
     [12, 'Hääväki on kokoontunut kirkolle. Kaikki kyselevät suntiota. Kukaan ei kysy sormuksista. Vielä.'],
     [14, (g) => g.flags.ringsLie
-      ? 'Hilla (viesti): "Mummo haluaa nähdä sormukset. Mie sanoin, että ne on sulla. Onhan ne?"'
+      ? 'Hilla (viesti): "Mummo haluaa nähdä sormukset. Mie sanoin, että ne on siulla. Onhan ne?"'
       : 'Hilla (viesti): "Löytykö Rami? Vieraat alkaa kysellä. Mummo kysyy, onko tää vitsi."'],
     [16, 'Hilla (viesti): "Kaksi tuntia. KAKSI. Kerro nyt edes, että sie elät."'],
     [18, 'Hilla lähtee kirkolta itkien ja hääpuku perässä. Häät siirtyvät. Sormukset pitää silti löytää.'],

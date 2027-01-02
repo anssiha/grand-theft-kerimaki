@@ -114,7 +114,7 @@ GTK.world = (function () {
     { id: 'lasse',    name: 'Lasse',   x: 520, y: 478, shirt: '#2a5a9a', pants: '#2a2a3a', hair: '#cccccc', cap: '#b03a2e', stache: true },
     // Seppo, the volleyball man, walks the beach volley courts with his ball.
     { id: 'seppo',    name: 'Seppo',   x: 892, y: 1050,  ambient: true, talk: 'ambient', ball: true, speed: 28, shirt: '#e8b830', pants: '#2a4a8a', hair: '#7a5a2a',
-      intro: ['Terve! Elämä on ku erä lentopalloa: välillä menee verkkoon, välillä rajasta yli.', 'Näin sun juoksevan eilen rantatiellä. Et kyllä näyttäny verryttelevän.'],
+      intro: ['Terve! Elämä on ku erä lentopalloa: välillä menee verkkoon, välillä rajasta yli.', 'Näin siun juoksevan eilen rantatiellä. Et kyllä näyttäny verryttelevän.'],
       chat: ['Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.', 'Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.', 'Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.', 'Hyvä torjunta alkaa jaloista. Huono ilta kans.', 'Verkko on aina samalla korkeudella. Myö ei olla.'],
       route: [{ x: 892, y: 1050 }, { x: 1016, y: 1050 }] },
     // Malinen waits at the bus stop (busStop is drawn in render.js); Kauppinen trains in the sports hall.
@@ -124,7 +124,7 @@ GTK.world = (function () {
     { id: 'kauppinen', name: 'Kauppinen', scene: 'liikuntahalli', x: 360, y: 112, reach: 34, ambient: true, dumbbell: true, scale: 1.2, shirt: '#d8402a', pants: '#1a1a1a', hair: '#2a1a0a',
       intro: ['Moro. Proteiini ja lepo, muulla ei oo väliä.'],
       chat: ['Ootko saanu protskut? Nakki on protskua. Melkein.', 'Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.', 'Lepo on osa treeniä. Sie oot siis treenannu kovaa.', 'Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.', 'Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.'] },
-    { id: 'aune',     name: 'Aune',    x: 786, y: 470,  ambient: true, talk: 'ambient', chat: ['Mie kävin jo. Kohta mie käyn uuestaan.', 'Onneks en tarvinnu mitään. Paitsi maitoa. Se unohtu.', 'Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.', 'Ootko menossa sisään? Tuo mulle maitoa.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Päivää. Mie käyn kaupassa. En mie mitään osta. Mie vaan käyn.'],
+    { id: 'aune',     name: 'Aune',    x: 786, y: 470,  ambient: true, talk: 'ambient', chat: ['Mie kävin jo. Kohta mie käyn uuestaan.', 'Onneks en tarvinnu mitään. Paitsi maitoa. Se unohtu.', 'Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.', 'Ootko menossa sisään? Tuo miulle maitoa.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Päivää. Mie käyn kaupassa. En mie mitään osta. Mie vaan käyn.'],
       route: [{ x: 786, y: 470 }, { x: 768, y: 640 }] },
     { id: 'tapio',    name: 'Tapio',   x: 1112, y: 884,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Mie etin sitä museon haukea. Palkkiota ei oo luvattu, mutta mie elän toivossa.'],
       route: [{ x: 1112, y: 884 }, { x: 1180, y: 1014 }] },
@@ -236,18 +236,18 @@ GTK.world = (function () {
         { id: 'erkko',   name: 'Erkko',   x: 322, y: 178, shirt: '#3a3a4a', pants: '#2a3a5a', hair: '#d9a577', scale: 1.3 },
         // Regulars: ambient patrons who chat when talked to and bark when you pass
         { id: 'jorma', name: 'Jorma', x: 75, y: 104, seated: true, ambient: true, talk: 'ambient', chat: ['Hmm. Ässä.', 'Kukaan ei huijaa, ku on yksin. Paitsi mie.', 'Tää on sentään pelkkää urheilua.', 'Pahus. Hävisin taas ittelleni.'], shirt: '#4a6a8a', pants: '#2a2a3a', hair: '#8a8a8a',
-          intro: ['Mie pelaan korttia itteeni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Sekotus on tärkein vaihe.', 'Hiljaa. Vastustaja miettii.', 'Mie nään mun ilmeestä, että mulla on kuningas.'] },
+          intro: ['Mie pelaan korttia itteeni vastaan. Voitan aina. Häviän aina. Tasapeli on epätodennäköinen.'], barks: ['Sekotus on tärkein vaihe.', 'Hiljaa. Vastustaja miettii.', 'Mie nään miun ilmeestä, että miulla on kuningas.'] },
         { id: 'marketta', name: 'Marketta', x: 125, y: 104, seated: true, ambient: true, talk: 'ambient', shirt: '#9a4a6a', pants: '#3a3a4a', hair: '#d8d8c8',
           intro: ['Mie käyn täällä joka päivä neljältä terapiassa. Pesonen ei vaan oo vielä hoksannu olevansa terapeutti.'], barks: ['Yks pieni vielä.', 'Tänään on ollu vaikee päivä. No ei oikeesti, mutta siltä tuntuu.', 'Pesonen, sie oot ihmisen paras ystävä.', 'Pesonen nyökkää aina oikeessa kohassa. Siitä mie maksan.'] },
         // Ridge and Brooke share a table and a conversation (talk: 'pari')
         { id: 'ridge', name: 'Ridge', x: 62, y: 180, seated: true, ambient: true, talk: 'pari', shirt: '#2a2a3a', pants: '#2a2a2a', hair: '#3a2a1a',
           barks: ['Brooke. Mie en voi jatkaa näin.', 'Kakskymmentä vuotta, Brooke.', 'Kenen tuoppi tää on, Brooke?'] },
         { id: 'brooke', name: 'Brooke', x: 106, y: 180, face: -1, seated: true, ambient: true, talk: 'pari', shirt: '#b03a5a', pants: '#3a3a5a', hair: '#e0c060',
-          barks: ['Ridge. Katso mua, ku mie lähen vessaan.', 'Yheksäntoista, Ridge.', 'Se oli mun tuoppi, Ridge.'] },
+          barks: ['Ridge. Katso miuta, ku mie lähen vessaan.', 'Yheksäntoista, Ridge.', 'Se oli miun tuoppi, Ridge.'] },
         { id: 'veijo', name: 'Veijo', x: 330, y: 224, ambient: true, talk: 'ambient', shirt: '#8a3a3a', pants: '#2a2a4a', hair: '#2a1a0a', stache: true,
           intro: ['Mie ootan biljardivuoroa. Erkko pelaa yksin. Se on pelannu samaa peliä kolme päivää. Mie ootan.'], barks: ['Seuraava vuoro. Tai ylihuomenna.', 'Erkko, sie et voi pelata mustalla ja valkosella.', 'Keppi on jo lämmin.', 'Mie oon ylpee oottaja.'] },
         { id: 'aino', name: 'Aino', x: 184, y: 224, seated: true, ambient: true, talk: 'ambient', shirt: '#c08a3a', pants: '#3a2a2a', hair: '#7a3a1a',
-          intro: ['Mie oon kyläkirjailija. Kirjotan kirjaa kylän asukkaista. Sie oot luku seitsemän. "Se, joka ei muista." Hyvä nimi.'], barks: ['Tää menee kirjaan.', 'Hmm. Hyvä repliikki. Kirjotan sen muistiin.', 'Luku kaheksan alkaa olla valmis.', 'Älä liiku, mie luonnostelen sua.'] },
+          intro: ['Mie oon kyläkirjailija. Kirjotan kirjaa kylän asukkaista. Sie oot luku seitsemän. "Se, joka ei muista." Hyvä nimi.'], barks: ['Tää menee kirjaan.', 'Hmm. Hyvä repliikki. Kirjotan sen muistiin.', 'Luku kaheksan alkaa olla valmis.', 'Älä liiku, mie luonnostelen siuta.'] },
       ],
       pickups: [
         { type: 'olut',  x: 205, y: 160 },
@@ -310,7 +310,7 @@ GTK.world = (function () {
       ],
       npcs: [
         { id: 'mummo', name: 'Hillan mummo', x: 180, y: 188, reach: 46, seated: true, ambient: true, talk: 'ambient', shirt: '#7a6a9a', pants: '#3a3a4a', hair: '#e8e4dc',
-          chat: ['Bestman on se, jolla on sormukset. Niin se on aina ollu. Niin se on nytki. Eikö?', 'Mulla on eväät. Häät voi mennä vaikka yöhön.', 'Mie ehotin Nakkikioskia. Siellä on katos.', 'Onko tää vitsi? Saa sanoa. Mie osaan nauraa.'],
+          chat: ['Bestman on se, jolla on sormukset. Niin se on aina ollu. Niin se on nytki. Eikö?', 'Miulla on eväät. Häät voi mennä vaikka yöhön.', 'Mie ehotin Nakkikioskia. Siellä on katos.', 'Onko tää vitsi? Saa sanoa. Mie osaan nauraa.'],
           intro: ['Päivää. Mie tulin kuudelta, että saan hyvän paikan. Kolmetuhatta paikkaa. Tää on hyvä.', 'Sie oot se bestman. Mie sanoin Hillalle, että ota joku muu.'], barks: ['Mie istun tässä, kunnes joku vihitään.', 'Omissa häissä mie en myöhästyny.', 'Piirakkaa? En anna. Häihin.'] },
       ],
       pickups: [

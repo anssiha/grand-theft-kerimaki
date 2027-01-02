@@ -138,7 +138,7 @@ GTK.touch = (function () {
     set('titleControls', GTK.journal.helpList(true));
     set('jHint', 'Sulje: napauta E tai ✕');
     set('dartHint', '✕ lopeta');
-    set('nightHint', '[napauta] ohita');
+    set('nightHintText', 'Pidä sormea ruudulla: ohita');
     set('titleStart', 'Napauta aloittaaksesi');
     set('endStart', 'Napauta uudestaan');
   }

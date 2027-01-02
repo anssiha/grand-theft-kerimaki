@@ -42,7 +42,7 @@ GTK.finale = (function () {
     if (g.q.pokkari >= 3) extra.push('Pokkari seisoi etunenässä kahvitermos kädessä, silmät kosteina');
     if (g.q.murha >= 3) extra.push('Taisto nukkui laiturilla, haarukka kädessä');
     if (extra.length) parts.push('Rannalle oli kerääntynyt koko kylä: ' + extra.join('. ') + '.');
-    parts.push('Rami kysyi vielä: "Mikä sun nimi oli?"');
+    parts.push('Rami kysyi vielä: "Mikä siun nimi oli?"');
     return parts.join(' ');
   }
 

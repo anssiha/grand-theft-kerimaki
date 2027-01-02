@@ -325,3 +325,9 @@
 ## Phase 54: more text corrections
 - Spelling and grammar from the author's second list, and new lines for Ilpo, the vicar, Sirkka and the jukebox. Pokkari hints at the package if you ask for the oars too early.
 - A box of eggs from the shop holds six, like Kosti's.
+
+## Phase 55: miulla, siun
+- All dialect speakers now say miulla, miun, miut, siulla, siun and so on, as people do around Kerimäki (not mulla, mun, mut). `tests/mood.js` checks it.
+
+## Phase 56: skipping the night
+- The lost night is skipped by holding E (or a finger on the screen) for about a second, with a small bar, instead of a single press. As before, it cannot be skipped the first time it is seen.

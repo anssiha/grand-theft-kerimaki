@@ -1,19 +1,21 @@
 'use strict';
 
-// The lost night between the Kerihovi prologue and the morning in the bathtub. The player can only
+// The lost night between the Kerihovi prologue and the morning in the changing room. The player can only
 // watch: the pub gets blurry and goes dark, a few scraps with the time of night pass by on a black
-// screen, and then the eyes open slowly in the flat. Once it has been seen in this browser, E or a tap
-// skips it. The scraps are in GTK.dialogue.night.
+// screen, and then the eyes open slowly there. Once it has been seen in this browser, holding E
+// (or a finger on the screen) for a moment skips it; a single press does nothing. The scraps are in GTK.dialogue.night.
 //
 // It sets g.haze (0..1, see effects.js) and g.blackout (0..1).
 GTK.night = (function () {
   const U = GTK.util;
   const EVENING = 8, SCRAP = 6, MORNING = 7.5;
+  const HOLD = 1.2;             // seconds E has to stay down to skip
   const KEY = 'gtk.nightSeen';
   const enabled = { on: true };
   // Eyelids in the morning: [share of the phase, blackout]. Two blinks before they stay open.
   const LIDS = [[0, 1], [0.1, 1], [0.24, 0.45], [0.36, 1], [0.52, 0.25], [0.62, 0.95], [0.8, 0], [1, 0]];
   let t = 0, moved = false, seen = false, shown = -1, cb = null;
+  let hold = -1;                // how long E has been down, -1 = not pressed during the night
 
   const $ = (id) => document.getElementById(id);
   const scraps = () => GTK.dialogue.night;
@@ -30,10 +32,11 @@ GTK.night = (function () {
   // `onDark` runs once when the screen is black (change the scene there), `onEnd` when the eyes are open.
   function start(g, onDark, onEnd) {
     if (!enabled.on) { onDark(); onEnd(); return; }
-    t = 0; moved = false; shown = -1; cb = { onDark, onEnd };
+    t = 0; moved = false; shown = -1; hold = -1; cb = { onDark, onEnd };
     seen = wasSeen();
     g.state = 'night';
     $('nightHint').hidden = !seen;
+    $('nightBar').style.width = '0%';
     $('night').hidden = false;
   }
 
@@ -48,7 +51,13 @@ GTK.night = (function () {
   }
 
   function update(g, dt) {
-    if (GTK.input.consume('act') && seen) { finish(g); return; }
+    if (GTK.input.consume('act')) hold = 0;             // an E still down from the dialogue does not count
+    if (!GTK.input.held('act')) hold = -1;
+    else if (hold >= 0) hold += dt;
+    if (seen) {
+      $('nightBar').style.width = U.clamp(hold / HOLD, 0, 1) * 100 + '%';
+      if (hold >= HOLD) { finish(g); return; }
+    }
     t += dt;
     const list = scraps(), morning = EVENING + list.length * SCRAP;
     if (t < EVENING) {
@@ -87,7 +96,10 @@ GTK.night = (function () {
   }
 
   const el = $('night');
-  if (el) el.addEventListener('pointerdown', (e) => { e.preventDefault(); GTK.input.tap('act'); });
+  if (el) {
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); GTK.input.set('act', true); });
+    ['pointerup', 'pointercancel'].forEach((ev) => window.addEventListener(ev, () => { if (hold >= 0) GTK.input.set('act', false); }));
+  }
 
   return { start, update, song, sync, enabled, seconds: () => EVENING + scraps().length * SCRAP + MORNING };
 })();

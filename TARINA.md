@@ -86,5 +86,5 @@ Vanhat sivutarinat (kissa, kultahammas, kukat, velka, kirje, kana, tynnyrit, sor
 
 ## Avoimet ideat
 
-- Viimeinen repliikki on yhä "Mikä sun nimi oli?". Käsikirjoitus jättää sen auki.
+- Viimeinen repliikki on yhä "Mikä siun nimi oli?". Käsikirjoitus jättää sen auki.
 - Monihuoneiset sisätilat (esim. pubin vessa), esineiden tutkiminen, mopon rooli, poliisin puhuminen ympäri.

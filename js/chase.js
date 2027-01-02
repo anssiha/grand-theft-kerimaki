@@ -34,7 +34,7 @@ GTK.chaserTypes.ilpo = {
   waitIndoors: 0,
   followDoors: true,    // follows you through doors
   look: { shirt: '#2d5d8a', pants: '#2d5d8a', hair: '#4a3a2a', cap: '#2a2a2a' },
-  alertText: 'KUKA OKSENSI MUN LATTIALLE?!',
+  alertText: 'KUKA OKSENSI MIUN LATTIALLE?!',
 };
 
 GTK.chase = (function () {
