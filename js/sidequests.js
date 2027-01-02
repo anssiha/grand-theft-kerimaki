@@ -11,9 +11,9 @@ GTK.sidequests = (function () {
   const D = GTK.dialogue, C = GTK.config;
 
   const WITNESSES = {
-    tuula: 'En, mutta Taisto osti viime viikolla kolme nakkia ja pyys haarukkaa. Haarukkaa! Nakkien kanssa!',
-    mauno: 'Mie näin yöllä miehen kävelevän pyjamassa museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn.',
-    aaro: 'Hammasjäljet on suoraan Taiston leuasta. Mie tunnen kylän hampaat. Mie oon kattonu niitä tuopin läpi viistoista vuotta.',
+    tuula: 'En, mutta Taisto osti viime viikolla kolme nakkia ja pyysi haarukkaa. Haarukkaa! Nakkien kanssa!',
+    mauno: 'Näin yöllä miehen pyjamassa kävelemässä museolle. Silmät kiinni, haarukka kädessä. Poliisi ei puutu unissakävelyyn.',
+    aaro: 'Mie tiiän kaiken. Hauki täytettiin vuonna 1983. Ja ne hampaanjäljet on suoraan Taiston leuasta.',
   };
   const witnessCount = (g) => Object.keys(WITNESSES).filter((k) => g.flags['sq_w_' + k]).length;
 
@@ -55,9 +55,8 @@ GTK.sidequests = (function () {
     if (q.murha === 0 && npc.flags.met && !clueGiveable) {
       q.murha = 1;
       return { lines: [
-        'Hyvä, että tulit. Minulla on murhamysteeri.',
-        'Akvaarion ahven löytyi aamulla kyljellään. Ja hauen jalustalle jäi pala pyrstöä, jossa on hampaanjälkiä. Joku on purrut haukea ennen kuin se vietiin. YÖLLÄ. Täällä.',
-        'Kysele kylällä. Tuula, Mauno ja Viina-Aaro tietävät aina kaiken. Kaksi todistajaa riittää. En nuku enää. Tai nukun, mutta pelokkaana.',
+        'Minulla on ongelma. Hauen jalustalle jäi pala pyrstöä, ja siinä on hampaanjälkiä. Joku on purrut haukea yöllä, ennen kuin se vietiin.',
+        'En voi lainata veneeni tulppaa ennen kuin tämä on selvitetty. Kysy kylällä Tuulalta, Maunolta ja Viina-Aarolta. Kaksi todistajaa riittää.',
       ], after() { g.toast('Uusi tehtävä: Hauki-murha', 3); } };
     }
     if (q.murha === 1) {
@@ -65,11 +64,10 @@ GTK.sidequests = (function () {
       if (n < 2) return { lines: ['Todistajia on ' + n + '/2. Kysy Tuulalta, Maunolta ja Aarolta, kuka puri haukea. Minua ei tarvitse epäillä.'] };
       q.murha = 2;
       return { lines: [
-        { who: 'Sinä', text: 'Taisto. Tuula näki sinut ostamassa haarukkaa. Mauno näki sinut kävelemässä museolle pyjamassa. Hammasjäljet ovat sinun leuastasi.' },
+        { who: 'Sinä', text: 'Taisto. Todistajat näkivät sinut pyjamassa ja haarukan kanssa. Hauen jäljet ovat sinun leuastasi.' },
         '...',
-        'Minä en... ei. Minä en... joo. Joo, se olen minä. Minä olen unissakävelijä. Heräsin aamulla ja suussa oli kalaa.',
-        'Luulin sitä uneksi, kunnes näin sen palan. En voi kertoa tätä edes museon omistajalle.',
-        'Tässä veneen tulppa. Se oli jo valmiina, mutta halusin antaa sen jollekulle, joka ei kerro. Älä kerro kenellekään, että tiedät. Äläkä muistuta minua itseäni.',
+        'Minä olen unissakävelijä. Heräsin aamulla ja suussa oli kuivaa haukea. En voi kertoa tätä kenellekään.',
+        'Tässä on veneen tulppa. Unohda, mitä sait selville. Ja jos löydät hauen ja sen miehen Nuotiosaaresta, tuo molemmat takaisin.',
       ], after() { g.q.murha = 3; g.give('tulppa'); g.toast('Tulppa saatu! Vene tarvitsee vielä airot ja tervan.', 3.5); } };
     }
     return null;

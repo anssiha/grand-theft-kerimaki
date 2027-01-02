@@ -692,10 +692,10 @@ GTK.render = (function () {
       g.fillStyle = '#e8e0c0'; g.fillRect(190, 6, 100, 26);                         // notice board
       g.strokeStyle = '#6a4a2a'; g.strokeRect(190.5, 6.5, 99, 25);
       g.fillStyle = '#2a2a2a'; g.font = 'bold 7px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('ETSINTAKUULUTETTU', 240, 12);
-      g.fillStyle = '#1a1a1a'; g.fillRect(198, 17, 20, 12); g.fillStyle = '#e8e8e8'; g.fillRect(201, 19, 14, 4);   // VHS tape
-      g.fillStyle = '#8a8a8a'; g.fillRect(202, 25, 4, 2); g.fillRect(210, 25, 4, 2);
-      g.fillStyle = '#2a2a2a'; g.fillText('KASETTI -97', 253, 23);
+      g.fillText('ETSINTÄKUULUTETTU', 240, 12);
+      g.fillStyle = '#e8b78a'; g.fillRect(203, 18, 10, 11); g.fillStyle = '#3a2a1a'; g.fillRect(202, 16, 12, 4);   // Rami's face
+      g.fillStyle = '#1a1a1a'; g.fillRect(205, 22, 2, 2); g.fillRect(210, 22, 2, 2); g.fillRect(206, 26, 5, 1);
+      g.fillStyle = '#2a2a2a'; g.fillText('SUNTIO RAMI', 253, 23);
       g.fillStyle = '#e8e0a0'; g.beginPath(); g.arc(120, 18, 10, 0, Math.PI * 2); g.fill();   // clock
       g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
       g.fillStyle = '#2f6db0'; g.fillRect(360, 6, 40, 24); g.fillStyle = '#fff'; g.fillRect(374, 6, 6, 24); g.fillRect(360, 15, 40, 6);

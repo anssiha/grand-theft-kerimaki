@@ -114,15 +114,15 @@ GTK.world = (function () {
     { id: 'lasse',    name: 'Lasse',   x: 520, y: 478, shirt: '#2a5a9a', pants: '#2a2a3a', hair: '#cccccc', cap: '#b03a2e', stache: true },
     // Seppo, the volleyball man, walks the beach volley courts with his ball.
     { id: 'seppo',    name: 'Seppo',   x: 892, y: 1050,  ambient: true, talk: 'ambient', ball: true, speed: 28, shirt: '#e8b830', pants: '#2a4a8a', hair: '#7a5a2a',
-      intro: ['Terve! Mie pelaan lentopalloa. Passari. Elämä on ku verkkopeli: kolme kosketusta, ja sitte on oltava jo toisella puolella.', 'Sie näytät mieheltä, joka on syöttäny verkkoon.'],
+      intro: ['Terve! Elämä on ku erä lentopalloa: välillä menee verkkoon, välillä rajasta yli.', 'Näin sun juoksevan eilen rantatiellä. Et kyllä näyttäny verryttelevän.'],
       chat: ['Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.', 'Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.', 'Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.', 'Hyvä torjunta alkaa jaloista. Huono ilta kans.', 'Verkko on aina samalla korkeudella. Myö ei olla.'],
       route: [{ x: 892, y: 1050 }, { x: 1016, y: 1050 }] },
     // Malinen waits at the bus stop (busStop is drawn in render.js); Kauppinen trains in the sports hall.
     { id: 'malinen',  name: 'Malinen', x: 760, y: 968, reach: 34, ambient: true, shirt: '#3a5a8a', pants: '#22304a', hair: '#9a9a9a', cap: '#22304a', stache: true,
-      intro: ['Mie ajan bussia. Nyt on tauko. Tauko on aikataulussa, bussi ei.'],
+      intro: ['Ajan tätä linjaa vuodesta -89. En ota kyytiin liian humalaisia enkä haukia.', 'Nyt on tauko. Tauko on aikataulussa, bussi ei.'],
       chat: ['Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.', 'Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.', 'Eestä sisään, takaa ulos. Siinä on koko elämänohje.', 'Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.', 'Savonlinnaan on puol tuntia. Takasin pitempi, ku ei haluttas.'] },
     { id: 'kauppinen', name: 'Kauppinen', scene: 'liikuntahalli', x: 360, y: 112, reach: 34, ambient: true, dumbbell: true, scale: 1.2, shirt: '#d8402a', pants: '#1a1a1a', hair: '#2a1a0a',
-      intro: ['Moro. Penkistä nousee sataneljäkymmentä. Sie et kysyny, mutta näin sun silmistä, että mietit.'],
+      intro: ['Moro. Proteiini ja lepo, muulla ei oo väliä.'],
       chat: ['Ootko saanu protskut? Nakki on protskua. Melkein.', 'Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.', 'Lepo on osa treeniä. Sie oot siis treenannu kovaa.', 'Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.', 'Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.'] },
     { id: 'aune',     name: 'Aune',    x: 786, y: 470,  ambient: true, talk: 'ambient', chat: ['Mie kävin jo. Kohta mie käyn uuestaan.', 'Onneks en tarvinnu mitään. Paitsi maitoa. Se unohtu.', 'Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.', 'Ootko menossa sisään? Tuo mulle maitoa.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Päivää. Mie käyn kaupassa. En mie mitään osta. Mie vaan käyn.'],
       route: [{ x: 786, y: 470 }, { x: 768, y: 640 }] },

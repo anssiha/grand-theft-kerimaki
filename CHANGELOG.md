@@ -317,3 +317,7 @@
 - Two new places to go in: **Liikuntahalli** beside the school (Kauppinen trains there, and at night outside it; bench press and basketball) and **Marino** in the same house as the shop (Irmeli, a pajatso that only takes marks).
 - The pub with Pesonen and Pokkari is now called Kerihovi (id still `europub`), the beach is Kirkkoranta and the museum Järvikalastusmuseo.
 - The map page shows the lake, the ice rink and the beach volley courts, and names no longer cover each other.
+
+## Phase 53: text corrections
+- Corrections from the author's dialogue file: less repetition and better sentences for Reijo, Ilpo, the vicar, Raili, Matti, Pokkari, Kosti, Opa, Taisto and the witnesses, Seppo, Malinen, Kauppinen, Häykkä and the things in the changing room. Lines from the older plot (church keys, the locked church, the bathtub) were fitted to the current one or left out.
+- The notice board at the police station is now about Rami.
