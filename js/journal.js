@@ -46,7 +46,7 @@ GTK.journal = (function () {
     openHtml('OHJEET',
       '<ul class="helpKeys">' + helpList() + '</ul>' +
       '<p><b>Tavoite.</b> Etsi suntio Rami, jolle annoit vihkisormukset. Ilman niitä ei ole häitä. Puhu kyläläisille ja tutki epäilyttävät paikat. Löydetyt vihjeet kertyvät muistikirjaan.</p>' +
-      '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (sänky, punkka tai katsomon alla). Taksin saa puhelimella.</p>' +
+      '<p><b>Humala.</b> Yli yhden promillen maailma alkaa kallistua. Selviät nukkumalla (pukukopin laveri tai katsomon alla). Taksin saa puhelimella.</p>' +
       '<p><b>Tallennus.</b> Peli tallentuu itsestään. Otsikkoruudusta voi jatkaa tallennuksesta.</p>');
   }
 
@@ -78,7 +78,7 @@ GTK.journal = (function () {
     const n = C.count(g);
     const lead = C.nextLead(g);
     let goal;
-    if (C.knowsRami(g)) goal = 'Rami on Nuotiosaaressa. Hanki veneen osat (airot, tulppa, terva), korjaa Taiston vanha vene museon takana olevan laiturin päässä ja souda sinne.';
+    if (C.knowsRami(g)) goal = 'Rami on Nuotiosaaressa. Hanki veneen osat (airot, tulppa, terva), korjaa Taiston vanha vene Puruvedentien laiturin päässä ja souda sinne.';
     else if (lead) goal = 'Seuraava johtolanka: ' + lead.text + '.';
     else goal = 'Ei uusia johtolankoja juuri nyt. Puhu kyläläisille uudestaan, tee palveluksia ja kokeile uusia paikkoja.';
     let html = '<p class="jGoal"><b>Tavoite:</b> löydä Rami ja vihkisormukset. Vihjeitä ' + n + '/' + C.total + '.</p>';

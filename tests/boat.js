@@ -59,13 +59,11 @@ step(2); check('only a landing is offered at the pier dock', g.interact && g.int
 hold('KeyA', () => false, 60);
 check('the pier (land) blocks the boat', g.player.x >= W.pier.x + W.pier.w + R() - 1, g.player.x);
 function R() { return 5; }
-// the island sits north of the pier: row round it on the east side
-hold('KeyD', () => g.player.x >= W.boatIsle.x, 600);
-hold('KeyW', () => g.player.y <= 100, 1500);
-check('rowing north up the lake', g.player.y <= 101 && B.fits(g.player.x, g.player.y), g.player.y);
-hold('KeyD', () => false, 120);
-check('cannot row onto dry land to the east', g.player.x <= W.w - 4);
-hold('KeyS', () => g.player.y >= W.boatIsle.y, 900);   // back down to the island's dock level
+// the island is south-west of the pier, behind the causeway: first south, then west
+hold('KeyD', () => false, 300);
+check('cannot row out of the world', g.player.x <= W.w - 4);
+hold('KeyS', () => g.player.y >= W.boatIsle.y, 900);   // down to the island's dock level
+check('rowing south on the lake', g.player.y >= W.boatIsle.y && B.fits(g.player.x, g.player.y), g.player.y);
 hold('KeyA', () => g.player.x <= W.boatIsle.x, 1500);
 check('reached the island dock', Math.abs(g.player.x - W.boatIsle.x) < 3 && B.fits(g.player.x, g.player.y), g.player.x + ',' + g.player.y);
 hold('KeyA', () => false, 120);
@@ -91,8 +89,8 @@ check('island visited is remembered on the map', g.flags.visited && g.flags.visi
 goto(W.landIsle.x, W.landIsle.y);
 check('boat waits at the island', g.interact && g.interact.act === 'board', g.interact && g.interact.act);
 press('KeyE'); step(2); check('rowing again', g.flags.rowing === true);
-hold('KeyS', () => g.player.y >= W.boat.y, 1500);
-hold('KeyA', () => g.player.x <= W.boat.x + 6, 600);
+hold('KeyD', () => g.player.x >= W.boat.x, 1500);
+hold('KeyW', () => g.player.y <= W.boat.y + 6, 1500);
 step(2);
 check('back at the pier dock', g.interact && g.interact.act === 'land-pier', g.interact && g.interact.act + ' @' + g.player.x + ',' + g.player.y);
 press('KeyE'); step(2);

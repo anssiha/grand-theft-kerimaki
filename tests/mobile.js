@@ -10,7 +10,6 @@ step(3); press('KeyE'); step(2); talkAll();
 function brute(S, x, y, r) {
   if (x < r || y < r || x > S.w - r || y > S.h - r) return true;
   for (const s of S.solids) if (U.hitRect(x, y, r, s)) return true;
-  if (S === W && !g.flags.dressed && U.hitRect(x, y, r, W.gate)) return true;
   return false;
 }
 let bad = 0, n = 0;

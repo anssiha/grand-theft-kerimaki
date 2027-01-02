@@ -1,7 +1,7 @@
 'use strict';
 
 // Small animals that make the village feel alive: rabbits that bolt when you
-// come close, and ducks paddling around in Kirkkolampi. Purely cosmetic: they
+// come close, and ducks paddling around in Kirkkoranta. Purely cosmetic: they
 // are not saved and nothing collides with them.
 GTK.critters = (function () {
   const U = GTK.util;
@@ -11,12 +11,12 @@ GTK.critters = (function () {
     const W = GTK.world, rnd = U.rng(31337);
     g.critters = [];
     for (let tries = 0; g.critters.length < COUNT && tries < 800; tries++) {
-      const x = 80 + rnd() * (W.w - 400), y = 80 + rnd() * (W.h - 160);
+      const x = 80 + rnd() * (W.w - 160), y = 80 + rnd() * (W.h - 160);
       if (!spotOk(g, x, y)) continue;
       g.critters.push({ kind: 'rabbit', x, y, hx: x, hy: y, vx: 0, vy: 0, t: rnd() * 4, hop: 0, face: 1, fleeing: 0, shade: rnd() < 0.3 ? 1 : 0 });
     }
     for (let tries = 0; tries < 800; tries++) {                       // Matti's hen (only visible during her quest)
-      const x = 300 + rnd() * 750, y = 555 + rnd() * 190;
+      const x = 450 + rnd() * 550, y = 560 + rnd() * 500;
       if (spotOk(g, x, y)) { g.critters.push({ kind: 'kana', x, y, vx: 0, vy: 0, t: 0, hop: 0, face: 1, fleeing: 0 }); break; }
     }
     const pond = W.swim.find(s => s.id === 'kirkkolampi');

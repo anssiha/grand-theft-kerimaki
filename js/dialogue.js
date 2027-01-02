@@ -55,8 +55,8 @@ GTK.dialogue = {
   ],
 
   intro: [
-    'Ugh. Emali on kylmää ja niskassa on hanan kuva. Olet alasti tyhjässä kylpyammeessa.',
-    'Kämppä on hiljainen. Pöydällä lojuu tuore Puruvesi-lehti.',
+    'Ugh. Laatta on kylmää ja niskassa on lattiakaivon kuva. Olet alasti suihkun lattialla.',
+    'Tämä on kaukalon pukukoppi. Täällä ei ole ketään muuta. Pöydällä lojuu tuore Puruvesi-lehti.',
     { who: 'Puruvesi', text: 'KRIISI KERIMÄELLÄ! Suntio Rami kateissa. Maailman suurin puukirkko on auki, mutta häitä ei kuulu!' },
     '...Ei helvetti. Mie oon bestman. Ja sormukset on Ramilla.',
     'Mitä eilen oikein tapahtu? Pitää ettiä Rami! ...Mutta ensin vaatteet.',
@@ -215,8 +215,8 @@ GTK.dialogue = {
         npc.flags.hint = true;
         return {
           lines: [
-            'Jaaha. Taas joku alasti Harjumajan pihalla. Kolmas viikko putkeen.',
-            'Mene takasin kotiin ja laita jotain päälle. Ihan oikeesti.',
+            'Jaaha. Taas joku alasti kaukalon laidalla. Kolmas viikko putkeen.',
+            'Mene takasin koppiin ja laita jotain päälle. Ihan oikeesti.',
           ],
         };
       }
@@ -232,7 +232,7 @@ GTK.dialogue = {
                 { label: 'Missä Rami on?', ask: true, lines: ['En tiiä. Se oli sun mukana, ku menitte. En mie nähny, ku tulit takasin. Mie menin nukkumaan.', 'Omin jaloin sie varmaan tulit. Tai jonku kantamana.'] },
                 { label: 'Mitä eilen oikein tapahtu?', ask: true, lines: ['Sie kannoit haukea ku vauvaa. Rami kulki vieressä ja sano, että hauki tarttee happea.', 'Mie en kysyny mitään. Mie en kysy koskaan.'] },
                 { label: 'Mikä tuo koliseva paketti on?', ask: true, lines: ['En mie tiiä. Se kolisee. Se tuli eilen postissa, eikä kukaan oo sitä tilannu. Älä availe.'] },
-                { label: 'Mitä mun pitäis tehdä?', lines: ['Kysele kylällä. Yöllä työ menitte järvelle päin, sie, suntio ja hauki.', 'Ja tee mulle samalla palvelus: vie tää paketti Ilpolle koululle.', 'Mopo on tien vieressä. Ota kahvia matkaan.'] },
+                { label: 'Mitä mun pitäis tehdä?', lines: ['Kysele kylällä. Yöllä työ menitte järvelle päin, sie, suntio ja hauki.', 'Ja tee mulle samalla palvelus: vie tää paketti Ilpolle koululle.', 'Mopo on Kerimäentien varressa. Ota kahvia matkaan.'] },
               ],
             },
           ],
@@ -384,7 +384,7 @@ GTK.dialogue = {
         q.kaljaBase = g.stats.drinks;
         return {
           lines: [
-            'Heeei! Sie oot se Harjumajan kaveri! Tää on Wanha Koira. Kermakannu on sisällä.',
+            'Heeei! Sie oot se pukukopin kaveri! Tää on Wanha Koira. Kermakannu on sisällä.',
             'Kuules, mulla on yks pyyntö. Juo mun kaa kaks olutta. En mie yksin juo. Tulee juopon olo.',
             {
               text: '',
@@ -616,7 +616,7 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Terve! Mie johan Kerimäen Hiihtoseuraa. Tuo hiekkakenttä on meijän lahja kylälle.',
+            'Terve! Mie johan Kerimäen Hiihtoseuraa. Tuo urheilukenttä on talvella meijän latu.',
             'Viimeks hiihettiin 2007. Silloin satoi lunta kolme tuntia, ja mie pidin puheen.',
             'Jäsenmaksu on kakskymppiä. Sulle ilmanen, mutta älä huutele.',
           ],
@@ -633,7 +633,7 @@ GTK.dialogue = {
         {
           text: '',
           opts: [
-            { label: 'Mikä hauki?', ask: true, lines: ['Järvikalamuseon hauki. 1,3 metriä, täytetty vuonna 1983. Taisto rakastaa sitä enemmän ku ihmisiä.'] },
+            { label: 'Mikä hauki?', ask: true, lines: ['Järvikalastusmuseon hauki. 1,3 metriä, täytetty vuonna 1983. Taisto rakastaa sitä enemmän ku ihmisiä.'] },
             { label: 'Ja sitten?', lines: [
               'Suntio sano "helppo nakki" ja löi sormusrasian pöytään panokseks. Vihkisormukset! Mie sanoin, että pie ne. Sitte työ lähitte.',
               'En mie tienny, että työ oikeesti tekisitte sen. Se on koko illan huolestuttavin asia.',
@@ -789,7 +789,7 @@ GTK.dialogue = {
     uolevi(g, npc) {
       if (npc.flags.met) return smallTalk(['Vesi on märkää. Muuta mie en lupaa.']);
       npc.flags.met = true;
-      return { lines: ['Terve! Mie oon Kirkkolammen uimamestari. Ainoo uimari, ainoo mestari.'] };
+      return { lines: ['Terve! Mie oon Kirkkorannan uimamestari. Ainoo uimari, ainoo mestari.'] };
     },
 
     hirvi(g, npc) {
@@ -868,7 +868,7 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Tervetuloa Järvikalamuseoon. Meillä on 31 kalalajia, joista neljä on elossa. Kolme ehkä.',
+            'Tervetuloa Järvikalastusmuseoon. Meillä on 31 kalalajia, joista neljä on elossa. Kolme ehkä.',
             'Ylpeytemme on hauki. 1,3 metriä, pyydetty 1983. Se ei ole juuri nyt paikalla. Se on... huollossa. Älkäämme puhuko siitä.',
             'Älä koske akvaarioon. Siellä asuu yksi kala. Se tietää asioita.',
           ],
@@ -1028,7 +1028,7 @@ GTK.dialogue = {
   // Interactable objects in interiors. id matches `props` in world.js.
   // Return { lines, after? } just like NPC dialogue.
   props: {
-    // ---- The starting flat ----
+    // ---- The changing room ----
     wc(g) {
       return { lines: g.flags.wcSeen
         ? ['Vessa. Vetäisit, mutta et uskalla katsoa.']
@@ -1046,13 +1046,9 @@ GTK.dialogue = {
     },
     sanky(g) {
       const f = g.flags;
-      if (!f.dressed) return { lines: ['Oma sänky. Peitto on lattialla, tyyny on pesualtaassa. Sängyssä ei ole ketään, mutta peiton alla on yksi märkä pyyhe.', 'Märkä pyyhe. Kuka lähtee pyyhe mukanaan mihinkään?'] };
-      return GTK.dialogue.sleepSpot(g, 'Oma sänky',
-        ['Oma sänky. Peitto on lattialla ja peiton alla on märkä pyyhe. Heität pyyhkeen pois. Sänky näyttää yllättävän houkuttelevalta.', 'Voisitko ottaa vähän päiväunia?']);
-    },
-    punkka(g) {
-      return GTK.dialogue.sleepSpot(g, 'Harjumajan punkka',
-        ['Harjumajan punkka. Peitto haisee vahalta. Reijo ei sano mitään, mutta nostaa kulmakarvaa kohti kattoa: nuku vaan.']);
+      if (!f.dressed) return { lines: ['Ensiapulaveri. Peitto on lattialla, tyyny on pesualtaassa. Laverilla ei ole ketään, mutta peiton alla on yksi märkä pyyhe.', 'Märkä pyyhe. Kuka lähtee pyyhe mukanaan mihinkään?'] };
+      return GTK.dialogue.sleepSpot(g, 'Pukukopin laveri',
+        ['Ensiapulaveri. Peitto on lattialla ja peiton alla on märkä pyyhe. Heität pyyhkeen pois. Laveri näyttää yllättävän houkuttelevalta.', 'Voisitko ottaa vähän päiväunia?']);
     },
     patja(g) {
       return GTK.dialogue.sleepSpot(g, 'Katsomon alla',
@@ -1061,26 +1057,26 @@ GTK.dialogue = {
     jaakaappi(g) {
       if (g.flags.handle) return { lines: ['Jääkaapissa on enää kaksi ketsuppipulloa ja yksi sinappi. Ei sen enempää hyvää.'] };
       return { lines: [
-        'Avaat jääkaapin. Sisällä on ketsuppia, kolme kananmunaa, sipulinpuolikas ja... ovenkahva.',
+        'Avaat pukukopin jääkaapin. Sisällä on ketsuppia, kolme kananmunaa, sipulinpuolikas ja... ovenkahva.',
         'Ovenkahva. Jääkaapissa. Voirasian vieressä. Joku on selvästi ajatellut jotain. Luultavasti sinä.',
-        'Pidät sen kädessäsi hetken. Se on kylmä. Se on varmasti ainoa asia tässä kämpässä, joka on.',
+        'Pidät sen kädessäsi hetken. Se on kylmä. Se on varmasti ainoa asia tässä kopissa, joka on.',
         'Myös yksi olut kaapin ovessa. Otat sen. Se on aamu, ja olet itsekin vain ihminen.',
       ], after() { g.flags.handle = true; g.give('olut'); g.toast('Ovenkahva! Ulko-ovi aukeaa nyt.', 3.5); } };
     },
     kaappi(g) {
       const f = g.flags;
       const open = () => ({ lines: [
-        'Kaapin sisällä on bestmanin salainen kansio. Kannessa lukee: "PUHE HÄISSÄ: EI PANIIKKIA."',
-        'Sivu 1: "Tärkeintä: sormukset pysyvät bestmanilla. Niitä ei anneta kenellekään. Varsinkaan Ramille. Hauki pysyy museossa."',
-        'Sivu 2: "Jos Rami katoaa, hän on varmaan kalassa. Ei kukaan katoa oikeasti. Se vain näyttää siltä muiden silmissä."',
+        'Kaapin sisällä on Ramin salainen kansio. Kannessa lukee: "HÄÄT: EI PANIIKKIA."',
+        'Sivu 1: "Tärkeintä: sormukset pysyvät bestmanilla. Jos hän antaa ne minulle, EI TASKUUN. Taskussa on reikä."',
+        'Sivu 2: "Jos minua ei löydy, olen varmaan kalassa. Ei kukaan katoa oikeasti. Se vain näyttää siltä muiden silmissä."',
         'Sivu 3 (tussilla alareunassa): "Jos kaikki menee pieleen: älä juo enempää. Tee lista. Muista sinappi."',
-        'Sinappi? Et muista, miksi kirjoitit sen. Luultavasti tärkeä asia.',
+        'Sinappi? Jokin liikahtaa muistissa ja menee takaisin nukkumaan.',
       ], after() { f.kaappi = true; g.toast('Kansio: "Muista sinappi."', 4); } });
       if (f.kaappi) return { lines: ['Kaappi on tyhjä, paitsi pölyä ja yksi väsynyt hämähäkki. Kansio on mukanasi.'] };
       if (GTK.blackout && GTK.blackout.active(g)) return Object.assign(open(), { lines: ['Sähkökatko! Kaapin elektroninen lukko ei saa virtaa, ja ovi lipsahtaa auki kuin ei olisi koskaan ollut kiinni.'].concat(open().lines) });
       return { lines: [
-        'Oma lukittu kaappi. Elektroninen lukko, nelinumeroinen koodi.',
-        'Ovessa on tarra omalla käsialallasi: "Koodi = se vuosi, jolloin lempikauppani perustettiin. Älä unohda."',
+        'Ramin kaappi. Muissa on munalukko, Ramilla elektroninen numerolukko ja nelinumeroinen koodi.',
+        'Ovessa on tarra Ramin käsialalla: "Koodi = se vuosi, jolloin lempikauppani perustettiin. Älä unohda."',
         'Mikä se kauppa oli, ja mikä vuosi?',
       ], after() {
         const years = ['1952', '1974', '1998', '2004'];
@@ -1094,7 +1090,7 @@ GTK.dialogue = {
     ovi(g) {
       const f = g.flags;
       if (!f.dressed) return { lines: ['Alasti ulos? Ei. Naapuri soittaa taas poliisille. Etsi ensin vaatteet.'] };
-      if (!f.handle) return { lines: ['Ulko-ovessa on reikä, jossa kahvan pitäisi olla. Kuka vie ovenkahvan? Joku, joka ei halunnut sinun lähtevän.', 'Katso keittiöstä. Tai jääkaapista. Tai mistä vain, minne kukaan järkevä ei ovenkahvaa laittaisi.'] };
+      if (!f.handle) return { lines: ['Ulko-ovessa on reikä, jossa kahvan pitäisi olla. Kuka vie ovenkahvan? Joku, joka ei halunnut sinun lähtevän.', 'Katso lavuaarista. Tai jääkaapista. Tai mistä vain, minne kukaan järkevä ei ovenkahvaa laittaisi.'] };
       return { lines: ['Kahva on paikoillaan. Ovi aukeaa. Maailma odottaa ulkona, ja sen mukana Rami. Ehkä.'] };
     },
 
@@ -1217,7 +1213,7 @@ GTK.dialogue = {
 
     sauna(g) {
       const lines = [
-        'Harjumajan sauna. Kiuas on valmiiksi lämmin. Se on aina lämmin. Reijo lämmittää sitä myös kesällä, periaatteesta.',
+        'Pukukopin sauna. Kiuas on valmiiksi lämmin. Se on aina lämmin. Reijo lämmittää sitä myös kesällä, periaatteesta.',
         { who: 'Reijo', text: 'Käy vaan. Mie istun jo täällä. Ei, älä katso. Löylyä!' },
         'Istutte hiljaa. Reijo heittää vettä kiukaalle ja sanoo "tää on se oikea". Aikaa kuluu. Paljon aikaa.',
         { who: 'Reijo', text: 'Paras selvittäjä on sauna. Toiseks paras on toinen sauna.' },
@@ -1236,9 +1232,6 @@ GTK.dialogue = {
       };
     },
 
-    sukset() {
-      return { lines: ['Sukset. Tuoksuvat vahalta ja särkyneiltä haaveilta.'] };
-    },
   },
 };
 

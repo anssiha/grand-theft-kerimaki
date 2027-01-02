@@ -13,7 +13,7 @@
 //   after(g)    runs when the dialogue closes (e.g. start a chase)
 GTK.wakeSpots = [
   {
-    id: 'koulu', scene: 'koulu', x: 240, y: 196, weight: 2, vomit: true, near: { x: 390, y: 440, r: 350 },
+    id: 'koulu', scene: 'koulu', x: 240, y: 196, weight: 2, vomit: true, near: { x: 190, y: 390, r: 350 },
     lines: [
       'Heräät kylmältä lattialta. Pulpetit. Liitutaulu. Haju.',
       'Olet oksentanut Kerimäen koulun luokkahuoneen lattialle. Se on yllättävän paljon. Ja yllättävän vihreää.',
@@ -22,7 +22,7 @@ GTK.wakeSpots = [
     after(g) { GTK.chase.spawn(g, 'ilpo', { x: 300, y: 110, scene: 'koulu' }); },
   },
   {
-    id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 680, y: 400, r: 250 },
+    id: 'kirkko', scene: 'kirkko', x: 150, y: 226, weight: 1.2, near: { x: 1087, y: 780, r: 250 },
     lines: [
       'Heräät kirkon penkin alta. Katossa kaikuu jotain. Se on sinun kuorsauksesi.',
       'Joku on peitellyt sinut virsikirjoilla. Se on ainoa ystävällinen teko koko aamuna.',
@@ -30,16 +30,16 @@ GTK.wakeSpots = [
     ],
   },
   {
-    id: 'ranta', scene: 'out', x: 1318, y: 642, weight: 1, near: { x: 1250, y: 560, r: 350 },
+    id: 'ranta', scene: 'out', x: 1250, y: 1227, weight: 1, near: { x: 1210, y: 1150, r: 320 },
     apply(g) { g.wetT = 60; },
     lines: [
       'Heräät rannalta. Aallot nuolevat kenkiäsi. Housusi ovat märät. Et halua selvittää, mistä.',
-      'Kalamuseon takaa kuuluu Taiston ääni: "Se on eloton! Ei, ei, se oli vain... hei, oletko elossa?"',
+      'Museolta päin kuuluu Taiston ääni: "Se on eloton! Ei, ei, se oli vain... hei, oletko elossa?"',
       'Olet elossa. Märkä, mutta elossa. Vaatteet painavat, ja liikut hitaammin hetken.',
     ],
   },
   {
-    id: 'stadion', scene: 'out', x: 700, y: 700, weight: 1, near: { x: 715, y: 660, r: 250 },
+    id: 'stadion', scene: 'out', x: 525, y: 330, weight: 1, near: { x: 525, y: 370, r: 220 },
     lines: [
       'Heräät stadionin maalissa. Sinulla on verkko päällä. Se sopii sinulle.',
       'Raili seisoo kentän laidalla: "Kuules nuori mies! Maali on palloa varten eikä miestä!"',
@@ -75,8 +75,8 @@ GTK.wakeSpots = [
     }, weight: 0.6,
     apply(g) { g.hangover = Math.min(100, g.hangover + 10); },
     lines: [
-      'Heräät. Jokin kutittaa. Kaikkialla. Tunnet sen jo.',
-      'Muurahaiset ovat tulleet takaisin. Ne ovat tuoneet ystäviä ja huonekaluja. Sinulla on vaatteet, mutta ne eivät pidä sitä esteenä.',
+      'Heräät metsästä. Jokin kutittaa. Kaikkialla.',
+      'Nukuit muurahaiskeossa. Muurahaiset ovat tuoneet ystäviä ja huonekaluja. Sinulla on vaatteet, mutta ne eivät pidä sitä esteenä.',
       'Raavit niskaasi ja nouset. Keon asukkaat vilkuttavat. Sinä et vilkuta takaisin.',
     ],
   },
@@ -101,11 +101,11 @@ GTK.wakeSpots = [
     ],
   },
   {
-    id: 'harjumaja', scene: 'harjumaja', x: 60, y: 100, weight: 1, near: { x: 110, y: 770, r: 300 },
+    id: 'kaukalo', scene: 'out', x: 532, y: 216, weight: 1, near: { x: 575, y: 200, r: 260 },
     apply(g) { g.hangover = Math.max(0, g.hangover - 10); },
     lines: [
-      'Heräät Harjumajan punkasta. Joku on peitellyt sinut. Peitto haisee vahalta.',
-      'Reijo kolistelee keittiössä: "Oletkos vihdoin hereillä? Sie nukuit kolme tuntia. Puhuit unissas Pokkarista. Se oli kiusallista."',
+      'Heräät kaukalon jäähypenkiltä. Kaksi minuuttia on mennyt moneen kertaan. Joku on peitellyt sinut pelipaidalla.',
+      'Reijo nojaa laitaan: "Oletkos vihdoin hereillä? Sie nukuit kolme tuntia. Puhuit unissas Pokkarista. Se oli kiusallista."',
       'Selkä on kunnossa, kerrankin. Krapulakin helpotti hieman.',
     ],
   },

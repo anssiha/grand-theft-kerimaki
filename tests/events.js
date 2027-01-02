@@ -40,8 +40,8 @@ check('can mount the bike', g.player.vehicle === bike);
 h.key('KeyW', true); step(90); h.key('KeyW', false); check('bike moves', Math.abs(bike.speed) > 10 || bike.x !== 440);
 g.player.vehicle = null; bike.speed = 0;
 // Sauna
-const I = W.interiors.harjumaja; const sp = I.props.find((p) => p.id === 'sauna');
-check('sauna prop is free and has dialogue', sp && !g.collides(sp.x, sp.y, 4) || (g.scene = 'harjumaja', !g.collides(sp.x, sp.y, 4)));
-g.scene = 'harjumaja'; g.hangover = 80; g.promille = 1; const m0 = g.min; g.player.x = sp.x; g.player.y = sp.y + 6; g.state = 'play'; step(2); press('KeyE'); step(2); talkAll();
+const I = W.interiors.asunto; const sp = I.props.find((p) => p.id === 'sauna');
+check('sauna prop is free and has dialogue', sp && !g.collides(sp.x, sp.y, 4) || (g.scene = 'asunto', !g.collides(sp.x, sp.y, 4)));
+g.scene = 'asunto'; g.hangover = 80; g.promille = 1; const m0 = g.min; g.player.x = sp.x; g.player.y = sp.y + 6; g.state = 'play'; step(2); press('KeyE'); step(2); talkAll();
 check('sauna sobers up and takes time', g.hangover < 45 && g.promille < 0.6 && g.min - m0 >= 44, g.hangover.toFixed(0) + ' ' + g.promille.toFixed(2));
 h.done();

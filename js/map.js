@@ -12,7 +12,7 @@ GTK.map = (function () {
   const rectsOf = (id) => W.swim.filter((s) => s.id === id).map((s) => ({ x: s.x, y: s.y, w: s.w, h: s.h }));
   const places = [];
   W.buildings.forEach((b) => places.push({ id: b.id, name: b.name, rects: [{ x: b.x, y: b.y, w: b.w, h: b.h }], color: b.wall || '#aaa', roof: b.roof, scene: b.enter }));
-  places.push({ id: 'kirkkolampi', name: 'Kirkkolampi', rects: rectsOf('kirkkolampi'), color: '#4a90c8', water: true });
+  places.push({ id: 'kirkkolampi', name: 'Kirkkoranta', rects: rectsOf('kirkkolampi'), color: '#4a90c8', water: true });
   places.push({ id: 'jouhenjoki', name: 'Jouhenjoki', rects: rectsOf('jouhenjoki'), color: '#7a6a3a', water: true });
   places.push({ id: 'laituri', name: 'Laituri', rects: [W.pier], color: '#8a6a3a' });
   places.push({ id: 'nuotiosaari', name: 'Nuotiosaari', rects: [{ x: W.island.x, y: W.island.y, w: W.island.w, h: W.island.h }], color: '#6a8a4a' });
@@ -41,6 +41,14 @@ GTK.map = (function () {
     c.strokeStyle = 'rgba(90,70,40,0.25)'; c.lineWidth = 1;
     for (let x = 0; x <= W.w; x += 200) { c.beginPath(); c.moveTo(x * S, 0); c.lineTo(x * S, cv.height); c.stroke(); }
     for (let y = 0; y <= W.h; y += 200) { c.beginPath(); c.moveTo(0, y * S); c.lineTo(cv.width, y * S); c.stroke(); }
+    // The streets are always there; places appear once you have been to them.
+    c.strokeStyle = '#b9a67a'; c.lineCap = c.lineJoin = 'round';
+    W.roads.forEach((r) => {
+      if (!r.pts || r.w < 18) return;
+      c.lineWidth = r.w * S; c.beginPath();
+      r.pts.forEach((p, i) => (i ? c.lineTo(p[0] * S, p[1] * S) : c.moveTo(p[0] * S, p[1] * S)));
+      c.stroke();
+    });
     c.font = 'bold 15px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'bottom';
     for (const p of places) {
       if (!v[p.id]) continue;
@@ -66,7 +74,7 @@ GTK.map = (function () {
     if (g.state !== 'play') return;
     const n = places.filter((p) => visited()[p.id]).length;
     const S = Math.min(960 / W.w, 640 / W.h);           // the sheet has the shape of the village
-    GTK.journal.openHtml('KARTTA', '<canvas id="mapCv" width="' + Math.round(W.w * S) + '" height="640"></canvas><p class="mapNote">Paikkoja löydetty ' + n + '/' + places.length + '. Punainen piste on sinä. Kartalle ilmestyy vain se, missä olet käynyt.</p>', 'map');
+    GTK.journal.openHtml('KARTTA', '<canvas id="mapCv" width="' + Math.round(W.w * S) + '" height="640"></canvas><p class="mapNote">Paikkoja löydetty ' + n + '/' + places.length + '. Punainen piste on sinä. Paikat ilmestyvät kartalle, kun käyt niissä.<br>Tiet ja ranta: © OpenStreetMap contributors (ODbL)</p>', 'map');
     draw(document.getElementById('mapCv'));
   }
 

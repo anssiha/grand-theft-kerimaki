@@ -1,17 +1,17 @@
 'use strict';
 // Bent roads and winding shores (js/geo.js), and the exported map of the real village (js/kerimaki.js).
-const fs = require('fs'), path = require('path');
 const h = require('./harness')();
 const { GTK, g, check, W } = h;
 const G = GTK.geo;
-global.GTK = {}; (0, eval)(fs.readFileSync(path.join(__dirname, '..', 'js', 'kerimaki.js'), 'utf8')); const K = global.GTK.kerimaki;
+const K = GTK.kerimaki;
 
 // ---- roads ----
+const straight = { x: 10, y: 20, w: 100, h: 20 };
 const bend = { w: 20, pts: [[0, 0], [100, 0], [100, 100]] };
 check('on a bent road', G.onRoad(bend, 50, 9) && G.onRoad(bend, 109, 60) && !G.onRoad(bend, 50, 50) && G.onRoad(bend, 50, 16, 8));
-check('on a straight road', G.onRoad(W.roads[0], W.roads[0].x + 5, W.roads[0].y + 5) && !G.onRoad(W.roads[0], W.roads[0].x - 5, W.roads[0].y));
+check('on a straight road', G.onRoad(straight, 15, 25) && !G.onRoad(straight, 5, 25));
 check('length and points along the road', G.length(bend) === 200 && G.along(bend, 150).x === 100 && G.along(bend, 150).y === 50);
-let ok = true; for (let i = 0; i < 500; i++) { const p = G.randomOn(i % 2 ? bend : W.roads[i % W.roads.length], Math.random); if (!G.onRoad(i % 2 ? bend : W.roads[i % W.roads.length], p.x, p.y)) ok = false; }
+let ok = true; for (let i = 0; i < 500; i++) { const p = G.randomOn(i % 2 ? bend : straight, Math.random); if (!G.onRoad(i % 2 ? bend : straight, p.x, p.y)) ok = false; }
 check('random points are on the road', ok);
 
 // ---- water ----
@@ -38,7 +38,19 @@ const cut = K.roads.filter((r) => { const n = G.length(r); let any = false, hit 
 check('the road network is in one piece', !cut.length, cut.map((r) => r.name + ' ' + r.pts[0]).join(' / '));
 
 // ---- walking by a winding shore ----
-W.solids.push(...G.polyRects([[[300, 800], [420, 860], [300, 860]]], { x: 300, y: 800, w: 120, h: 60 }, 4));
 g.scene = 'out'; g.flags.dressed = true;
-check('the shore stops the walker', g.collides(320, 840, 5) && !g.collides(400, 815, 5));
+check('the shore stops the walker', g.collides(700, 1160, 5) && !g.collides(W.spots.lake.x, W.spots.lake.y, 5));
+
+// ---- everything can be reached on foot from the changing room ----
+const reach = new Set(), todo = [[W.start.x, W.start.y]], id = (x, y) => Math.round(x / 6) + ',' + Math.round(y / 6);
+while (todo.length) { const [x, y] = todo.pop(), k = id(x, y); if (reach.has(k) || g.collides(x, y, 5)) continue; reach.add(k); todo.push([x + 6, y], [x - 6, y], [x, y + 6], [x, y - 6]); }
+const near = (o, r) => { for (let dx = -r; dx <= r; dx += 6) for (let dy = -r; dy <= r; dy += 6) if (reach.has(id(o.x + dx, o.y + dy))) return true; return false; };
+const lost = [];
+W.npcs.filter((n) => n.id !== 'rami').forEach((n) => { if (!near(n, 12)) lost.push(n.name); (n.route || []).forEach((p, i) => { if (g.collides(p.x, p.y, 4)) lost.push(n.name + ' route ' + i); }); });
+W.pickups.forEach((p) => { if (!near(p, 6)) lost.push(p.type + ' ' + p.x); });
+W.vehicles.forEach((v) => { if (g.collides(v.x, v.y, 10) || !near(v, 12)) lost.push(v.type); });
+W.buildings.filter((b) => b.enter).forEach((b) => { if (!near({ x: b.door.x, y: b.y + b.h + 8 }, 6)) lost.push(b.name); });
+W.buildings.forEach((b) => { if (W.roads.some((r) => r.w > 18 && [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0]].some(([i, j]) => G.onRoad(r, b.x + b.w * i, b.y + b.h * j)))) lost.push(b.name + ' on a road'); });
+check('people, things and doors are in reach and off the roads', !lost.length, lost.join(', '));
+check('Nuotiosaari needs a boat', !near(W.landIsle, 6));
 h.done();

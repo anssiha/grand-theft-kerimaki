@@ -17,7 +17,7 @@ check('2 h of sleep lowers promille and hangover and moves the clock', Math.abs(
 // other places to sleep
 const W = GTK.world;
 check('stadium has an interior', !!W.interiors.katsomo && W.buildings.find((b) => b.id === 'stadion').enter === 'katsomo');
-check('sleep props exist', W.interiors.katsomo.props.some((x) => x.id === 'patja') && W.interiors.harjumaja.props.some((x) => x.id === 'punkka'));
+check('sleep props exist', W.interiors.katsomo.props.some((x) => x.id === 'patja') && W.interiors.asunto.props.some((x) => x.id === 'sanky'));
 g.promille = 1.5; g.hangover = 40; g.min = 15 * 60;
-for (const id of ['punkka', 'patja']) { const dd = GTK.dialogue.props[id](g); check(id + ' offers sleep', typeof dd.after === 'function'); }
+for (const id of ['sanky', 'patja']) { const dd = GTK.dialogue.props[id](g); check(id + ' offers sleep', typeof dd.after === 'function'); }
 h.done();

@@ -28,8 +28,8 @@ check('no spot without a rod', GTK.fishing.spot(g) === null);
 g.player.x = rod.x; g.player.y = rod.y; step(3);
 check('rod picked up', g.flags.rod);
 const pond = W.swim.find((s) => s.id === 'kirkkolampi');
-g.player.x = pond.x - 22; g.player.y = pond.y + pond.h / 2; g.state = 'play'; step(2);
-check('fishing offered at Kirkkolampi', g.interact && g.interact.kind === 'fish', g.interact && g.interact.kind);
+g.player.x = pond.x + pond.w / 2; g.player.y = pond.y - 12; g.state = 'play'; step(2);
+check('fishing offered at the beach', g.interact && g.interact.kind === 'fish', g.interact && g.interact.kind);
 press('KeyE'); step(2);
 check('cast started', g.fishing && g.fishing.state === 'wait');
 g.fishing.wait = 0.1; step(20);
@@ -53,7 +53,7 @@ const rv = W.swim.find((s) => s.id === 'jouhenjoki'); g.player.x = rv.x + 40; g.
 check('fishing from the river bank', GTK.fishing.spot(g) && GTK.fishing.spot(g).kind === 'river');
 
 // ---- sauna removes the smell ----
-g.smelly = true; g.state = 'play'; g.scene = 'harjumaja';
-const sp = W.interiors.harjumaja.props.find((p) => p.id === 'sauna'); g.player.x = sp.x; g.player.y = sp.y; step(3); press('KeyE'); step(2); talkAll(); g.state = 'play';
+g.smelly = true; g.state = 'play'; g.scene = 'asunto';
+const sp = W.interiors.asunto.props.find((p) => p.id === 'sauna'); g.player.x = sp.x; g.player.y = sp.y; step(3); press('KeyE'); step(2); talkAll(); g.state = 'play';
 check('the sauna washes the smell off', !g.smelly);
 h.done();

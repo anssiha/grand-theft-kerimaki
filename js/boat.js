@@ -137,7 +137,7 @@ GTK.boat = (function () {
       }
       if (miss.indexOf('tulppa') >= 0) return { text: 'Tulppa: selvitä Taistolta, kuka puri haukea' + n, target: doorOf('kalamuseo') };
       if (miss.indexOf('terva') >= 0) return { text: 'Terva: auta Kostia Opan Saabin kanssa' + n, target: npcAt('kosti') };
-      return { text: 'Korjaa vene laiturin päässä (museon takana)', target: { x: W.pier.x + W.pier.w - 6, y: W.pier.y + 12 } };
+      return { text: 'Korjaa vene laiturin päässä (Puruvedentien päässä)', target: { x: W.pier.x + W.pier.w - 6, y: W.pier.y + 12 } };
     }
     if (onIsle) return { text: 'Rami istuu nuotion ääressä. Mene puhumaan hänelle!', target: { x: W.campfire.x + 16, y: W.campfire.y + 6 } };
     if (g.flags.rowing) return { text: 'Souda Nuotiosaareen ja rantaudu [E]', target: { x: W.boatIsle.x, y: W.boatIsle.y } };

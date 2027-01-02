@@ -497,9 +497,9 @@ GTK.audio = (function () {
       every('clink', dt, 3, 8, () => sfx('clink'));
       every('laugh', dt, 12, 28, () => sfx('laugh'));
     }
-    if (g.scene === 'harjumaja') every('hiss', dt, 18, 40, () => sfx('hiss'));
+    if (g.scene === 'asunto') every('hiss', dt, 18, 40, () => sfx('hiss'));
     if (g.scene === 'asunto') every('drip', dt, 4, 9, () => { tone({ type: 'sine', f: 1900, f2: 900, d: 0.06, v: 0.035 }); });
-    if (g.scene === 'harjumaja') every('crackle', dt, 0.3, 1.1, () => noise({ f: 3000 + Math.random() * 3000, d: 0.015, v: 0.05, ftype: 'highpass' }));
+    if (g.scene === 'asunto') every('crackle', dt, 0.3, 1.1, () => noise({ f: 3000 + Math.random() * 3000, d: 0.015, v: 0.05, ftype: 'highpass' }));
     // far gone: faint heartbeat while hungover, ghosts when hallucinating
     if (g.hangover > 70) every('heart', dt, 0.9, 0.9, () => { sfx('thump'); setTimeout(() => sfx('thump'), 190); });
   }

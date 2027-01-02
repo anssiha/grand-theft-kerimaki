@@ -38,6 +38,32 @@ GTK.render = (function () {
       g.lineWidth = 1;
       g.strokeRect(z.x + 6.5, z.y + 6.5, z.w - 13, z.h - 13);
       g.strokeRect(z.x + 13.5, z.y + 13.5, z.w - 27, z.h - 27);
+    } else if (z.kind === 'rink') {                 // summer: no ice, only the lines on the asphalt
+      g.fillStyle = '#b9c4c8'; g.fillRect(z.x, z.y, z.w, z.h);
+      speckle(g, rng, z, ['#aab6bb', '#c8d2d6'], (z.w * z.h) / 30, 2, 1);
+      const cx = z.x + z.w / 2, cy = z.y + z.h / 2;
+      g.fillStyle = '#c0392b'; g.fillRect(cx - 1, z.y, 2, z.h); g.fillRect(z.x + 10, z.y, 1, z.h); g.fillRect(z.x + z.w - 11, z.y, 1, z.h);
+      g.fillStyle = '#2f6db0'; g.fillRect(z.x + 42, z.y, 2, z.h); g.fillRect(z.x + z.w - 44, z.y, 2, z.h);
+      g.strokeStyle = '#2f6db0'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, 12, 0, Math.PI * 2); g.stroke();
+      [z.x + 7, z.x + z.w - 11].forEach(x => {       // goals
+        g.fillStyle = '#e8e8e8'; g.fillRect(x, cy - 7, 4, 14);
+        g.strokeStyle = '#c0392b'; g.strokeRect(x + 0.5, cy - 6.5, 3, 13);
+      });
+      GTK.world.boards.forEach(b => {
+        g.fillStyle = '#f2f2ee'; g.fillRect(b.x, b.y - 4, b.w, b.h + 4);
+        g.fillStyle = '#e0b020'; g.fillRect(b.x, b.y + b.h - 1, b.w, 1);
+      });
+    } else if (z.kind === 'volley') {
+      g.fillStyle = '#dcc58c'; g.fillRect(z.x, z.y, z.w, z.h);
+      speckle(g, rng, z, ['#c9b277', '#e8d6a3', '#d2bb80'], (z.w * z.h) / 25, 2, 1);
+      const half = z.w / 2;
+      [z.x, z.x + half].forEach(x => {               // two courts side by side, each with a net
+        g.strokeStyle = '#2f6db0'; g.lineWidth = 1; g.strokeRect(x + 6.5, z.y + 8.5, half - 13, z.h - 17);
+        const nx = Math.round(x + half / 2);
+        g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(nx + 2, z.y + 8, 2, z.h - 14);
+        g.fillStyle = 'rgba(255,255,255,0.75)'; for (let y = z.y + 6; y < z.y + z.h - 6; y += 3) g.fillRect(nx, y, 2, 2);
+        g.fillStyle = '#4a3420'; g.fillRect(nx - 1, z.y + 2, 4, 5); g.fillRect(nx - 1, z.y + z.h - 8, 4, 5);
+      });
     } else if (z.kind === 'field') {
       for (let i = 0; i < z.w; i += 20) {
         g.fillStyle = (i / 20) % 2 ? '#3f8a3a' : '#459340';
@@ -46,14 +72,14 @@ GTK.render = (function () {
       g.strokeStyle = 'rgba(255,255,255,0.8)';
       g.lineWidth = 1;
       g.strokeRect(z.x + 6.5, z.y + 6.5, z.w - 13, z.h - 13);
-      g.beginPath();
-      g.moveTo(z.x + z.w / 2 + 0.5, z.y + 6); g.lineTo(z.x + z.w / 2 + 0.5, z.y + z.h - 6);
+      g.beginPath();                                 // the goals are in the north and the south
+      g.moveTo(z.x + 6, z.y + z.h / 2 + 0.5); g.lineTo(z.x + z.w - 6, z.y + z.h / 2 + 0.5);
       g.stroke();
       g.beginPath();
-      g.arc(z.x + z.w / 2, z.y + z.h / 2, 20, 0, Math.PI * 2);
+      g.arc(z.x + z.w / 2, z.y + z.h / 2, 18, 0, Math.PI * 2);
       g.stroke();
-      g.strokeRect(z.x + 6.5, z.y + z.h / 2 - 15.5, 24, 31);
-      g.strokeRect(z.x + z.w - 30.5, z.y + z.h / 2 - 15.5, 24, 31);
+      g.strokeRect(z.x + z.w / 2 - 20.5, z.y + 6.5, 41, 20);
+      g.strokeRect(z.x + z.w / 2 - 20.5, z.y + z.h - 26.5, 41, 20);
     }
   }
 
@@ -658,15 +684,6 @@ GTK.render = (function () {
       g.fillStyle = '#222'; g.font = 'bold 8px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('E', 345, 14); g.font = '5px monospace'; g.fillText('PO HFRZ', 345, 22); g.font = '3px monospace'; g.fillText('KERIMAKI KERIMAKI', 345, 28);
     },
-    harjumaja(g, I, rng) {
-      wallBase(g, I, '#8a5a32', true);
-      windowPane(g, 330, 6, 40, 24, '#e8f0f8');
-      g.fillStyle = '#d8d8e0'; g.fillRect(332, 8, 36, 8);                           // snowy view
-      g.fillStyle = '#e8e0c0'; g.beginPath(); g.arc(120, 18, 10, 0, Math.PI * 2); g.fill();  // clock
-      g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
-      g.fillStyle = '#d4af37';                                                      // trophies
-      [[420], [440], [460]].forEach(([x]) => { g.fillRect(x, 14, 8, 10); g.fillRect(x + 2, 24, 4, 6); g.fillRect(x - 1, 30, 10, 2); });
-    },
   };
 
   function bakeInterior(I) {
@@ -701,7 +718,7 @@ GTK.render = (function () {
 
   const bakedInt = {};
 
-  // The starting flat: a black screen with one small lit room (see world.js `asunto`).
+  // The changing room where the game starts: a black screen with one small lit room (see world.js `asunto`).
   function bakeFlat(I) {
     const c = document.createElement('canvas');
     c.width = I.w; c.height = I.h;
@@ -711,31 +728,40 @@ GTK.render = (function () {
     const g = tmp.getContext('2d');
     const rng = U.rng(777), R = I.room;
     g.fillStyle = '#0a0806'; g.fillRect(0, 0, I.w, I.h);
-    // Living room: wooden floor
-    g.fillStyle = '#8a6a44'; g.fillRect(R.x, R.y, R.w, R.h);
+    // Rubber matting, worn by skates
+    g.fillStyle = '#5c6468'; g.fillRect(R.x, R.y, R.w, R.h);
     for (let y = 78; y < R.y + R.h; y += 7) { g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(R.x, y, R.w, 1); for (let x = R.x + ((y / 7) % 2) * 26; x < R.x + R.w; x += 52) g.fillRect(x, y, 1, 7); }
-    speckle(g, rng, { x: R.x, y: 78, w: R.w, h: R.h - 18 }, ['#7a5a38', '#9a7a52'], 220, 2, 1);
-    // Bathroom tiles
+    speckle(g, rng, { x: R.x, y: 78, w: R.w, h: R.h - 18 }, ['#4e565a', '#6c757a'], 260, 3, 1);
+    // Shower tiles
     g.fillStyle = '#b8cdd2'; g.fillRect(R.x + 4, 78, 76, 46);
     g.fillStyle = 'rgba(0,0,0,0.1)';
     for (let x = R.x + 4; x < R.x + 80; x += 8) g.fillRect(x, 78, 1, 46);
     for (let y = 78; y < 124; y += 8) g.fillRect(R.x + 4, y, 76, 1);
-    g.fillStyle = '#7a3a3a'; g.fillRect(132, 100, 22, 12);                       // bath mat
-    // Rug in the living room and the cheap door mat
-    g.fillStyle = '#3a4a6a'; g.fillRect(200, 140, 80, 50);
-    g.strokeStyle = '#c8b070'; g.strokeRect(203.5, 143.5, 73, 43);
+    g.fillStyle = '#9ab4ba'; g.fillRect(134, 92, 28, 24);                        // shower tray with its drain
+    g.fillStyle = '#4a5a60'; g.fillRect(146, 103, 5, 4);
+    g.fillStyle = '#8a9498'; g.fillRect(147, 78, 2, 9); g.fillRect(144, 86, 8, 3);  // shower head
+    g.fillStyle = 'rgba(120,180,220,0.6)'; for (let i = 0; i < 5; i++) g.fillRect(145 + i * 2, 91 + (i * 5) % 9, 1, 3);
+    // The sauna corner: wooden floor and a low wall
+    g.fillStyle = '#9a7048'; g.fillRect(R.x + 4, 160, 92, R.y + R.h - 160);
+    g.fillStyle = 'rgba(0,0,0,0.18)'; for (let y = 166; y < R.y + R.h; y += 6) g.fillRect(R.x + 4, y, 92, 1);
+    g.fillStyle = '#6a4a2c'; g.fillRect(R.x + 4, 158, 92, 3);
+    // Team logo on the mat and the door mat
+    g.strokeStyle = '#c8b070'; g.lineWidth = 2; g.beginPath(); g.arc(224, 150, 13, 0, Math.PI * 2); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = '#c8b070'; g.font = 'bold 10px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(448, 0); g.scale(-1, 1); g.fillText('KeP', 224, 151); g.restore();
     g.fillStyle = '#5a4630'; g.fillRect(226, 196, 28, 12);
     // North wall face
     g.fillStyle = '#c9bfa3'; g.fillRect(R.x, R.y, R.w, 18);
     g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(R.x, R.y + 14, R.w, 4);
-    g.fillStyle = '#a9c9dd'; g.fillRect(236, 64, 36, 10);                        // window over the counter
+    g.fillStyle = '#a9c9dd'; g.fillRect(236, 64, 36, 10);                        // window over the bench
     g.fillStyle = '#e8f4fa'; g.fillRect(238, 66, 14, 6);
     g.fillStyle = '#6a5a40'; g.fillRect(253, 64, 2, 10);
-    g.fillStyle = '#8a1a1a'; g.fillRect(212, 62, 28, 12);                        // faded poster: "Kerimäki 2019"
+    g.fillStyle = '#8a1a1a'; g.fillRect(212, 62, 28, 12);                        // faded team photo
     g.fillStyle = '#f0e0b0'; g.fillRect(214, 64, 24, 8);
     // Walls and bathroom partition
     g.fillStyle = '#b0a688';
-    g.fillRect(188, 78, 6, 46); g.fillRect(112, 118, 34, 6); g.fillRect(170, 118, 24, 6);   // bathroom partition
+    g.fillRect(188, 78, 6, 46); g.fillRect(112, 118, 34, 6); g.fillRect(170, 118, 24, 6);   // shower partition
+    for (let x = 236; x < 296; x += 12) { g.fillStyle = '#4a3a28'; g.fillRect(x, 76, 2, 4); }          // coat hooks
+    g.fillStyle = '#b8884c'; g.fillRect(282, 62, 2, 30); g.fillRect(287, 62, 2, 30); g.fillRect(278, 90, 6, 2); g.fillRect(289, 90, 6, 2);   // hockey sticks
     g.fillStyle = '#7a6a50';                                                      // room outline
     g.fillRect(R.x - 4, R.y, 4, R.h); g.fillRect(R.x + R.w, R.y, 4, R.h);
     g.fillRect(R.x, R.y + R.h, 112, 4); g.fillRect(260, R.y + R.h, 112, 4);
@@ -743,9 +769,13 @@ GTK.render = (function () {
     g.fillStyle = '#4a3220'; g.fillRect(220, 204, 40, 6);
     g.fillStyle = '#7a5230'; g.fillRect(222, 205, 36, 5);
     g.fillStyle = '#2a190c'; g.fillRect(250, 207, 3, 3);
-    // The art above is drawn with the bathroom on the left; the room itself is mirrored.
+    // The art above is drawn with the shower on the left; the room itself is mirrored.
     out.translate(I.w, 0); out.scale(-1, 1); out.drawImage(tmp, 0, 0); out.setTransform(1, 0, 0, 1, 0, 0);
     I.furniture.forEach(f => drawFurniture(out, f, rng));
+    const rk = I.props.find(p => p.id === 'kaappi');                              // Rami's own locker, with a code lock
+    out.fillStyle = '#b08a3a'; out.fillRect(rk.x - 6, 78, 12, 30);
+    out.fillStyle = '#2a2a2a'; out.fillRect(rk.x - 3, 92, 6, 7); out.fillStyle = '#7adf7a'; out.fillRect(rk.x - 2, 93, 4, 2);
+    out.fillStyle = '#f4ecc8'; out.fillRect(rk.x - 4, 82, 8, 5); out.fillStyle = '#222'; out.fillRect(rk.x - 3, 84, 6, 1);
     return c;
   }
 
@@ -775,7 +805,7 @@ GTK.render = (function () {
 
     W.ground.forEach(z => drawGround(g, z, rng));
 
-    // The anthill you wake up in
+    // The anthill (you may wake up in it)
     const ah = W.anthill;
     // Tall mound: dark shadow, layered dome, needles, entrance holes and ants.
     g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(ah.x + 4, ah.y + 8, 36, 10, 0, 0, Math.PI * 2); g.fill();
@@ -839,12 +869,12 @@ GTK.render = (function () {
         g.fillStyle = '#587a64'; g.fillRect(s.x, s.y, s.w, s.h);                        // murky water
         speckle(g, rng, s, ['#6a8f78', '#46685a', '#7a9a7a'], (s.w * s.h) / 30, 4, 1);
       } else if (s.lake) {
-        // Shallow water that opens into the lake on its east side.
-        g.fillStyle = '#e4d29a'; g.fillRect(s.x - 8, s.y - 6, s.w + 8, s.h + 12);
+        // Shallow water that opens into the lake on its south side, with the beach north of it.
+        g.fillStyle = '#e4d29a'; g.fillRect(s.x - 8, s.y - 10, s.w + 16, 30); g.fillRect(s.x - 20, s.y - 26, s.w + 30, 24);
         g.fillStyle = '#58a6dc'; g.fillRect(s.x, s.y, s.w, s.h);
         speckle(g, rng, s, ['#6ab8ec', '#4a96cc'], (s.w * s.h) / 90, 5, 1);
-        g.fillStyle = '#d83a3a'; g.fillRect(s.x + 24, s.y + 10, 3, 3); g.fillRect(s.x + 40, s.y + 84, 3, 3);   // buoys
-        g.fillStyle = '#fff'; g.fillRect(s.x + 25, s.y + 11, 1, 1); g.fillRect(s.x + 41, s.y + 85, 1, 1);
+        g.fillStyle = '#d83a3a'; g.fillRect(s.x + 24, s.y + 10, 3, 3); g.fillRect(s.x + 56, s.y + 50, 3, 3);   // buoys
+        g.fillStyle = '#fff'; g.fillRect(s.x + 25, s.y + 11, 1, 1); g.fillRect(s.x + 57, s.y + 51, 1, 1);
       } else {
         g.fillStyle = '#e4d29a'; g.beginPath(); g.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2 + 12, s.h / 2 + 10, 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#3a8ac4'; g.beginPath(); g.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2); g.fill();
@@ -873,10 +903,11 @@ GTK.render = (function () {
     });
 
     // Building shadows then buildings
-    W.buildings.forEach(b => {
+    W.buildings.concat(W.houses).forEach(b => {
       g.fillStyle = 'rgba(0,0,0,0.25)';
       g.fillRect(b.x + 5, b.y + 6, b.w, b.h);
     });
+    W.houses.forEach(b => drawHouse(g, Object.assign({ wallRatio: 0.5 }, b)));
     W.buildings.forEach(b => {
       switch (b.style) {
         case 'church': drawChurch(g, b); break;
@@ -1462,7 +1493,7 @@ GTK.render = (function () {
 
     const list = [];
     if (outside) {
-      for (const t of W.trees) if (vis(t.x, t.y, 30) && !(t.gate && g.flags.dressed)) list.push({ y: t.y, k: 't', o: t });
+      for (const t of W.trees) if (vis(t.x, t.y, 30) ) list.push({ y: t.y, k: 't', o: t });
       for (const v of g.vehicles) if (vis(v.x, v.y, 40)) list.push({ y: v.y, k: 'v', o: v });
     }
     for (const n of npcs) if (vis(n.x, n.y, 30)) list.push({ y: n.y, k: 'n', o: n });

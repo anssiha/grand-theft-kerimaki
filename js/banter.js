@@ -51,14 +51,14 @@ GTK.banter = (function () {
     ] },
     // --- other states
     { key: 'smell', w: 8, when: (g) => g.smelly, lines: [
-      'Voi taivas. Sie haiset Jouhenjoelta. Kirkkolampi on tuolla, ja se on ilmanen.',
+      'Voi taivas. Sie haiset Jouhenjoelta. Kirkkoranta on tuolla, ja se on ilmanen.',
       'Mikä tuo haju on? Älä vastaa. Mene lampeen.',
       'Mie tunnen sut kauvas. Valitettavasti nenälläki.',
       'Pysy tuulen alapuolella. Ihan oikeesti. Alapuolella.',
       'Sie oot uinu Jouhenjoessa. Se on ensimmäinen virhe. Toinen on tulla tänne.',
     ] },
     { key: 'flat', w: 1, when: (g) => g.flags.dressed && g.clues && GTK.clues.count(g) === 0 && g.clock < 240, lines: [
-      'Sie näytät siltä, että heräsit kylpyammeessa. Sen tunnistaa kyllä ilmeestä.',
+      'Sie näytät siltä, että heräsit suihkun lattialta. Sen tunnistaa kyllä ilmeestä.',
       'Sie näytät siltä, ettet muista edes omaa nimeäsi. Onneks sitä ei kukaan kysy.',
     ] },
     { key: 'rain', w: 3, when: (g) => g.rainLevel > 0.5, lines: [
@@ -141,7 +141,7 @@ GTK.banter = (function () {
   // ---- Idle lines (repeat conversations) -------------------------------------
   const idle = {
     reijo: [
-      'Harjumajan hiihtomaja on vuodelta 1952. Yhtä vanha ku mun polvet, ja paremmassa kunnossa.',
+      'Tää pukukoppi on vuodelta 1952. Yhtä vanha ku mun polvet, ja paremmassa kunnossa.',
       'En mie kysy, miks sie heräsit alasti. Mie kysyn vaan, tarttetko saunaa.',
       'Mie haravoin latuja kesälläki. Se on terapiaa. Ei vaan oo vielä nimeä sille.',
       'Pokkarin karaoke... ei. Älä kysy. En mie tiiä mistään mitään.',
@@ -288,7 +288,7 @@ GTK.banter = (function () {
       'Hiihtoseuralla on 14 jäsentä. Niistä 11 on kuollu. Mutta kokouksissa on silti hyvä henki.',
       'Latuja on 40 kilometriä. Niistä 38 on mutaa. Hiihtäjä näkee lumen, jota ei oo.',
       'Mie oon puheenjohtaja, ku olin se ainoo, joka tuli kokoukseen.',
-      'Harjumajan hiekkakenttä on maan paras hiihtostadion. Lunta ei oo, mutta pito on loistava.',
+      'Kerimäen urheilukenttä on maan paras hiihtostadion. Lunta ei oo, mutta pito on loistava.',
       'Mie voitin kerran SM-hopeaa. Veteraanisarjassa. Myö oltiin kaks. Se toinen ei ees tienny kilpailevansa.',
       'Hiihtäjä ei pysähy. Hiihtäjä vaan hidastaa, kunnes joku huomaa.',
     ],
@@ -336,7 +336,7 @@ GTK.banter = (function () {
       'Uimakausi alko vuonna 1962 ja jatkuu edelleen.',
       'Vesi on 17 astetta. Se on lämmin. Se on melekeen kuuma. Älä kysy keneltäkään muulta.',
       'Mie oon pelastanu täällä yhen ihmisen. Se seiso pohjassa koko ajan.',
-      'Kirkkolampi on Kerimäen puhtainta vettä. Jouhenjoki on... mielipidekysymys.',
+      'Kirkkorannassa on Kerimäen puhtainta vettä. Jouhenjoki on... mielipidekysymys.',
       'Ankat on mun työkavereita. Ne on laiskoja.',
     ],
   };
@@ -393,8 +393,8 @@ GTK.banter = (function () {
     drunk: ['Te huojutte. Tai sitten minä huojun, mutta se olisi uutta.', 'Suosittelen vettä. Ja tuolia. Tässä järjestyksessä.'],
     tipsy: ['Vaikutatte reippaalta. Epäilyttävän reippaalta.'],
     hang: ['Näytätte siltä, että yö on ollut pitkä ja aamu vielä pidempi.', 'Kahvi auttaisi. Katumus auttaisi myös, mutta kahvi on nopeampaa.'],
-    smell: ['Anteeksi, mutta te tuoksutte Jouhenjoelta. Kirkkolampi on aivan lähellä, ja se on ilmainen.'],
-    flat: ['Näytätte siltä, että olette herännyt kylpyammeessa. Sen tunnistaa ryhdistä.'],
+    smell: ['Anteeksi, mutta te tuoksutte Jouhenjoelta. Kirkkoranta on aivan lähellä, ja se on ilmainen.'],
+    flat: ['Näytätte siltä, että olette herännyt suihkun lattialta. Sen tunnistaa ryhdistä.'],
     rain: ['Ulkona sataa. Kerimäellä se ei ole sää vaan tapa.'],
     wet: ['Te valutte vettä lattialle. En kysy, mistä se on peräisin.'],
     wanted: ['Poliisi kyseli teistä. Vastasin totuudenmukaisesti, etten ymmärrä teitä lainkaan.'],

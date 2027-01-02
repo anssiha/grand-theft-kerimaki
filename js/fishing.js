@@ -1,6 +1,6 @@
 'use strict';
 
-// Fishing with the old rod (found by Kirkkolampi). Walk up to Kirkkolampi, Jouhenjoki or the lake shore,
+// Fishing with the old rod (found by Kirkkoranta). Walk up to Kirkkoranta, Jouhenjoki or the lake shore,
 // press E to cast, then press E when the bobber dips. Kosti buys the catch.
 GTK.fishing = (function () {
   const U = GTK.util, W = GTK.world, input = GTK.input;

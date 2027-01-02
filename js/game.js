@@ -49,7 +49,7 @@ GTK.game = (function () {
     // Quest progress. paketti: 0 new, 1..5 = next stop, 6 done. kissa/kalja: 0 new, 1 active, 2 ready, 3/2 done.
     g.clues = {}; g.clueSeq = 0; g.clueN = 0;   // the search for Rami (clues.js)
     g.q = { paketti: 0, kissa: 0, kalja: 0, kaljaBase: 0, rehtori: 0, velka: 0, kello: 0, fishN: 0, fishVal: 0, calls: 0, bait: 0, pokkari: 0, kana: 0, tynnyri: 0, tynnyriN: 0, sormus: 0, hammas: 0, murha: 0, kukat: 0, uimahousut: 0, opa: 0, opaHits: 0, eggs: 0, vene: 0, veneAirot: 0, veneTulppa: 0, veneTerva: 0 };
-    g.clothes = {};      // kengat, housut, paita: you start naked in an anthill
+    g.clothes = {};      // kengat, housut, paita: you start naked in the shower
     GTK.chase.init(g);
     GTK.clock.init(g);
     g.dayEnd = false;
@@ -57,7 +57,7 @@ GTK.game = (function () {
     g.visions = [];
     g.vomits = [];
     g.wetT = 0; g.smelly = false; g.swimming = null; g.swimT = 0; g.swimApplied = null;
-    g.lastOut = { x: 340, y: 863 };           // in front of the flat
+    g.lastOut = { x: W.start.x, y: W.start.y };           // in front of the changing room
     g.visionCd = 6;
     g.passT = 0;
     g.blackout = 0;
@@ -107,7 +107,7 @@ GTK.game = (function () {
     const n = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
     if (n === 3 && !g.flags.dressed) {
       g.flags.dressed = true;
-      g.toast(g.scene === 'asunto' ? 'Vaatteet päällä! Nyt vain ovi.' : 'Täysin puettuna! Itäpuolen pensaikko väistyy. Tie aukeaa.', 4);
+      g.toast('Vaatteet päällä! Nyt vain ovi.', 4);
     }
   };
 
@@ -228,7 +228,6 @@ GTK.game = (function () {
         for (let i = 0; i < cell.length; i++) if (U.hitRect(x, y, r, solids[cell[i]])) return true;
       }
     }
-    if (S === W && !g.flags.dressed && U.hitRect(x, y, r, W.gate)) return true;
     return false;
   }
 
@@ -408,12 +407,7 @@ GTK.game = (function () {
     if (g.swimming) speed *= 0.65;                             // wading
     if (g.q.tynnyri === 1 && g.q.tynnyriN > 0) speed *= 1 - 0.07 * g.q.tynnyriN;   // carrying barrels
     if (g.wetT > 0) speed *= 0.88;                             // soaked clothes
-    const blocked = moveCollide(pl, ax * speed * dt, ay * speed * dt, C.playerRadius);
-    if (blocked && !g.flags.dressed && g.scene === 'out' && pl.moving && g.time - (g.nakedMsgT || -9) > 4 &&
-        U.pointInRect(pl.x, pl.y, { x: W.harju.x - 14, y: W.harju.y - 14, w: W.harju.w + 28, h: W.harju.h + 28 })) {
-      g.nakedMsgT = g.time;
-      g.toast(g.clothes.kengat || g.clothes.housut || g.clothes.paita ? 'Vaatteita puuttuu vielä. Metsä ei päästä sinua ulos.' : 'Et lähde alasti. Metsä on liian tiheä. Etsi vaatteet.', 3);
-    }
+    moveCollide(pl, ax * speed * dt, ay * speed * dt, C.playerRadius);
     if (pl.moving) pl.phase += dt * (input.held('run') ? 14 : 9);
   }
 
@@ -591,22 +585,22 @@ GTK.game = (function () {
     }
     if (g.smelly && (b.enter === 'europub' || b.enter === 'koira')) {
       openDialog(b.enter === 'europub' ? 'Pokkari' : 'Pirkko', b.enter === 'europub'
-        ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sie haiset joelta. Joelta, joka on haistanu jotain pahempaa. Käy Kirkkolammessa ja tule sitte takasin.']
-        : ['Älä astu tänne tuolla hajulla. Pesonenkin sulkisi ovensa.', 'Kirkkolampi on uimaranta järven rannalla. Se on ilmainen. Haju ei ole.']);
+        ? ['Seis. Mikä tuo haju on? Onko se Jouhenjoki?', 'Sie haiset joelta. Joelta, joka on haistanu jotain pahempaa. Käy Kirkkorannassa ja tule sitte takasin.']
+        : ['Älä astu tänne tuolla hajulla. Pesonenkin sulkisi ovensa.', 'Kirkkoranta on kylän uimaranta. Se on ilmainen. Haju ei ole.']);
       return;
     }
     if (b.enter === 'europub' && !GTK.clock.pubOpen(g)) {
       openDialog('Pokkari', ['Kiinni. Pesonen sulki kello kaksi. Tule aamulla.', 'Ei, älä väittele. Mie oon isompi ku sun väitteet.']);
       return;
     }
-    const at = b.enter === 'asunto' ? I.goal : I.spawn;      // the flat's spawn point is the bathtub
+    const at = b.enter === 'asunto' ? I.goal : I.spawn;      // the spawn point of the changing room is the shower
     changeScene(b.enter, at.x, at.y);
   }
 
   function leaveBuilding() {
     if (g.scene === 'asunto' && g.clock < 90) g.flags.fastExit = true;
     if (g.scene === 'asunto' && !g.flags.phone) { g.flags.phone = true; g.toast('Puhelin oli oven vieressä. Otat sen mukaan. [P]', 3.5); }
-    const b = W.buildings.find(bb => bb.enter === g.scene) || W.buildings.find(bb => bb.id === 'harjumaja');
+    const b = W.buildings.find(bb => bb.enter === g.scene);
     changeScene('out', b.door.x, b.y + b.h + 12);
   }
 
@@ -708,7 +702,7 @@ GTK.game = (function () {
     }
   }
 
-  // Wading in Jouhenjoki (dirty, you start to smell) or Kirkkolampi (clean, the smell goes).
+  // Wading in Jouhenjoki (dirty, you start to smell) or Kirkkoranta (clean, the smell goes).
   function swimUpdate(dt) {
     g.swimming = null;
     const onBridge = g.scene === 'out' && W.bridges.some(r => U.pointInRect(g.player.x, g.player.y, r));
@@ -724,7 +718,7 @@ GTK.game = (function () {
         g.smelly = true;
       } else if (g.smelly) {
         g.smelly = false; g.stats.washed = 1;
-        g.toast('Peseydyit Kirkkolammessa. Haju lähti, ja lampi muistaa.', 4);
+        g.toast('Peseydyit Kirkkorannassa. Haju lähti, ja järvi muistaa.', 4);
       } else {
         g.hangover = Math.max(0, g.hangover - 10);
         g.toast('Virkistävä uinti. Krapula -10.', 3);
@@ -875,7 +869,6 @@ GTK.game = (function () {
       const have = ['kengat', 'housut', 'paita'].filter(k => g.clothes[k]).length;
       const miss = g.pickups.find(p => p.alive && !g.clothes[p.type] && ['kengat', 'housut', 'paita'].indexOf(p.type) >= 0 && p.scene === g.scene);
       const target = miss ? { x: miss.x, y: miss.y } : null;
-      if (g.scene === 'out') return { text: 'Etsi vaatteet (' + have + '/3): kengät, housut, paita' + (g.clothes.paita ? '' : ' (paita majalla)'), target: g.clothes.paita ? target : W.buildings.find(b => b.id === 'harjumaja') && { x: 105, y: 712 } };
       return { text: 'Etsi vaatteet (' + have + '/3)', target };
     }
     const lead = GTK.clues.nextLead(g);

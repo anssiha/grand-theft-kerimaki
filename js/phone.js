@@ -30,7 +30,7 @@ GTK.phone = (function () {
     const p = g.promille;
     const ride = [
       'Taksikeskus: "Taksi tulee." Se tulee neljässä minuutissa. Tai kolmessa. Sie et oo varma, ku katu liikkuu.',
-      { who: 'Taksi-Eero', text: p > 2.5 ? 'Oho. Sie oot kunnossa. Tai sitte et. Minne? ...Ei, älä vastaa. Mie tiiän. kämpälle.' : 'Päivää. Sie näytät siltä, että tarttet sängyn. Mihinkä?' },
+      { who: 'Taksi-Eero', text: p > 2.5 ? 'Oho. Sie oot kunnossa. Tai sitte et. Minne? ...Ei, älä vastaa. Mie tiiän. Pukukopille. Niin ku eilenki.' : 'Päivää. Sie näytät siltä, että tarttet sängyn. Mihinkä?' },
       { who: 'Taksi-Eero', text: GTK.util.pick(['Pysy tuolla takapenkillä. Älä nojaa ikkunaan. Ikkuna ei oo sun ystävä.', 'Mulla on ämpäri takakontissa. Tiedät varmaan miks.', 'Kyyti maksetaan MobilePayllä. Heitä vaan. ...Ei tullu. Ei se mitään.']) },
       'Matka on lyhyt ja pehmeä. Kerimäki ohittaa ikkunan kuin sumuinen kalakuva.',
     ];
@@ -39,13 +39,13 @@ GTK.phone = (function () {
       g.toast('Taksi-Eero: "MobilePay-heitto riittää." Ei tullu.', 3);
       g.changeScene('asunto', BED.x, BED.y);
       g.fade = 1;
-      const s = GTK.dialogue.sleepSpot(g, 'Oma sänky', ['Taksi-Eero kantaa sinut ovelle ja sanoo "hyvää yötä". Kämppä on yhtä sotkuinen kuin ennenkin. Sänky odottaa.']);
+      const s = GTK.dialogue.sleepSpot(g, 'Pukukopin laveri', ['Taksi-Eero kantaa sinut ovelle ja sanoo "hyvää yötä". Pukukoppi haisee samalta kuin ennenkin. Laveri odottaa.']);
       g.openDialog('Sinä', s.lines, s.after);
     });
   }
 
   function open(g) {
-    if (!g.flags.phone) { g.toast('Sulla ei ole puhelinta. Katso kämpästä.', 2.5); return; }
+    if (!g.flags.phone) { g.toast('Sulla ei ole puhelinta. Katso pukukopista.', 2.5); return; }
     g.openMenu({
       title: 'Puhelin (akku 4 %)',
       options: [{ label: 'Soita Ramille' }, { label: 'Soita Maunolle (poliisi)' }, { label: 'Soita Reijolle' }, { label: 'Soita Pokkarille', note: 'huono idea' }, { label: 'Lue Puruvesi', note: 'päivän lehti' }, { label: 'Radio Kerimäki', note: 'kuuntele uutiset' }, { label: 'Tilaa taksi', note: 'MobilePay' }, { label: 'Sulje' }],

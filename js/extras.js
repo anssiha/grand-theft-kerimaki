@@ -33,10 +33,10 @@ GTK.extras = (function () {
   const wakeKinds = () => Object.keys(g.stats.wakeSpots || {}).length;
   const achievements = [
     { id: 'haisu',    name: 'Jokiuimari',           desc: 'Uida Jouhenjoessa ja ala haista.',      test: () => g.smelly },
-    { id: 'puhdas',   name: 'Puhdas omatunto',      desc: 'Peseydy Kirkkolammessa.',               test: () => g.stats.washed > 0 },
+    { id: 'puhdas',   name: 'Puhdas omatunto',      desc: 'Peseydy Kirkkorannassa.',               test: () => g.stats.washed > 0 },
     { id: 'jänis',    name: 'Jäniksen painajainen', desc: 'Säikäytä 15 jänistä.',                  test: () => g.stats.scared >= 15 },
     { id: 'jänis2',   name: 'Valitettava tapaus',   desc: 'Aja jäniksen yli.',                     test: () => g.stats.roadkill > 0 },
-    { id: 'kämppä',   name: 'Nopea lähtijä',        desc: 'Pääse ulos kämpästä alle 90 sekunnissa.', test: () => g.flags.fastExit },
+    { id: 'kämppä',   name: 'Nopea lähtijä',        desc: 'Pääse ulos pukukopista alle 90 sekunnissa.', test: () => g.flags.fastExit },
     { id: 'uimahousut', name: 'Uimahousujen pelastaja', desc: 'Pelasta Uolevin uimahousut joesta.', test: () => g.q.uimahousut >= 3 },
     { id: 'kaappi',    name: 'Bestmanin salaisuus',   desc: 'Avaa oma lukittu kaappi.',           test: () => g.flags.kaappi },
     { id: 'sahkokatko', name: 'Pimeän kylän asukas', desc: 'Selviä sähkökatkosta.',                 test: () => (g.flags.blackouts || 0) >= 1 },

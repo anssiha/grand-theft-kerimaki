@@ -304,3 +304,11 @@
 - `js/geo.js`: a road can be a bent line with a width, and water can come from a polygon. Drawing, puddles, police, rabbits, fishing and the map understand both; the current village is unchanged.
 - You can fish from any open shore, not only from the one west of the lake.
 - `kartta/` holds the real map data and the tools that squeeze it to the size of the game; see `kartta/SUUNNITELMA.md`.
+
+## Phase 51: the village is the real Kerimäki
+- The outdoor map is drawn from the real roads and shoreline (`js/kerimaki.js`), 1600x1400. Places stand where they really are or were in the 1990s; distances are shorter and houses bigger than in reality. Ordinary houses fill the gaps.
+- People, routes, vehicles, things to find, wake-up places, the wedding procession and the boat trip follow the new map. Nuotiosaari is now south-west of the pier.
+- The game starts in the changing room by the ice rink (scene id still `asunto`): shower, toilet, sauna, a bunk and Rami's own locker with a code lock. Harjumaja is gone; Reijo looks after the rink and the field.
+- The map page shows the streets and credits OpenStreetMap.
+- Saves from the old village (version 1) keep the story and continue outside the changing room.
+- Tests: `tests/geo.js` checks that everyone and everything can be reached on foot; the old-save case is in `tests/smoke.js`.

@@ -23,8 +23,6 @@ g.player.x = fr.x; g.player.y = fr.y; step(3); press('KeyE'); step(2); talkAll()
 check('the handle is in the fridge', g.flags.handle);
 tryExit();
 check('left the flat', g.scene === 'out', g.scene);
-Object.assign(g.player, W.spots.harjuGate); key('KeyD', true); step(120); key('KeyD', false);
-check('east gate open when dressed', g.player.x > W.gate.x + 20, g.player.x | 0);
 
 // ---- package chain ----
 visit('reijo'); check('Reijo starts package chain', g.q.paketti === 1);
@@ -97,4 +95,9 @@ g.vehicles[0].x = koti.x + 20; g.vehicles[0].y = koti.y + 20;
 GTK.save.save(); GTK.save.load();
 check('loading moves the player out of the walls', !g.collides(g.player.x, g.player.y, 5), g.player.x + ',' + g.player.y);
 check('and the vehicle too', !g.collides(g.vehicles[0].x, g.vehicles[0].y, g.vehicles[0].type.r), g.vehicles[0].x + ',' + g.vehicles[0].y);
+// ---- a save from the old village (version 1) keeps the story and starts at the changing room ----
+g.state = 'play'; g.scene = 'out'; g.player.vehicle = null; g.q.rehtori = 3; GTK.save.save();
+const old = JSON.parse(h.sandbox.localStorage.getItem('gtk.save.v1')); old.v = 1; old.scene = 'harjumaja'; old.player.x = 60; old.player.y = 100;
+h.sandbox.localStorage.setItem('gtk.save.v1', JSON.stringify(old)); g.q.rehtori = 0;
+check('an old save opens in the new village', GTK.save.load() && g.scene === 'out' && g.player.x === W.start.x && g.q.rehtori === 3, g.scene);
 h.done();

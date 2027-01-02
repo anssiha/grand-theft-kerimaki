@@ -18,7 +18,7 @@ const warp = (k, v) => {
 const P = ([x, y]) => [Math.round(warp(KX, x) * 10) / 10, Math.round(warp(KY, y) * 10) / 10];
 
 // The roads that would be in the game; the rest are drawn faintly and left out.
-const KEEP = /^(Kerimäentie|Hälväntie|Puruvedentie|Koulutie|Jouhenniementie|Kirkkotie|Multamäentie|Tuulensuu|Yhtymäntie|Aittokannantie|Urheilukuja)$/;
+const KEEP = /^(Kerimäentie|Hälväntie|Puruvedentie|Koulutie|Jouhenniementie|Kirkkotie|Multamäentie|Tuulensuu|Yhtymäntie|Urheilukuja)$/;
 const MAIN = /^(primary|secondary|tertiary)$/, MID = /^(residential|unclassified|pedestrian)$/;
 const all = osm.roads.filter((r) => MAIN.test(r.type) || MID.test(r.type));
 const roads = all.filter((r) => KEEP.test(r.name) || MAIN.test(r.type));

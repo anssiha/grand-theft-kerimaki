@@ -15,7 +15,7 @@ GTK.save = (function () {
   function snapshot() {
     const veh = g.player.vehicle ? g.vehicles.indexOf(g.player.vehicle) : -1;
     return {
-      v: 1, savedAt: Date.now(),
+      v: 2, savedAt: Date.now(),
       scene: g.scene, player: { x: g.player.x, y: g.player.y, face: g.player.face, vehicle: veh },
       promille: g.promille, hangover: g.hangover, clock: g.clock,
       stats: g.stats, flags: g.flags, q: g.q, clues: g.clues, clueSeq: g.clueSeq, clothes: g.clothes, lastOut: g.lastOut, lastWake: g.lastWake || null,
@@ -34,18 +34,21 @@ GTK.save = (function () {
   function load() {
     let d;
     try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) { return false; }
-    if (!d || d.v !== 1) return false;
+    if (!d || (d.v !== 1 && d.v !== 2)) return false;
+    const moved = d.v === 1;      // saved in the old village: keep the story, but not the places
+    if (moved && (d.scene === 'out' || !GTK.world.interiors[d.scene])) { d.scene = 'out'; Object.assign(d.player, GTK.world.start, { vehicle: -1 }); d.flags.rowing = false; }
     g.reinit();
     g.scene = d.scene;
     Object.assign(g.player, { x: d.player.x, y: d.player.y, face: d.player.face });
     g.promille = d.promille; g.hangover = d.hangover; g.clock = d.clock;
     g.clues = d.clues || {}; g.clueSeq = d.clueSeq || 0; g.clueN = Object.keys(g.clues).length;
     Object.assign(g.stats, d.stats); g.flags = d.flags; Object.assign(g.q, d.q); g.clothes = d.clothes;
-    g.lastOut = d.lastOut; g.lastWake = d.lastWake; g.vomits = d.vomits || []; g.wetT = d.wetT || 0; g.smelly = !!d.smelly; g.heat = d.heat || 0;
+    if (!moved) g.lastOut = d.lastOut;
+    g.lastWake = d.lastWake; g.vomits = moved ? [] : d.vomits || []; g.wetT = d.wetT || 0; g.smelly = !!d.smelly; g.heat = d.heat || 0;
     if (d.min) { g.min = d.min; g.day = d.day || 1; }
-    g.pickups.forEach((p, i) => { p.alive = d.pickups[i] !== '0'; });
-    g.npcs.forEach((n, i) => { const s = d.npcs[i]; if (s) { n.x = s.x; n.y = s.y; n.face = s.face; n.flags = s.flags || {}; } });
-    g.vehicles.forEach((v, i) => { const s = d.vehicles[i]; if (s) { v.x = s.x; v.y = s.y; v.h = s.h; v.speed = 0; } });
+    g.pickups.forEach((p, i) => { if (!moved || p.scene === 'out') p.alive = d.pickups[i] !== '0'; else if (g.clothes[p.type]) p.alive = false; });
+    g.npcs.forEach((n, i) => { const s = d.npcs[i]; if (s) { if (!moved) { n.x = s.x; n.y = s.y; n.face = s.face; } n.flags = s.flags || {}; } });
+    g.vehicles.forEach((v, i) => { const s = d.vehicles[i]; if (s && !moved) { v.x = s.x; v.y = s.y; v.h = s.h; v.speed = 0; } });
     if (d.player.vehicle >= 0) g.player.vehicle = g.vehicles[d.player.vehicle];
     // A save from before a house was built may have the player or a vehicle inside its walls: move them to the front.
     GTK.world.buildings.forEach((b) => {

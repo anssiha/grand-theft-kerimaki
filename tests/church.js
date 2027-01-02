@@ -26,7 +26,7 @@ const slip = (flag) => { g.flags.ringsLie = g.flags.ringsTold = false; if (flag)
 check('the ending remembers the lie', /valheestasi/.test(slip('ringsLie')));
 check('the ending remembers the truth', /laskea kymmeneen/.test(slip('ringsTold')));
 slip();
-hilla.flags.met = false; g.scene = 'out'; g.state = 'play'; hilla.x = 750; hilla.y = 418; g.player.x = 750; g.player.y = 430;
+hilla.flags.met = false; g.scene = 'out'; g.state = 'play'; Object.assign(hilla, W.spots.far); g.player.x = hilla.x; g.player.y = hilla.y + 12;
 g.openDialog('Hilla', GTK.dialogue.npc.hilla(g, hilla).lines); talkAll();
 check('answering sets one of the flags', !!g.flags.ringsLie !== !!g.flags.ringsTold, JSON.stringify([g.flags.ringsLie, g.flags.ringsTold]));
 

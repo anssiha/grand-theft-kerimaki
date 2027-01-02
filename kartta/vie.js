@@ -51,6 +51,17 @@ const pull = ([x, y]) => [Math.max(-400, Math.min(W + 400, x)), Math.max(-400, M
 const shore = osm.shore.map((s) => simplify(s.map(P).map(pull).filter((p, i, q) => !i || !same(p, q[i - 1])), 1.5).map((p) => p.map(Math.round)))
   .filter((s) => s.length > 2);
 
+// Ordinary houses: real ones, thinned out, where a house of the game's size fits beside the roads.
+const houses = [];
+const geo = (() => { const ctx = { GTK: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'geo.js'), 'utf8'), ctx); return ctx.GTK.geo; })();
+const lake = geo.polyRects(shore, { x: 0, y: 0, w: W, h: H }, 4);
+osm.buildings.filter((b) => !/shed|garage|boathouse|church|bell/.test(b.type)).forEach((b) => {
+  const c = P([0, 1].map((k) => b.pts.reduce((n, p) => n + p[k], 0) / b.pts.length)).map(Math.round);
+  if (c[0] < 50 || c[1] < 50 || c[0] > W - 50 || c[1] > H - 60) return;
+  const clear = [[-32, -24], [32, -24], [-32, 30], [32, 30], [0, -24], [0, 30], [-32, 0], [32, 0]].every(([dx, dy]) => !out.some((r) => geo.onRoad(r, c[0] + dx, c[1] + dy, 4)) && !geo.nearest(lake, c[0] + dx, c[1] + dy, 14));
+  if (clear && houses.every((q) => Math.abs(q[0] - c[0]) > 100 || Math.abs(q[1] - c[1]) > 84)) houses.push(c);
+});
+
 const row = (o) => '    ' + JSON.stringify(o);
 fs.writeFileSync(path.join(__dirname, '..', 'js', 'kerimaki.js'), `'use strict';
 
@@ -65,6 +76,8 @@ ${out.map(row).join(',\n')},
   shore: [
 ${shore.map(row).join(',\n')},
   ],
+  // Centres of ordinary houses (world.js leaves out the ones that are in the way).
+  houses: ${JSON.stringify(houses)},
 };
 `);
 console.log('teitä', out.length, 'pisteitä', out.reduce((n, r) => n + r.pts.length, 0), 'rantaviivan pisteitä', shore.map((s) => s.length).join('+'));

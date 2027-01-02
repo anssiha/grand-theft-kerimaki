@@ -1,5 +1,5 @@
 'use strict';
-// The Europub prologue, the morning in the bathtub, the first Puruvesi headline and the wedding clock.
+// The Europub prologue, the morning in the shower, the first Puruvesi headline and the wedding clock.
 // Run: node tests/prologue.js
 const h = require('./harness')();
 const { g, GTK, step, press, talkAll, check } = h;
@@ -9,7 +9,7 @@ check('the game starts in the Europub the evening before', g.scene === 'europub'
 check('Rami opens the prologue', g.dlg && g.dlg.lines.some((l) => l.who === 'Rami'));
 talkAll();
 check('after the prologue you wake up in the flat', g.scene === 'asunto' && !g.flags.dressed, g.scene);
-check('the intro mentions the tub and the headline', GTK.dialogue.intro.some((l) => /kylpyammeessa/.test(l)) && GTK.dialogue.intro.some((l) => l.who === 'Puruvesi' && /RAMI|Rami/.test(l.text)));
+check('the intro mentions the shower and the headline', GTK.dialogue.intro.some((l) => /suihkun lattialla/.test(l)) && GTK.dialogue.intro.some((l) => l.who === 'Puruvesi' && /RAMI|Rami/.test(l.text)));
 check('the prologue has the pub cast', ['Pesonen', 'Pokkari', 'Rami'].every((n) => GTK.dialogue.prologue.some((l) => l.who === n)));
 g.state = 'play';
 

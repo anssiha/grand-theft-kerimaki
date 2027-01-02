@@ -41,16 +41,15 @@ GTK.events = (function () {
     {
       id: 'haat', weight: 2,
       run(g) {
-        // Wedding procession walks along the main road, east.
-        const y = 895 + 10, x0 = Math.max(60, g.player.x - 320), x1 = Math.min(W.w - 160, g.player.x + 360);
-        if (x1 - x0 < 200) return false;
-        const route = [{ x: x0, y }, { x: x1, y }];
-        const mk = (id, name, dx, look) => npc(Object.assign({ id, name, talk: 'haat', ambient: true, x: x0 + dx, y: y + (dx % 3) * 4, route, once: true, wp: 1, speed: 26, ttl: 120, barks: ['Eläköön!', 'Onnea!', 'Hääpari!', 'Missä se kuohuviini on?'] }, look));
+        // A wedding procession walks along Puruvedentie below the church, if the player is near enough to see it.
+        const route = W.procession, from = route[0], mid = route[1];
+        if (U.dist(g.player.x, g.player.y, mid.x, mid.y) > 480) return false;
+        const mk = (id, name, dx, look) => npc(Object.assign({ id, name, talk: 'haat', ambient: true, x: from.x + dx, y: from.y + dx * 0.27 + (dx % 3) * 4, route, once: true, wp: 1, speed: 26, ttl: 120, barks: ['Eläköön!', 'Onnea!', 'Hääpari!', 'Missä se kuohuviini on?'] }, look));
         g.npcs.push(mk('morsian', 'Morsian', 0, { shirt: '#f4f0f0', pants: '#f4f0f0', hair: '#c8a060' }));
         g.npcs.push(mk('sulhanen', 'Sulhanen', 18, { shirt: '#1a1a22', pants: '#1a1a22', hair: '#3a2a1a' }));
         g.npcs.push(mk('haavieras', 'Kaaso', 36, { shirt: '#8a2a5a', pants: '#2a2a3a', hair: '#7a5a2a' }));
         g.npcs.push(mk('haavieras', 'Vieras Eino', 52, { shirt: '#3a5a8a', pants: '#2a2a2a', hair: '#cccccc', stache: true }));
-        g.toast('Hääkulkue ohittaa pääkadulla!', 3.5);
+        g.toast('Hääkulkue kulkee Puruvedentietä!', 3.5);
         return true;
       },
     },

@@ -10,7 +10,7 @@ g.state = 'play'; g.scene = 'out'; g.flags.dressed = true; g.clothes = { kengat:
 // ---- the pier ----
 check('pier is a walkable gap in the water', !g.collides(W.pier.x + 40, W.pier.y + 12, 4));
 check('end of the pier stops you (open water)', g.collides(W.pier.x + W.pier.w + 6, W.pier.y + 12, 4));
-check('water elsewhere is still solid', g.collides(2320, 300, 4) && g.collides(2320, 900, 4));
+check('water elsewhere is still solid', g.collides(700, 1250, 4) && g.collides(1500, 1250, 4));
 check('the pier is reachable from the shore', ![4, 14, 30].some((d) => g.collides(W.pier.x + d, W.pier.y + 12, 4)), [4, 14, 30].map((d) => g.collides(W.pier.x + d, W.pier.y + 12, 4)).join());
 const rami = g.npcs.find((n) => n.id === 'rami');
 const atRami = () => { g.state = 'play'; g.scene = 'out'; g.player.x = rami.x - 12; g.player.y = rami.y + 6; step(3); };
