@@ -150,6 +150,7 @@ GTK.sidequests = (function () {
   // ---- 5. Opa's car ----------------------------------------------------------
   const OPA_CYCLE = 40, OPA_OUT = 16;          // seconds: out at the car for 16 s, in the pub for 24 s
   const opaOutside = (g) => g.clock % OPA_CYCLE >= OPA_CYCLE - OPA_OUT;
+  const OPA_HOME = GTK.world.npcs.find((n) => n.id === 'opa');      // where he stands by the car
   const fx = [];
 
   function update(g, dt) {
@@ -158,7 +159,7 @@ GTK.sidequests = (function () {
       const out = opaOutside(g), want = out ? 'out' : 'europub';
       if (opa.scene !== want) {
         opa.scene = want;
-        if (out) { opa.x = 1002; opa.y = 706; opa.face = -1; } else { opa.x = 300; opa.y = 124; opa.face = 1; }
+        if (out) { opa.x = OPA_HOME.x; opa.y = OPA_HOME.y; opa.face = -1; } else { opa.x = 300; opa.y = 124; opa.face = 1; }
       }
     }
     for (let i = fx.length - 1; i >= 0; i--) {

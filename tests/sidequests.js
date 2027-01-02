@@ -78,6 +78,7 @@ const S = GTK.sidequests;
 const setOpa = (out) => { g.clock = out ? 30 : 5; g.state = 'play'; g.scene = 'out'; step(2); };
 setOpa(true);
 check('Opa is outside at the car', opaN.scene === 'out' && S.opaOutside(g));
+check('he stands right by it, in plain sight', Math.hypot(opaN.x - W.car.x - W.car.w / 2, opaN.y - W.car.y - W.car.h / 2) < 60, opaN.x + ',' + opaN.y);
 g.player.x = car.x + 30; g.player.y = car.y + 44; g.state = 'play'; step(2);
 check('car can be targeted', g.interact && g.interact.kind === 'car', g.interact && g.interact.kind);
 press('KeyE'); step(2); talkAll(); g.state = 'play';
