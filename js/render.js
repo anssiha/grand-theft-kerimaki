@@ -646,7 +646,7 @@ GTK.render = (function () {
       g.beginPath(); g.arc(285, 19, 9, 0, Math.PI * 2); g.stroke();
       g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(281, 17, 2, 2); g.fillRect(287, 17, 2, 2);
       g.beginPath(); g.arc(285, 22, 4, 0.2, Math.PI - 0.2); g.stroke();
-      g.fillText('IJAS', 310, 14);
+      g.fillText('IJÄS', 310, 14);
       g.fillStyle = '#e8e0a0'; g.beginPath(); g.arc(360, 18, 10, 0, Math.PI * 2); g.fill();   // clock
       g.strokeStyle = '#222'; g.beginPath(); g.moveTo(360, 18); g.lineTo(360, 11); g.moveTo(360, 18); g.lineTo(365, 20); g.stroke();
       g.fillStyle = '#2f6db0'; g.fillRect(410, 6, 40, 24); g.fillStyle = '#fff'; g.fillRect(424, 6, 6, 24); g.fillRect(410, 15, 40, 6); // flag
@@ -709,7 +709,7 @@ GTK.render = (function () {
       g.strokeStyle = '#222'; g.beginPath(); g.moveTo(120, 18); g.lineTo(120, 11); g.moveTo(120, 18); g.lineTo(125, 19); g.stroke();
       g.fillStyle = '#fff'; g.fillRect(310, 8, 70, 24);                             // eye chart
       g.fillStyle = '#222'; g.font = 'bold 8px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('E', 345, 14); g.font = '5px monospace'; g.fillText('PO HFRZ', 345, 22); g.font = '3px monospace'; g.fillText('KERIMAKI KERIMAKI', 345, 28);
+      g.fillText('E', 345, 14); g.font = '4px monospace'; g.fillText('KERIMÄKI KERIMÄKI', 345, 28);
     },
   };
 
@@ -1482,7 +1482,7 @@ GTK.render = (function () {
       if (g.scene === 'koulu' && g.q.rehtori >= 2) {
         ctx.fillStyle = '#2f4f3f'; ctx.fillRect(148, 7, 184, 24);
         ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 7px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('Pyyhitty. Ijas ei tiedä.', 240, 19);
+        ctx.fillText('Pyyhitty. Ijäs ei tiedä.', 240, 19);
       }
     }
     ctx.save();

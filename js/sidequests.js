@@ -246,7 +246,7 @@ GTK.sidequests = (function () {
     if (q.pokkari === 1) {
       return { lines: [
         'Mitä? Kirje? Pokkarilta? Hic. Se on... voi herran jestas.',
-        '"Hei Matti. Kolmannella luokalla mie työnsin sut vessaan ja jäin vahtimaan. En tiiä miks. Pyydän anteeks. Pokkari."',
+        '"Hei Matti. Kolmannella luokalla mie työnsin sut vessaan ja jäin vahtimaan ovea. ...Anteeks."',
         'Se on kaunein asia, minkä mie oon ikinä lukenu. Se on myös ainoo. Sano sille, että mie annoin anteeks jo vuonna 1998. Ja että kahvit ois kivat.',
       ], after() { g.q.pokkari = 2; g.toast('Matti vastasi. Kerro Pokkarille.', 3); } };
     }
@@ -323,7 +323,7 @@ GTK.sidequests = (function () {
     if (q.sormus === 1) out.push('Hilla: onki hänen sormuksensa järvestä.');
     if (q.sormus === 2) out.push('Hilla: vie sormus hänelle (kirkon luona).');
     if (q.opa === 1) out.push('Kosti: heitä munia Opan autoon Kerihovin pihalla, kun Opa ei näe (' + q.opaHits + '/5, munia ' + (q.eggs || 0) + ').');
-    if (q.opa === 2) out.push('Kosti: kerro, että auto on kokkelia.');
+    if (q.opa === 2) out.push('Kosti: kerro, että auton konepelti on nyt aamiainen.');
     if (q.uimahousut === 1) out.push('Uolevi: etsi hänen uimahousunsa Jouhenjoesta.');
     if (q.uimahousut === 2) out.push('Uolevi: vie uimahousut hänelle (Kirkkoranta).');
     if (q.kukat === 1) out.push('Matti: tuo kukkia Pirkolle (Wanha Koira) tuntemattomalta ihailijalta.');
@@ -348,7 +348,7 @@ GTK.sidequests = (function () {
     if (q.opa === 1) return (q.eggs || 0) > 0 ? at('Heitä munia Opan autoon (' + q.opaHits + '/5), kun hän on pubissa', { x: GTK.world.car.x + 30, y: GTK.world.car.y + 40 }) : at('Hae lisää munia Kostilta', npc('kosti'));
     if (q.opa === 2) return at('Kerro Kostille (Kerihovin piha)', npc('kosti'));
     if (q.uimahousut === 1) { const p = g.pickups.find((x) => x.type === 'uimahousut'); if (p && p.alive) return at('Etsi Uolevin uimahousut Jouhenjoesta', p); }
-    if (q.uimahousut === 2) return at('Vie uimahousut Uolevelle (Kirkkoranta)', npc('uolevi'));
+    if (q.uimahousut === 2) return at('Vie uimahousut Uoleville (Kirkkoranta)', npc('uolevi'));
     if (q.kukat === 1) { const p = g.pickups.find((x) => x.type === 'kukat'); if (p && p.alive) return at('Poimi kukkia kylältä', p); }
     if (q.kukat === 2) return at('Vie kukat Pirkolle (Wanha Koira)', door('koira'));
     if (q.kukat === 3) return at('Kerro Matille (Wanha Koira)', npc('matti'));

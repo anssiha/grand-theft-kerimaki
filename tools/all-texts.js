@@ -18,21 +18,24 @@ const TITLES = {
 };
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
-const plain = (s) => norm(s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>?/g, ' ').replace(/^[^<]*>/, (m) => (/="|='/.test(m) ? ' ' : m)));
-const isText = (s) => /[a-zäöå]{3}/i.test(s) && (/[A-ZÄÖÅ]/.test(s[0]) || / /.test(s)) && !/rgba|monospace|serif|use strict|\bpx\b|^Key[A-Z]|^Arrow|^#|^\.[a-z]|=>|;$|^[A-Z][a-z]+[A-Z]/.test(s);
+const plain = (s) => norm(s.replace(/<br>\s*/g, ' / ').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>?/g, ' ').replace(/^[^<]*>/, (m) => (/="|='/.test(m) ? ' ' : m)));
+const isText = (s) => /[a-zäöå]{3}/i.test(s) && (/[A-ZÄÖÅ]/.test(s[0]) || / /.test(s)) && !/position:fixed|rgba|monospace|serif|use strict|\bpx\b|^Key[A-Z]|^Arrow|^#|^\.[a-z]|=>|;$|^[A-Z][a-z]+[A-Z]/.test(s);
 
 // String literals of a script with their line. 'a' + x + 'b' becomes one text: a{…}b
 function strings(src) {
   const out = [], re = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|'((?:\\.|[^'\\\n])*)'|"((?:\\.|[^"\\\n])*)"|`((?:\\.|[^`\\])*)`/g;
   let m, end = 0, last = null;
+  // What stands between two strings, without anything in balanced parentheses
+  const bare = (s) => { let p; do { p = s; s = s.replace(/\([^()]*\)/g, ''); } while (s !== p); return s; };
   while ((m = re.exec(src))) {
     const t = [m[1], m[2], m[3]].find((x) => x !== undefined);
     if (t === undefined) continue;
-    const gap = src.slice(end, m.index), text = t.replace(/\\n/g, ' ').replace(/\\(.)/g, '$1');
+    const gap = bare(src.slice(end, m.index)), text = t.replace(/\\n/g, ' ').replace(/\\(.)/g, '$1');
     if (last && /^\s*\+[^;,?:{}\[\]]*\+\s*$/.test(gap) && !/=>/.test(gap)) last.text += '{…}' + text;
     else if (last && /^\s*\+\s*$/.test(gap)) last.text += text;
     else out.push(last = { text, line: src.slice(0, m.index).split('\n').length });
     end = re.lastIndex;
+    if (/^\s*\+\s*[\w.]+(\(\))?(\.\w+)*\s*(\+\s*(\(|$)|[;,)\]}]|$)/m.test(src.slice(end, end + 80).split('\n')[0]) && !/^\s*\+[^+]*\+\s*['"]/.test(src.slice(end, end + 200))) last.text += '{…}';
   }
   return out;
 }
@@ -40,7 +43,7 @@ function strings(src) {
 const dialogs = read('dialogs.md').trimEnd(), known = norm(dialogs), out = [
   '# Kerimäki Noir: pelin kaikki tekstit', '',
   'Luotu skriptillä `tools/all-texts.js`. Osa 1 on dialogit tilanteittain, osa 2 kaikki muut tekstit.',
-  '`{…}` on kohta, johon peli lisää luvun tai nimen. Sulkeissa oleva `tiedosto:rivi` kertoo, missä teksti on koodissa.', '',
+  '`{…}` on kohta, johon peli lisää luvun tai nimen. Lopussa oleva `tiedosto:rivi` ei ole osa tekstiä: se kertoo, missä teksti on koodissa.', '',
   'Kieli: kylän väki puhuu kevyttä itämurretta (mie, sie, ku, ei oo), mutta **Pappi, Ijäs, Helmi ja Taisto puhuvat kirjakieltä**. Kertojan tekstit ovat kirjakieltä.', '',
   '# Osa 1: dialogit', '', dialogs.split('\n').slice(1).join('\n').trim(), '', '# Osa 2: muut tekstit', ''];
 
@@ -54,7 +57,7 @@ files.forEach((f) => {
   items.forEach(({ text, line }) => {
     const t = plain(text);
     if (!t || !isText(t) || seen.has(t) || (t.length > 14 && known.includes(t))) return;
-    seen.add(t); rows.push('- ' + t + ' (`' + f + ':' + line + '`)');
+    seen.add(t); rows.push('- ' + t + ' — `' + f + ':' + line + '`');
   });
   if (!rows.length) return;
   n += rows.length;

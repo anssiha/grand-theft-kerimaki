@@ -32,7 +32,7 @@ GTK.extras = (function () {
   // ---- Achievements ---------------------------------------------------------
   const wakeKinds = () => Object.keys(g.stats.wakeSpots || {}).length;
   const achievements = [
-    { id: 'haisu',    name: 'Jokiuimari',           desc: 'Uida Jouhenjoessa ja ala haista.',      test: () => g.smelly },
+    { id: 'haisu',    name: 'Jokiuimari',           desc: 'Ui Jouhenjoessa ja ala haista.',      test: () => g.smelly },
     { id: 'puhdas',   name: 'Puhdas omatunto',      desc: 'Peseydy Kirkkorannassa.',               test: () => g.stats.washed > 0 },
     { id: 'jänis',    name: 'Jäniksen painajainen', desc: 'Säikäytä 15 jänistä.',                  test: () => g.stats.scared >= 15 },
     { id: 'jänis2',   name: 'Valitettava tapaus',   desc: 'Aja jäniksen yli.',                     test: () => g.stats.roadkill > 0 },
@@ -43,7 +43,7 @@ GTK.extras = (function () {
     { id: 'pokkariystava', name: 'Pokkarin kaveri',   desc: 'Pokkari antaa sinulle ystävän piikin.',  test: () => g.q.pokkari >= 3 },
     { id: 'kana',     name: 'Kanankuiskaaja',       desc: 'Saa Maija-kana kiinni kävelemällä.',    test: () => g.q.kana >= 3 },
     { id: 'tynnyri',  name: 'Tynnyrimies',          desc: 'Kanna Pesosen kolme tynnyriä.',         test: () => g.q.tynnyri >= 2 },
-    { id: 'sormus',   name: 'Sormusten herra',      desc: 'Onki Hillan sormus.',                   test: () => g.q.sormus >= 3 },
+    { id: 'sormus',   name: 'Sormusten herra',      desc: 'Ongi Hillan sormus.',                   test: () => g.q.sormus >= 3 },
     { id: 'yökukkuja', name: 'Yökukkuja',           desc: 'Puhu kaikille kolmelle yöhahmolle.',    test: () => g.flags.nightFolk && Object.keys(g.flags.nightFolk).length >= 3 },
     { id: 'kolhi5',   name: 'Kyläkolhija',          desc: 'Kolhi 5 kyläläistä.',                   test: () => g.stats.hits >= 5 },
     { id: 'heräsit3', name: 'Maailmanmatkaaja',     desc: 'Herää kolmesta eri paikasta.',          test: () => wakeKinds() >= 3 },

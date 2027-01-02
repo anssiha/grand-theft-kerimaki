@@ -563,7 +563,7 @@ GTK.dialogue = {
         { label: 'Madot (3 kpl)', type: 'mato' },
         { label: 'Puruvesi (päivän lehti)', type: 'lehti' },
       ];
-      if (g.q.opa === 1) items.push({ label: 'Munat (3 kpl)', type: 'munat' });
+      if (g.q.opa === 1) items.push({ label: 'Kananmunat (6 kpl)', type: 'munat' });
       const small = [
         'Päivää. Tai iltaa. Ostamaanko vai kattomaan, miten kallista kaikki on?',
         'Älä koske pakastealtaaseen. Siellä on Pokkarin salanen varasto.',
@@ -599,7 +599,7 @@ GTK.dialogue = {
         { label: 'Oisko olutta?', ask: true, lines: [pick(npc, 'olut', ['Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.', 'Nakkivettä. Just niin. Ota tuosta.'])], after() { g.give('olut'); } },
         story
           ? { label: 'Kävinkö mie täällä aamulla?', ask: true, lines: spec.lines.concat(GTK.mood.golden(g) ? spec.golden : []), after() { asked = true; } }
-          : { label: 'Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?', ask: true, lines: [rumour] },
+          : { label: 'Ootko kuullu mitään, mitä Ramille on tapahtunu?', ask: true, lines: [rumour] },
         { label: 'Ei muuta, kiitos.', lines: ['Moikka. Jos näät jossain sinappia, tuo tänne.'] },
       ];
       return {
@@ -616,7 +616,7 @@ GTK.dialogue = {
         npc.flags.met = true;
         return {
           lines: [
-            'Terve! Mie johan Kerimäen Hiihtoseuraa. Tuo urheilukenttä on talvella meijän latu.',
+            'Terve! Mie johdan Kerimäen Hiihtoseuraa. Tuo urheilukenttä on talvella meijän latu.',
             'Viimeks hiihettiin 2007. Silloin satoi lunta kolme tuntia, ja mie pidin puheen.',
             'Jäsenmaksu on kakskymppiä. Sulle ilmanen, mutta älä huutele.',
           ],
@@ -922,6 +922,11 @@ GTK.dialogue = {
           },
         };
       }
+      // Looking for the oars without the tape: a nudge back to the package.
+      if (g.flags.pubPass && g.q.vene === 1 && !g.q.veneAirot && !npc.flags.oarHint) {
+        npc.flags.oarHint = true;
+        return { lines: [{ who: 'Sinä', text: 'Ootko nähny airoja?' }, 'Airot? Ne on mulla tallessa, ettet soutas taas ittees naapurikuntaan. Tuo ensin se paketti perille, nii katotaan.'] };
+      }
       if (g.flags.pubPass) {
         return smallTalk([g.flags.knowsSecret
           ? 'Sisään vaan. Ja jos sanot sanaakaan Autiotalosta, mie... mie lopetan portsarina.'
@@ -1115,7 +1120,9 @@ GTK.dialogue = {
         ananas: 'Pesonen katsoo muualle.',
         polkka: 'Kukaan ei ehdi tanssia sitä loppuun.',
       };
-      return { lines: ['Jukeboksi. Maksu MobilePayllä. Tämäkään ei tarkista.'], after() {
+      const on = A.TRACKS[A.playing()];
+      return { lines: [on ? 'Jukeboksi soittaa: "' + on.name + '". Joku on maksanut tästä markan. Toivottavasti se oli vitsi.'
+        : 'Jukeboksi. Maksu MobilePayllä. Tämäkään ei tarkista.'], after() {
         g.openMenu({
           title: 'Mitä soitetaan?',
           options: A.JUKEBOX.map((id) => ({ label: A.TRACKS[id].name, note: A.playing() === id ? 'soi nyt' : undefined })).concat([{ label: 'Ei mitään' }]),

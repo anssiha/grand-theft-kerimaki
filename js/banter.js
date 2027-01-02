@@ -154,6 +154,7 @@ GTK.banter = (function () {
       'Lapset jättää purkkaa pulpetin alle. Mie oon pyytäny sinne kameraa. Ijäs sano, että purkka kyllä pysyy siinä ilmanki.',
       'Avaimia on 127. Mie tunnen jokaisen. Yksikään ei sovi mihinkään.',
       'Ijäs sano, että pitäis pitää lomaa. Mie sanoin, ettei mulla oo lomalla mitään tekemistä. Se ei vastannu.',
+      'Joka aamu vuodesta 1994. Välillä mietin, oonko mie pitäny lattian puhtaana vai lattia mut järjissäni. Ei oo kumpikaan onnistunu.',
       'Ne luulee, etten mie tiiä. Mie tiiän kaiken. Mie tyhjennän roskikset.',
     ],
     pappi: [
@@ -162,6 +163,7 @@ GTK.banter = (function () {
       'Minä julistan evankeliumia kolmelletuhannelle. Tuoleja siis. Ihmisiä tulee yleensä kuusi.',
       'Ehtoollisviiniä on kuulemma vähemmän kuin eilen. Tutkin asiaa. Tutkin sitä huolellisesti. Joka ilta.',
       'Anteeksi. Minä olin ajatuksissani. Siellä oli rauhallisempaa.',
+      'Synti on raskas taakka, mutta huonot kumisaappaat ovat raskaammat. ...Herran rauhaa.',
       'Sunnuntaina on messu. Tule. Vaatteet päällä.',
     ],
     raili: [
@@ -201,7 +203,7 @@ GTK.banter = (function () {
       'Mie luen paljon. Kirjastosta. En mie palauta niitä. Kukaan ei oo kysyny.',
       'Aaro on istunu tuossa niin kauan, että se on kiinteistöverossa.',
       'Jos Rymy haukkuu, sie oot juonu tarpeeks. Jos sie haukut takasin, mie soitan taksin.',
-      'Ootko nähny miehiä, jotka ossaa ostaa kukkia? En mieki.',
+      'Ootko nähny miehiä, jotka ossaa ostaa kukkia? En miekään.',
     ],
     rami: [
       'Hauki tietää musta nyt kaiken. Kaiken.',
@@ -275,6 +277,7 @@ GTK.banter = (function () {
       'Mie oon ollu tässä kassalla 19 vuotta. Mie tunnen jokaisen kylän ostoskorin. Sun kori on surullinen.',
       'Pesonen ostaa joka aamu tupakkaa. Ei se polta. Se vaan ostaa.',
       'Ihmiset ostaa olutta ku leipää. Ja leipää ku se ois jotain erikoista.',
+      'Tavaraa on, ja ku ei oo, nii ei sitä kukaan ossaa kaivatakaan. Paitsi sie. Sie ossaat kaivata kaikkea, mikä ei oo hyllyssä.',
       'Älä juo sitä tässä. Tai juo, mutta älä kato mua silmiin.',
     ],
     tuula: [

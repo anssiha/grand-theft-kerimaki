@@ -135,6 +135,12 @@ Ilpo: Ijäs sano, että pitäis pitää lomaa. Mie sanoin, ettei mulla oo lomall
 **Jutustelu**
 
 ```
+Ilpo: Joka aamu vuodesta 1994. Välillä mietin, oonko mie pitäny lattian puhtaana vai lattia mut järjissäni. Ei oo kumpikaan onnistunu.
+```
+
+**Jutustelu**
+
+```
 Ilpo: Ne luulee, etten mie tiiä. Mie tiiän kaiken. Mie tyhjennän roskikset.
 ```
 
@@ -165,6 +171,12 @@ Pappi:   [VALINTA]
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Pappi: Kolmetuhatta nelisataa istumapaikkaa. Viimeksi täällä oli väkeä yhtä paljon kuin sinulla on nyt järkeä päässä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Pappi: Minä olen harkinnut verhorenkaita. Ne ovat pyöreitä. Jumala katsoisi niitä pitkään.
 ```
 
@@ -177,19 +189,13 @@ Pappi: Hilla on jo pukeutunut. Hän kysyi, missä sulhanen on. Minä kysyin, mis
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pappi: Jos löydät Ramin, sano hänelle, että kaikki on anteeksi annettu. Sano se ennen kuin hän kuulee, mitä oikeasti tapahtui.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Pappi: Kirkko on auki. Ramilla on siihen kyllä 40 avainta, mutta ovi ei ole mennyt lukkoon vuosiin. Sormuksia meillä sen sijaan oli vain kaksi.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Pappi: Kolmetuhatta nelisataa istumapaikkaa. Viimeksi täällä oli väkeä yhtä paljon kuin sinulla on nyt järkeä päässä.
+Pappi: Jos löydät Ramin, sano hänelle, että kaikki on anteeksi annettu. Sano se ennen kuin hän kuulee, mitä oikeasti tapahtui.
 ```
 
 **Vihje: Sormuksia ei kuulu**
@@ -231,6 +237,12 @@ Pappi: Ehtoollisviiniä on kuulemma vähemmän kuin eilen. Tutkin asiaa. Tutkin 
 
 ```
 Pappi: Anteeksi. Minä olin ajatuksissani. Siellä oli rauhallisempaa.
+```
+
+**Jutustelu**
+
+```
+Pappi: Synti on raskas taakka, mutta huonot kumisaappaat ovat raskaammat. ...Herran rauhaa.
 ```
 
 **Jutustelu**
@@ -376,12 +388,6 @@ Häykkä: Ota marjaviiniä. Ite tehty. Poliisi kyllä tietää, mutta se on mun 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Häykkä: Ijäs ei oo se, mitä se luulee olevansa. Ei kukaan meistä. Hoh.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Häykkä: Pirkko ja Matti. Siitä ei sanota mitään. Hoh hoh. Siitä sanotaan kaikki.
 ```
 
@@ -394,7 +400,7 @@ Häykkä: Hoh! Pyörä tarttee öljyä. Ja mie tarttisin lisää viiniä.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Häykkä: Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen norsun, se on mun viinan syytä.
+Häykkä: Ijäs ei oo se, mitä se luulee olevansa. Ei kukaan meistä. Hoh.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -403,12 +409,24 @@ Häykkä: Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen nors
 Häykkä: Älä aja traktorilla mun yli. Viimeksi se oli Sepi. Se istuu yhä siinä jakkaralla.
 ```
 
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Häykkä: Jos näät norsun, se on viinan syytä. Jos näät vaaleanpunasen norsun, se on mun viinan syytä.
+```
+
 **Vihje: Vene sumussa**
 
 ```
 Sinä: Näitkö sie viime yönä mitään outoa?
 Häykkä: Hoh hoh! Mie näin, ku kaks miestä meni järvelle päin. Toisella oli pyyhe ja toisella täytetty hauki. Sitte sumussa meni soutuvene.
 Häykkä: En mie pysähtyny. Reitti oli kesken. Mutta mie muistan. Mie muistan aina. Hoh.
+```
+
+**Humalassa (1,8 ‰)**
+
+```
+Häykkä: Hoh, mie nään sut kahtena. Kumpi teistä maksaa?
 ```
 
 **Liian selvänä (alle 0,5 ‰)**
@@ -524,9 +542,9 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -539,38 +557,8 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Tuula: Päivää taas! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Tuula: No niin, mitäs tänään?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -585,22 +573,7 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Tuula: Sie tulit takasin. Nälkä vai asiaa?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -615,7 +588,52 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Tuula: Päivää taas! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Tuula: Sie tulit takasin. Nälkä vai asiaa?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Tuula: No niin, mitäs tänään?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -629,7 +647,7 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
   ▸ Sinä: "Kävinkö mie täällä aamulla?"  (jää valikkoon)
     Tuula: Kävit. Tulit yksin. Tilasit nakin ja kysyit sinappia.
     Tuula: Sinappi oli loppu. Mie sanoin. Sie sanoit "käyn hakemassa" ja lähdit. Jätit nakin tiskille.
@@ -646,8 +664,8 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -661,9 +679,24 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä paketti = 1**
+
+```
+Tuula: Päivää taas! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -677,22 +710,7 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä paketti = 1**
-
-```
-Tuula: Päivää taas! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -707,7 +725,7 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -722,7 +740,7 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -737,8 +755,8 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -752,7 +770,37 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä paketti = 2**
+
+```
+Tuula: Päivää! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä paketti = 2**
+
+```
+Tuula: Päivää taas! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -767,28 +815,13 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
 
-**Tehtävä paketti = 2**
-
-```
-Tuula: Päivää taas! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä paketti = 2**
+**Tehtävä paketti = 3**
 
 ```
 Tuula: No niin, mitäs tänään?
@@ -797,13 +830,43 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä paketti = 3**
+
+```
+Tuula: Sie tulit takasin. Nälkä vai asiaa?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
 
 **Tehtävä paketti = 3**
+
+```
+Tuula: Päivää taas! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä kaljaBase = 1**
 
 ```
 Tuula: Päivää! Mitä sais olla?
@@ -811,29 +874,14 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
 
-**Tehtävä paketti = 3**
-
-```
-Tuula: Sie tulit takasin. Nälkä vai asiaa?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä paketti = 3**
+**Tehtävä kaljaBase = 1**
 
 ```
 Tuula: No niin, mitäs tänään?
@@ -841,54 +889,9 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä paketti = 3**
-
-```
-Tuula: Sie tulit takasin. Nälkä vai asiaa?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä paketti = 3**
-
-```
-Tuula: Päivää taas! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä kaljaBase = 1**
-
-```
-Tuula: Sie tulit takasin. Nälkä vai asiaa?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -901,8 +904,8 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -917,8 +920,8 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -926,44 +929,14 @@ Tuula:   [VALINTA]
 **Tehtävä kaljaBase = 1**
 
 ```
-Tuula: Päivää taas! Mitä sais olla?
+Tuula: Sie tulit takasin. Nälkä vai asiaa?
 Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä kaljaBase = 2**
-
-```
-Tuula: Päivää! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä kaljaBase = 2**
-
-```
-Tuula: No niin, mitäs tänään?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -977,8 +950,8 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -992,7 +965,22 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä kaljaBase = 3**
+
+```
+Tuula: Sie tulit takasin. Nälkä vai asiaa?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
@@ -1006,9 +994,9 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -1022,13 +1010,58 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä fishN = 1**
+
+```
+Tuula: Päivää! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
 
-**Tehtävä kaljaBase = 3**
+**Tehtävä fishN = 1**
+
+```
+Tuula: No niin, mitäs tänään?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä fishN = 3**
+
+```
+Tuula: Päivää! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä fishN = 3**
 
 ```
 Tuula: Sie tulit takasin. Nälkä vai asiaa?
@@ -1037,28 +1070,13 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä fishN = 2**
-
-```
-Tuula: Päivää! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
 
-**Tehtävä fishVal = 3**
+**Tehtävä fishVal = 1**
 
 ```
 Tuula: Päivää taas! Mitä sais olla?
@@ -1067,38 +1085,53 @@ Tuula:   [VALINTA]
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä bait = 3**
-
-```
-Tuula: Päivää! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä tynnyriN = 2**
-
-```
-Tuula: Päivää! Mitä sais olla?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
     Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä fishVal = 1**
+
+```
+Tuula: Päivää taas! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä calls = 2**
+
+```
+Tuula: Päivää! Mitä sais olla?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Nakkivettä. Just niin. Ota tuosta.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
+  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
+    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
+```
+
+**Tehtävä calls = 2**
+
+```
+Tuula: Sie tulit takasin. Nälkä vai asiaa?
+Tuula:   [VALINTA]
+  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
+    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
+  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
+    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -1114,24 +1147,9 @@ Tuula:   [VALINTA]
   ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
     Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
   ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
-    Tuula: Ei mulla oo anniskelulupaa. Tää on siis nakkivettä. Kippis.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.
-  ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
-    Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
-```
-
-**Tehtävä murha = 1**
-
-```
-Tuula: Sie tulit takasin. Nälkä vai asiaa?
-Tuula:   [VALINTA]
-  ▸ Sinä: "Nakki, kiitos."  (jää valikkoon)
-    Tuula: Ole hyvä. Sinappi on loppu, ja ketsuppi on lapsille. Maksu MobilePayllä, heitä vaan.
-  ▸ Sinä: "Oisko olutta?"  (jää valikkoon)
     Tuula: Nakkivettä. Just niin. Ota tuosta.
-  ▸ Sinä: "Oletko kuullut mitään siitä, mitä Ramille on tapahtunut?"  (jää valikkoon)
-    Tuula: Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.
+  ▸ Sinä: "Ootko kuullu mitään, mitä Ramille on tapahtunu?"  (jää valikkoon)
+    Tuula: En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.
   ▸ Sinä: "Ei muuta, kiitos."  (jatkaa eteenpäin)
     Tuula: Moikka. Jos näät jossain sinappia, tuo tänne.
 ```
@@ -1171,7 +1189,7 @@ Tuula: Joku kysy kerran vegenakkia. Mie suljin luukun ja mietin elämääni.
 **Ensimmäinen kohtaaminen**
 
 ```
-Lasse: Terve! Mie johan Kerimäen Hiihtoseuraa. Tuo urheilukenttä on talvella meijän latu.
+Lasse: Terve! Mie johdan Kerimäen Hiihtoseuraa. Tuo urheilukenttä on talvella meijän latu.
 Lasse: Viimeks hiihettiin 2007. Silloin satoi lunta kolme tuntia, ja mie pidin puheen.
 Lasse: Jäsenmaksu on kakskymppiä. Sulle ilmanen, mutta älä huutele.
 ```
@@ -1179,13 +1197,13 @@ Lasse: Jäsenmaksu on kakskymppiä. Sulle ilmanen, mutta älä huutele.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Lasse: Hiihtäjä!
+Lasse: Taas sie. Hiihtoseura kiittää.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Lasse: Taas sie. Hiihtoseura kiittää.
+Lasse: Hiihtäjä!
 ```
 
 **Jutustelu**
@@ -1242,25 +1260,25 @@ Seppo: Hyvä torjunta alkaa jaloista. Huono ilta kans.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Seppo: Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Seppo: Verkko on aina samalla korkeudella. Myö ei olla.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Seppo: Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.
+Seppo: Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Seppo: Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.
+Seppo: Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Seppo: Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.
 ```
 
 ## Malinen (`malinen`)
@@ -1279,13 +1297,13 @@ Malinen: Kyytiin nousi yks mummo ja yks mäyräkoira. Ne osas käyttäytyä. Ty�
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Malinen: Eestä sisään, takaa ulos. Siinä on koko elämänohje.
+Malinen: Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Malinen: Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.
+Malinen: Eestä sisään, takaa ulos. Siinä on koko elämänohje.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1349,13 +1367,13 @@ Kauppinen: Suntio kanto pientä rasiaa. Kahella käellä. Hyvä ote, mutta olema
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Kauppinen: Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.
+Kauppinen: Lepo on osa treeniä. Sie oot siis treenannu kovaa.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Kauppinen: Ootko saanu protskut? Nakki on protskua. Melkein.
+Kauppinen: Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1373,7 +1391,7 @@ Kauppinen: Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Kauppinen: Lepo on osa treeniä. Sie oot siis treenannu kovaa.
+Kauppinen: Ootko saanu protskut? Nakki on protskua. Melkein.
 ```
 
 **Vihje: Hyvä nostotekniikka**
@@ -1413,13 +1431,13 @@ Aune: Päivää. Mie käyn kaupassa. En mie mitään osta. Mie vaan käyn.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aune: Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.
+Aune: Ootko menossa sisään? Tuo mulle maitoa.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aune: Ootko menossa sisään? Tuo mulle maitoa.
+Aune: Mie kävin jo. Kohta mie käyn uuestaan.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1431,7 +1449,7 @@ Aune: Onneks en tarvinnu mitään. Paitsi maitoa. Se unohtu.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aune: Mie kävin jo. Kohta mie käyn uuestaan.
+Aune: Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.
 ```
 
 ## Tapio (`tapio`)
@@ -1445,12 +1463,6 @@ Tapio: Mie etin sitä museon haukea. Palkkiota ei oo luvattu, mutta mie elän to
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapio: Näkykö evää?
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Tapio: Päivällä ne piilottelee. Ihan varmasti.
 ```
 
@@ -1458,6 +1470,12 @@ Tapio: Päivällä ne piilottelee. Ihan varmasti.
 
 ```
 Tapio: Jos näet suomuja, ilmota.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Tapio: Näkykö evää?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1478,7 +1496,7 @@ Opa: Joo, vähäsen mie oon velkaa kalasta. Mutta kala on jo syöty. Velka on...
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Opa: Jos kuulet jonku kyselevän rahaa, en mie oo täällä.
+Opa: Hyvää oli. Maksan sitte ku se kasvaa takasin.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1490,14 +1508,7 @@ Opa: Mun auto on ku lapsi, joka ei koskaan puhu takasin.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Opa: Hyvää oli. Maksan sitte ku se kasvaa takasin.
-```
-
-**Tehtävä opaHits = 1**
-
-```
-Opa: Mitä ihmettä?! Munaa! Koko kylki on keltaisena!
-Opa: Keltuainen syövyttää pellin! Kuka tekee tämmöstä vuoden -91 Saabille?
+Opa: Jos kuulet jonku kyselevän rahaa, en mie oo täällä.
 ```
 
 **Tehtävä opaHits = 1**
@@ -1517,6 +1528,13 @@ Opa: Mie epäilen kanaa. Tai naapuria. Tai kanan naapuria.
 **Tehtävä opaHits = 1**
 
 ```
+Opa: Mun Saabin katolla on muna! Ei se sinne ite kiivenny!
+Opa: Mie soitin Jarille. Jari kysy, onko se paistettu vai keitetty.
+```
+
+**Tehtävä opaHits = 2**
+
+```
 Opa: Mitä ihmettä?! Munaa! Koko kylki on keltaisena!
 Opa: Keltuainen syövyttää pellin! Kuka tekee tämmöstä vuoden -91 Saabille?
 ```
@@ -1531,15 +1549,15 @@ Opa: Sie et varmaan oo nähny ketään? Joku pitkä tai lyhyt tai... joku? Kana?
 **Tehtävä opaHits = 3**
 
 ```
-Opa: Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!
-Opa: Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.
+Opa: Mun auto on täynnä munaa! MUNAA! Kuka heittää munia autoon?!
+Opa: Sie et varmaan oo nähny ketään? Joku pitkä tai lyhyt tai... joku? Kana?
 ```
 
 **Tehtävä opaHits = 3**
 
 ```
-Opa: Mun auto on täynnä munaa! MUNAA! Kuka heittää munia autoon?!
-Opa: Sie et varmaan oo nähny ketään? Joku pitkä tai lyhyt tai... joku? Kana?
+Opa: Keltuaisesta on tullu ruostetta. Mun Saab tuoksuu ku aamiainen!
+Opa: Kuka sen on tehny? Mie kysyn joka ikiseltä. Sie oot seuraava.
 ```
 
 **Jutustelu**
@@ -1723,25 +1741,25 @@ Tapani: Älä heitä liian lujaa. Kalat säikkyy ihmisen sydämenlyöntejä.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapani: Yöllä järvi on ihan eri paikka. Se kertoo asioita.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Tapani: Kolmekymmentä vuotta tässä. Saalis: yks saapas ja elämänviisaus.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Tapani: Hss. Koho liikku. Ei, se oli tuuli.
+Tapani: Yöllä järvi on ihan eri paikka. Se kertoo asioita.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Tapani: Päivällä mie nukun. Kalat ei.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Tapani: Hss. Koho liikku. Ei, se oli tuuli.
 ```
 
 **Ohi kulkiessa**
@@ -1774,13 +1792,13 @@ Raija: Näin viime yönä kaks miestä kävelevän rantaan päin. Toisella oli p
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Raija: Kuu on tänään liian iso. Se kattoo mua.
+Raija: Yöllä kylä on hiljaa. Silloin se ei valehtele.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Raija: Yöllä kylä on hiljaa. Silloin se ei valehtele.
+Raija: Kuu on tänään liian iso. Se kattoo mua.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -1877,6 +1895,18 @@ Hilla: Mene ettimään Rami. Mie seison tässä, koska tää mekko ei taivu istu
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Hilla: Väittävät että häät on elämän onnellisin päivä. Propagandaa.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hilla: Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Hilla: En mie tiiä, onko mulla kylmät jalat vai kylmät kengät.
 ```
 
@@ -1890,18 +1920,6 @@ Hilla: Mummo kysy, voijaanko vihkiä Nakkikioskilla. Mie harkitsin. Mie harkitsi
 
 ```
 Hilla: Maailman suurin puukirkko, ja mie seison pihalla.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hilla: Väittävät että häät on elämän onnellisin päivä. Propagandaa.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hilla: Löysitkö Ramin? Et. No mitä sie sitte tässä seisot?
 ```
 
 **Ohi kulkiessa**
@@ -2337,7 +2355,7 @@ Jorma: Mie pelaan korttia itteeni vastaan. Voitan aina. Häviän aina. Tasapeli 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Jorma: Mie nään mun ilmeestä, että mulla on kuningas.
+Jorma: Sekotus on tärkein vaihe.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2349,31 +2367,31 @@ Jorma: Pahus. Hävisin taas ittelleni.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Jorma: Kukaan ei huijaa, ku on yksin. Paitsi mie.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Jorma: Sekotus on tärkein vaihe.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Jorma: Hmm. Ässä.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Jorma: Hiljaa. Vastustaja miettii.
+Jorma: Tää on sentään pelkkää urheilua.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Jorma: Tää on sentään pelkkää urheilua.
+Jorma: Mie nään mun ilmeestä, että mulla on kuningas.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Jorma: Kukaan ei huijaa, ku on yksin. Paitsi mie.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Jorma: Hiljaa. Vastustaja miettii.
 ```
 
 ## Marketta (`marketta`)
@@ -2387,13 +2405,7 @@ Marketta: Mie käyn täällä joka päivä neljältä terapiassa. Pesonen ei vaa
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Marketta: Yks pieni vielä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Marketta: Tänään on ollu vaikee päivä. No ei oikeesti, mutta siltä tuntuu.
+Marketta: Pesonen nyökkää aina oikeessa kohassa. Siitä mie maksan.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2405,7 +2417,13 @@ Marketta: Pesonen, sie oot ihmisen paras ystävä.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Marketta: Pesonen nyökkää aina oikeessa kohassa. Siitä mie maksan.
+Marketta: Tänään on ollu vaikee päivä. No ei oikeesti, mutta siltä tuntuu.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Marketta: Yks pieni vielä.
 ```
 
 ## Ridge (`ridge`)
@@ -2422,20 +2440,39 @@ Brooke: Se TUNTU vuodelta, Ridge.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Ridge: Kato mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.
-Brooke: Mie en voi, Ridge.
-Ridge: Et voi kattoa vai et voi sanoa?
-Brooke: Mulla on suu täynnä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Brooke: Kuka tuo on?
 Ridge: Se on se bestman.
 Brooke: Onko se sun veli?
 Ridge: Kaikki ei oo mun veljiä, Brooke.
 Brooke: Niin sie sanoit viimeksiki.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Brooke: Kerro sille, Ridge. Kerro se suntiosta.
+Ridge: Se istu tuossa eilen ja...
+Brooke: ...heilutti sormusrasiaa ja...
+Ridge: ...mie olin kertomassa, Brooke.
+Brooke: Sie kerrot aina liian hitaasti.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
+Brooke: Se oli pesukoneen korjaaja, Ridge.
+Ridge: Ja korjasko se?
+Brooke: Ei. Siinä se tragedia onkin.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Ridge: Brooke, mie oon ollu tässä baarissa koko ikäni.
+Brooke: Mie tiiän, Ridge. Ja sie oot yhä yhtä komee ku vuonna -94.
+Ridge: Mutta ne kaks miestä eilen illalla... se pitempi pisti sormusrasian taskuun ja sano, ettei mikään voi mennä pieleen.
+Brooke: Mie kuulin saman. Sydäntä särki. Pesonen, yks lisää.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2451,29 +2488,10 @@ Brooke: Aamusta asti.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Ridge: Brooke, mie oon ollu tässä baarissa koko ikäni.
-Brooke: Mie tiiän, Ridge. Ja sie oot yhä yhtä komee ku vuonna -94.
-Ridge: Mutta ne kaks miestä eilen illalla... se pitempi pisti sormusrasian taskuun ja sano, ettei mikään voi mennä pieleen.
-Brooke: Mie kuulin saman. Sydäntä särki. Pesonen, yks lisää.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
-Brooke: Se oli pesukoneen korjaaja, Ridge.
-Ridge: Ja korjasko se?
-Brooke: Ei. Siinä se tragedia onkin.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Brooke: Kerro sille, Ridge. Kerro se suntiosta.
-Ridge: Se istu tuossa eilen ja...
-Brooke: ...heilutti sormusrasiaa ja...
-Ridge: ...mie olin kertomassa, Brooke.
-Brooke: Sie kerrot aina liian hitaasti.
+Ridge: Kato mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.
+Brooke: Mie en voi, Ridge.
+Ridge: Et voi kattoa vai et voi sanoa?
+Brooke: Mulla on suu täynnä.
 ```
 
 **Ohi kulkiessa**
@@ -2499,16 +2517,6 @@ Ridge: Kenen tuoppi tää on, Brooke?
 **Ensimmäinen kohtaaminen**
 
 ```
-Brooke: Kerro sille, Ridge. Kerro se suntiosta.
-Ridge: Se istu tuossa eilen ja...
-Brooke: ...heilutti sormusrasiaa ja...
-Ridge: ...mie olin kertomassa, Brooke.
-Brooke: Sie kerrot aina liian hitaasti.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Ridge: Kato mua silmiin ja sano, ettet syöny sitä viimestä lihapiirakkaa.
 Brooke: Mie en voi, Ridge.
 Ridge: Et voi kattoa vai et voi sanoa?
@@ -2527,10 +2535,21 @@ Brooke: Mie kuulin saman. Sydäntä särki. Pesonen, yks lisää.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
-Brooke: Se oli pesukoneen korjaaja, Ridge.
-Ridge: Ja korjasko se?
-Brooke: Ei. Siinä se tragedia onkin.
+Brooke: Kerro sille, Ridge. Kerro se suntiosta.
+Ridge: Se istu tuossa eilen ja...
+Brooke: ...heilutti sormusrasiaa ja...
+Ridge: ...mie olin kertomassa, Brooke.
+Brooke: Sie kerrot aina liian hitaasti.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Brooke: Kuka tuo on?
+Ridge: Se on se bestman.
+Brooke: Onko se sun veli?
+Ridge: Kaikki ei oo mun veljiä, Brooke.
+Brooke: Niin sie sanoit viimeksiki.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2546,11 +2565,10 @@ Brooke: Aamusta asti.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Brooke: Kuka tuo on?
-Ridge: Se on se bestman.
-Brooke: Onko se sun veli?
-Ridge: Kaikki ei oo mun veljiä, Brooke.
-Brooke: Niin sie sanoit viimeksiki.
+Ridge: Mie näin sut eilen, Brooke. Sen toisen kanssa.
+Brooke: Se oli pesukoneen korjaaja, Ridge.
+Ridge: Ja korjasko se?
+Brooke: Ei. Siinä se tragedia onkin.
 ```
 
 **Ohi kulkiessa**
@@ -2582,25 +2600,25 @@ Veijo: Mie ootan biljardivuoroa. Erkko pelaa yksin. Se on pelannu samaa peliä k
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Veijo: Mie oon ylpee oottaja.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Veijo: Seuraava vuoro. Tai ylihuomenna.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Veijo: Erkko, sie et voi pelata mustalla ja valkosella.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Veijo: Mie oon ylpee oottaja.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Veijo: Keppi on jo lämmin.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Veijo: Seuraava vuoro. Tai ylihuomenna.
 ```
 
 ## Aino (`aino`)
@@ -2614,13 +2632,7 @@ Aino: Mie oon kyläkirjailija. Kirjotan kirjaa kylän asukkaista. Sie oot luku s
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aino: Hmm. Hyvä repliikki. Kirjotan sen muistiin.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Aino: Luku kaheksan alkaa olla valmis.
+Aino: Älä liiku, mie luonnostelen sua.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2632,7 +2644,13 @@ Aino: Tää menee kirjaan.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Aino: Älä liiku, mie luonnostelen sua.
+Aino: Luku kaheksan alkaa olla valmis.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Aino: Hmm. Hyvä repliikki. Kirjotan sen muistiin.
 ```
 
 ## Pirkko (`pirkko`)
@@ -2683,7 +2701,7 @@ Pirkko: Jos Rymy haukkuu, sie oot juonu tarpeeks. Jos sie haukut takasin, mie so
 **Jutustelu**
 
 ```
-Pirkko: Ootko nähny miehiä, jotka ossaa ostaa kukkia? En mieki.
+Pirkko: Ootko nähny miehiä, jotka ossaa ostaa kukkia? En miekään.
 ```
 
 ## Viina-Aaro (`aaro`)
@@ -2799,6 +2817,30 @@ Toivo: Mie oon koiran vartija. Koira on täytetty. Se ei karkaa. Mutta mie varti
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Toivo: Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Toivo: Paikka, Rymy. Hyvä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Toivo: Kerran se haukku. Tai sitte se olin mie.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Toivo: Se on pysyny paikallaan koko päivän. Hyvä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Toivo: Hyvä poika. Ei, ei sie. Koira.
 ```
 
@@ -2811,31 +2853,7 @@ Toivo: Rymy ei syö mitään. Siks se on nii pitkäikänen.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Toivo: Kerran se haukku. Tai sitte se olin mie.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Toivo: Paikka, Rymy. Hyvä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Toivo: Se on pysyny paikallaan koko päivän. Hyvä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Toivo: Älä silitä vastakarvaan.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Toivo: Kermakannu, kiitos. Ei, vitsi. Pieni kuppi.
 ```
 
 ## Hilkka (`hilkka`)
@@ -2849,25 +2867,25 @@ Hilkka: Mie tulen tänne joka pyhä. En juomaan. Kuuntelemaan. Täällä kuulee 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Hilkka: Kerro sitte ku jotain oikeesti tapahtuu.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Hilkka: Se Pokkarin kasetti... no, ei mitään.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Hilkka: Hiljaa. Kuuntelen.
+Hilkka: Kerro sitte ku jotain oikeesti tapahtuu.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
 Hilkka: Hyvä juoru ei vanhene.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hilkka: Hiljaa. Kuuntelen.
 ```
 
 ## Osmo (`osmo`)
@@ -2881,13 +2899,31 @@ Osmo: Istun tässä ku tuolit on ilmasia. Kaljasta pitäis heittää MobilePay, 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Osmo: Joku pyöräilee ulkona. Häiritsevää.
+Osmo: Tää on paras kohta. Mie oon kokeillu muutki.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Osmo: Tää on paras kohta. Mie oon kokeillu muutki.
+Osmo: Seisominen on nuorten hommaa.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Osmo: Tää tuoli ei petä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Osmo: Ei kukaan nouse ylös ilman syytä.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Osmo: Joku pyöräilee ulkona. Häiritsevää.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2902,24 +2938,6 @@ Osmo: Istua on hienoa.
 Osmo: Mie nousin viimeks tiistaina.
 ```
 
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Osmo: Tää tuoli ei petä.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Osmo: Seisominen on nuorten hommaa.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Osmo: Ei kukaan nouse ylös ilman syytä.
-```
-
 ## Hillan mummo (`mummo`)
 
 **Ensimmäinen kohtaaminen**
@@ -2927,6 +2945,30 @@ Osmo: Ei kukaan nouse ylös ilman syytä.
 ```
 Hillan mummo: Päivää. Mie tulin kuudelta, että saan hyvän paikan. Kolmetuhatta paikkaa. Tää on hyvä.
 Hillan mummo: Sie oot se bestman. Mie sanoin Hillalle, että ota joku muu.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Mie ehotin Nakkikioskia. Siellä on katos.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Omissa häissä mie en myöhästyny.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Onko tää vitsi? Saa sanoa. Mie osaan nauraa.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
+Hillan mummo: Mulla on eväät. Häät voi mennä vaikka yöhön.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -2944,31 +2986,7 @@ Hillan mummo: Piirakkaa? En anna. Häihin.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Hillan mummo: Mulla on eväät. Häät voi mennä vaikka yöhön.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
 Hillan mummo: Mie istun tässä, kunnes joku vihitään.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hillan mummo: Omissa häissä mie en myöhästyny.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hillan mummo: Mie ehotin Nakkikioskia. Siellä on katos.
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Hillan mummo: Onko tää vitsi? Saa sanoa. Mie osaan nauraa.
 ```
 
 ## Ijäs (`ijas`)
@@ -3177,6 +3195,12 @@ Sirkka: Ihmiset ostaa olutta ku leipää. Ja leipää ku se ois jotain erikoista
 **Jutustelu**
 
 ```
+Sirkka: Tavaraa on, ja ku ei oo, nii ei sitä kukaan ossaa kaivatakaan. Paitsi sie. Sie ossaat kaivata kaikkea, mikä ei oo hyllyssä.
+```
+
+**Jutustelu**
+
+```
 Sirkka: Älä juo sitä tässä. Tai juo, mutta älä kato mua silmiin.
 ```
 
@@ -3211,13 +3235,13 @@ Mauno: Täällä on rauhallista. Se on mun ansiota. Mie en tee mitään, ja se t
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Mauno: Jos Häykkä kysyy, en mie oo nähny mitään.
+Mauno: Putka on tyhjä. Haluutko vuokrata?
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Mauno: Putka on tyhjä. Haluutko vuokrata?
+Mauno: Jos Häykkä kysyy, en mie oo nähny mitään.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3310,13 +3334,13 @@ Helmi: Kaikki paikat on varattu. Paitsi sänky kolme. Se on varattu sinulle, kos
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Helmi: Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.
+Helmi: Lääkäri on lounaalla. Hän on ollut lounaalla vuodesta 2009. Hän syö hitaasti.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Helmi: Lääkäri on lounaalla. Hän on ollut lounaalla vuodesta 2009. Hän syö hitaasti.
+Helmi: Hyvää päivää. Onko tulossa ruumiinosa vai pelkkä sielu? Sieluille ei ole vastaanottoa.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3373,13 +3397,13 @@ Irmeli: Ramia en oo nähny. Kysy Kerihovista, siellä ne aina alottaa.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Irmeli: Se on uunissa!
+Irmeli: Sirkka! Hiljempaa!
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Irmeli: Kaupan puolella sie maksat kaljasta. Täällä sie maksat tuolista.
+Irmeli: Ku Sirkka pudottaa purkin, niin meillä tärisee lasit.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3391,19 +3415,19 @@ Irmeli: Täällä ei tapella. Täällä ollaan hiljaa vihasia.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
+Irmeli: Pöytä on vapaa. Kaikki on.
+```
+
+**Myöhemmät kerrat (satunnaiset repliikit)**
+
+```
 Irmeli: Kerihovissa on tikkataulu. Meillä on servetit.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Irmeli: Sirkka! Hiljempaa!
-```
-
-**Myöhemmät kerrat (satunnaiset repliikit)**
-
-```
-Irmeli: Pöytä on vapaa. Kaikki on.
+Irmeli: Se on uunissa!
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3415,7 +3439,7 @@ Irmeli: Sinappi on loppu. Koko kylästä. Mie en kysy, miksi.
 **Myöhemmät kerrat (satunnaiset repliikit)**
 
 ```
-Irmeli: Ku Sirkka pudottaa purkin, niin meillä tärisee lasit.
+Irmeli: Kaupan puolella sie maksat kaljasta. Täällä sie maksat tuolista.
 ```
 
 **Myöhemmät kerrat (satunnaiset repliikit)**
@@ -3483,12 +3507,12 @@ Sinä: Tanko ei liiku. Otsasuoni liikkuu. Päätät, että tämä oli lämmittel
 ### kori
 
 ```
-Sinä: Heität pallon selkä koriin päin.
-Sinä: Se menee sisään. Kukaan ei nähnyt. Tietenkään.
+Sinä: Heität. Pallo käy renkaassa, puolapuissa ja omassa otsassasi, tässä järjestyksessä.
 ```
 
 ```
-Sinä: Heität. Pallo käy renkaassa, puolapuissa ja omassa otsassasi, tässä järjestyksessä.
+Sinä: Heität pallon selkä koriin päin.
+Sinä: Se menee sisään. Kukaan ei nähnyt. Tietenkään.
 ```
 
 ### pajatso
@@ -3523,11 +3547,11 @@ Sinä: Koiran kaulassa roikkuu kyltti: "ÄLÄ ANNA KALJAA". Joku on antanut. Sen
 ```
 
 ```
-Sinä: Wanha koira. Täytetty vuonna 1987. Se oli pubin ensimmäinen asiakas.
+Sinä: Täytetty koira katsoo sinua. Sillä on parempi ilme kuin useimmilla asiakkailla.
 ```
 
 ```
-Sinä: Täytetty koira katsoo sinua. Sillä on parempi ilme kuin useimmilla asiakkailla.
+Sinä: Wanha koira. Täytetty vuonna 1987. Se oli pubin ensimmäinen asiakas.
 ```
 
 ### kello

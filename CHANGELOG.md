@@ -321,3 +321,7 @@
 ## Phase 53: text corrections
 - Corrections from the author's dialogue file: less repetition and better sentences for Reijo, Ilpo, the vicar, Raili, Matti, Pokkari, Kosti, Opa, Taisto and the witnesses, Seppo, Malinen, Kauppinen, Häykkä and the things in the changing room. Lines from the older plot (church keys, the locked church, the bathtub) were fitted to the current one or left out.
 - The notice board at the police station is now about Rami.
+
+## Phase 54: more text corrections
+- Spelling and grammar from the author's second list, and new lines for Ilpo, the vicar, Sirkka and the jukebox. Pokkari hints at the package if you ask for the oars too early.
+- A box of eggs from the shop holds six, like Kosti's.

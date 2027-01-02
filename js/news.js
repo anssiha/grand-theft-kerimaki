@@ -78,12 +78,12 @@ GTK.news = (function () {
 
   // pri: higher wins the headline. text(g) returns [headline, body]
   const paperRules = [
-    { pri: 101, when: (g) => g.day === 1 && GTK.clues.count(g) === 0 && !g.flags.dressed, t: () => ['KRIISI KERIMÄELLÄ! SUNTIO RAMI KATEISSA', 'Maailman suurin puukirkko on auki, mutta häitä ei kuulu. Bestmania ei ole tavoitettu kommentoimaan. Morsian Hilla "ei ole huolissaan". Silminnäkijöiden mukaan hän on.'] },
+    { pri: 101, when: (g) => g.day === 1 && GTK.clues.count(g) === 0 && !g.flags.dressed, t: () => ['KRIISI KERIMÄELLÄ! SUNTIO RAMI KATEISSA', 'Maailman suurin puukirkko on auki, mutta häitä ei kuulu. Bestmania ei ole tavoitettu kommentoimaan. Morsian Hilla kertoo, ettei hän ole huolissaan. Kukaan ei usko häntä.'] },
     { pri: 100, when: (g) => GTK.clues.knowsRami(g), t: () => ['RAMI LÖYTYY? SAARELTA KUULUU HUUTOA', 'Silminnäkijät kertovat soutuveneestä, hauesta ja pyyhkeestä. Poliisi ei kommentoi, koska ei tiedä.'] },
     { pri: 88, when: (g) => (g.flags.blackouts || 0) > was(g, 'blackouts'), t: () => ['SÄHKÖT KATKESIVAT: KYLÄ PIMEÄNÄ ILLAN AJAN', 'Sähköyhtiö syyttää oravaa. Orava ei kommentoi. Pesonen sanoo, että olut oli joka tapauksessa lämmintä.'] },
     { pri: 90, when: (g) => (g.flags.crashed || 0) > was(g, 'crashed'), t: () => ['MOPOLLA SEINÄÄN: "SE OLI SEINÄN VIKA"', 'Terveyskeskus on tottunut. Helmi pyytää kuljettajia ottamaan huomioon, että seinät eivät väisty.'] },
     { pri: 85, when: (g) => (g.flags.jailed || 0) > was(g, 'jailed'), t: () => ['PUTKA TÄYNNÄ: YKSI VIERAS', 'Mauno kertoo, että yö oli rauhallinen. Vieras nukkui, Mauno nukkui. Selli oli taas auki, kuten aina.'] },
-    { pri: 80, when: (g) => delta(g, 'roadkill') > 0, t: (g) => ['SURUUUTISIA JÄNISKUNNALLE', 'Kerimäen jänisyhdistys pitää vainajan muistoa hiljaa. Auto oli tuntematon' + (g.q.opa >= 1 ? ', mutta ei Opan' : '') + '. Silminnäkijät puhuvat "hyvin nopeasta aamusta".'] },
+    { pri: 80, when: (g) => delta(g, 'roadkill') > 0, t: (g) => ['SURU-UUTISIA JÄNISKUNNALLE', 'Kerimäen jänisyhdistys pitää vainajan muistoa hiljaa. Auto oli tuntematon' + (g.q.opa >= 1 ? ', mutta ei Opan' : '') + '. Silminnäkijät puhuvat "hyvin nopeasta aamusta".'] },
     { pri: 75, when: (g) => (g.q.opaHits || 0) > was(g, 'opaHits'), t: (g) => ['MUNALLA MOLEMMILLE PUOLILLE: SAAB ON KUIN OMELETTI', 'Opan Saab on saanut ' + g.q.opaHits + ' osumaa. Poliisi etsii kanaa. Opa epäilee naapuria. Kosti ei kommentoi, mutta hymyilee.'] },
     { pri: 70, when: (g) => delta(g, 'hits') >= 3, t: (g) => ['KYLÄLÄISIÄ KOLHITTU: ' + delta(g, 'hits') + ' YHDESSÄ PÄIVÄSSÄ', 'Poliisi epäilee yksittäistä liikennöitsijää. Silminnäkijöiden mukaan syyllinen "haisi kahvilta ja huonoilta päätöksiltä".'] },
     { pri: 65, when: (g) => g.smelly, t: () => ['KESKUSTAAN LEVINNYT HAJU: LÄHDE LIIKKUU', 'Jouhenjoen suunnalta tulee haju, joka liikkuu itsenäisesti. Kirkkoranta on ilmainen. Haju ei ole.'] },

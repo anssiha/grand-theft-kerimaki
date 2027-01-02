@@ -121,7 +121,7 @@ GTK.clues = (function () {
     sauna: ['Kaukalon laita, yö. Sinä kannat täytettyä haukea kuin vauvaa. Reijo haravoi pimeässä ja ihmettelee.', 'Rami: "Hauki tarvitsee happea." Sinä: "Järvi on tuolla." Rami: "Siis juuri." Kävelette alas rantaan.'],
     sali: ['Liikuntahallin kulma, yö. Kauppinen nostaa tankoa katulampun alla ja laskee ääneen. Sinä kävelet ohi hauki sylissä.', 'Kauppinen: "Hyvä linja!" Rami: "Se on suntion koulutus." Rami ei kanna mitään.'],
     bussi: ['Pysäkki, kello kolme. Bussin ovi aukeaa. Rami: "Kaks aikuista ja yks hauki. Hauki on alle seitsemän."', 'Malinen sulkee oven. Sinä vilkutat bussille, kunnes se katoaa mutkaan.'],
-    pokkari: ['Aamu. Pokkari seisoo Kerihovin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
+    pokkari: ['Aamu. Pokkari seisoo Kerihovin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä soudeta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
     kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Alttarilla on tyhjä tyyny.', 'Pappi: "Suntiolla on sormukset." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
     nakit: ['Nakkikioski. Sinä tilaat nakin ja pyydät sinappia. Tuula kaivaa purkkia: se on tyhjä.', 'Sinä: "Mie käyn hakemassa." Tuula: "Mistä?" Sinä et tiedä. Kävelet pois ja jätät nakin tiskille.'],
     hayka: ['Sumu. Häykkä ohittaa polkupyörällä rannan. Soutuvene liukuu järvelle kaksi hahmoa sisällä.', 'Toisella on kainalossa jotain kalamaista. Häykkä ei pysähdy. Reitti on aina kesken.'],

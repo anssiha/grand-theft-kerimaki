@@ -59,7 +59,7 @@ GTK.items = {
     name: 'Uimahousut',
     shape: 'pants',
     color: '#2a6ac0',
-    msg: 'Uolevin uimahousut. Märät, ruskeat ja kiistattoman hajuiset. Vie ne Uolevelle.',
+    msg: 'Uolevin uimahousut. Märät, ruskeat ja kiistattoman hajuiset. Vie ne Uoleville.',
     apply(g) { g.q.uimahousut = 2; },
   },
   tynnyri: {
@@ -87,8 +87,8 @@ GTK.items = {
     name: 'Munat',
     shape: 'can',
     color: '#f0e8d0',
-    msg: 'Kolme kananmunaa. Tuoreita. Tai ainakin tuoreen oloisia.',
-    apply(g) { g.q.eggs = (g.q.eggs || 0) + 3; },
+    msg: 'Kuusi kananmunaa. Sirkka vannoi, että ne kestävät koko matkan. Kuoret eivät välttämättä.',
+    apply(g) { g.q.eggs = (g.q.eggs || 0) + 6; },
   },
   airot: {
     name: 'Airot',
@@ -136,7 +136,7 @@ GTK.items = {
     name: 'Kukat',
     shape: 'flower',
     color: '#e05a8a',
-    msg: 'Kukkia. Ne ovat vähän lyttyyn, mutta tarkoitus on tärkein. Vie ne Pirkolle.',
+    msg: 'Kukkia. Ne ovat vähän lytyssä, mutta tarkoitus on tärkein. Vie ne Pirkolle.',
     apply(g) { g.q.kukat = 2; },
   },
   kissa: {
