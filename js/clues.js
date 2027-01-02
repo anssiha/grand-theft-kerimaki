@@ -17,17 +17,17 @@
 GTK.clues = (function () {
   const list = [
     {
-      id: 'pubi', main: true, time: '19:00', place: 'Europub', title: 'Europubin ilta',
-      text: 'Pesosen kirjanpidon mukaan istuit Europubissa suntio Ramin kanssa. Annoit vihkisormukset Ramille säilöön, ja Rami vannoi, etteivät ne ikinä huku. Lasku meni "MobilePay-heittona", jota kukaan ei ole vielä nähnyt. Sinä ehdotit, että käytäisiin katsomassa museon hauen kokoa.',
+      id: 'pubi', main: true, time: '19:00', place: 'Kerihovi', title: 'Kerihovin ilta',
+      text: 'Pesosen kirjanpidon mukaan istuit Kerihovissa suntio Ramin kanssa. Annoit vihkisormukset Ramille säilöön, ja Rami vannoi, etteivät ne ikinä huku. Lasku meni "MobilePay-heittona", jota kukaan ei ole vielä nähnyt. Sinä ehdotit, että käytäisiin katsomassa museon hauen kokoa.',
       hint: 'Pesonen kirjaa kaiken ylös. Melkein kaiken.',
-      lead: { scene: 'europub', npc: 'pesonen', text: 'Kysy Pesoselta (Europub)' }, pri: 2,
+      lead: { scene: 'europub', npc: 'pesonen', text: 'Kysy Pesoselta (Kerihovi)' }, pri: 2,
       avail: (g) => !!g.flags.pubPass,
     },
     {
-      id: 'tikka', time: '21:00', place: 'Europub', title: 'Tikkatappio',
+      id: 'tikka', time: '21:00', place: 'Kerihovi', title: 'Tikkatappio',
       text: 'Rami hävisi Erkolle tikassa kolme kertaa putkeen ja sanoi, että kirkko ei häviä koskaan. Erkko väittää, että taulu oli vinossa.',
       hint: 'Erkko muistaa tappionsa täsmälleen.',
-      lead: { scene: 'europub', npc: 'erkko', text: 'Kysy Erkolta (Europub)' }, pri: 3,
+      lead: { scene: 'europub', npc: 'erkko', text: 'Kysy Erkolta (Kerihovi)' }, pri: 3,
       avail: (g) => !!g.flags.pubPass,
     },
     {
@@ -40,7 +40,7 @@ GTK.clues = (function () {
     {
       id: 'sali', time: '01:00', place: 'Liikuntahalli', title: 'Hyvä nostotekniikka',
       text: 'Kauppinen teki yöpunttia ja näki teidän tulevan museolta päin. Sinä kannoit hauen, selkä suorana. Rami kantoi vain pientä rasiaa.',
-      hint: 'Joku liikuntahallin kulmalla arvioi aina, kuka jaksaa kantaa ja mitä.',
+      hint: 'Joku liikuntahallissa arvioi aina, kuka jaksaa kantaa ja mitä.',
     },
     {
       id: 'sauna', main: true, time: '02:00', place: 'Kaukalo', title: 'Hauki tarvitsee happea',
@@ -70,7 +70,7 @@ GTK.clues = (function () {
       avail: (g) => g.clues && !!g.clues.sauna,
     },
     {
-      id: 'pokkari', main: true, time: '06:00', place: 'Europubin ovi', title: 'Airot takavarikossa',
+      id: 'pokkari', main: true, time: '06:00', place: 'Kerihovin ovi', title: 'Airot takavarikossa',
       text: 'Pokkari näki sinun kompuroivan rannalta aamulla yksin, airot olalla. Hän takavarikoi airot, ettei kukaan souda kännissä. Rami ei ollut mukana. Kukaan ei tiedä, missä hän on.',
       hint: 'Pokkari tietää jotain airoista. Hänelle pitää ensin antaa jotain takaisin.',
     },
@@ -115,13 +115,13 @@ GTK.clues = (function () {
   // Record a clue. Returns true only the first time (and only if allowed).
   // Flashbacks: a few lines of last night, shown (sepia) after a clue is found.
   const memory = {
-    pubi: ['Europub, klo 19. Ojennat Ramille pienen rasian. Rami taputtaa taskuaan: "Ei nää ikinä huku."', 'Sinä sanot: "Otetaan vielä yhdet ja mennään katsomaan sitä hauen kokoa." Rami nyökkää. Se on päivän huonoin päätös.'],
+    pubi: ['Kerihovi, klo 19. Ojennat Ramille pienen rasian. Rami taputtaa taskuaan: "Ei nää ikinä huku."', 'Sinä sanot: "Otetaan vielä yhdet ja mennään katsomaan sitä hauen kokoa." Rami nyökkää. Se on päivän huonoin päätös.'],
     tikka: ['Tikkataulu. Rami heittää silmät kiinni ja osuu seinään. Kolmesti. Erkko katsoo taulua kuin se olisi pettänyt hänet.', 'Rami: "Kirkko ei häviä koskaan." Erkko: "Tää ei oo kirkko." Rami ei vastaa.'],
     haaste: ['Wanha Koira. Aaro kallistaa tuoppiaan: "Lyön vetoa, ettette saa sitä haukea pois museosta."', 'Rami nousee seisomaan, pyyhkii suunsa ja sanoo "helppo nakki". Sinä sanot "Rami, älä". Lause jää kesken.'],
     sauna: ['Kaukalon laita, yö. Sinä kannat täytettyä haukea kuin vauvaa. Reijo haravoi pimeässä ja ihmettelee.', 'Rami: "Hauki tarvitsee happea." Sinä: "Järvi on tuolla." Rami: "Siis juuri." Kävelette alas rantaan.'],
     sali: ['Liikuntahallin kulma, yö. Kauppinen nostaa tankoa katulampun alla ja laskee ääneen. Sinä kävelet ohi hauki sylissä.', 'Kauppinen: "Hyvä linja!" Rami: "Se on suntion koulutus." Rami ei kanna mitään.'],
     bussi: ['Pysäkki, kello kolme. Bussin ovi aukeaa. Rami: "Kaks aikuista ja yks hauki. Hauki on alle seitsemän."', 'Malinen sulkee oven. Sinä vilkutat bussille, kunnes se katoaa mutkaan.'],
-    pokkari: ['Aamu. Pokkari seisoo Europubin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
+    pokkari: ['Aamu. Pokkari seisoo Kerihovin ovella ja katsoo sinua. Sinulla on airot olalla.', 'Pokkari: "Ei kännissä souteta." Hän ottaa airot. Sinä et vastusta. Et muista, miksi sinulla oli airot.'],
     kirkko: ['Kirkon portaat, kuusi. Pappi seisoo ovella ja tärisee. Alttarilla on tyhjä tyyny.', 'Pappi: "Suntiolla on sormukset." Sinä: "Millä suntiolla?" Pappi katsoo sinua pitkään.'],
     nakit: ['Nakkikioski. Sinä tilaat nakin ja pyydät sinappia. Tuula kaivaa purkkia: se on tyhjä.', 'Sinä: "Mie käyn hakemassa." Tuula: "Mistä?" Sinä et tiedä. Kävelet pois ja jätät nakin tiskille.'],
     hayka: ['Sumu. Häykkä ohittaa polkupyörällä rannan. Soutuvene liukuu järvelle kaksi hahmoa sisällä.', 'Toisella on kainalossa jotain kalamaista. Häykkä ei pysähdy. Reitti on aina kesken.'],
@@ -149,7 +149,7 @@ GTK.clues = (function () {
     cands.sort((a, b) => a.pri - b.pri);
     const lead = Object.assign({ id: cands[0].id }, cands[0].lead);
     // Erkko only talks to dart players: send the player to the dart board first.
-    if (lead.id === 'tikka' && !g.flags.dartsPlayed) { lead.prop = 'tikat'; lead.text = 'Heitä tikkaa Europubissa (Erkko puhuu vain tikanheittäjille)'; }
+    if (lead.id === 'tikka' && !g.flags.dartsPlayed) { lead.prop = 'tikat'; lead.text = 'Heitä tikkaa Kerihovissa (Erkko puhuu vain tikanheittäjille)'; }
     return lead;
   }
 

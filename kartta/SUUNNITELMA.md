@@ -27,9 +27,13 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 
 - Missä virastotalo tarkalleen on?
 - Missä nakkikioski oli?
-- Onko pelin Europub jatkossa Kerihovi, ja mitä Marinossa tapahtuu?
-- Jouhenjoki: kylän keskellä ei ole jokea. Ehdotus: joki lounaiskulmaan, josta se laskee Jouhenlahteen.
-- Reijo, sauna ja Harjumajan repliikit tarvitsevat uuden paikan. Ehdotus: Reijo hoitaa pukukoppia ja kenttää.
+
+Nämä on toteutettu ehdotuksen mukaan, ja niitä voi vielä muuttaa:
+
+- Virastotalo on Kerimäentien varressa kentän pohjoispuolella, nakkikioski kirkon ja Kerimäentien välissä.
+- Europub on nyt Kerihovi samoine väkineen. Marinossa on Irmeli ja pajatso.
+- Jouhenjoki on lounaiskulmassa ja laskee Jouhenlahteen.
+- Reijo hoitaa pukukoppia, kaukaloa ja kenttää. Sauna on pukukopissa.
 
 ## Vaiheet
 
@@ -39,8 +43,8 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 4. **Maailma** (tehty): uusi tieverkko, järvi, talot ja puut. Kylässä voi kävellä ja ajaa.
 5. **Väki ja tavarat** (tehty): hahmot, reitit, ajoneuvot, löydettävät tavarat, poliisin ja Häykän reitit, veneily ja saari.
 6. **Aloitus** (tehty): pukukoppi kämpän tilalle, Ramin kaappi, Harjumaja pois.
-7. **Uudet paikat:** kaukalo, liikuntahalli, Marino, beach volley -kentät.
-8. **Tekstit ja testit:** suunnat ja paikannimet repliikeissä, vihjeissä ja uutisissa; koko peli läpi; vanhat tallennukset.
+7. **Uudet paikat** (tehty): kaukalo, liikuntahalli, Marino, beach volley -kentät.
+8. **Tekstit ja testit** (tehty): suunnat ja paikannimet repliikeissä, vihjeissä ja uutisissa; koko peli läpi; vanhat tallennukset.
 
 ## Tiedostot
 
@@ -50,4 +54,4 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 - `vie.js`: tekee pelin karttatiedoston `js/kerimaki.js`.
 
 Karttadata: © OpenStreetMap contributors, lisenssi ODbL 1.0 (https://www.openstreetmap.org/copyright).
-Maininta lisätään myös peliin, kun uusi kartta otetaan käyttöön.
+Maininta on pelin karttasivulla ja README-tiedostossa.

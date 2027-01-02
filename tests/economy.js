@@ -13,7 +13,7 @@ check('no bottle machine in the shop', !W.interiors.kmarket.props.some((p) => p.
 check('shop shelf labels have no prices', W.interiors.kmarket.props.filter((p) => /^hylly_/.test(p.id)).every((p) => !/€/.test(p.label)));
 check('no prices in the config', !['beerPrice', 'shotPrice', 'nakkiPrice', 'pizzaPrice', 'pubEntry', 'startMoney'].some((k) => k in GTK.config));
 
-// ---- Europub door: free, but not when you are too drunk ----
+// ---- Kerihovi door: free, but not when you are too drunk ----
 const reset = () => { g.scene = 'out'; g.state = 'play'; g.flags.pubPass = false; g.promille = 0; };
 reset(); g.promille = 2.2; h.visit('pokkari');
 check('too drunk: no pass', !g.flags.pubPass);

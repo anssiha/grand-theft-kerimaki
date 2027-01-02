@@ -4,7 +4,7 @@ Tämä on pelin käsikirjoituksen tiivistelmä. Se kuvaa sen, miten peli nyt toi
 
 ## Lähtötilanne
 
-Kerimäki, pieni kylä järven rannalla. Edellisenä iltana pelaaja istui Europubissa suntio Ramin kanssa. Aamulla hän herää alasti tyhjästä kylpyammeesta. Tänään on häät ja pelaaja on bestman. Vihkisormukset hän antoi illalla Ramille säilöön, ja Rami on kateissa. Ilman sormuksia ei ole häitä. **Tavoite: löydä Rami ja sormukset.**
+Kerimäki, pieni kylä järven rannalla. Edellisenä iltana pelaaja istui Kerihovissa suntio Ramin kanssa. Aamulla hän herää alasti kaukalon pukukopista, suihkun lattialta. Tänään on häät ja pelaaja on bestman. Vihkisormukset hän antoi illalla Ramille säilöön, ja Rami on kateissa. Ilman sormuksia ei ole häitä. **Tavoite: löydä Rami ja sormukset.**
 
 Sävy: K-18-komedia, kuivaa itämurteista huumoria. Kukaan ei valehtele, mutta kukaan ei kerro kaikkea. Useimmat puhuvat kevyttä murretta (mie, sie, ku, ei oo). Pappi, Ijäs, Helmi ja Taisto puhuvat kirjakieltä.
 
@@ -12,8 +12,8 @@ Rahaa ei ole. Kaikki maksut heitetään MobilePayllä, eikä yksikään tule per
 
 ## Juoni lyhyesti
 
-1. **Prologi, Europub.** Pelaaja antaa sormukset Ramille, koska hukkaisi ne itse ("Ei nää ikinä huku"). Pelaaja ehdottaa, että käydään katsomassa museon haukea. Kuva sumenee ja pimenee, ja yöstä näkyy vain muutama kellonaika ja muistikuva.
-2. **Kylpyamme.** Lehdessä on lööppi kadonneesta suntiosta. Vaatteet löytyvät kämpästä ja ovenkahva jääkaapista.
+1. **Prologi, Kerihovi.** Pelaaja antaa sormukset Ramille, koska hukkaisi ne itse ("Ei nää ikinä huku"). Pelaaja ehdottaa, että käydään katsomassa museon haukea. Kuva sumenee ja pimenee, ja yöstä näkyy vain muutama kellonaika ja muistikuva.
+2. **Pukukoppi.** Lehdessä on lööppi kadonneesta suntiosta. Vaatteet löytyvät pukukopista ja ovenkahva jääkaapista.
 3. **Yön kulku selviää vihjeistä.** Kyläläiset muistavat palasia. Vihjeet kertyvät muistikirjaan aikajärjestykseen.
 4. **Vene kuntoon.** Rami on Nuotiosaaressa, ja sinne pääsee vain Taiston uponneella veneellä. Airot, tulppa ja terva saadaan kolmesta tehtävästä.
 5. **Käänne.** Rami ei ole karannut. Pelaaja itse souti hänet saareen, lähti hakemaan sinappia ja unohti hänet sinne kuudeksi tunniksi hauen kanssa. Sormukset ovat hauen kurkussa: pelaaja ei luottanut itseensä, joten antoi ne Ramille, ja Rami ei luottanut itseensä, joten antoi ne hauelle.
@@ -25,17 +25,17 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 
 | Aika | Paikka | Tapahtuma | Kertoja | Päävihje |
 |---|---|---|---|---|
-| 19:00 | Europub | Rami saa sormukset, pelaaja ehdottaa hauen katsomista | Pesonen | kyllä |
-| 21:00 | Europub | Rami häviää tikassa kolme kertaa | Erkko | |
+| 19:00 | Kerihovi | Rami saa sormukset, pelaaja ehdottaa hauen katsomista | Pesonen | kyllä |
+| 21:00 | Kerihovi | Rami häviää tikassa kolme kertaa | Erkko | |
 | 23:30 | Wanha Koira | Veto: haukea ei saa pois museosta. "Helppo nakki" | Viina-Aaro | kyllä |
-| 01:00 | Stadion | Pelaaja kantaa haukea hyvällä tekniikalla | Kauppinen | |
-| 02:00 | Harjumaja | "Hauki tarvitsee happea", matka jatkuu järvelle | Reijo | kyllä |
+| 01:00 | Liikuntahalli | Pelaaja kantaa haukea hyvällä tekniikalla | Kauppinen | |
+| 02:00 | Kaukalo | "Hauki tarvitsee happea", matka jatkuu järvelle | Reijo | kyllä |
 | 03:00 | Bussipysäkki | Haukea ei huolita yöbussiin lastenlipulla | Malinen | |
 | 04:30 | Ranta | Soutuvene sumussa, kaksi miestä ja jotain kalamaista | Häykkä | kyllä |
 | 05:30 | Nakkikioski | Pelaaja tulee yksin ja kysyy sinappia, joka on loppu | Tuula | kyllä |
-| 06:00 | Europubin ovi | Pokkari takavarikoi airot | Pokkari | kyllä |
+| 06:00 | Kerihovin ovi | Pokkari takavarikoi airot | Pokkari | kyllä |
 | 06:00 | Kirkko | Rami ei tuo sormuksia. Hänen viestinsä: niillä on "maailman paras vartija" | Pappi | kyllä |
-| 07:00 | Järvikalamuseo | Hauki ja vene ovat poissa, joku souti kohti Nuotiosaarta | Taisto | kyllä |
+| 07:00 | Järvikalastusmuseo | Hauki ja vene ovat poissa, joku souti kohti Nuotiosaarta | Taisto | kyllä |
 | – | Poliisiasema | Ketään ei ole ilmoitettu kadonneeksi | Mauno | |
 
 ## Tehtävät (veneen osat)
@@ -60,10 +60,10 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 - **Hilla.** Morsian kirkon edessä hääpuvussa. Kysyy heti sormuksista: pelaaja voi valehdella tai tunnustaa, ja se näkyy viestissä ja lopussa. Viestit kello 12, 14, 16 ja 18 tuovat aikapaineen.
 - **Hillan mummo.** Istuu kirkossa kello kuudesta. Ei luota bestmaniin.
 - **Pappi.** Hädissään ja hieman närkästynyt. Kirjakieli.
-- **Pokkari.** Europubin ovimies ja entinen koulukiusaaja. Herkkä Dingolle.
-- **Pesonen.** Europubin baarimikko. Kirjaa kaiken ylös, melkein kaiken.
-- **Taisto.** Järvikalamuseon omistaja. Väittää hauen olevan huollossa. Kirjakieli.
-- **Reijo.** Harjumajan isäntä. Ei kysy koskaan.
+- **Pokkari.** Kerihovin ovimies ja entinen koulukiusaaja. Herkkä Dingolle.
+- **Pesonen.** Kerihovin baarimikko. Kirjaa kaiken ylös, melkein kaiken.
+- **Taisto.** Järvikalastusmuseon omistaja. Väittää hauen olevan huollossa. Kirjakieli.
+- **Reijo.** Kaukalon, pukukopin ja kentän hoitaja. Ei kysy koskaan.
 - **Häykkä.** Pyöräilee kylää ympäri joka päivä vuodesta 1971.
 
 **Kylällä**
@@ -72,11 +72,11 @@ Vaihtoehtoinen loppu: pelaaja voi luovuttaa ja tilata Pesoselta pitsan ja oluen.
 - **Tuula** nakkikioskilla, **Sirkka** Sairasen kaupassa (perustettu 1974), **Helmi** terveyskeskuksessa (kirjakieli).
 - **Mauno** poliisimestari ja **Jari** konstaapeli, Häykän veljenpoika.
 - **Kosti** kalakauppias ja **Opa**, jolla on vuoden 1991 Saab ja kalavelka.
-- **Malinen** bussikuski pysäkillä, **Kauppinen** salimies stadionin kulmalla, **Seppo** lentopallomies pallon kanssa.
+- **Malinen** bussikuski pysäkillä, **Kauppinen** salimies liikuntahallissa (öisin hallin kulmalla), **Seppo** lentopallomies beach volley -kentillä, **Irmeli** Marinon tiskin takana.
 - **Lasse** hiihtoseurasta, **Uolevi** uimarannalla, **Kalle** museon opas, **Aune** ja **Tapio** kävelyllä.
 - Yöllä: **Tapani** kalastaa, **Raija** lenkkeilee ja **Uni-Kalle** nukkuu penkillä.
 
-**Europubissa**
+**Kerihovissa**
 - **Ridge & Brooke** puhuvat toistensa päälle. **Sepi** kuuluu kalustoon, **Erkko** pelaa biljardia yksin.
 - **Jorma** pelaa korttia itseään vastaan, **Marketta** käy terapiassa, **Veijo** odottaa vuoroaan ja **Aino** kirjoittaa kirjaa.
 

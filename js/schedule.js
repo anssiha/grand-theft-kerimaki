@@ -20,6 +20,7 @@ GTK.schedule = (function () {
     hilla:  { away: [18, 9] },
     mauno:  { alt: { h: [20, 24], scene: 'koira', x: 300, y: 200, barks: ['Mie oon vapaalla. Poliisi on aina vapaalla, ku on kaljaa.', 'Älä sano Jarille.', 'Yks pieni vielä, sitte takasin asemalle.'] } },
     taisto: { alt: { h: [22, 5], scene: 'out', x: 1000, y: 982, barks: ['Zzz... haarukka... zzz...', '*kävelee silmät kiinni*', 'Hauki... ei... älä... zzz...'] } },
+    kauppinen: { alt: { h: [22, 6], scene: 'out', x: 190, y: 532 } },      // night training under the street lamp
   };
   const enabled = { on: true };
 

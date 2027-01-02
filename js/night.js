@@ -1,6 +1,6 @@
 'use strict';
 
-// The lost night between the Europub prologue and the morning in the bathtub. The player can only
+// The lost night between the Kerihovi prologue and the morning in the bathtub. The player can only
 // watch: the pub gets blurry and goes dark, a few scraps with the time of night pass by on a black
 // screen, and then the eyes open slowly in the flat. Once it has been seen in this browser, E or a tap
 // skips it. The scraps are in GTK.dialogue.night.

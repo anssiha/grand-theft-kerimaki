@@ -33,11 +33,11 @@ The game autosaves every few seconds (and when the tab is hidden) to `localStora
 
 ## Goal
 
-You wake up naked on the bathroom floor of your flat at 10:00 with a hangover. Today is a wedding and you are the best man, but sexton Rami, who has the keys of the church, disappeared last night. Find him and open the church.
+You wake up naked on the shower floor of the changing room by the ice rink at 10:00 with a hangover. Today is a wedding and you are the best man, but sexton Rami, who has the keys of the church, disappeared last night. Find him and open the church.
 
-Dress yourself first (shoes, trousers, shirt), and find the missing door handle (try the fridge). The village is small (1500 x 900 px) and circled by a ring road. Jouhenjoki is a dirty river that rises inside the ring and runs through the village into the lake (there are two bridges): wading in it makes you smell, and Kirkkolampi, the beach on the lake, washes it off. Then ask around: twelve clues (eight on the main path) are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
+Dress yourself first (shoes, trousers, shirt), and find the missing door handle (try the fridge). The village (1600 x 1400 px) is drawn from the real Kerimäki: streets, shoreline and directions are right, distances are shorter and the places are those of the 1990s. Jouhenjoki is a dirty river in the south-west corner: wading in it makes you smell, and Kirkkoranta, the beach on the lake, washes it off. Then ask around: twelve clues (eight on the main path) are scattered among the villagers, and each clue unlocks the next (Reijo's sauna story, Pesonen's bar tab, Erkko's darts, Viina-Aaro for the price of a shot, Pokkari's teddy bear and more). Press **J** (or the notebook button on touch) for the journal: it lists the clues you have found, hints at the ones you have not, and shows open favours. The HUD arrow points at the next lead.
 
-There is no money and no grinding: drinks, sausages and shop items are free and every payment is a joke ("heitä MobilePayllä", and it never arrives). Pokkari guards Europub and turns you away if you are too drunk (above 1.8 per mille). How drunk you are matters: below 0.5 per mille some villagers will not open up until you have had a drink, 0.8-1.5 is the golden buzz in which people tell you more, and above 1.8 the police chief keeps an eye on you (`js/mood.js`). The last clue sends you to Nuotiosaari, an island in the north-east bay where Rami waits by an old campfire. Taisto's old boat has sunk at the end of the pier behind the fish museum: fetch its oars (by the Kirkkolampi beach), get a plug and tar from Taisto and Kosti, repair it, then row to the island and wake Rami. The pizza at Europub is still on the menu, but ordering it ends the game early with the "gave up" ending.
+There is no money and no grinding: drinks, sausages and shop items are free and every payment is a joke ("heitä MobilePayllä", and it never arrives). Pokkari guards Kerihovi and turns you away if you are too drunk (above 1.8 per mille). How drunk you are matters: below 0.5 per mille some villagers will not open up until you have had a drink, 0.8-1.5 is the golden buzz in which people tell you more, and above 1.8 the police chief keeps an eye on you (`js/mood.js`). The last clue sends you to Nuotiosaari, an island in the lake, south-west of the pier, where Rami waits by an old campfire. Taisto's old boat has sunk at the end of the pier, at the end of Puruvedentie: fetch its oars (by the beach, Kirkkoranta), get a plug and tar from Taisto and Kosti, repair it, then row to the island and wake Rami. The pizza at Kerihovi is still on the menu, but ordering it ends the game early with the "gave up" ending.
 
 Along the way: three side stories (Sepi's gold tooth, the pike murder, flowers for Pirkko), the police chase you if you drive drunk or run people over, crashing a moped too hard puts you in the health centre, passing out wakes you up in strange places, the night is dark and the pub closes. There are five endings and 23 achievements. See `DESIGN.md` for the full feature list (in Finnish).
 
@@ -47,6 +47,7 @@ Along the way: three side stories (Sepi's gold tooth, the pike murder, flowers f
 | --- | --- |
 | `js/config.js` | Tuning constants and vehicle types |
 | `js/world.js` | Map data: roads, ground, water, buildings, NPCs, pickups, vehicles, interiors; trees are generated from a seed |
+| `js/kerimaki.js`, `js/geo.js`, `kartta/` | The real streets and shoreline (made by `kartta/vie.js`), bent roads and shores, and the map data and tools |
 | `js/items.js` | Pickup types and their effects |
 | `js/dialogue.js` | NPC dialogue (functions of game state) |
 | `js/render.js` | Procedural art, world baking, y-sorted entity drawing |
@@ -112,3 +113,7 @@ See `DESIGN.md` for the roadmap.
 2. Edit the wording in `dialogs.md` (keep the structure, speaker names and `▸ Sinä: "..."` markers as they are).
 3. `node tools/dialogs.js diff` lists what changed. `node tools/dialogs.js apply` writes every one-to-one wording change back into `js/`. Added or removed lines, new options and lines built from variables are listed for manual handling.
 4. Run `bash tests/all.sh`, then `export` again for a new snapshot.
+
+## Map data
+
+Streets, shoreline and the places of ordinary houses come from OpenStreetMap: © OpenStreetMap contributors, available under the Open Database License (https://www.openstreetmap.org/copyright).

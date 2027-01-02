@@ -1,11 +1,11 @@
 'use strict';
-// The Europub prologue, the morning in the shower, the first Puruvesi headline and the wedding clock.
+// The Kerihovi prologue, the morning in the shower, the first Puruvesi headline and the wedding clock.
 // Run: node tests/prologue.js
 const h = require('./harness')();
 const { g, GTK, step, press, talkAll, check } = h;
 
 step(3); press('KeyE'); step(2);
-check('the game starts in the Europub the evening before', g.scene === 'europub' && g.state === 'dialog', g.scene + '/' + g.state);
+check('the game starts in the Kerihovi the evening before', g.scene === 'europub' && g.state === 'dialog', g.scene + '/' + g.state);
 check('Rami opens the prologue', g.dlg && g.dlg.lines.some((l) => l.who === 'Rami'));
 talkAll();
 check('after the prologue you wake up in the flat', g.scene === 'asunto' && !g.flags.dressed, g.scene);

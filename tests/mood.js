@@ -32,8 +32,8 @@ talk('erkko', 'europub', 1.0);
 check('golden: Erkko talks without darts', C.has(g, 'tikka'));
 
 // ---- new characters ----
-['malinen', 'kauppinen', 'seppo'].forEach((id) => { const n = W.npcs.find((q) => q.id === id); check(id + ' stands in the open', n && !g.trees && !W.solids.some((s) => GTK.util.hitRect(n.x, n.y, 4, s))); });
-talk('malinen', 'out', 0.6); talk('kauppinen', 'out', 0.6);
+['malinen', 'seppo'].forEach((id) => { const n = W.npcs.find((q) => q.id === id); check(id + ' stands in the open', n && !g.trees && !W.solids.some((s) => GTK.util.hitRect(n.x, n.y, 4, s))); });
+talk('malinen', 'out', 0.6); talk('kauppinen', 'liikuntahalli', 0.6);
 check('their side clues', C.has(g, 'bussi') && C.has(g, 'sali'));
 check('Reino and Lea are gone', !g.npcs.some((n) => n.id === 'reino' || n.id === 'lea'));
 const lines = D.npc.pari(g, npc('ridge', 'europub')).lines;

@@ -499,6 +499,13 @@ GTK.render = (function () {
         g.fillStyle = '#6a6a72'; for (let i = 0; i < 4; i++) g.fillRect(f.x + 5 + i * 8, f.y + 3, 6, 5);
         g.fillStyle = '#e8601a'; g.fillRect(f.x + 12, f.y + f.h - 10, f.w - 24, 4);
         break;
+      case 'press':                                                              // bench press with its bar
+        g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(f.x + 2, f.y + f.h, f.w, 4);
+        g.fillStyle = '#8a2a2a'; g.fillRect(f.x + 10, f.y + 6, f.w - 20, f.h - 6);
+        g.fillStyle = '#6a1e1e'; g.fillRect(f.x + 10, f.y + f.h - 5, f.w - 20, 5);
+        g.fillStyle = '#b8b8c0'; g.fillRect(f.x - 4, f.y + 10, f.w + 8, 2);
+        g.fillStyle = '#1a1a1e'; [0, 4, f.w - 7, f.w - 3].forEach((dx) => g.fillRect(f.x + dx, f.y + 3, 3, 16));
+        break;
       case 'shelf':
         g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(f.x + 2, f.y + f.h, f.w, 4);
         g.fillStyle = '#b8b8c0'; g.fillRect(f.x, f.y, f.w, f.h);
@@ -590,7 +597,7 @@ GTK.render = (function () {
       g.fillStyle = '#111'; g.fillRect(290, 6, 84, 24);                       // neon
       g.strokeStyle = '#ffd84a'; g.strokeRect(290.5, 6.5, 83, 23);
       g.fillStyle = '#ffd84a'; g.font = 'bold 12px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('EUROPUB', 332, 19);
+      g.fillText('KERIHOVI', 332, 19);
       g.fillStyle = '#2a2a2a'; g.fillRect(386, 6, 46, 26);                    // menu board
       g.strokeStyle = '#8a5a30'; g.strokeRect(386.5, 6.5, 45, 25);
       g.fillStyle = '#e8e8e8'; g.font = 'bold 7px monospace';
@@ -649,7 +656,7 @@ GTK.render = (function () {
       g.fillStyle = '#2a7ab0'; g.fillRect(150, 6, 180, 26);
       g.strokeStyle = '#e8e8d0'; g.strokeRect(150.5, 6.5, 179, 25);
       g.fillStyle = '#e8e8d0'; g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('JARVIKALAMUSEO', 240, 19);
+      g.fillText('JÄRVIKALASTUSMUSEO', 240, 19);
       [[16], [455]].forEach(([x]) => { g.fillStyle = '#e8e8d0'; g.beginPath(); g.ellipse(x + 4, 20, 10, 5, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(x + 12, 20); g.lineTo(x + 18, 14); g.lineTo(x + 18, 26); g.fill(); });
     },
     kmarket(g, I, rng) {
@@ -658,6 +665,26 @@ GTK.render = (function () {
       g.fillStyle = '#fff'; g.font = 'bold 10px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('K-MARKET', 240, 22);
       g.font = '7px monospace'; g.fillStyle = '#c8262a'; g.fillText('Päivän tarjous: olut. Aina.', 300, 33);
+    },
+    liikuntahalli(g, I, rng) {
+      wallBase(g, I, '#c9c4b4', false);
+      for (let x = 196; x < 280; x += 30) { g.fillStyle = '#8a6030'; g.fillRect(x, 4, 2, 34); g.fillRect(x + 26, 4, 2, 34); for (let y = 7; y < 38; y += 5) g.fillRect(x, y, 28, 2); }   // wall bars
+      g.fillStyle = '#fff'; g.fillRect(138, 5, 40, 24); g.strokeStyle = '#c0392b'; g.strokeRect(150.5, 14.5, 15, 10);      // basketball board
+      g.fillStyle = '#e8601a'; g.fillRect(151, 29, 14, 2); g.fillStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 4; i++) g.fillRect(152 + i * 4, 31, 1, 7);
+      g.strokeStyle = 'rgba(255,255,255,0.7)'; g.strokeRect(108.5, 41.5, 100, 70); g.beginPath(); g.arc(158, 112, 24, 0, Math.PI); g.stroke();   // court lines
+      g.strokeStyle = 'rgba(47,109,176,0.7)'; g.strokeRect(24.5, 50.5, 246, 170);
+      g.fillStyle = '#e8601a'; g.beginPath(); g.arc(184, 124, 5, 0, Math.PI * 2); g.fill(); g.fillStyle = '#7a300c'; g.fillRect(179, 124, 10, 1); g.fillRect(184, 119, 1, 10);
+      g.fillStyle = '#2f4f9a'; g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('EI ULKOKENKIÄ', 350, 18);
+    },
+    marino(g, I, rng) {
+      wallBase(g, I, '#dcc9a0', false);
+      g.fillStyle = '#2e6a4a'; g.fillRect(0, 0, I.w, 6);
+      g.fillStyle = '#fff'; g.fillRect(190, 10, 84, 22); g.fillStyle = '#2e6a4a'; g.fillRect(190, 10, 6, 22); g.fillStyle = '#c0392b'; g.fillRect(268, 10, 6, 22);
+      g.fillStyle = '#2a2a2a'; g.font = 'bold 12px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('MARINO', 232, 22);
+      g.fillStyle = '#6a4a2a'; g.fillRect(310, 16, 130, 3); g.fillRect(310, 30, 130, 3); bottles(g, 314, 8, 20, rng); bottles(g, 314, 22, 20, rng);
+      windowPane(g, 30, 7, 40, 24, '#9ac4dc'); windowPane(g, 130, 7, 40, 24, '#9ac4dc');
     },
     poliisiasema(g, I, rng) {
       wallBase(g, I, '#aab4be', false);
@@ -705,7 +732,7 @@ GTK.render = (function () {
     }
 
     // Side walls and bottom wall with door gap
-    g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : (I.id === 'poliisiasema' ? '#8a96a2' : (I.id === 'terveyskeskus' ? '#aebfbc' : '#4a2f1c'))));
+    g.fillStyle = I.id === 'kirkko' ? '#cfc6a8' : (I.id === 'kalamuseo' ? '#3f5f70' : (I.id === 'koulu' ? '#c4bd9a' : (I.id === 'poliisiasema' ? '#8a96a2' : (I.id === 'terveyskeskus' ? '#aebfbc' : (I.id === 'liikuntahalli' ? '#a8a492' : (I.id === 'marino' ? '#b8a478' : '#4a2f1c'))))));
     I.walls.forEach(w => { if (w.y > 0 || w.w < I.w) g.fillRect(w.x, w.y, w.w, w.h); });
     g.fillStyle = 'rgba(0,0,0,0.3)';
     g.fillRect(10, 40, 4, I.h - 82); g.fillRect(I.w - 14, 40, 4, I.h - 82);
@@ -898,7 +925,8 @@ GTK.render = (function () {
     });
     g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
     W.labels.forEach(({ text: t, x, y }) => {
-      g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(x - 56, y - 6, 112, 12);
+      const tw = t.length * 5.4 + 8;
+      g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(x - tw / 2, y - 6, tw, 12);
       g.fillStyle = '#f4ecc8'; g.fillText(t, x, y);
     });
 

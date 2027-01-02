@@ -363,7 +363,7 @@ GTK.audio = (function () {
     jarvi: song({ bpm: 76, beats: 4, lead: 'box', comp: 'none', ...SUMU }),
     hana: { bpm: 46, beats: 1, prog: [[0, 0]], beat(tr, t) { tone({ type: 'sine', f: 1900, f2: 900, t, d: 0.07, v: 0.16, bus: musicBus }); } },
   });
-  // What the Europub jukebox has; it moves on by itself after `rounds` times through a song.
+  // What the Kerihovi jukebox has; it moves on by itself after `rounds` times through a song.
   const JUKEBOX = ['sumu', 'kaiho', 'muta', 'ananas', 'polkka'];
   let juke = 0;
   function play(id) { juke = Math.max(0, JUKEBOX.indexOf(id)); music.kind = null; }
@@ -375,7 +375,7 @@ GTK.audio = (function () {
     if (g.scene === 'out' && GTK.blackout && GTK.blackout.active(g)) return null;       // the village is silent in a power cut
     if (g.scene === 'out') return 'humppa';
     if (g.scene === 'kirkko') return 'urut';
-    if (g.scene === 'koira') return 'koira';
+    if (g.scene === 'koira' || g.scene === 'marino') return 'koira';
     if (g.scene === 'europub') { if (g.evening) juke = 0; return JUKEBOX[juke]; }   // the prologue has the tango
     return null;
   }
@@ -467,7 +467,7 @@ GTK.audio = (function () {
       wv = best < 140 ? (1 - best / 140) * 0.05 : 0;
     }
     amb.water.gn.gain.setTargetAtTime(Math.max(0.0001, wv), k, 0.4);
-    const inPub = g.scene === 'europub' || g.scene === 'koira';
+    const inPub = g.scene === 'europub' || g.scene === 'koira' || g.scene === 'marino';
     amb.crowd.gn.gain.setTargetAtTime(inPub ? 0.04 : 0.0001, k, 0.6);
     amb.hum.gn.gain.setTargetAtTime((g.scene === 'asunto' || g.scene === 'kmarket') && !dead ? 0.014 : 0.0001, k, 0.5);
     amb.dream.gn.gain.setTargetAtTime(p > 2 ? Math.min(0.07, (p - 2) * 0.07) : (dead && out ? 0.025 : 0.0001), k, 1.2);

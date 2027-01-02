@@ -84,6 +84,9 @@ GTK.world = (function () {
     { id: 'nakkikioski', name: 'Nakkikioski', style: 'house', x: 815, y: 738, w: 70, h: 44, wall: '#e0d6a8', roof: '#b03a2e', door: { x: 850 }, labelColor: '#ffd84a' },
     { id: 'poliisi',   name: 'Poliisiasema', style: 'house', x: 640, y: 66, w: 110, h: 84, wall: '#cfd6dc', roof: '#2f4f9a', door: { x: 695 }, enter: 'poliisiasema', labelColor: '#9fc4ff' },
     { id: 'terveyskeskus', name: 'Terveyskeskus', style: 'house', x: 1259, y: 476, w: 150, h: 74, wall: '#eef0ec', roof: '#2f8a7a', door: { x: 1334 }, enter: 'terveyskeskus', labelColor: '#ffffff' },
+    { id: 'liikuntahalli', name: 'Liikuntahalli', style: 'house', x: 36, y: 442, w: 120, h: 70, wall: '#c9c4b4', roof: '#4a5a72', door: { x: 136 }, enter: 'liikuntahalli', labelColor: '#ffffff' },
+    // The same house as the shop, on the other side
+    { id: 'marino',    name: 'Marino',      style: 'house',  x: 918, y: 474, w: 56, h: 62, wall: '#dcc9a0', roof: '#2e6a4a', door: { x: 946 }, enter: 'marino', labelColor: '#ffd84a' },
     { id: 'kalamuseo', name: 'Järvikalastusmuseo', style: 'museum', x: 948, y: 900, w: 140, h: 70, wall: '#9bb7c9', roof: '#456b8a', door: { x: 1018 }, enter: 'kalamuseo' },
   ];
 
@@ -114,11 +117,11 @@ GTK.world = (function () {
       intro: ['Terve! Mie pelaan lentopalloa. Passari. Elämä on ku verkkopeli: kolme kosketusta, ja sitte on oltava jo toisella puolella.', 'Sie näytät mieheltä, joka on syöttäny verkkoon.'],
       chat: ['Ei pidä iskeä jokaista palloa. Joskus pitää vaan passata.', 'Kierto, kierto! Kukaan ei saa jäähä takakentälle ikuisesti.', 'Sie elät nyt neljännellä kosketuksella. Tuomari ei oo vielä huomannu.', 'Hyvä torjunta alkaa jaloista. Huono ilta kans.', 'Verkko on aina samalla korkeudella. Myö ei olla.'],
       route: [{ x: 892, y: 1050 }, { x: 1016, y: 1050 }] },
-    // Malinen waits at the bus stop (busStop is drawn in render.js); Kauppinen trains by the sports hall.
+    // Malinen waits at the bus stop (busStop is drawn in render.js); Kauppinen trains in the sports hall.
     { id: 'malinen',  name: 'Malinen', x: 760, y: 968, reach: 34, ambient: true, shirt: '#3a5a8a', pants: '#22304a', hair: '#9a9a9a', cap: '#22304a', stache: true,
       intro: ['Mie ajan bussia. Nyt on tauko. Tauko on aikataulussa, bussi ei.'],
       chat: ['Seuraava bussi menee kolmelta. Yöllä. Tai sitte ei.', 'Mie en oo myöhässä. Mie oon aikataulun eellä seuraavaa vuoroa.', 'Eestä sisään, takaa ulos. Siinä on koko elämänohje.', 'Tasaraha, sanoin ennen. Nyt ne heittää MobilePayta. Ei tuu perille.', 'Savonlinnaan on puol tuntia. Takasin pitempi, ku ei haluttas.'] },
-    { id: 'kauppinen', name: 'Kauppinen', x: 190, y: 532, reach: 34, ambient: true, dumbbell: true, scale: 1.2, shirt: '#d8402a', pants: '#1a1a1a', hair: '#2a1a0a',
+    { id: 'kauppinen', name: 'Kauppinen', scene: 'liikuntahalli', x: 360, y: 112, reach: 34, ambient: true, dumbbell: true, scale: 1.2, shirt: '#d8402a', pants: '#1a1a1a', hair: '#2a1a0a',
       intro: ['Moro. Penkistä nousee sataneljäkymmentä. Sie et kysyny, mutta näin sun silmistä, että mietit.'],
       chat: ['Ootko saanu protskut? Nakki on protskua. Melkein.', 'Tänään on jalkapäivä. Eilenki oli. Mie en pääse enää kotiin portaita.', 'Lepo on osa treeniä. Sie oot siis treenannu kovaa.', 'Pokkari nostaa enemmän. Älä sano sille, että mie sanoin.', 'Sata grammaa rahkaa, sata grammaa rahkaa, ja sitte nukkumaan. Rahka sylissä.'] },
     { id: 'aune',     name: 'Aune',    x: 786, y: 470,  ambient: true, talk: 'ambient', chat: ['Mie kävin jo. Kohta mie käyn uuestaan.', 'Onneks en tarvinnu mitään. Paitsi maitoa. Se unohtu.', 'Sirkka kysy, mitä sais olla. Mie sanoin, että mie vaan katon.', 'Ootko menossa sisään? Tuo mulle maitoa.'], speed: 24, shirt: '#8a4a6a', pants: '#4a4a5a', hair: '#e8e8e8', intro: ['Päivää. Mie käyn kaupassa. En mie mitään osta. Mie vaan käyn.'],
@@ -126,7 +129,7 @@ GTK.world = (function () {
     { id: 'tapio',    name: 'Tapio',   x: 1112, y: 884,  ambient: true, talk: 'ambient', chat: ['Näkykö evää?', 'Päivällä ne piilottelee. Ihan varmasti.', 'Hauki ei voi olla kaukana. Ei tää oo mikään valtameri.', 'Jos näet suomuja, ilmota.'], speed: 32, shirt: '#3a6a5a', pants: '#2a3a4a', hair: '#4a3a2a', intro: ['Mie etin sitä museon haukea. Palkkiota ei oo luvattu, mutta mie elän toivossa.'],
       route: [{ x: 1112, y: 884 }, { x: 1180, y: 1014 }] },
     // Rami sits by the campfire on the island. Hidden (scene 'hidden') until the player has the "vene" clue; see finale.js.
-    // Opa (car owner) walks between his car and the Europub bar; Kosti buys fish. See sidequests.js.
+    // Opa (car owner) walks between his car and the Kerihovi bar; Kosti buys fish. See sidequests.js.
     { id: 'opa', name: 'Opa', x: 1297, y: 1014, face: -1, shirt: '#2a4a6a', pants: '#2a2a2a', hair: '#1a1a1a', shades: true },
     { id: 'kosti', name: 'Kosti', x: 1226, y: 1032, shirt: '#8a9a4a', pants: '#3a3a2a', hair: '#8a6a3a', stache: true },
     // Night life (schedule.js hides them by day) and the bride
@@ -192,7 +195,7 @@ GTK.world = (function () {
   const interiors = {
     europub: {
       id: 'europub',
-      name: 'Europub',
+      name: 'Kerihovi',
       w: 480, h: 270,
       spawn: { x: 240, y: 244 },
       exit: { x: 220, y: 254, w: 40, h: 16 },   // walk into this to leave
@@ -502,6 +505,47 @@ GTK.world = (function () {
       pickups: [],
     }),
   };
+  // New interiors go last: saved games refer to people by their place in the list.
+  interiors.liikuntahalli = Object.assign(std(), {
+    id: 'liikuntahalli', name: 'Liikuntahalli', floor: 'wood',
+    goal: { x: 360, y: 120 },
+    furniture: [
+      { kind: 'press', x: 386, y: 62, w: 34, h: 40 },
+      { kind: 'press', x: 296, y: 62, w: 34, h: 40 },
+      { kind: 'lockers', x: 426, y: 44, w: 42, h: 32 },
+      { kind: 'pew', x: 350, y: 200, w: 110, h: 12 },
+    ],
+    props: [
+      { id: 'penkki', label: 'Penkkipunnerrus', x: 313, y: 112 },
+      { id: 'kori', label: 'Koripallo', x: 158, y: 112 },
+    ],
+    npcs: [],
+    pickups: [],
+  });
+  interiors.marino = Object.assign(std(), {
+    id: 'marino', name: 'Marino', floor: 'tile',
+    goal: { x: 370, y: 92 },
+    furniture: [
+      { kind: 'counter', x: 290, y: 66, w: 160, h: 16 },
+      { kind: 'fridge', x: 240, y: 44, w: 30, h: 50 },
+      { kind: 'table', x: 136, y: 110, w: 44, h: 26 },
+      { kind: 'table', x: 56, y: 110, w: 44, h: 26 },
+      { kind: 'table', x: 136, y: 180, w: 44, h: 26 },
+      { kind: 'table', x: 56, y: 180, w: 44, h: 26 },
+      { kind: 'machine', x: 386, y: 168, w: 54, h: 40 },
+      { kind: 'plant', x: 16, y: 46, w: 18, h: 18 },
+    ],
+    props: [
+      { id: 'pajatso', label: 'Pajatso', x: 413, y: 220 },
+    ],
+    npcs: [
+      { id: 'irmeli', name: 'Irmeli', x: 370, y: 50, reach: 46, ambient: true, talk: 'ambient', shirt: '#2e6a4a', pants: '#2a2a2a', hair: '#b0522a',
+        intro: ['Tervetuloa Marinoon. Sirkan kauppa on seinän takana, mutta tunnelma on tällä puolella.', 'Ramia en oo nähny. Kysy Kerihovista, siellä ne aina alottaa.'],
+        chat: ['Päivän pitsa on sama ku eilen. Kirjaimellisesti.', 'Ku Sirkka pudottaa purkin, niin meillä tärisee lasit.', 'Kerihovissa on tikkataulu. Meillä on servetit.', 'Sinappi on loppu. Koko kylästä. Mie en kysy, miksi.', 'Kaupan puolella sie maksat kaljasta. Täällä sie maksat tuolista.', 'Täällä ei tapella. Täällä ollaan hiljaa vihasia.'],
+        barks: ['Pöytä on vapaa. Kaikki on.', 'Se on uunissa!', 'Sirkka! Hiljempaa!'] },
+    ],
+    pickups: [],
+  });
   // The room is written with the shower on the left; mirror it so the HUD (top left) does not cover the spawn.
   (function () {
     const A = interiors.asunto, flip = (o, w) => { o.x = 480 - o.x - (w || 0); };

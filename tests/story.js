@@ -69,7 +69,7 @@ check('Taisto: the boat and the pier', has('vene') && C.knowsRami(g));
 talk('mauno', 'poliisiasema'); check('Mauno: police do not know', has('poliisi'));
 check('the pike prop notices it is gone', (() => { g.scene = 'kalamuseo'; g.state = 'play'; const p = W.interiors.kalamuseo.props.find((q) => q.id === 'hauki'); g.player.x = p.x; g.player.y = p.y + 4; step(2); press('KeyE'); step(2); const t = g.dlg ? g.dlg.lines[0].text : ''; talkAll(); return /Lainassa/.test(t); })());
 
-talk('kauppinen'); talk('malinen'); check('Kauppinen and Malinen: the side clues', has('sali') && has('bussi'));
+talk('kauppinen', 'liikuntahalli'); talk('malinen'); check('Kauppinen and Malinen: the side clues', has('sali') && has('bussi'));
 check('all twelve clues earned', C.count(g) === 12, C.count(g));
 check('journal says where Rami is', (() => { g.state = 'play'; g.scene = 'out'; step(2); press('KeyJ'); step(2); const t = els.jBody.innerHTML; press('KeyJ'); return /Nuotiosaare/.test(t); })());
 // ---- the arrow sends you to the dart board before Erkko ----

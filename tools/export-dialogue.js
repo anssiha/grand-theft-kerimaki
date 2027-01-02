@@ -142,7 +142,7 @@ npcList.forEach((info) => {
 // Intro and banter.
 {
   const h = fresh(); const D = h.GTK.dialogue; const B = h.GTK.banter;
-  out.push('## Prologi (Europub)', '', '```\n' + flatten(D.prologue, 'Rami', 0).join('\n') + '\n```', '');
+  out.push('## Prologi (Kerihovi)', '', '```\n' + flatten(D.prologue, 'Rami', 0).join('\n') + '\n```', '');
   out.push('## Yö (kellonaika ja muistikuva mustalla ruudulla)', '', '```\n' + flatten(D.night, '', 0).join('\n') + '\n```', '');
   out.push('## Alkuteksti', '', '```\n' + flatten(D.intro, 'Sinä', 0).join('\n') + '\n```', '');
   if (B && B.reactions) {

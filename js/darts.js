@@ -1,6 +1,6 @@
 'use strict';
 
-// Darts minigame in Europub. A crosshair drifts over the board; press E to
+// Darts minigame in Kerihovi. A crosshair drifts over the board; press E to
 // throw. The more you have had to drink, the wilder it swings. Three darts
 // per round. Good scores win a free beer from Erkko (limited to twice).
 GTK.darts = (function () {

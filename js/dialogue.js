@@ -14,7 +14,7 @@ const SHELF_PAY = [
 const smallTalk = (small) => ({ lines: [GTK.util.pick(small)], small });
 
 GTK.dialogue = {
-  // The evening before: a short scene at the Europub bar, played before the game proper.
+  // The evening before: a short scene at the Kerihovi bar, played before the game proper.
   prologue: [
     { who: 'Pesonen', text: 'Tiski on auki. Niinku aina.' },
     { who: 'Pokkari', text: '(ovelta, ei kysytty) Sisällä saa olla, jos pysyy pystyssä.' },
@@ -290,7 +290,7 @@ GTK.dialogue = {
             {
               text: '',
               opts: [
-                { label: 'Voiko täällä saaha anteeks?', ask: true, lines: ['Jumala antaa anteeksi. Europubin Pokkari ei.', 'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.'] },
+                { label: 'Voiko täällä saaha anteeks?', ask: true, lines: ['Jumala antaa anteeksi. Kerihovin Pokkari ei.', 'Hitto, ampiainen! Vittu! ...Unohda, että kuulit tuon.'] },
                 { label: 'Mie etin Ramia.', lines: ['Jumala sinua siunatkoon. Sinä olet bestman, eikö vain? Sinun pitäisi tietää, missä hän on.', 'Kysy kyläläisiltä. Jokainen on nähnyt jotain, eikä kukaan ole nähnyt mitään. Se on tämän kylän tapa.'] },
               ],
             },
@@ -359,9 +359,9 @@ GTK.dialogue = {
             '...',
             'Voi vittu. Tää ei oo mun. Tää on VHS-kasetti. Siinä lukee tussilla: "POKKARI 1997. KARAOKE. ÄLÄ KATSO."',
             'Pokkari, se koulukiusaaja. Se hukkas sen kasetin vuonna -97 ja oli sen jälkeen kuukauden ihan rikki. Koko koulu muistaa.',
-            'Vie se Pokkarille Europubin ovelle. Mutta älä katso sitä kasettia. Äläkä Pokkaria silmiin. Ja älä naura. Tai naura, mutta vasta ku se on kääntäny selän.',
+            'Vie se Pokkarille Kerihovin ovelle. Mutta älä katso sitä kasettia. Äläkä Pokkaria silmiin. Ja älä naura. Tai naura, mutta vasta ku se on kääntäny selän.',
           ],
-          after() { g.toast('Kasetti: Pokkarille (Europub).', 3); },
+          after() { g.toast('Kasetti: Pokkarille (Kerihovi).', 3); },
         };
       }
       if (q.velka === 1) {
@@ -590,7 +590,7 @@ GTK.dialogue = {
       const rumour = C.knowsRami(g) ? 'Kuulemma se on saaressa. Hauen kans. Mie en kysyny enempää.'
         : pick(npc, 'rami', [
           'En oo. Mutta Häykkä polkee kylää ympäri yötä päivää. Kysy siltä, se näkee kaiken.',
-          'Työ istuitte kuulemma illalla Europubissa. Pesonen muistaa, jos joku muistaa.',
+          'Työ istuitte kuulemma illalla Kerihovissa. Pesonen muistaa, jos joku muistaa.',
           'Rannasta kuulu yöllä huutoa. Taisto asuu melkein museossa, kysy siltä.',
           'Sen mie vaan tiiän, ettei se oo käyny nakilla. Siitä mie huolestuin.',
         ]);
@@ -737,7 +737,7 @@ GTK.dialogue = {
           {
             text: '',
             opts: [
-              { label: 'Kuka se on?', ask: true, lines: ['Opa. Sillä on Saab Europubin pihassa. Vuosimallia 1991 ja ylpeä siitä.'] },
+              { label: 'Kuka se on?', ask: true, lines: ['Opa. Sillä on Saab Kerihovin pihassa. Vuosimallia 1991 ja ylpeä siitä.'] },
               { label: 'Mitä sie aiot tehdä?', ask: true, lines: ['Rahaa mie en saa, nii otan ainaki hyvityksen. Munilla.'] },
               { label: 'Mie voin hoitaa sen.', lines: ['Hyvä. Tässä kuus munaa. Heitä niitä Opan autoon. Viis osumaa riittää, ja sitte sie saat multa tervapurkin. Sillä paikkaa vaikka veneen.', 'Mutta heitä ku Opa ei nää. Se ramppaa pubin ja auton väliä.', 'Ku se on sisällä, auto on vapaa. Ku se on ulkona, se näkee kaiken. Ei se oo fiksu, mutta silmät sillä on.'] },
             ],
@@ -944,7 +944,7 @@ GTK.dialogue = {
       };
     },
 
-    // ---- Inside Europub ----
+    // ---- Inside Kerihovi ----
     pesonen(g, npc) {
       const D = GTK.dialogue, C = GTK.config;
       const f = g.flags;
@@ -971,7 +971,7 @@ GTK.dialogue = {
       npc.flags.met = true;
       const small = ['Mitäs sais olla?', 'Pesonen palvelee. Tai ainaki seisoo tässä.', 'Tiski on auki. Se on ainoo asia kylällä, joka on.'];
       const lines = first
-        ? ['Tervetuloa Europubiin. Olutta, shotteja ja pitsaa. Ei kysymyksiä, paitsi jos kysyt Sepistä.']
+        ? ['Tervetuloa Kerihoviin. Olutta, shotteja ja pitsaa. Ei kysymyksiä, paitsi jos kysyt Sepistä.']
         : small.slice(0, 1);
       const order = () => {
         g.openDialog('Pesonen', [
@@ -1087,6 +1087,19 @@ GTK.dialogue = {
         } });
       } };
     },
+    penkki(g) {
+      if (g.promille > 1) return { lines: ['Menet penkille makaamaan. Tanko on tuolla ylhäällä. Molemmat tangot.', 'Kauppinen ottaa sinut pois penkiltä yhdellä kädellä ja laskee sarjan tehdyksi.'] };
+      return { lines: ['Sata kiloa. Otat otteen, hengität ja työnnät.', 'Tanko ei liiku. Otsasuoni liikkuu. Päätät, että tämä oli lämmittely.'] };
+    },
+    kori(g) {
+      const hit = Math.random() < (g.promille > 1 ? 0.15 : 0.35);
+      return { lines: hit ? ['Heität pallon selkä koriin päin.', 'Se menee sisään. Kukaan ei nähnyt. Tietenkään.']
+        : ['Heität. Pallo käy renkaassa, puolapuissa ja omassa otsassasi, tässä järjestyksessä.'] };
+    },
+    pajatso() {
+      return { lines: ['Pajatso. Lapussa lukee: "Vain markkoja." Sen alla toisella käsialalla: "Eikä nappeja, Aaro."'] };
+    },
+
     ovi(g) {
       const f = g.flags;
       if (!f.dressed) return { lines: ['Alasti ulos? Ei. Naapuri soittaa taas poliisille. Etsi ensin vaatteet.'] };

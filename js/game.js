@@ -173,7 +173,7 @@ GTK.game = (function () {
   function start() {
     if (GTK.save) GTK.save.clear();
     el.title.hidden = true;
-    // Prologue: the evening before, at the Europub bar. Then the morning in the bathtub.
+    // Prologue: the evening before, at the Kerihovi bar. Then the morning in the bathtub.
     const home = { x: g.player.x, y: g.player.y };
     g.clothes = { kengat: 1, housut: 1, paita: 1 };   // dressed for the evening
     changeScene('europub', 150, 104);
@@ -839,7 +839,7 @@ GTK.game = (function () {
       2: ['pappi', 'Vie paketti Papille (kirkko)'],
       3: ['raili', 'Vie paketti Railille (stadion)'],
       4: ['matti', 'Vie paketti Matille (Wanha Koira)'],
-      5: ['pokkari', 'Vie kasetti Pokkarille (Europub)'],
+      5: ['pokkari', 'Vie kasetti Pokkarille (Kerihovi)'],
     };
     const door = (id) => { const b = W.buildings.find(bb => bb.id === id); return { x: b.door.x, y: b.y + b.h }; };
     if (q.paketti >= 1 && q.paketti <= 5) return at(stops[q.paketti][1], npc(stops[q.paketti][0]));

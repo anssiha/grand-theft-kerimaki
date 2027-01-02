@@ -312,3 +312,8 @@
 - The map page shows the streets and credits OpenStreetMap.
 - Saves from the old village (version 1) keep the story and continue outside the changing room.
 - Tests: `tests/geo.js` checks that everyone and everything can be reached on foot; the old-save case is in `tests/smoke.js`.
+
+## Phase 52: sports hall, Marino and place names
+- Two new places to go in: **Liikuntahalli** beside the school (Kauppinen trains there, and at night outside it; bench press and basketball) and **Marino** in the same house as the shop (Irmeli, a pajatso that only takes marks).
+- The pub with Pesonen and Pokkari is now called Kerihovi (id still `europub`), the beach is Kirkkoranta and the museum Järvikalastusmuseo.
+- The map page shows the lake, the ice rink and the beach volley courts, and names no longer cover each other.

@@ -320,10 +320,10 @@ GTK.sidequests = (function () {
     if (q.pokkari === 2) out.push('Pokkari: kerro, mitä Matti vastasi.');
     if (q.kana === 1) out.push('Matti: tuo Maija-kana kylältä (kävele, älä juokse).');
     if (q.kana === 2) out.push('Matti: vie Maija hänelle.');
-    if (q.tynnyri === 1) out.push('Pesonen: tuo tynnyrit kylältä Europubiin (' + q.tynnyriN + '/3).');
+    if (q.tynnyri === 1) out.push('Pesonen: tuo tynnyrit kylältä Kerihoviin (' + q.tynnyriN + '/3).');
     if (q.sormus === 1) out.push('Hilla: onki hänen sormuksensa järvestä.');
     if (q.sormus === 2) out.push('Hilla: vie sormus hänelle (kirkon luona).');
-    if (q.opa === 1) out.push('Kosti: heitä munia Opan autoon Europubin pihalla, kun Opa ei näe (' + q.opaHits + '/5, munia ' + (q.eggs || 0) + ').');
+    if (q.opa === 1) out.push('Kosti: heitä munia Opan autoon Kerihovin pihalla, kun Opa ei näe (' + q.opaHits + '/5, munia ' + (q.eggs || 0) + ').');
     if (q.opa === 2) out.push('Kosti: kerro, että auto on kokkelia.');
     if (q.uimahousut === 1) out.push('Uolevi: etsi hänen uimahousunsa Jouhenjoesta.');
     if (q.uimahousut === 2) out.push('Uolevi: vie uimahousut hänelle (Kirkkoranta).');
@@ -340,14 +340,14 @@ GTK.sidequests = (function () {
     if (q.hammas === 2) return at('Vie kultahammas Sepille (Wanha Koira)', door('koira'));
     if (q.murha === 1) return at('Kysele todistajia (Järvikalastusmuseo, Wanha Koira, poliisi)', door('kalamuseo'));
     if (q.pokkari === 1) return at('Vie kirje Matille', npc('matti'));
-    if (q.pokkari === 2) return at('Kerro Pokkarille (Europub)', npc('pokkari'));
+    if (q.pokkari === 2) return at('Kerro Pokkarille (Kerihovi)', npc('pokkari'));
     if (q.kana === 1) { const hen = g.critters && g.critters.find((c) => c.kind === 'kana'); if (hen) return at('Etsi Maija-kana kylältä ja kävele sen luo', hen); }
     if (q.kana === 2) return at('Vie Maija Matille', npc('matti'));
-    if (q.tynnyri === 1) { if (q.tynnyriN >= 3) return at('Vie tynnyrit Pesoselle (Europub)', door('europub')); const p = g.pickups.find((x) => x.type === 'tynnyri' && x.alive); if (p) return at('Hae tynnyrit kylältä (' + q.tynnyriN + '/3)', p); }
+    if (q.tynnyri === 1) { if (q.tynnyriN >= 3) return at('Vie tynnyrit Pesoselle (Kerihovi)', door('europub')); const p = g.pickups.find((x) => x.type === 'tynnyri' && x.alive); if (p) return at('Hae tynnyrit kylältä (' + q.tynnyriN + '/3)', p); }
     if (q.sormus === 1) return at('Onki sormus järvestä (laituri tai ranta)', { x: GTK.world.pier.x + 40, y: GTK.world.pier.y + 12 });
     if (q.sormus === 2) return at('Vie sormus Hillalle (kirkko)', npc('hilla'));
     if (q.opa === 1) return (q.eggs || 0) > 0 ? at('Heitä munia Opan autoon (' + q.opaHits + '/5), kun hän on pubissa', { x: GTK.world.car.x + 30, y: GTK.world.car.y + 40 }) : at('Hae lisää munia Kostilta', npc('kosti'));
-    if (q.opa === 2) return at('Kerro Kostille (Europubin piha)', npc('kosti'));
+    if (q.opa === 2) return at('Kerro Kostille (Kerihovin piha)', npc('kosti'));
     if (q.uimahousut === 1) { const p = g.pickups.find((x) => x.type === 'uimahousut'); if (p && p.alive) return at('Etsi Uolevin uimahousut Jouhenjoesta', p); }
     if (q.uimahousut === 2) return at('Vie uimahousut Uolevelle (Kirkkoranta)', npc('uolevi'));
     if (q.kukat === 1) { const p = g.pickups.find((x) => x.type === 'kukat'); if (p && p.alive) return at('Poimi kukkia kylältä', p); }
