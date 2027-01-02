@@ -36,7 +36,7 @@ GTK.map = (function () {
   }
 
   function draw(cv) {
-    const c = cv.getContext('2d'), S = cv.width / W.w, v = visited();
+    const c = cv.getContext('2d'), S = Math.min(cv.width / W.w, cv.height / W.h), v = visited();
     c.fillStyle = '#d9c9a0'; c.fillRect(0, 0, cv.width, cv.height);
     c.strokeStyle = 'rgba(90,70,40,0.25)'; c.lineWidth = 1;
     for (let x = 0; x <= W.w; x += 200) { c.beginPath(); c.moveTo(x * S, 0); c.lineTo(x * S, cv.height); c.stroke(); }
@@ -65,7 +65,8 @@ GTK.map = (function () {
   function open() {
     if (g.state !== 'play') return;
     const n = places.filter((p) => visited()[p.id]).length;
-    GTK.journal.openHtml('KARTTA', '<canvas id="mapCv" width="960" height="640"></canvas><p class="mapNote">Paikkoja löydetty ' + n + '/' + places.length + '. Punainen piste on sinä. Kartalle ilmestyy vain se, missä olet käynyt.</p>', 'map');
+    const S = Math.min(960 / W.w, 640 / W.h);           // the sheet has the shape of the village
+    GTK.journal.openHtml('KARTTA', '<canvas id="mapCv" width="' + Math.round(W.w * S) + '" height="640"></canvas><p class="mapNote">Paikkoja löydetty ' + n + '/' + places.length + '. Punainen piste on sinä. Kartalle ilmestyy vain se, missä olet käynyt.</p>', 'map');
     draw(document.getElementById('mapCv'));
   }
 

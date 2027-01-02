@@ -299,3 +299,8 @@
 
 ## Phase 49: the flat has its own house
 - The flat used to open onto the yard of Harjumaja, and its door led into the lodge. It is now a house of its own ("Kämppä") south of the main street, a short walk from Reijo, and you can go back in.
+
+## Phase 50: bent roads and winding shores (branch `oikea-kartta`)
+- `js/geo.js`: a road can be a bent line with a width, and water can come from a polygon. Drawing, puddles, police, rabbits, fishing and the map understand both; the current village is unchanged.
+- You can fish from any open shore, not only from the one west of the lake.
+- `kartta/` holds the real map data and the tools that squeeze it to the size of the game; see `kartta/SUUNNITELMA.md`.

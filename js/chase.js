@@ -64,8 +64,7 @@ GTK.chase = (function () {
     const pl = g.player;
     for (let i = 0; i < 60; i++) {
       const r = W.roads[(Math.random() * W.roads.length) | 0];
-      const x = r.x + 6 + Math.random() * Math.max(1, r.w - 12);
-      const y = r.y + 6 + Math.random() * Math.max(1, r.h - 12);
+      const { x, y } = GTK.geo.randomOn(r, Math.random);
       const d = U.dist(x, y, pl.x, pl.y);
       if (d > 240 && d < 420 && !g.collides(x, y, 5)) return { x, y };
     }

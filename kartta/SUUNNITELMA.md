@@ -34,8 +34,8 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 ## Vaiheet
 
 1. **Luonnos** (tehty): `luonnos.png`, tehdään komennolla `node kartta/luonnos.js`.
-2. **Paikkojen hyväksyntä:** luonnosta korjataan, kunnes paikat ovat oikein. Siirrot ovat tiedostossa `siirrot.json`.
-3. **Moottori:** vinot tiet ja mutkitteleva ranta (piirto, törmäykset, kartta). Nyt pelissä on vain suorakulmioita.
+2. **Paikkojen hyväksyntä** (tehty, avoimet kohdat yllä): luonnosta korjataan, kunnes paikat ovat oikein. Siirrot ovat tiedostossa `siirrot.json`.
+3. **Moottori** (tehty): vinot tiet ja mutkitteleva ranta, `js/geo.js`. Nykyinen kylä näyttää täsmälleen samalta kuin ennen.
 4. **Maailma:** uusi tieverkko, järvi, talot ja puut. Kylässä voi kävellä ja ajaa.
 5. **Väki ja tavarat:** hahmot, reitit, ajoneuvot, löydettävät tavarat, poliisin ja Häykän reitit, veneily ja saari.
 6. **Aloitus:** pukukoppi kämpän tilalle, Ramin kaappi, Harjumaja pois.
@@ -45,7 +45,9 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 ## Tiedostot
 
 - `osm.json`: keskustan tiet, talot ja ranta metreinä kirkosta (x itään, y etelään). Haettu 2.1.2027.
-- `luonnos.js`: tiivistää kartan pelin kokoon ja piirtää kuvan `luonnos.svg`.
+- `pohja.js`: tiivistää kartan pelin kokoon ja valitsee peliin tulevat tiet.
+- `luonnos.js`: piirtää kuvan `luonnos.svg`.
+- `vie.js`: tekee pelin karttatiedoston `js/kerimaki.js`. Peli ei vielä lataa sitä (vaihe 4).
 
 Karttadata: © OpenStreetMap contributors, lisenssi ODbL 1.0 (https://www.openstreetmap.org/copyright).
 Maininta lisätään myös peliin, kun uusi kartta otetaan käyttöön.

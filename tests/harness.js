@@ -8,7 +8,7 @@ const vm = require('vm');
 const path = require('path');
 
 const JS = path.join(__dirname, '..', 'js');
-const FILES = ['config', 'util', 'items', 'world', 'dialogue', 'sidequests', 'input', 'render', 'effects', 'game'];
+const FILES = ['config', 'util', 'geo', 'items', 'world', 'dialogue', 'sidequests', 'input', 'render', 'effects', 'game'];
 // Optional files, loaded in this order when present (added in later phases).
 const OPTIONAL = ['clock', 'chase', 'banter', 'events', 'darts', 'clues', 'finale', 'critters', 'schedule', 'mood', 'news', 'blackout', 'night', 'phone', 'fishing', 'wake', 'audio'];
 // Optional files that need GTK.game, so they load after it.

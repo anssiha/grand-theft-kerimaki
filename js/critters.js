@@ -33,7 +33,7 @@ GTK.critters = (function () {
     g.scene = scene;
     if (solid) return false;
     const inR = (r, p) => x > r.x - p && x < r.x + r.w + p && y > r.y - p && y < r.y + r.h + p;
-    return !(W.roads.some(r => inR(r, 8)) || W.ground.some(r => inR(r, 8)) || W.swim.some(r => inR(r, 14)) || W.water.some(r => inR(r, 14)));
+    return !(W.roads.some(r => GTK.geo.onRoad(r, x, y, 8)) || W.ground.some(r => inR(r, 8)) || W.swim.some(r => inR(r, 14)) || W.water.some(r => inR(r, 14)));
   }
 
   function update(g, dt) {

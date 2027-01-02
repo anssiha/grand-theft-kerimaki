@@ -57,6 +57,26 @@ GTK.render = (function () {
     }
   }
 
+  // Bent roads, one layer at a time so that crossings join cleanly: border, gravel, wheel tracks, stones.
+  function drawBentRoads(g, roads, rng) {
+    const layer = (color, rad) => {
+      g.fillStyle = color;
+      roads.forEach(r => { for (let i = 1; i < r.pts.length; i++) GTK.geo.thickLine(r.pts[i - 1], r.pts[i], rad(r), (x, y, w) => g.fillRect(x, y, w, 1)); });
+    };
+    layer('#7f7765', r => r.w / 2 + 1);
+    layer('#a39a86', r => r.w / 2);
+    layer('#988f7c', r => r.w / 6 + 2);
+    layer('#a39a86', r => r.w / 6);
+    roads.forEach(r => {
+      const len = GTK.geo.length(r);
+      for (let i = 0; i < (len * r.w) / 22; i++) {
+        const p = GTK.geo.along(r, rng() * len, (rng() - 0.5) * (r.w - 4));
+        g.fillStyle = ['#928a77', '#b3aa95', '#8a8270'][(rng() * 3) | 0];
+        g.fillRect(p.x | 0, p.y | 0, 2, 1);
+      }
+    });
+  }
+
   function shingles(g, x, y, w, h, color) {
     g.fillStyle = color;
     g.fillRect(x, y, w, h);
@@ -784,8 +804,10 @@ GTK.render = (function () {
     }
 
     // Roads: dark border, gravel body, wheel tracks
-    W.roads.forEach(r => { g.fillStyle = '#7f7765'; g.fillRect(r.x - 1, r.y - 1, r.w + 2, r.h + 2); });
-    W.roads.forEach(r => {
+    const bent = W.roads.filter(r => r.pts), straight = W.roads.filter(r => !r.pts);
+    straight.forEach(r => { g.fillStyle = '#7f7765'; g.fillRect(r.x - 1, r.y - 1, r.w + 2, r.h + 2); });
+    drawBentRoads(g, bent, rng);
+    straight.forEach(r => {
       g.fillStyle = '#a39a86';
       g.fillRect(r.x, r.y, r.w, r.h);
       speckle(g, rng, r, ['#928a77', '#b3aa95', '#8a8270'], (r.w * r.h) / 22, 2, 1);
@@ -1419,13 +1441,20 @@ GTK.render = (function () {
     for (const p of g.pickups) if (p.alive && p.scene === g.scene && g.pickupVisible(p) && vis(p.x, p.y, 20)) drawPickup(ctx, p, g.time);
 
     if (outside && g.puddle > 0.1) {       // puddles on the roads, drying slowly after the rain
+      const puddle = (px, py) => {
+        if (!vis(px, py, 10)) return;
+        ctx.fillStyle = 'rgba(90,120,160,' + (0.5 * Math.min(1, g.puddle)).toFixed(2) + ')'; ctx.beginPath(); ctx.ellipse(px, py, 6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(220,235,250,' + (0.35 * Math.min(1, g.puddle)).toFixed(2) + ')'; ctx.fillRect(px - 3, py - 1, 3, 1);
+      };
       W.roads.forEach((rd) => {
+        if (rd.pts) {
+          for (let d = 40, i = 0, len = GTK.geo.length(rd); d < len; d += 110, i++) { const p = GTK.geo.along(rd, d, ((i * 7) % 11 - 5) * (rd.w / 16)); puddle(Math.round(p.x), Math.round(p.y)); }
+          return;
+        }
         if (!vis(rd.x + rd.w / 2, rd.y + rd.h / 2, Math.max(rd.w, rd.h))) return;
         for (let i = 0, n = Math.min(40, Math.floor(rd.w * rd.h / 2500)); i < n; i++) {
           const px = rd.x + ((i * 193 + rd.x) % Math.max(10, rd.w - 16)) + 8, py = rd.y + ((i * 71 + rd.y * 3) % Math.max(6, rd.h - 8)) + 4;
-          if (!vis(px, py, 10)) continue;
-          ctx.fillStyle = 'rgba(90,120,160,' + (0.5 * Math.min(1, g.puddle)).toFixed(2) + ')'; ctx.beginPath(); ctx.ellipse(px, py, 6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(220,235,250,' + (0.35 * Math.min(1, g.puddle)).toFixed(2) + ')'; ctx.fillRect(px - 3, py - 1, 3, 1);
+          puddle(px, py);
         }
       });
     }

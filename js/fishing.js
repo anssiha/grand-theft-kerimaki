@@ -32,10 +32,12 @@ GTK.fishing = (function () {
     }
     const p = W.pier;
     if (pl.x > p.x - 4 && pl.x < p.x + p.w + 6 && pl.y > p.y - 6 && pl.y < p.y + p.h + 6) return { kind: 'lake', tx: p.x + p.w + 22, ty: p.y + 6 };
-    for (const r of W.lake) {                                        // the open shore, west of the lake
-      if (pl.x > r.x - 40 && pl.x < r.x - 4 && pl.y > r.y + 4 && pl.y < r.y + r.h - 4 && !(pl.y > p.y - 30 && pl.y < p.y + p.h + 30)) return { kind: 'lake', tx: r.x + 36, ty: pl.y };
-    }
-    return null;
+    // The open shore, but not the pier's root or the island (the boat is there).
+    const by = (r, pad) => U.pointInRect(pl.x, pl.y, { x: r.x - pad, y: r.y - pad, w: r.w + 2 * pad, h: r.h + 2 * pad });
+    if (by(p, 40) || by(W.island, 10)) return null;
+    const w = GTK.geo.nearest(W.water, pl.x, pl.y, 40);
+    if (!w || w.d < 4) return null;
+    return { kind: 'lake', tx: w.x + ((w.x - pl.x) / w.d) * 30, ty: w.y + ((w.y - pl.y) / w.d) * 30 };
   }
 
   function start(g, sp) {
