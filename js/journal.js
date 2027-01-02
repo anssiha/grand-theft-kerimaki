@@ -53,7 +53,7 @@ GTK.journal = (function () {
   // ---- Open favours -----------------------------------------------------------
   function openFavours() {
     const q = g.q, out = [];
-    const stops = { 1: 'Ilpolle (koulu)', 2: 'Pappille (kirkko)', 3: 'Railille (stadion)', 4: 'Matille (Wanha Koira)', 5: 'Pokkarille (Kerihovi)' };
+    const stops = { 1: 'Ilpolle (koulu)', 2: 'Papille (kirkko)', 3: 'Railille (stadion)', 4: 'Matille (Wanha Koira)', 5: 'Pokkarille (Kerihovi)' };
     if (q.paketti >= 1 && q.paketti <= 5) out.push('Kiertävä paketti: vie se ' + stops[q.paketti] + '.');
     if (q.vene === 1) {
       const B = GTK.boat;

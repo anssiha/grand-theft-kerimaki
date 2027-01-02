@@ -9,7 +9,7 @@ GTK.phone = (function () {
   function ramiLines(g) {
     const n = (g.q.calls = (g.q.calls || 0) + 1);
     if (C.knowsRami(g)) {
-      return ['Soitat Ramille. Puhelin soi kaukaa, veden päältä.', 'Joku vastaa: "Haloo? ...SIE? Tule hakemaan mut!" Taustalla loiskuu.', 'Tiedät, missä hän on. Laiturille, museon taakse. Sieltä vene lähtee.'];
+      return ['Soitat Ramille. Puhelin soi kaukaa, veden päältä.', 'Joku vastaa: "Haloo? ...SIE? Tule hakemaan mut!" Taustalla loiskuu.', 'Tiedät, missä hän on. Laiturille, Puruvedentien päähän. Sieltä vene lähtee.'];
     }
     const lead = C.nextLead(g);
     const hint = lead ? 'Vastaajan jälkeen muistat: ' + lead.text + '.' : 'Muuta et muista. Puhu kyläläisille uudestaan.';
