@@ -601,8 +601,8 @@
 <circle cx="140.6" cy="438.5" r="19" fill="#14141c"/><text x="140.6" y="446.5" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">8</text>
 <rect x="529.3" y="140" width="90" height="46" fill="#ffd84a" stroke="#222" stroke-width="4" />
 <circle cx="574.3" cy="163" r="19" fill="#14141c"/><text x="574.3" y="171" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">9</text>
-<rect x="866.7" y="977.8" width="140" height="80" fill="#9bb7c9" stroke="#222" stroke-width="4" />
-<circle cx="936.7" cy="1017.8" r="19" fill="#14141c"/><text x="936.7" y="1025.8" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">10</text>
+<rect x="948.2" y="900.5" width="140" height="66" fill="#9bb7c9" stroke="#222" stroke-width="4" />
+<circle cx="1018.2" cy="933.5" r="19" fill="#14141c"/><text x="1018.2" y="941.5" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">10</text>
 <rect x="817.5" y="745.3" width="70" height="40" fill="#f0b070" stroke="#ff4fd8" stroke-width="4" stroke-dasharray="10 6"/>
 <circle cx="852.5" cy="765.3" r="19" fill="#14141c"/><text x="852.5" y="773.3" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">11</text>
 <rect x="1293" y="1122.2" width="90" height="40" fill="#ecd896" stroke="#222" stroke-width="4" />
@@ -611,6 +611,8 @@
 <circle cx="1039.7" cy="1200.9" r="19" fill="#14141c"/><text x="1039.7" y="1208.9" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">13</text>
 <rect x="748.5" y="1298.2" width="130" height="70" fill="#6fa658" stroke="#ff4fd8" stroke-width="4" stroke-dasharray="10 6"/>
 <circle cx="813.5" cy="1333.2" r="19" fill="#14141c"/><text x="813.5" y="1341.2" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">14</text>
+<rect x="878.7" y="983.8" width="150" height="76" fill="#ecd896" stroke="#222" stroke-width="4" />
+<circle cx="953.7" cy="1021.8" r="19" fill="#14141c"/><text x="953.7" y="1029.8" fill="#fff" font-size="23" font-weight="bold" text-anchor="middle">15</text>
 <text x="784.5" y="317.5" font-size="19" fill="#fff" stroke="#222" stroke-width="4" paint-order="stroke" text-anchor="middle" transform="rotate(-90 784.5 317.5)">Kerimäentie</text>
 <text x="285.2" y="822.4" font-size="19" fill="#fff" stroke="#222" stroke-width="4" paint-order="stroke" text-anchor="middle" >Puruvedentie</text>
 <text x="1408.8" y="328.8" font-size="19" fill="#fff" stroke="#222" stroke-width="4" paint-order="stroke" text-anchor="middle" >Hälväntie</text>
@@ -637,8 +639,8 @@
 <text x="1652" y="534" fill="#b8b8c0" font-size="17" >Kauppinen</text>
 <text x="1624" y="570" fill="#fff" font-size="19" font-weight="bold">9. Pukukoppi</text>
 <text x="1652" y="594" fill="#b8b8c0" font-size="17" >ALOITUS</text>
-<text x="1624" y="630" fill="#fff" font-size="19" font-weight="bold">10. Museo</text>
-<text x="1652" y="654" fill="#b8b8c0" font-size="17" >kotiseutumuseo, pelissä kalamuseo</text>
+<text x="1624" y="630" fill="#fff" font-size="19" font-weight="bold">10. Järvikalastusmuseo</text>
+<text x="1652" y="654" fill="#b8b8c0" font-size="17" >Puruvedentie 65</text>
 <text x="1624" y="690" fill="#fff" font-size="19" font-weight="bold">11. Nakkikioski</text>
 <text x="1652" y="714" fill="#ff9be8" font-size="17" >torin laita, PAIKKA ARVAUS</text>
 <text x="1624" y="750" fill="#fff" font-size="19" font-weight="bold">12. Kirkkorannan uimaranta</text>
@@ -647,8 +649,10 @@
 <text x="1652" y="834" fill="#b8b8c0" font-size="17" >laituri ja vene</text>
 <text x="1624" y="870" fill="#fff" font-size="19" font-weight="bold">14. Nuotiosaari</text>
 <text x="1652" y="894" fill="#ff9be8" font-size="17" >keksitty saari</text>
-<text x="1624" y="946" fill="#ff9be8" font-size="17" >Vaaleanpunainen katkoviiva = paikka arvattu</text>
-<text x="1624" y="970" fill="#b8b8c0" font-size="17" >Ohuet vaaleat viivat = kujia, jotka jäisivät pois</text>
-<text x="1624" y="994" fill="#b8b8c0" font-size="17" >Tummat varjot = oikeat talot tänään</text>
-<text x="1624" y="1034" fill="#b8b8c0" font-size="17" >© OpenStreetMap contributors (ODbL)</text>
+<text x="1624" y="930" fill="#fff" font-size="19" font-weight="bold">15. Beach volley -kentät</text>
+<text x="1652" y="954" fill="#b8b8c0" font-size="17" >nykyisen kotiseutumuseon kohdalla</text>
+<text x="1624" y="1006" fill="#ff9be8" font-size="17" >Vaaleanpunainen katkoviiva = paikka arvattu</text>
+<text x="1624" y="1030" fill="#b8b8c0" font-size="17" >Ohuet vaaleat viivat = kujia, jotka jäisivät pois</text>
+<text x="1624" y="1054" fill="#b8b8c0" font-size="17" >Tummat varjot = oikeat talot tänään</text>
+<text x="1624" y="1094" fill="#b8b8c0" font-size="17" >© OpenStreetMap contributors (ODbL)</text>
 </svg>

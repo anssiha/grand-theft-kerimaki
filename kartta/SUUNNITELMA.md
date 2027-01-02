@@ -17,7 +17,8 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 | Wanha Koira & Kermakannu | nykyisen Alkon talo |
 | Kerihovi | vanha puurakennus, toinen pubi, ennen käytännössä kuppila |
 | Poliisiasema | vanha kunnan virastotalo |
-| Museo | kotiseutumuseon paikalla |
+| Kalamuseo | Suomen järvikalastusmuseo, Puruvedentie 65 |
+| Beach volley -kentät (uusi) | nykyisen kotiseutumuseon kohdalla; Sepon paikka (ehdotus) |
 | Uimaranta, laituri | Kirkkoranta ja venesatama, kirkosta etelään |
 | Aloitus | pukukoppi kaukalon vieressä: suihkut, WC ja Ramin kaappi, jossa on oma numerolukko |
 | Harjumaja | jää pois, koska se on oikeasti kauempana |
@@ -38,7 +39,7 @@ talot ovat isompia ja matkat lyhyempiä. Kylä on 90-luvulta, vaikka mukana on e
 4. **Maailma:** uusi tieverkko, järvi, talot ja puut. Kylässä voi kävellä ja ajaa.
 5. **Väki ja tavarat:** hahmot, reitit, ajoneuvot, löydettävät tavarat, poliisin ja Häykän reitit, veneily ja saari.
 6. **Aloitus:** pukukoppi kämpän tilalle, Ramin kaappi, Harjumaja pois.
-7. **Uudet paikat:** kaukalo, liikuntahalli, Marino.
+7. **Uudet paikat:** kaukalo, liikuntahalli, Marino, beach volley -kentät.
 8. **Tekstit ja testit:** suunnat ja paikannimet repliikeissä, vihjeissä ja uutisissa; koko peli läpi; vanhat tallennukset.
 
 ## Tiedostot

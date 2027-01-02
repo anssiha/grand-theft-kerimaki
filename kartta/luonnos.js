@@ -29,11 +29,12 @@ const places = [
   { n: 7, name: 'Kerimäen koulu', now: 'koulu', at: [-635, -240], size: [200, 90], c: '#d8b24a' },
   { n: 8, name: 'Liikuntahalli', now: 'Kauppinen', at: [-686, -150], size: [120, 70], c: '#c8c0b0' },
   { n: 9, name: 'Pukukoppi', now: 'ALOITUS', at: [-337, -353], size: [90, 46], c: '#ffd84a' },
-  { n: 10, name: 'Museo', now: 'kotiseutumuseo, pelissä kalamuseo', at: [-63, 278], size: [140, 80], c: '#9bb7c9' },
+  { n: 10, name: 'Järvikalastusmuseo', now: 'Puruvedentie 65', at: [-4, 197], size: [140, 66], c: '#9bb7c9' },
   { n: 11, name: 'Nakkikioski', now: 'torin laita, PAIKKA ARVAUS', at: [-150, 70], size: [70, 40], c: '#f0b070', guess: true },
   { n: 12, name: 'Kirkkorannan uimaranta', now: 'pelin Kirkkolampi', at: [139, 468], size: [90, 40], c: '#ecd896', flat: true },
   { n: 13, name: 'Venesatama', now: 'laituri ja vene', at: [-14, 569], size: [24, 90], c: '#9a7448', flat: true },
   { n: 14, name: 'Nuotiosaari', now: 'keksitty saari', at: [-170, 790], size: [130, 70], c: '#6fa658', flat: true, guess: true },
+  { n: 15, name: 'Beach volley -kentät', now: 'nykyisen kotiseutumuseon kohdalla', at: [-63, 278], size: [150, 76], c: '#ecd896', flat: true },
 ];
 const nudge = {};
 try { Object.assign(nudge, JSON.parse(fs.readFileSync(path.join(__dirname, 'siirrot.json'), 'utf8'))); } catch (e) { /* no moves yet */ }
